@@ -125,6 +125,11 @@ TEST(lists_offer_what_runs_on_the_reader) {
     CHECK_EQ(row(mk::State::None, "U634.6.11.1"), "Works only up to firmware 6.10");
 }
 
+TEST(unpublished_catalogue_is_explained) {
+    mk::setLang("en");
+    CHECK_EQ(mk::errorText("catalog: not published", mk::Catalog(), "en").find("The online catalogue is not"), 0u);
+}
+
 TEST(catalog_signature_and_serial) {
     Signer s;
     mk::Catalog c;

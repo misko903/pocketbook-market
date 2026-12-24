@@ -182,7 +182,7 @@ void Ui::refreshCatalog() {
             HttpResponse r;
             if (!http.request("GET", url[i], {}, "", 60, r, err)) return false;
             if (r.code != 200) {
-                err = "HTTP " + std::to_string(r.code);
+                err = r.code == 404 ? "catalog: not published" : "HTTP " + std::to_string(r.code);
                 return false;
             }
             body[i] = r.body;
@@ -262,6 +262,7 @@ void Ui::buildRows() {
         add(T("unsuitable"), Icon::Info, Filter::Unsuitable, "", false);
         rows_.push_back({T("refresh"), Tf("refresh_sub", catalog_.serial), Icon::Download, [this] { refreshCatalog(); }});
         rows_.push_back({T("about"), "", Icon::Info, [this] { open(Screen::About); }});
+        rows_.push_back({T("exit_app"), "", Icon::Exit, [] { CloseApp(); }});
     } else if (screen_ == Screen::List) {
         for (const App* a : filtered(filter_, category_)) {
             const State s = stateOf(*a);

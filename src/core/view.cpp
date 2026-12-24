@@ -77,6 +77,7 @@ std::string errorText(const std::string& err, const Catalog& catalog, const std:
     }
     if (is("package: not the approved")) return T("err_changed");
     if (is("package: ")) return Tf("err_package", err.c_str() + std::strlen("package: "));
+    if (is("catalog: not published")) return T("err_unpublished");
     if (is("catalog: newer format")) return T("err_format");
     if (is("catalog: ")) return T("err_catalog");
     if (is("no space")) return T("err_space");
