@@ -55,6 +55,8 @@ std::string fitText(const Compatibility& c) {
     return T("fit_platform");
 }
 
+bool offered(State state, const Compatibility& c) { return state != State::None || c.fit != Fit::No; }
+
 std::string rowText(const App& app, State state, const Compatibility& c, const std::string& lang) {
     const char* what = state == State::Update      ? "state_update"
                        : state == State::Installed ? "state_installed"
@@ -63,7 +65,7 @@ std::string rowText(const App& app, State state, const Compatibility& c, const s
                                                    : nullptr;
     if (what) return std::string(T(what)) + " · " + pick(app.summary, lang);
     if (c.fit == Fit::No) return fitText(c);
-    return pick(app.summary, lang);
+    return std::string(T(c.fit == Fit::Tested ? "row_tested" : "row_likely")) + " · " + pick(app.summary, lang);
 }
 
 std::string errorText(const std::string& err, const Catalog& catalog, const std::string& lang) {

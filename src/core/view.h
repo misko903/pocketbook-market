@@ -31,6 +31,8 @@ std::string sizeText(long long bytes);  // "850 kB", "12,3 MB"
 std::string categoryName(const std::string& category);
 // "Overené na vašej čítačke", "Malo by fungovať", "Potrebuje firmvér 6.10 …"
 std::string fitText(const Compatibility& c);
+// Whether the lists offer the application: it runs on this reader, or it is already there.
+bool offered(State state, const Compatibility& c);
 // Second line of an application in a list.
 std::string rowText(const App& app, State state, const Compatibility& c, const std::string& lang);
 // Text for the user instead of an error of the core, the network or the server.

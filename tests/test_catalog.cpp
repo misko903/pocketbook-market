@@ -1,4 +1,6 @@
 #include "catalog.h"
+#include "i18n.h"
+#include "view.h"
 #include "helpers.h"
 #include "safepath.h"
 #include "test.h"
@@ -106,6 +108,21 @@ TEST(compatibility_of_a_reader) {
     CHECK(on("rk3566", "U1030.6.11.1").why == mk::Why::Platform);
     CHECK(on("rk3566", "U1030.6.11.1").build == nullptr);
     CHECK(on("allwinner", "").fit == mk::Fit::Likely);
+}
+
+TEST(lists_offer_what_runs_on_the_reader) {
+    mk::Catalog c;
+    std::string err;
+    CHECK(mk::parseCatalog(catalog(app("notes", "", R"(,"max_firmware":"6.10")")), c, err));
+    auto on = [&](const char* fw) { return mk::compatibility(c.apps[0], mk::deviceFrom("allwinner", fw)); };
+    auto row = [&](mk::State s, const char* fw) { return mk::rowText(c.apps[0], s, on(fw), "en"); };
+    mk::setLang("en");
+    CHECK(mk::offered(mk::State::None, on("U634.6.10.1")));
+    CHECK(!mk::offered(mk::State::None, on("U634.6.11.1")));
+    CHECK(mk::offered(mk::State::Installed, on("U634.6.11.1")));  // after a firmware update it can still be removed
+    CHECK_EQ(row(mk::State::None, "U634.6.10.1").find("Tested · "), 0u);
+    CHECK_EQ(row(mk::State::None, "U700.6.10.1").find("Not confirmed · "), 0u);
+    CHECK_EQ(row(mk::State::None, "U634.6.11.1"), "Works only up to firmware 6.10");
 }
 
 TEST(catalog_signature_and_serial) {

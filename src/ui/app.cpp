@@ -208,9 +208,13 @@ State Ui::stateOf(const App& a) const {
 std::vector<const App*> Ui::filtered(Filter f, const std::string& category) const {
     std::vector<const App*> out;
     for (const App& a : catalog_.apps) {
-        const State s = f == Filter::Updates || f == Filter::Installed ? stateOf(a) : State::None;
-        if (f == Filter::All || (f == Filter::Category && a.category == category) ||
-            (f == Filter::Updates && s == State::Update && compatibility(a, device_).build) ||
+        const Compatibility c = compatibility(a, device_);
+        // the state reads the whole program from the storage: only where it matters
+        const bool matters = f == Filter::Updates || f == Filter::Installed || c.fit == Fit::No;
+        const State s = matters ? stateOf(a) : State::None;
+        const bool fits = offered(s, c);
+        if ((f == Filter::All && fits) || (f == Filter::Category && fits && a.category == category) ||
+            (f == Filter::Unsuitable && !fits) || (f == Filter::Updates && s == State::Update && c.build) ||
             (f == Filter::Installed && s != State::None))
             out.push_back(&a);
     }
@@ -255,13 +259,14 @@ void Ui::buildRows() {
         for (const char* c : CATEGORIES)
             if (std::string(c) != "system") add(categoryName(c), Icon::Folder, Filter::Category, c, false);
         add(T("installed_apps"), Icon::Check, Filter::Installed, "", true);
+        add(T("unsuitable"), Icon::Info, Filter::Unsuitable, "", false);
         rows_.push_back({T("refresh"), Tf("refresh_sub", catalog_.serial), Icon::Download, [this] { refreshCatalog(); }});
         rows_.push_back({T("about"), "", Icon::Info, [this] { open(Screen::About); }});
     } else if (screen_ == Screen::List) {
         for (const App* a : filtered(filter_, category_)) {
             const State s = stateOf(*a);
             const Compatibility c = compatibility(*a, device_);
-            const Icon icon = s == State::Update ? Icon::Update : s != State::None ? Icon::Check : Icon::Download;
+            const Icon icon = !offered(s, c) ? Icon::Info : s == State::Update ? Icon::Update : s != State::None ? Icon::Check : Icon::Download;
             const std::string id = a->id;
             rows_.push_back({pick(a->name, lang_), rowText(*a, s, c, lang_), icon, [this, id] {
                 listPage_ = pager_ ? pager_->page() : 0;
@@ -321,6 +326,7 @@ void Ui::drawHeader() {
                               : filter_ == Filter::All    ? T("all_apps")
                               : filter_ == Filter::Updates   ? T("updates")
                               : filter_ == Filter::Installed ? T("installed_apps")
+                              : filter_ == Filter::Unsuitable ? T("unsuitable")
                                                              : categoryName(category_);
     const int s = headerH_ / 2;
     drawIcon(screen_ == Screen::Main ? Icon::App : Icon::Back, margin_, (headerH_ - s) / 2, s, BLACK);

@@ -38,7 +38,7 @@ public:
 
 private:
     enum class Screen { Main, List, Detail, About };
-    enum class Filter { All, Updates, Installed, Category };
+    enum class Filter { All, Updates, Installed, Category, Unsuitable };
     struct Row {
         std::string title, subtitle;
         Icon icon;
