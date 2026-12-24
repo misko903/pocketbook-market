@@ -1,0 +1,8 @@
+.superpowers/
+build/
+build-*/
+*.o
+/ktests*
+/sonda/
+/na-citacku/
+/adr.xml.gz
