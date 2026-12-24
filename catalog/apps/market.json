@@ -1,0 +1,53 @@
+{
+  "id": "market",
+  "version": "0.3.0",
+  "category": "system",
+  "license": "GPL-3.0",
+  "author": "misko903",
+  "source": "https://github.com/misko903/pocketbook-market",
+  "name": {
+    "en": "Market"
+  },
+  "summary": {
+    "sk": "Tento obchod s appkami",
+    "cs": "Tento obchod s aplikacemi",
+    "en": "This store of apps",
+    "de": "Dieser App-Markt",
+    "pl": "Ten sklep z aplikacjami",
+    "fr": "Cette boutique d'applis",
+    "es": "Esta tienda de apps",
+    "it": "Questo negozio di app"
+  },
+  "description": {
+    "sk": "Neoficiálny obchod s appkami pre čítačky PocketBook, v ktorom práve ste.",
+    "cs": "Neoficiální obchod s aplikacemi pro čtečky PocketBook, ve kterém právě jste.",
+    "en": "The unofficial store of apps for PocketBook readers that you are using now.",
+    "de": "Der inoffizielle App-Markt für PocketBook-Reader, in dem Sie gerade sind.",
+    "pl": "Nieoficjalny sklep z aplikacjami dla czytników PocketBook, z którego właśnie korzystasz.",
+    "fr": "La boutique non officielle d'applis pour liseuses PocketBook que vous utilisez en ce moment.",
+    "es": "La tienda no oficial de apps para lectores PocketBook que está usando ahora.",
+    "it": "Il negozio non ufficiale di app per lettori PocketBook che sta usando ora."
+  },
+  "news": {
+    "sk": "Nemčina, poľština, francúzština, španielčina a taliančina. Market sa aktualizuje sám, bez kábla.",
+    "cs": "Němčina, polština, francouzština, španělština a italština. Market se aktualizuje sám, bez kabelu.",
+    "en": "German, Polish, French, Spanish and Italian. The market updates itself, without a cable.",
+    "de": "Deutsch, Polnisch, Französisch, Spanisch und Italienisch. Der Market aktualisiert sich selbst, ohne Kabel.",
+    "pl": "Niemiecki, polski, francuski, hiszpański i włoski. Market aktualizuje się sam, bez kabla.",
+    "fr": "L'allemand, le polonais, le français, l'espagnol et l'italien. Le Market se met à jour lui-même, sans câble.",
+    "es": "Alemán, polaco, francés, español e italiano. Market se actualiza solo, sin cable.",
+    "it": "Tedesco, polacco, francese, spagnolo e italiano. Market si aggiorna da solo, senza cavo."
+  },
+  "main": "applications/market/market",
+  "tested": [
+    "634"
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.3.0/market-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ]
+}

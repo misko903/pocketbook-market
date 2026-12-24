@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 7,
+ "serial": 8,
  "apps": [
   {
    "id": "abs-client",
@@ -713,6 +713,62 @@
     "it": "Il limite di prestiti di altre biblioteche. Messaggi chiari per i cataloghi bloccati in base al paese e le cartelle non scrivibili."
    },
    "icon": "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"
+  },
+  {
+   "id": "market",
+   "version": "0.3.0",
+   "category": "system",
+   "license": "GPL-3.0",
+   "author": "misko903",
+   "source": "https://github.com/misko903/pocketbook-market",
+   "name": {
+    "en": "Market"
+   },
+   "summary": {
+    "sk": "Tento obchod s appkami",
+    "cs": "Tento obchod s aplikacemi",
+    "en": "This store of apps",
+    "de": "Dieser App-Markt",
+    "pl": "Ten sklep z aplikacjami",
+    "fr": "Cette boutique d'applis",
+    "es": "Esta tienda de apps",
+    "it": "Questo negozio di app"
+   },
+   "description": {
+    "sk": "Neoficiálny obchod s appkami pre čítačky PocketBook, v ktorom práve ste.",
+    "cs": "Neoficiální obchod s aplikacemi pro čtečky PocketBook, ve kterém právě jste.",
+    "en": "The unofficial store of apps for PocketBook readers that you are using now.",
+    "de": "Der inoffizielle App-Markt für PocketBook-Reader, in dem Sie gerade sind.",
+    "pl": "Nieoficjalny sklep z aplikacjami dla czytników PocketBook, z którego właśnie korzystasz.",
+    "fr": "La boutique non officielle d'applis pour liseuses PocketBook que vous utilisez en ce moment.",
+    "es": "La tienda no oficial de apps para lectores PocketBook que está usando ahora.",
+    "it": "Il negozio non ufficiale di app per lettori PocketBook che sta usando ora."
+   },
+   "news": {
+    "sk": "Nemčina, poľština, francúzština, španielčina a taliančina. Market sa aktualizuje sám, bez kábla.",
+    "cs": "Němčina, polština, francouzština, španělština a italština. Market se aktualizuje sám, bez kabelu.",
+    "en": "German, Polish, French, Spanish and Italian. The market updates itself, without a cable.",
+    "de": "Deutsch, Polnisch, Französisch, Spanisch und Italienisch. Der Market aktualisiert sich selbst, ohne Kabel.",
+    "pl": "Niemiecki, polski, francuski, hiszpański i włoski. Market aktualizuje się sam, bez kabla.",
+    "fr": "L'allemand, le polonais, le français, l'espagnol et l'italien. Le Market se met à jour lui-même, sans câble.",
+    "es": "Alemán, polaco, francés, español e italiano. Market se actualiza solo, sin cable.",
+    "it": "Tedesco, polacco, francese, spagnolo e italiano. Market si aggiorna da solo, senza cavo."
+   },
+   "main": "applications/market/market",
+   "tested": [
+    "634"
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.3.0/market-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 393148,
+     "sha256": "6a4674fafeb0a3941dc1f5051fa4e077e5e5cdefe62d2b02d1181fdabb99d282"
+    }
+   ],
+   "icon": "eNrtml+IVFUcx8/9NztDraaxEjVBGStK7riRBmGU9BAFQWuWbz22BFEEQT1YqyJW9ijlhlFkRg9J2RKlIbY9bLTrtOLU9DJtY62jrgqJ6LruveecX+eeu7N7Z+7vnDszDaFwvw8Ld87v3s/5+zu/3zkLkChRokbFGSrOEVOVrR7gqcs9Vm+r/o7mM37JhUrlVFSVMxSgBiIe+FnMtlI5D3W2NQhv94NLMpl0VJmbV7xUBhpGnH393k7MNJ1ZfP/b0woIhwuPEI2WfrfwIoOfszrb3pMohLPZ9SRlGgqZDuk4zudeZLy8lDhq2xRZdQkbeg/eIyld3WyyvsqgsIk4OtsU2QIe1lVrTUsU41XzXzSN34IeYHA6LX9S2prmXbPAkdFYRAyib8i+oHIUDhOT6GWVoiPCYLJDMAzyaX4sH1W3+KhN3q8yviKW+GHZT/lj9YZj+SFb1vUExjiVlowiOul6JWNPlXFQMu5ETaccyShoGGN0lkaVwxjZaerVG7p0Ip6RDy+1eeGMmei4MignjISRMBJGwkgYNy7jOLpJr0EZLmb6t4ZxOiPLunOY0n7sY3xQZQwRPxRzejDTlTKCqsZitXKXG/qgySTDQT8yKBr6UMwwllyM9qOo4YsyvjRRyYLbp+dSHUZzhqWztcnT2LAy/tciUaZuhUP2Vt/zO8u2NEGiYZ/g2NRhcEiMiGXjErV7eaFqFHYIqsLUFlPnM0UCQiG/Qd3Ndw+GX6Pw+Sp1Ox44ii6A4EUo7B8c3BPR4OCHw1frczV35CPcdt8voET4Y6JJSKn2sYlC5ilEo9kEVdmy5AjiRhKjCunGkQcmDRJYq/Ox8UYAVI4cRPVNUXkGwuG8NPn6CvAGEBObO5Xeeu2XipZQ+D4w+QNYPGK0Szg6C5f4xg4cQuEHy7Fsq+PPWAbjU7cRR+0TLZt8gUIoHBXbl0HseIYHr8k9ylDtO5ax/Bp2HNcEg9MVsXvtCNaQxhkMztwkY4Zl2TuyUTkyZtiLHeY0w5gMYp+RmSszUfWEz0taZ8zFV+PoLK+J4f4z4xj3eFTtZTQQiyaM65FR3Wpm6ZGAUaLu3E+8TYzQd0YDxrl4r9sUg/Pp/qc29W3s8/WQdBDGY/JhY98zT76Jb5vNtoPBYaVj6yzwtjB8iJPy941gc/Eds5BtOfatvysGv/kxd+ET4SYj+6XpDIPXtrnrwq5IwiJSnwMqREvrw4NX64/2fd/stnMNcg+eq4U4ZECNaG2di9D98XB3OeQF3V1Ua76E8cvrFiAy0+Rt91cMpu4hVhXx8DVtlrSwRzEXufNT+kQKpa7gMsQiq//Re8V5RiH+LKMuZhrN+AGNRbKTMTHxfMwwVJ4oR7VSHTN48K1hCcriX+PCbgbnOqVrsx1MsoR8jC4vTyx4R7O8w7evOTMuhhvH+9uFd4lmeYdr8468u1PeldmkN5yfhDJgdwb6d8LV+MyWs8ur/TtIVW4gVsGPoQ6PSTWUO+HJHu294v4aRH7n9m1z2rpt68CA+FN93r6rpIZc2tKtOvnpenY8hKBwyNLV55YiZ8pczS0VUBUv1iSEFJ4gaVupNHlFOQN09+41WzSDRw1NQ2yjXzPLFP8+UP8PBAw2WClTqQ7z+QZmcuxEf0t/XXugDak29964L9ej0Jp1u+F/OPvhbfmIbjPiFBJdv/oXPOsPuw=="
   },
   {
    "id": "pocketdeck",
