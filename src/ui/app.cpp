@@ -17,6 +17,7 @@
 #include "fsutil.h"
 #include "http.h"
 #include "i18n.h"
+#include "sha256.h"
 #include "signature.h"
 #include "util.h"
 
@@ -33,6 +34,7 @@ const std::string CONFIG = PROGRAM_DIR + "/data";
 const std::string LOG_PATH = CONFIG + "/log.txt";
 const std::string CATALOG_PATH = CONFIG + "/catalog.json";
 const std::string CHECKED_PATH = CONFIG + "/checked";  // time of the last quiet check
+const std::string SHOTS = CONFIG + "/shots";           // screenshots seen so far, named by their SHA-256
 const long MAX_LOG = 256 * 1024;
 const char* const CATEGORIES[] = {"library", "reading", "audio", "tools", "games", "system"};
 
@@ -293,6 +295,8 @@ void Ui::open(Screen s) {
 void Ui::back() {
     if (screen_ == Screen::Main) {
         CloseApp();
+    } else if (screen_ == Screen::Shots) {
+        open(Screen::Detail);
     } else if (screen_ == Screen::Detail) {
         startPage_ = listPage_;
         open(Screen::List);
@@ -321,7 +325,7 @@ void Ui::buildRows() {
             if (std::string(c) != "system") add(categoryName(c), Icon::Folder, Filter::Category, c, false);
         add(T("installed_apps"), Icon::Check, Filter::Installed, "", true);
         add(T("unsuitable"), Icon::Info, Filter::Unsuitable, "", false);
-        rows_.push_back({T("refresh"), Tf("refresh_sub", catalog_.serial), Icon::Download, [this] { refreshCatalog(); }, ""});
+        rows_.push_back({T("refresh"), Tf("refresh_sub", catalogDate(catalog_.serial).c_str()), Icon::Download, [this] { refreshCatalog(); }, ""});
         rows_.push_back({T("about"), "", Icon::Info, [this] { open(Screen::About); }, ""});
         rows_.push_back({T("exit_app"), "", Icon::Exit, [] { CloseApp(); }, ""});
     } else if (screen_ == Screen::List) {
@@ -377,24 +381,29 @@ void Ui::draw() {
     drawHeader();
     if (screen_ == Screen::Detail) drawDetail();
     if (screen_ == Screen::About) drawAbout();
+    if (screen_ == Screen::Shots) drawShot();
     for (int i = pager_->first(); i < std::min(count, pager_->first() + pager_->perPage()); ++i) drawRow(i);
-    if (pager_->pageCount() > 1) {
-        const int fy = height_ - footerH_, s = footerH_ / 2;
-        FillArea(0, fy, width_, 2, BLACK);
-        drawIcon(Icon::Back, margin_, fy + (footerH_ - s) / 2, s, BLACK);
-        drawIcon(Icon::Next, width_ - margin_ - s, fy + (footerH_ - s) / 2, s, BLACK);
-        const std::string text = std::to_string(pager_->page() + 1) + " / " + std::to_string(pager_->pageCount());
-        SetFont(rowFont, BLACK);
-        DrawTextRect(0, fy, width_, footerH_, text.c_str(), ALIGN_CENTER | VALIGN_MIDDLE);
-    }
+    if (pager_->pageCount() > 1) drawFooter(pager_->page(), pager_->pageCount());
     DrawPanel(nullptr, "", nullptr, -1);
     FullUpdate();
 }
 
+void Ui::drawFooter(int page, int count) {
+    const int fy = height_ - footerH_, s = footerH_ / 2;
+    FillArea(0, fy, width_, 2, BLACK);
+    drawIcon(Icon::Back, margin_, fy + (footerH_ - s) / 2, s, BLACK);
+    drawIcon(Icon::Next, width_ - margin_ - s, fy + (footerH_ - s) / 2, s, BLACK);
+    const std::string text = std::to_string(page + 1) + " / " + std::to_string(count);
+    SetFont(rowFont, BLACK);
+    DrawTextRect(0, fy, width_, footerH_, text.c_str(), ALIGN_CENTER | VALIGN_MIDDLE);
+}
+
 void Ui::drawHeader() {
+    const App* app = screen_ == Screen::Shots ? catalog_.find(appId_) : nullptr;
     const std::string title = screen_ == Screen::Main     ? T("title")
                               : screen_ == Screen::About  ? T("about")
                               : screen_ == Screen::Detail ? T("detail")
+                              : app                       ? pick(app->name, lang_)
                               : filter_ == Filter::All    ? T("all_apps")
                               : filter_ == Filter::Updates   ? T("updates")
                               : filter_ == Filter::Installed ? T("installed_apps")
@@ -434,10 +443,11 @@ void Ui::drawDetail() {
     const State state = stateOf(*app);
     const Compatibility c = compatibility(*app, device_);
     const int bh = height_ / 11, by = height_ - margin_ - bh, gap = margin_ / 2;
+    const int bottom = app->shots.empty() ? by : by - bh * 3 / 4 - gap;  // the row with the screenshots
     const int side = height_ / 9;
     int left = margin_, w = width_ - 2 * margin_, y = headerH_ + margin_;
     auto text = [&](ifont* font, int color, const std::string& s, int below) {
-        const int room = by - margin_ / 2 - y;  // never over the buttons
+        const int room = bottom - margin_ / 2 - y;  // never over the buttons
         if (s.empty() || room < height_ / 40) return;
         SetFont(font, color);
         int h = TextRectHeight(w, s.c_str(), ALIGN_LEFT);
@@ -497,12 +507,66 @@ void Ui::drawDetail() {
         buttons_[i].w = (width_ - 2 * margin_ - (n - 1) * gap) / n;
         buttons_[i].x = margin_ + i * (buttons_[i].w + gap);
     }
+    if (!app->shots.empty())
+        buttons_.push_back({margin_, bottom, width_ - 2 * margin_, bh * 3 / 4,
+                            Tf("pictures", static_cast<int>(app->shots.size())), false, [this, id] {
+            if (const App* a = catalog_.find(id)) showShots(*a);
+        }});
     drawButtons();
+}
+
+void Ui::showShots(const App& app) {
+    std::vector<Shot> missing;
+    for (const Shot& s : app.shots)
+        if (!fileExistsOnDisk(SHOTS + "/" + s.sha256)) missing.push_back(s);
+    shot_ = 0;
+    if (missing.empty()) return open(Screen::Shots);
+    if (!online()) return;
+    run(T("downloading_pictures"), [missing](Task& t, std::string& err) {
+        Http http;
+        http.setCancel(&t.cancel);
+        makeDirs(SHOTS);
+        for (const Shot& s : missing) {
+            HttpResponse r;
+            if (!http.request("GET", s.url, {}, "", 60, r, err)) return false;
+            if (r.code != 200) {
+                err = "HTTP " + std::to_string(r.code);
+                return false;
+            }
+            Picture p;
+            if (sha256Hex(r.body) != s.sha256 || !decodePicture(r.body, p)) {
+                err = "sha256";
+                return false;
+            }
+            if (!writeFileAtomic(SHOTS + "/" + s.sha256, r.body)) {
+                err = "write: picture";
+                return false;
+            }
+        }
+        return true;
+    }, [this](bool ok, const std::string& err) {
+        if (ok) return open(Screen::Shots);
+        draw();
+        error(err);
+    });
+}
+
+void Ui::drawShot() {
+    const App* app = catalog_.find(appId_);
+    if (!app || app->shots.empty()) return;
+    const int count = static_cast<int>(app->shots.size());
+    shot_ = std::max(0, std::min(shot_, count - 1));
+    const int bottom = height_ - (count > 1 ? footerH_ : 0), gap = margin_ / 4;
+    std::string file;
+    Picture p;
+    if (readFile(SHOTS + "/" + app->shots[shot_].sha256, file) && decodePicture(file, p))
+        drawPicture(p, margin_, headerH_ + gap, width_ - 2 * margin_, bottom - headerH_ - 2 * gap);
+    if (count > 1) drawFooter(shot_, count);
 }
 
 void Ui::drawAbout() {
     const std::string text = Tf("about_text", MK_VERSION, orUnknown(GetDeviceModel()).c_str(),
-                                orUnknown(GetSoftwareVersion()).c_str(), catalog_.serial,
+                                orUnknown(GetSoftwareVersion()).c_str(), catalogDate(catalog_.serial).c_str(),
                                 std::max(0LL, freeSpace()) / (1024 * 1024));
     SetFont(rowFont, BLACK);
     DrawTextRect(margin_, headerH_ + margin_, width_ - 2 * margin_, height_ - headerH_ - 2 * margin_, text.c_str(),
@@ -523,6 +587,13 @@ void Ui::drawButtons() {
 }
 
 void Ui::turn(int step) {
+    if (screen_ == Screen::Shots) {
+        const App* app = catalog_.find(appId_);
+        const int next = shot_ + step;
+        if (!app || next < 0 || next >= static_cast<int>(app->shots.size())) return;
+        shot_ = next;
+        return draw();
+    }
     if (!pager_ || pager_->pageCount() < 2) return;
     const int before = pager_->page();
     if (step < 0) pager_->prev();
@@ -536,7 +607,7 @@ void Ui::tap(int x, int y) {
         if (screen_ != Screen::Main && x < width_ / 3) back();
         return;
     }
-    if (pager_->pageCount() > 1 && y >= height_ - footerH_) {
+    if (screen_ == Screen::Shots || (pager_->pageCount() > 1 && y >= height_ - footerH_)) {
         if (x < width_ / 3) turn(-1);
         else if (x > width_ * 2 / 3) turn(1);
         return;

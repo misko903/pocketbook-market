@@ -1,15 +1,17 @@
 """Puts catalog/catalog.json together from catalog/apps/*.json: downloads every package, fills in its size and
 SHA-256 and checks it with the code of the market itself (build/check_catalog).
 
-Usage: python tools/build_catalog.py [--serial N]   (default: one more than the present one, when anything changed)
+The serial is the time in Slovakia when the catalogue was made, YYYYMMDDhhmm; readers take only a higher one. It stays
+the same when nothing has changed.
 Then sign it: pwsh tools/sign_catalog.ps1
 """
-import base64, glob, hashlib, json, os, subprocess, sys, urllib.request, zlib
+import base64, datetime, glob, hashlib, json, os, struct, subprocess, sys, urllib.request, zlib, zoneinfo
 
 from PIL import Image
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cache = os.path.join(root, "build-packages")
+SHOTS = "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/"
 target = os.path.join(root, "catalog", "catalog.json")
 os.makedirs(cache, exist_ok=True)
 
@@ -26,7 +28,7 @@ def package(url):
         return path, f.read()
 
 
-apps, checks = [], []
+apps, checks, checks_shots = [], [], []
 for name in sorted(glob.glob(os.path.join(root, "catalog", "apps", "*.json"))):
     with open(name, encoding="utf-8") as f:
         app = json.load(f)
@@ -39,17 +41,34 @@ for name in sorted(glob.glob(os.path.join(root, "catalog", "apps", "*.json"))):
     with Image.open(os.path.join(root, "catalog", "icons", app["id"] + ".png")) as icon:
         assert icon.size == (100, 100), app["id"]
         app["icon"] = base64.b64encode(zlib.compress(icon.convert("L").tobytes(), 9)).decode()
+    shots = []
+    for png in sorted(glob.glob(os.path.join(root, "catalog", "shots", app["id"] + "-[0-9].png"))):
+        with Image.open(png) as shot:
+            assert max(shot.size) <= 2000, png
+            size = struct.pack("<HH", *shot.size)
+            data = b"MKP1" + size + zlib.compress(shot.convert("L").tobytes(), 9)
+        digest = hashlib.sha256(data).hexdigest()
+        # the name holds the hash: an older catalogue still finds its picture, and no cache can mix them up
+        file = f"{app['id']}-{digest[:12]}.mkp"
+        with open(os.path.join(root, "catalog", "shots", file), "wb") as f:
+            f.write(data)
+        shots.append({"url": SHOTS + file, "sha256": digest})
+        checks_shots.append(os.path.join(root, "catalog", "shots", file))
+    if shots:
+        app["shots"] = shots
     apps.append(app)
 
 old = {"serial": 0, "apps": None}
 if os.path.exists(target):
     with open(target, encoding="utf-8") as f:
         old = json.load(f)
-serial = old["serial"] + (old["apps"] != apps)
-if "--serial" in sys.argv:
-    serial = int(sys.argv[sys.argv.index("--serial") + 1])
+serial = old["serial"]
+if old["apps"] != apps:
+    serial = int(datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Bratislava")).strftime("%Y%m%d%H%M"))
+    if serial <= old["serial"]:
+        sys.exit("this minute already has its catalogue, try again in the next one")
 with open(target, "w", encoding="utf-8", newline="\n") as f:
     json.dump({"format": 1, "serial": serial, "apps": apps}, f, ensure_ascii=False, indent=1)
     f.write("\n")
-print(f"catalog no. {serial}, {len(apps)} apps")
-sys.exit(subprocess.call([os.path.join(root, "build", "check_catalog"), target] + checks))
+print(f"catalog {serial}, {len(apps)} apps")
+sys.exit(subprocess.call([os.path.join(root, "build", "check_catalog"), target] + checks + ["--shots"] + checks_shots))

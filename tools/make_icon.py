@@ -1,21 +1,43 @@
-"""Draws the icon of the market: assets/icon.bmp, assets/icon_f.bmp (menu) and src/ui/app_icon_data.inc (128x128).
+"""Draws the icon of the market in the thin outline style of the PocketBook menu: assets/icon.bmp, assets/icon_f.bmp
+(menu), catalog/icons/market.png and src/ui/app_icon_data.inc (128x128).
 Usage: python tools/make_icon.py   (needs Pillow)"""
 import os
 from PIL import Image, ImageDraw, ImageOps
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-S = 1024
+S = 1200  # drawn 12 times larger
+W = 48
+
+
+def line(d, points):
+    """An open line with round ends and corners."""
+    d.line(points, fill=0, width=W, joint="curve")
+    for x, y in points:
+        d.ellipse((x - W // 2, y - W // 2, x + W // 2, y + W // 2), fill=0)
+
+
+def corner(a, c, b):
+    """The points of a rounded corner c between a and b."""
+    return [tuple(round((1 - t) ** 2 * p + 2 * t * (1 - t) * q + t ** 2 * r) for p, q, r in zip(a, c, b))
+            for t in (i / 12 for i in range(13))]
+
+
 im = Image.new("L", (S, S), 255)
 d = ImageDraw.Draw(im)
-w = 64
-for x, y in ((112, 112), (560, 112), (112, 560)):  # three applications
-    d.rounded_rectangle((x, y, x + 352, y + 352), 64, outline=0, width=w)
-d.rectangle((704, 560, 768, 800), fill=0)  # and one coming down
-d.polygon(((592, 720), (880, 720), (736, 880)), fill=0)
-d.rounded_rectangle((576, 880 + 16, 896, 880 + 80), 24, fill=0)
-size = 100
-icon = im.resize((size, size), Image.LANCZOS)
+# the bag, a little wider at the bottom
+line(d, corner((239, 456), (244, 396), (304, 396)) + corner((896, 396), (956, 396), (961, 456)) +
+     corner((1010, 960), (1020, 1072), (908, 1072)) + corner((292, 1072), (180, 1072), (190, 960)) + [(239, 456)])
+# its handle
+d.arc((408 - W // 2, 130 - W // 2, 792 + W // 2, 514 + W // 2), 180, 360, fill=0, width=W)
+line(d, [(408, 322), (408, 500)])
+line(d, [(792, 322), (792, 500)])
+# an application coming down
+line(d, [(600, 590), (600, 890)])
+line(d, [(470, 770), (600, 900), (730, 770)])
+
+icon = im.resize((100, 100), Image.LANCZOS)
 icon.save(os.path.join(root, "assets/icon.bmp"))
+icon.save(os.path.join(root, "catalog/icons/market.png"), optimize=True)
 ImageOps.invert(icon).save(os.path.join(root, "assets/icon_f.bmp"))
 data = im.resize((128, 128), Image.LANCZOS).tobytes()
 with open(os.path.join(root, "src/ui/app_icon_data.inc"), "w", newline="\n") as f:

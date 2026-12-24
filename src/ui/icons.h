@@ -2,6 +2,8 @@
 #pragma once
 #include <string>
 
+#include "picture.h"
+
 namespace mk {
 
 enum class Icon {
@@ -34,5 +36,7 @@ enum class Icon {
 void drawIcon(Icon icon, int x, int y, int size, int color);
 // The same for the icon of an application (appicon.h); false when text is not one. Decoded and scaled only once.
 bool drawAppIcon(const std::string& text, int x, int y, int size);
+// The picture in the middle of the area, scaled down when it is larger, with a thin frame.
+void drawPicture(const Picture& p, int x, int y, int w, int h);
 
 }  // namespace mk

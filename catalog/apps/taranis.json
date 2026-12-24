@@ -1,0 +1,62 @@
+{
+  "id": "taranis",
+  "version": "1.21.1",
+  "category": "tools",
+  "license": "GPL-3.0",
+  "author": "Matthias Meulien",
+  "source": "https://github.com/orontee/taranis",
+  "name": {
+    "en": "Taranis"
+  },
+  "summary": {
+    "sk": "Počasie pre vaše miesto",
+    "cs": "Počasí pro vaše místo",
+    "en": "The weather where you are",
+    "de": "Das Wetter an Ihrem Ort",
+    "pl": "Pogoda dla Twojej okolicy",
+    "fr": "La météo de votre région",
+    "es": "El tiempo en su localidad",
+    "it": "Il meteo della sua località"
+  },
+  "description": {
+    "sk": "Aktuálne počasie, predpoveď na 48 hodín a 8 dní, vietor, zrážky aj výstrahy. Údaje berie z Open-Meteo alebo OpenWeather. Miesto si nastavíte sami alebo ho zistí podľa internetovej adresy.",
+    "cs": "Aktuální počasí, předpověď na 48 hodin a 8 dní, vítr, srážky i výstrahy. Údaje bere z Open-Meteo nebo OpenWeather. Místo si nastavíte sami nebo ho zjistí podle internetové adresy.",
+    "en": "Current weather, forecasts for 48 hours and 8 days, wind, rain and alerts. The data come from Open-Meteo or OpenWeather. You set the place yourself, or it is found from your internet address.",
+    "de": "Aktuelles Wetter, Vorhersage für 48 Stunden und 8 Tage, Wind, Niederschlag und Warnungen. Die Daten kommen von Open-Meteo oder OpenWeather. Den Ort legen Sie selbst fest, oder er wird über die Internetadresse bestimmt.",
+    "pl": "Bieżąca pogoda, prognoza na 48 godzin i 8 dni, wiatr, opady i ostrzeżenia. Dane pochodzą z Open-Meteo lub OpenWeather. Miejsce ustawisz samodzielnie albo zostanie ustalone na podstawie adresu internetowego.",
+    "fr": "Météo actuelle, prévisions sur 48 heures et 8 jours, vent, pluie et alertes. Les données viennent d'Open-Meteo ou d'OpenWeather. Vous choisissez le lieu, ou il est trouvé d'après votre adresse internet.",
+    "es": "Tiempo actual, previsión para 48 horas y 8 días, viento, lluvia y avisos. Los datos son de Open-Meteo u OpenWeather. El lugar lo fija usted o se averigua por su dirección de internet.",
+    "it": "Meteo attuale, previsioni per 48 ore e 8 giorni, vento, pioggia e allerte. I dati vengono da Open-Meteo o OpenWeather. Il luogo si imposta a mano o si ricava dall'indirizzo internet."
+  },
+  "main": "applications/taranis.app",
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_Taranis",
+      "path": "applications/taranis.app",
+      "title": {
+        "en": "Taranis"
+      },
+      "icon": "applications/taranis/icon_taranis.bmp",
+      "icon_focused": "applications/taranis/icon_taranis_f.bmp"
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/orontee/taranis/releases/download/v1.21.1/taranis-1.21.1_firmware-6.10-B300.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "min_firmware": "6.10",
+      "max_firmware": "6.10"
+    },
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/orontee/taranis/releases/download/v1.21.1/taranis-1.21.1_firmware-6.8-B288.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "min_firmware": "6.8",
+      "max_firmware": "6.9"
+    }
+  ]
+}

@@ -69,6 +69,9 @@ TEST(paths_an_app_may_use) {
                           "Applications/MARKET.app", "applications/a ", "applications/a:b"})
         CHECK(!mk::installablePath(p, "a"));
     CHECK(mk::installablePath("applications/market/market", "market"));
+    CHECK(mk::installablePath("system/bin/koreader.app", "koreader"));  // part of its package
+    CHECK(!mk::installablePath("system/bin/koreader.app", "a"));
+    CHECK(!mk::installablePath("system/bin/other.app", "koreader"));
     CHECK(mk::removableData("system/inkrss"));
     CHECK(mk::removableData("system/config/pocketdeck"));
     CHECK(mk::removableData("applications/ABSClient"));
@@ -138,12 +141,25 @@ TEST(catalog_signature_and_serial) {
     const std::string json = catalog(app("notes"), 5), good = s.sign(json, "market catalog 5");
     CHECK(mk::openCatalog(json, good, {s.key}, 5, c, err));
     CHECK_EQ(c.serial, 5);
+    const std::string dated = R"({"format":1,"serial":202612242219,"apps":[]})";
+    CHECK(mk::openCatalog(dated, s.sign(dated, "market catalog 202612242219"), {s.key}, 8, c, err));
+    CHECK_EQ(c.serial, 202612242219LL);
+    CHECK(!mk::openCatalog(json, s.sign(json, "market catalog 5"), {s.key}, 202612242219LL, c, err));
+    CHECK(mk::openCatalog(json, s.sign(json, "market catalog 5"), {s.key}, 0, c, err));
     CHECK(!mk::openCatalog(json, good, {s.key}, 6, c, err));
     CHECK_EQ(err, "catalog: older than the last one");
     CHECK(!mk::openCatalog(json + " ", good, {s.key}, 0, c, err));
     CHECK(!mk::openCatalog(json, good, {}, 0, c, err));
     CHECK(!mk::openCatalog(json, s.sign(json, "market catalog 6"), {s.key}, 0, c, err));  // not its serial
     CHECK(!mk::openCatalog(json, s.sign(json, "something else"), {s.key}, 0, c, err));
+}
+
+TEST(catalogue_is_called_by_its_date) {
+    mk::setLang("sk");
+    CHECK_EQ(mk::catalogDate(202612242219LL), std::string("24. 12. 2026 22:19"));
+    mk::setLang("en");
+    CHECK_EQ(mk::catalogDate(202701050907LL), std::string("2027-01-05 09:07"));
+    CHECK_EQ(mk::catalogDate(8), std::string("#8"));
 }
 
 TEST(translations_are_complete) {
@@ -161,7 +177,7 @@ TEST(translations_are_complete) {
             mk::setLang("en");
             const std::string english = mk::T(*k);
             mk::setLang(lang);
-            CHECK_EQ(formats(mk::T(*k)), formats(english));
+            if (std::string(*k) != "date_format") CHECK_EQ(formats(mk::T(*k)), formats(english));
             same += english == mk::T(*k);
         }
         CHECK(lang == "en" || same < 12);

@@ -1,0 +1,55 @@
+{
+  "id": "pocketbeam",
+  "version": "0.6.1",
+  "category": "library",
+  "license": "MIT",
+  "author": "haraldpdl",
+  "source": "https://github.com/haraldpdl/pocketbeam",
+  "name": {
+    "en": "pocketbeam"
+  },
+  "summary": {
+    "sk": "Sťahuje nové knihy z vášho servera",
+    "cs": "Stahuje nové knihy z vašeho serveru",
+    "en": "Brings new books from your server",
+    "de": "Holt neue Bücher von Ihrem Server",
+    "pl": "Pobiera nowe książki z Twojego serwera",
+    "fr": "Récupère les nouveaux livres de votre serveur",
+    "es": "Trae los libros nuevos de su servidor",
+    "it": "Scarica i nuovi libri dal proprio server"
+  },
+  "description": {
+    "sk": "Cez Wi-Fi sťahuje nové a zmenené knihy z OPDS servera, napríklad Calibre-Web, alebo z WebDAV, napríklad Nextcloud. Potrebuje vlastný server. Po anglicky.",
+    "cs": "Přes Wi-Fi stahuje nové a změněné knihy z OPDS serveru, například Calibre-Web, nebo z WebDAV, například Nextcloud. Potřebuje vlastní server. Anglicky.",
+    "en": "Downloads new and changed books over Wi-Fi from an OPDS server such as Calibre-Web, or from WebDAV such as Nextcloud. Needs your own server.",
+    "de": "Lädt neue und geänderte Bücher über WLAN von einem OPDS-Server wie Calibre-Web oder per WebDAV, etwa Nextcloud. Braucht einen eigenen Server. Auf Englisch.",
+    "pl": "Pobiera przez Wi-Fi nowe i zmienione książki z serwera OPDS, na przykład Calibre-Web, albo z WebDAV, na przykład Nextcloud. Wymaga własnego serwera. Po angielsku.",
+    "fr": "Télécharge par Wi-Fi les livres nouveaux et modifiés d'un serveur OPDS comme Calibre-Web, ou en WebDAV comme Nextcloud. Nécessite votre propre serveur. En anglais.",
+    "es": "Descarga por wifi los libros nuevos y modificados de un servidor OPDS como Calibre-Web, o por WebDAV como Nextcloud. Necesita su propio servidor. En inglés.",
+    "it": "Scarica via Wi-Fi i libri nuovi e modificati da un server OPDS come Calibre-Web o via WebDAV come Nextcloud. Richiede un proprio server. In inglese."
+  },
+  "main": "applications/pocketbeam.app",
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_pocketbeam",
+      "path": "applications/pocketbeam.app",
+      "title": {
+        "en": "pocketbeam"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/haraldpdl/pocketbeam/releases/download/v0.6.1/pocketbeam-app.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "max_firmware": "6.10"
+    }
+  ],
+  "data": [
+    "system/config/pocketbeam.cfg",
+    "system/config/pocketbeam.db"
+  ]
+}

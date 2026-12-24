@@ -322,10 +322,10 @@ bool Installer::remove(const std::string& id, bool withData, std::string& err) {
     return save(err);
 }
 
-// The folders above file (relative) that are empty now, but never applications/ or system/ themselves.
+// The folders above file (relative) that are empty now, but never applications/, system/ or system/bin/.
 void Installer::removeEmptyDirs(const std::string& file) const {
     std::string d = file;
-    while ((d = parent(d)).find('/') != std::string::npos)
+    while ((d = parent(d)).find('/') != std::string::npos && d != "system/bin")
         if (rmdir(abs(d).c_str()) != 0) return;
 }
 

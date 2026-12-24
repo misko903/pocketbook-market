@@ -1,0 +1,50 @@
+{
+  "id": "game2048",
+  "version": "2026.3.11",
+  "category": "games",
+  "license": "Unlicense",
+  "author": "esix",
+  "source": "https://github.com/esix/2048-pocketbook",
+  "name": {
+    "en": "2048"
+  },
+  "summary": {
+    "sk": "Spájajte rovnaké čísla až po 2048",
+    "cs": "Spojujte stejná čísla až po 2048",
+    "en": "Join equal numbers up to 2048",
+    "de": "Gleiche Zahlen bis 2048 verbinden",
+    "pl": "Łącz równe liczby aż do 2048",
+    "fr": "Assemblez les nombres égaux jusqu'à 2048",
+    "es": "Una números iguales hasta llegar a 2048",
+    "it": "Unisca numeri uguali fino a 2048"
+  },
+  "description": {
+    "sk": "Známa hra s posúvaním dlaždíc. Hrá sa ťahaním prsta po obrazovke, bez internetu. Pamätá si najlepší výsledok. Po anglicky.",
+    "cs": "Známá hra s posouváním dlaždic. Hraje se tahem prstu po obrazovce, bez internetu. Pamatuje si nejlepší výsledek. Anglicky.",
+    "en": "The well-known sliding tile puzzle. Played by swiping, offline. It remembers your best score.",
+    "de": "Das bekannte Schiebespiel. Gespielt wird durch Wischen, ohne Internet. Der beste Punktestand bleibt gespeichert. Auf Englisch.",
+    "pl": "Znana gra w przesuwanie kafelków. Gra się przesuwając palcem po ekranie, bez internetu. Zapamiętuje najlepszy wynik. Po angielsku.",
+    "fr": "Le célèbre jeu de tuiles à faire glisser. Il se joue en balayant l'écran, hors ligne, et retient votre meilleur score. En anglais.",
+    "es": "El conocido juego de deslizar fichas. Se juega deslizando el dedo, sin conexión. Recuerda la mejor puntuación. En inglés.",
+    "it": "Il noto gioco delle tessere scorrevoli. Si gioca scorrendo il dito, senza internet. Ricorda il punteggio migliore. In inglese."
+  },
+  "main": "applications/game2048.app",
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_game2048",
+      "path": "applications/game2048.app",
+      "title": {
+        "en": "2048"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://raw.githubusercontent.com/esix/2048-pocketbook/22b178545e11f01fb24211fcd211f2a0c9b91aea/game2048.app",
+      "kind": "file",
+      "launcher": true
+    }
+  ]
+}

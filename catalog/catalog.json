@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 8,
+ "serial": 202612242225,
  "apps": [
   {
    "id": "abs-client",
@@ -136,7 +136,21 @@
     "es": "Checo, alemán, francés y español. Marcos en todos los botones, una guía en la primera partida y movimientos largos más rápidos.",
     "it": "Ceco, tedesco, francese e spagnolo. Cornici attorno a tutti i pulsanti, una guida alla prima partita e mosse lunghe più veloci."
    },
-   "icon": "eNrt2M1PE0EUAPDhAFw1xKOoUULkK004qAcPaFOjCCiERILBeNB4LHiwTTzWeOFCiCc9eTaBmBjjUf8EjwYaI6ih1QYQLNQt43bb2c7Mzs68nZ2kl3mn7vZNf3m7szNvi7ENGzZs2Ght7JVI7MIH7fqD9iDps4hE+wqUeNfpD5qNZoARiohsABGaiG6AEIbQMAAIS+gYSoQjtAwFwhN6hhQJEJqGBAkSukYoIiBgxovgONSxKspc7Qhmtr0EPbWLCFaJqIq2JeDqA0NiETAkJgFBYhNqxAChQowQGD+XTGFnyAghr2Sr3wgRDdEkFMiAEQKOxCCgSCxCgQwaIeRIYdAIoUYMECrECCF/4guvDXXZ0E3LIhZpMfKXO/5UVj8noYPFsXNxnmtyUmVwJdnhEohAaJ5rcq5BkSxCAKRG0Ei9A7l+AEKytWMlUieaCGlybkCQbP1YgRACoTTXR01WlEiGHMuR/auIRuhWbeqfAvEJdPkPBiNsNzgtR8CEi4z4uRPcK8xdR/KcTPgfR/aVE4uqhI971fBK4FV4yJXQ8ffVCIiQIQ+qWIEAiXDkYVW6QEYhwpBHR4pVOAohRh4rl/pIBD4cD/xARt0SjR9GICq3AuOfQDYtsnQaI2IhAuIZtIMEXi4B0ViFA5FBepVUbotmZRpIuEhZkxAiGXGmEqlMcuup/2mBT10QJHkxJr8nzh02vfvLTFglzSqm1s5GqMSZYZNP5Wk1LSbcXfjbOTDCE6fz7DRLiwivm9joASLVaTaxZ6O+roz5Z3IkNcdf/M1e7p44YmOJTev93jh/MEruzjpJXe9unBolj8OP8+zoRbHRJybcSm56Z06uNXO/nvFOpZrXhLytN6JfbBync/p+Ut+UU0wVfiUp+rIXmD+cusQGvWcMbLHdeJIjPCTJNunFBH3XxcbHdj9jqMBvWnN5Pj0/xzc5v4f9H+j8HDKx3hAkUdR7c9m+IP3PmUYSv3TftbYvqQiMV465GckS1o6d2hQ88V6as7n89O1RrNfGD7lXRWzDhg0bNloZ/wHnhyes"
+   "icon": "eNrt2M1PE0EUAPDhAFw1xKOoUULkK004qAcPaFOjCCiERILBeNB4LHiwTTzWeOFCiCc9eTaBmBjjUf8EjwYaI6ih1QYQLNQt43bb2c7Mzs68nZ2kl3mn7vZNf3m7szNvi7ENGzZs2Ght7JVI7MIH7fqD9iDps4hE+wqUeNfpD5qNZoARiohsABGaiG6AEIbQMAAIS+gYSoQjtAwFwhN6hhQJEJqGBAkSukYoIiBgxovgONSxKspc7Qhmtr0EPbWLCFaJqIq2JeDqA0NiETAkJgFBYhNqxAChQowQGD+XTGFnyAghr2Sr3wgRDdEkFMiAEQKOxCCgSCxCgQwaIeRIYdAIoUYMECrECCF/4guvDXXZ0E3LIhZpMfKXO/5UVj8noYPFsXNxnmtyUmVwJdnhEohAaJ5rcq5BkSxCAKRG0Ei9A7l+AEKytWMlUieaCGlybkCQbP1YgRACoTTXR01WlEiGHMuR/auIRuhWbeqfAvEJdPkPBiNsNzgtR8CEi4z4uRPcK8xdR/KcTPgfR/aVE4uqhI971fBK4FV4yJXQ8ffVCIiQIQ+qWIEAiXDkYVW6QEYhwpBHR4pVOAohRh4rl/pIBD4cD/xARt0SjR9GICq3AuOfQDYtsnQaI2IhAuIZtIMEXi4B0ViFA5FBepVUbotmZRpIuEhZkxAiGXGmEqlMcuup/2mBT10QJHkxJr8nzh02vfvLTFglzSqm1s5GqMSZYZNP5Wk1LSbcXfjbOTDCE6fz7DRLiwivm9joASLVaTaxZ6O+roz5Z3IkNcdf/M1e7p44YmOJTev93jh/MEruzjpJXe9unBolj8OP8+zoRbHRJybcSm56Z06uNXO/nvFOpZrXhLytN6JfbBync/p+Ut+UU0wVfiUp+rIXmD+cusQGvWcMbLHdeJIjPCTJNunFBH3XxcbHdj9jqMBvWnN5Pj0/xzc5v4f9H+j8HDKx3hAkUdR7c9m+IP3PmUYSv3TftbYvqQiMV465GckS1o6d2hQ88V6as7n89O1RrNfGD7lXRWzDhg0bNloZ/wHnhyes",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/brogue-c24d784944f5.mkp",
+     "sha256": "c24d784944f50687bc2037f89c758d347fd941a75e33bd520e26403e2ab97788"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/brogue-8f8a0e8e6617.mkp",
+     "sha256": "8f8a0e8e661791cf663134f5fa489e706ee771c9f22ea6ea62f0a80527635f85"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/brogue-183bd6fbd899.mkp",
+     "sha256": "183bd6fbd8996c9631ee4715181a888a5984a6e32116abbc99c90debc61e3f4a"
+    }
+   ]
   },
   {
    "id": "everyday-apps",
@@ -459,6 +473,59 @@
    "icon": "eNrt2EEKgCAQQNHO7LHmWh7EFq0EGaiFNvD+MgbfJlIbQ5KkIl1Z8cxEOsRgHDVaTK2Neaa9NSJ7GsvVgsFgMBjfDfsgo5wRWf2Z6emQe4nOtOPd9S1hFDec4RgMBmOvseNfn32QUc6QJOkn3cUh31k="
   },
   {
+   "id": "game2048",
+   "version": "2026.3.11",
+   "category": "games",
+   "license": "Unlicense",
+   "author": "esix",
+   "source": "https://github.com/esix/2048-pocketbook",
+   "name": {
+    "en": "2048"
+   },
+   "summary": {
+    "sk": "Spájajte rovnaké čísla až po 2048",
+    "cs": "Spojujte stejná čísla až po 2048",
+    "en": "Join equal numbers up to 2048",
+    "de": "Gleiche Zahlen bis 2048 verbinden",
+    "pl": "Łącz równe liczby aż do 2048",
+    "fr": "Assemblez les nombres égaux jusqu'à 2048",
+    "es": "Una números iguales hasta llegar a 2048",
+    "it": "Unisca numeri uguali fino a 2048"
+   },
+   "description": {
+    "sk": "Známa hra s posúvaním dlaždíc. Hrá sa ťahaním prsta po obrazovke, bez internetu. Pamätá si najlepší výsledok. Po anglicky.",
+    "cs": "Známá hra s posouváním dlaždic. Hraje se tahem prstu po obrazovce, bez internetu. Pamatuje si nejlepší výsledek. Anglicky.",
+    "en": "The well-known sliding tile puzzle. Played by swiping, offline. It remembers your best score.",
+    "de": "Das bekannte Schiebespiel. Gespielt wird durch Wischen, ohne Internet. Der beste Punktestand bleibt gespeichert. Auf Englisch.",
+    "pl": "Znana gra w przesuwanie kafelków. Gra się przesuwając palcem po ekranie, bez internetu. Zapamiętuje najlepszy wynik. Po angielsku.",
+    "fr": "Le célèbre jeu de tuiles à faire glisser. Il se joue en balayant l'écran, hors ligne, et retient votre meilleur score. En anglais.",
+    "es": "El conocido juego de deslizar fichas. Se juega deslizando el dedo, sin conexión. Recuerda la mejor puntuación. En inglés.",
+    "it": "Il noto gioco delle tessere scorrevoli. Si gioca scorrendo il dito, senza internet. Ricorda il punteggio migliore. In inglese."
+   },
+   "main": "applications/game2048.app",
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_game2048",
+     "path": "applications/game2048.app",
+     "title": {
+      "en": "2048"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://raw.githubusercontent.com/esix/2048-pocketbook/22b178545e11f01fb24211fcd211f2a0c9b91aea/game2048.app",
+     "kind": "file",
+     "launcher": true,
+     "size": 22376,
+     "sha256": "eb40fed633e392a564897d05de1e8e3ce65a3315797096361d812b07a7d8fa1c"
+    }
+   ],
+   "icon": "eNrt2D1Lw0AYB/CbuhXtog7qEj9E5pJ+ASEOdqlj0UHQLyC6utr2I5ipChonN22p4tzoKKK4FFwaSeFRSJaY2Lvcc3dkeP5b3viR5J57A6BQKKVNOOx7xXMViAvv7SqTi9WJxIi7JSYfZyJCjBcZJo7Im9QZLl0+8YAkmMU3jrAG47euFtrwuYYb3+hKVFVieGSQYcYYuHHmGqduKq3jx0KGl1yaa7iZSqsH+g1WG+g32PKHfoPtGjCqoX6DjZQaf9pu8khfqSH05ckgo6TGbXO9kq7BG8XG1yZ3toY1pnaW2FDbJ8J+TnfVU2u8VbJEY6bWOMshJorHwXbmX/Rmqsfzrfisnawu/edic58iY5RMZZJBBs+w0xskrwbmVx4ZZJTeQK5rySDDgLEdH626xZO/Es0xDtB7liOucYElFr65xnQNaewB14BzHLHyKWDgdqprQxAxwJP/XI0XEDMgvDxsSrTdnZOnfyonx1AeMsjQER/d0fLHmrEBAywDRseAETn6DZg4+g2IupZ24zfBtSede6BQKKXMDxjTum0="
+  },
+  {
    "id": "hassframe",
    "version": "1.4.0",
    "category": "tools",
@@ -510,7 +577,13 @@
      "sha256": "4d58c6f22c6e83e859212159e4bfd34af7bacc0bba676a470f8245d9c73eab6f"
     }
    ],
-   "icon": "eNr7/38UjIJRMApGwSgYHuBfed5fGlvxM4qBIfgHTa344skABE4faWjFC2MGMNB9SjMr7qkxQIHiTRpZcUacAQ6Ej9PEir18DEiAexsNrFjCxoACWOZS3YoJTAxogLGe2jmPAQugam4E5TxsIPg7lXMeNkC13AjLedgAlXIjIudhA1TJjcg5DxugQm5EzXnYAMW5ET3nYQMU5kbMnIcNUJIbsec8quZGXDmPirnxkyuaOeohVQu2Hzxz5uD2BVUh6miSrp8oznm8ccueoco/WxrLi6zC+AXJVtxRRtLvsOwbNjVfl9kjKVK+Q37OY/TDk8uO+SIsET9Dbs5T34lf6QFd8nIjIuexdvwmpPhXOytMNdsSoq3oYYRpUjqFLP5kU092dGBgdHbPJpTi9qQSPFx7iMx5RXDPO35AiB7OVEVORmpZR/7BJd87wMWL/pGW88Lhjc6vE5Uw853S5K8w+R/hcNGonyTlvOlQsT/TRLDnbtEZsDJkOgm5ESXnMU4Di102wl2GmFwBK5nGSHxuRMl5QEsmAcVmceIrqLjmAJVMYkQRw5sbMeo8xr5/hch1nldRz8yZPUVewkiCxf/6GNG0EZkbQ2GBAdcoUXIWXoL/PVOMcA5MSSip5VUomtMkZ6CV3t+nSaApodAOxhwsDakPWYxUtINvI3ZFG3ipZgfXOVyqznFRzR/wAuLXkcW9vYuP/MIsdiiPj1ywJScj+CFc/ghwWfkvl5pxzpD+9//TIKQoZgx+9v9vOlXTFbCoOymHKiB1NImBynYwMBIUoNwOwoBqdugFB+vS1g7/6yC56340tKMCmk/+ldHMDg94Xf3PlVZ2nERIH6eRHeJITY5/orSxwwRZ3oQ2dqgjy6vRxg7mVwjpl8w0ivNWhHQTrdIVzwWsdRN186DoXojkHlFalldeC44dW+BJ4zKRHuXuqB0DY8exVSSDY6OzKqNgFIyCUTAKRsHwBQBE3m/M"
+   "icon": "eNr7/38UjIJRMApGwSgYHuBfed5fGlvxM4qBIfgHTa344skABE4faWjFC2MGMNB9SjMr7qkxQIHiTRpZcUacAQ6Ej9PEir18DEiAexsNrFjCxoACWOZS3YoJTAxogLGe2jmPAQugam4E5TxsIPg7lXMeNkC13AjLedgAlXIjIudhA1TJjcg5DxugQm5EzXnYAMW5ET3nYQMU5kbMnIcNUJIbsec8quZGXDmPirnxkyuaOeohVQu2Hzxz5uD2BVUh6miSrp8oznm8ccueoco/WxrLi6zC+AXJVtxRRtLvsOwbNjVfl9kjKVK+Q37OY/TDk8uO+SIsET9Dbs5T34lf6QFd8nIjIuexdvwmpPhXOytMNdsSoq3oYYRpUjqFLP5kU092dGBgdHbPJpTi9qQSPFx7iMx5RXDPO35AiB7OVEVORmpZR/7BJd87wMWL/pGW88Lhjc6vE5Uw853S5K8w+R/hcNGonyTlvOlQsT/TRLDnbtEZsDJkOgm5ESXnMU4Di102wl2GmFwBK5nGSHxuRMl5QEsmAcVmceIrqLjmAJVMYkQRw5sbMeo8xr5/hch1nldRz8yZPUVewkiCxf/6GNG0EZkbQ2GBAdcoUXIWXoL/PVOMcA5MSSip5VUomtMkZ6CV3t+nSaApodAOxhwsDakPWYxUtINvI3ZFG3ipZgfXOVyqznFRzR/wAuLXkcW9vYuP/MIsdiiPj1ywJScj+CFc/ghwWfkvl5pxzpD+9//TIKQoZgx+9v9vOlXTFbCoOymHKiB1NImBynYwMBIUoNwOwoBqdugFB+vS1g7/6yC56340tKMCmk/+ldHMDg94Xf3PlVZ2nERIH6eRHeJITY5/orSxwwRZ3oQ2dqgjy6vRxg7mVwjpl8w0ivNWhHQTrdIVzwWsdRN186DoXojkHlFalldeC44dW+BJ4zKRHuXuqB0DY8exVSSDY6OzKqNgFIyCUTAKRsHwBQBE3m/M",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/hassframe-f2d2aea0d992.mkp",
+     "sha256": "f2d2aea0d99298daebd5c04146a34ceb7a44dcd533119031d0c202ca6587d752"
+    }
+   ]
   },
   {
    "id": "inkrss",
@@ -637,7 +710,82 @@
     "system/config/inkshelf.conf",
     "system/config/inkshelf-catalogs.txt"
    ],
-   "icon": "eNrt2DFKA2EQxfENIloKHiDYWqdL+uQCqfQOewTBNGkEq9jkBHsCG7e1VuIJxEKwETsVPhWDO1+zM9k3DxXmVd8QyK8J/yIpxWKxWCz2r1c0C6OLcfdGNlbzYVEzjdXJ4dezpBlr4HN97EvPpj+7zo2ReN9AxrT5oio3jsV7RjIq8R6QjJfd5t275xhpIo4FyViIY0IyHnrNsfPMMdKgyD9kGDNxHZGMW3HtvXKMdCDOmmSU4ixJRi3OPsl433fpYquRfLrYbvh0sd3w6WK74dNFxbjw6KJiuHRRMVy6qBkeXdQMjy5qhkcXVcOhi6rh0EXVcOiiamRdPCUZeBd1A++ibuBdNBhwFw0G3EWDAXfRYqBdtBhoFy1G1sUrkgF20WSAXTQZYBdNBthFm4F10WZgXbQZWBeNRtPF7fElyVh3cWt4/kj67X53sRuwgTEfL5/ib2PiKngb/TvZcWGE8TtGLBaLxWJ/ZB+fDmO2"
+   "icon": "eNrt2DFKA2EQxfENIloKHiDYWqdL+uQCqfQOewTBNGkEq9jkBHsCG7e1VuIJxEKwETsVPhWDO1+zM9k3DxXmVd8QyK8J/yIpxWKxWCz2r1c0C6OLcfdGNlbzYVEzjdXJ4dezpBlr4HN97EvPpj+7zo2ReN9AxrT5oio3jsV7RjIq8R6QjJfd5t275xhpIo4FyViIY0IyHnrNsfPMMdKgyD9kGDNxHZGMW3HtvXKMdCDOmmSU4ixJRi3OPsl433fpYquRfLrYbvh0sd3w6WK74dNFxbjw6KJiuHRRMVy6qBkeXdQMjy5qhkcXVcOhi6rh0EXVcOiiamRdPCUZeBd1A++ibuBdNBhwFw0G3EWDAXfRYqBdtBhoFy1G1sUrkgF20WSAXTQZYBdNBthFm4F10WZgXbQZWBeNRtPF7fElyVh3cWt4/kj67X53sRuwgTEfL5/ib2PiKngb/TvZcWGE8TtGLBaLxWJ/ZB+fDmO2",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkshelf-7c33b0d71dab.mkp",
+     "sha256": "7c33b0d71dab7b07edec277ae095fcc1fe78a82518bc3e2f5d2fdde5c6fa841e"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkshelf-1cc19fdd9405.mkp",
+     "sha256": "1cc19fdd9405b2c11afc691a09d8c46b0d69358438989b06b371d3ac09a27235"
+    }
+   ]
+  },
+  {
+   "id": "inkstation",
+   "version": "1.1.0",
+   "category": "tools",
+   "license": "MIT",
+   "author": "N-Combinator",
+   "source": "https://github.com/N-Combinator/inkstation",
+   "name": {
+    "en": "InkStation"
+   },
+   "summary": {
+    "sk": "Odchody vlakov v Británii",
+    "cs": "Odjezdy vlaků v Británii",
+    "en": "Train departures in the UK",
+    "de": "Zugabfahrten in Großbritannien",
+    "pl": "Odjazdy pociągów w Wielkiej Brytanii",
+    "fr": "Départs des trains au Royaume-Uni",
+    "es": "Salidas de trenes en el Reino Unido",
+    "it": "Partenze dei treni nel Regno Unito"
+   },
+   "description": {
+    "sk": "Tabuľa odchodov a príchodov vlakov z britských staníc. Potrebuje kľúč zo služby Realtime Trains zapísaný v súbore system/config/inkstation.conf podľa návodu autora. Po anglicky.",
+    "cs": "Tabule odjezdů a příjezdů vlaků z britských stanic. Potřebuje klíč ze služby Realtime Trains zapsaný v souboru system/config/inkstation.conf podle návodu autora. Anglicky.",
+    "en": "A board of live departures and arrivals at UK stations. Needs a key from Realtime Trains in the file system/config/inkstation.conf, as the author describes.",
+    "de": "Tafel mit Abfahrten und Ankünften britischer Bahnhöfe. Braucht einen Schlüssel von Realtime Trains in der Datei system/config/inkstation.conf, wie vom Autor beschrieben. Auf Englisch.",
+    "pl": "Tablica odjazdów i przyjazdów na brytyjskich stacjach. Wymaga klucza Realtime Trains w pliku system/config/inkstation.conf według opisu autora. Po angielsku.",
+    "fr": "Un tableau des départs et arrivées des gares britanniques. Nécessite une clé Realtime Trains dans le fichier system/config/inkstation.conf, comme l'auteur l'indique. En anglais.",
+    "es": "Un panel de salidas y llegadas de estaciones británicas. Necesita una clave de Realtime Trains en el archivo system/config/inkstation.conf, como describe el autor. En inglés.",
+    "it": "Un tabellone di partenze e arrivi delle stazioni britanniche. Richiede una chiave di Realtime Trains nel file system/config/inkstation.conf, come descritto dall'autore. In inglese."
+   },
+   "main": "applications/inkstation.app",
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_inkstation",
+     "path": "applications/inkstation.app",
+     "title": {
+      "en": "InkStation"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/N-Combinator/inkstation/releases/download/v1.1.0/inkstation-v1.1.0-b288.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "max_firmware": "6.10",
+     "size": 52444,
+     "sha256": "879d6fd4e6bbcd52bfe5ecad281e8486353d919d232ac9e2b66f8a2b259c34b7"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/N-Combinator/inkstation/releases/download/v1.1.0/inkstation-v1.1.0-rk3566.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "size": 58158,
+     "sha256": "d0417001861426a36f1d3730df59c5d5f97dfd3b653f1123bcd47278e9df4799"
+    }
+   ],
+   "data": [
+    "system/config/inkstation.conf"
+   ],
+   "icon": "eNr7/38UjIJRMApGAWng7dkdy6Y05qelpYWHhoYCqYzK7rnrDlz9QRXTfx3tSbEVZcABmJW9iubepsiCjwt9uRgIA9n8o+TacD+Hl4FYYLjsHxk2fKvgYCAFWF0m2Ypb+gwkAu5VpFohyUAyYCLNkndyDGQAjkuk2BHLQBawIiHirzKSZwfDHuLtyCTTCoYI4u1QINcOMaKteMxANnhArB1HybeD6EJlE/l2bCbWjlVQDZgyoRCJUEwZqJZVo3aM2jFqx6gdo3aQb8cqDGABkbDAlCHXDjLAqB2jdozaMWrHqB2U2eHav7TPBZ+haApIt0NsP5i/TwxnvwldAcl2cJ6HCpzFMeSAqYBkO0rhIkXY7cBUQLIdF+Ai57DbgamAaDtWQzV8QwzQYLcDU8FqYu3YDdXwHjEOh90OTAVEDwJcgWrYDhfZgt0OTAXXiLXjEwtEgwdcxBW7HRgKWD8TPQjgBDWjD8rvwZU/0BW4ED+WMQlmRtpLIO9FKu5sjqZgCvF2fILnW2Zzf3NmfGUJigIJ4oPq///J5JWIM0gZI/vjRY4Vbn9IGux7r066FRofSBy0fG1P8kDfC5IHX38UsZFiA1vJT3LGqe/E8xFrA3/CPXJHw3/u6MiThxtkEYoMtGDC8nkdO3/+pwSsYoGZFfIbdbzfApZDFlM4NYHTiv//v9hRxxI8VlDLErxWUMcSAlZQxRJ4WRf2G9dEjyXMEnLtIOALFJ+MzguOglEwCkbBKBiKAADjTcQ4"
   },
   {
    "id": "knihovnicek",
@@ -715,6 +863,62 @@
    "icon": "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"
   },
   {
+   "id": "koreader",
+   "version": "2026.07.1",
+   "category": "reading",
+   "license": "AGPL-3.0",
+   "author": "KOReader",
+   "source": "https://github.com/koreader/koreader",
+   "name": {
+    "en": "KOReader"
+   },
+   "summary": {
+    "sk": "Čítačka kníh s množstvom nastavení",
+    "cs": "Čtečka knih se spoustou nastavení",
+    "en": "A book reader with countless settings",
+    "de": "Lese-App mit unzähligen Einstellungen",
+    "pl": "Czytnik książek z mnóstwem ustawień",
+    "fr": "Un lecteur de livres aux innombrables réglages",
+    "es": "Un lector de libros con infinidad de ajustes",
+    "it": "Un lettore di libri con tantissime impostazioni"
+   },
+   "description": {
+    "sk": "Otvára EPUB, PDF, DjVu, FB2, komiksy a ďalšie formáty. Má slovníky, štatistiky, doplnky a synchronizáciu, aj po slovensky. Je veľký: na inštaláciu treba asi 210 MB voľného miesta a niekoľko minút.",
+    "cs": "Otevírá EPUB, PDF, DjVu, FB2, komiksy a další formáty. Má slovníky, statistiky, doplňky a synchronizaci, i česky. Je velký: k instalaci je potřeba asi 210 MB volného místa a několik minut.",
+    "en": "Opens EPUB, PDF, DjVu, FB2, comics and more. With dictionaries, statistics, plugins and sync, in many languages. It is large: installing needs about 210 MB of free space and a few minutes.",
+    "de": "Öffnet EPUB, PDF, DjVu, FB2, Comics und mehr. Mit Wörterbüchern, Statistik, Erweiterungen und Synchronisierung, auch auf Deutsch. Die App ist groß: Die Installation braucht etwa 210 MB freien Speicher und einige Minuten.",
+    "pl": "Otwiera EPUB, PDF, DjVu, FB2, komiksy i inne. Ma słowniki, statystyki, wtyczki i synchronizację, także po polsku. Jest duży: instalacja wymaga około 210 MB wolnego miejsca i kilku minut.",
+    "fr": "Ouvre EPUB, PDF, DjVu, FB2, bandes dessinées et plus. Avec dictionnaires, statistiques, extensions et synchronisation, aussi en français. Il est volumineux : l'installation demande environ 210 Mo libres et quelques minutes.",
+    "es": "Abre EPUB, PDF, DjVu, FB2, cómics y más. Con diccionarios, estadísticas, complementos y sincronización, también en español. Es grande: la instalación necesita unos 210 MB libres y unos minutos.",
+    "it": "Apre EPUB, PDF, DjVu, FB2, fumetti e altro. Con dizionari, statistiche, plugin e sincronizzazione, anche in italiano. È grande: l'installazione richiede circa 210 MB liberi e alcuni minuti."
+   },
+   "main": "applications/koreader.app",
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_koreader",
+     "path": "applications/koreader.app",
+     "title": {
+      "en": "KOReader"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/koreader/koreader/releases/download/v2026.07.1/koreader-pocketbook-v2026.07.1.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 40769869,
+     "sha256": "e8c97dde98678df163913233f4582bb9ae2c5876f246c397a966dde15a482fcb"
+    }
+   ],
+   "data": [
+    "applications/koreader"
+   ],
+   "icon": "eNrt2V1IU2EYB/DnnFHS0uKliwrBUesiG6GQDYTIkNKMEG/MoCgCG6EIRphE1PoYNaIvCqKBdrNBOTJIh+FNkQwrkKC8qCjMWnih1YhKYq29Tbe2M895zznrnOdG3v/l3v85v13sOWzPKOXh4Zkn+YZPjLjwCdKITwC2MbwEsI0ZAtmYJXCNFIFqpAlM4x+BaGQIPCNLoBkSIm9j8mnfrQveZK4GBkendRH5GJ/8bU7ppckU17kf/NQidBvvTpQLoJhFdd3fVYmMcXZMTRioZgCpFLnGVIiMAULtIEsIV4JWFhycZBJZI5lNT5SE6U4L6AjxsYgcAwTXD7kRBJ1J9xtB1QAI6jAKSIl99Uoi4BiLq0/efjaVfj0+/rCrZb1oqkFcj3/LT6P+Wot5xi/Wx85vnsEcniA3uMENbnCDG9xgG7vxDcdHdKMqSrGNhuyPFCyj9Q9FNgS3tIhiWHwU27D2U2yDhCm2YXtFsQ1HhGIb2clDMxqU1gPmGtLJwzFyJw/FmDN5GMb+fopuRCm+Qbkxc4v4m7tnDmwrXUEAComtYnvz+eBoXNGIhM7tq7KTAigixc76lmuPvugyBo5vtirtrrbsmGNMdO0tkfdK2/ry2Mmo7n0i3gpBo2fMSIRqRO2eESNxZ62unhGjUmfPiAFmGQvL9rSfvh4Idt/0tDdtWMq8kbhmZ6vXF+jxXfZ07Cq36jZWHfK/iOUejvccdsjXl/UXh3MXk4kPoU6nyDZ6U+9r65XXjPF9f2mdBLAfHYor9yZubJxt3JcfRQoBlh9TXTHToZr0N6rmcEKt97xJBJvSg/nlqXsxzWdRuAxgmeezZu9t79f//zMi5j5i4GoeHh4envmSvyVKrl0="
+  },
+  {
    "id": "market",
    "version": "0.3.0",
    "category": "system",
@@ -768,7 +972,147 @@
      "sha256": "6a4674fafeb0a3941dc1f5051fa4e077e5e5cdefe62d2b02d1181fdabb99d282"
     }
    ],
-   "icon": "eNrtml+IVFUcx8/9NztDraaxEjVBGStK7riRBmGU9BAFQWuWbz22BFEEQT1YqyJW9ijlhlFkRg9J2RKlIbY9bLTrtOLU9DJtY62jrgqJ6LruveecX+eeu7N7Z+7vnDszDaFwvw8Ld87v3s/5+zu/3zkLkChRokbFGSrOEVOVrR7gqcs9Vm+r/o7mM37JhUrlVFSVMxSgBiIe+FnMtlI5D3W2NQhv94NLMpl0VJmbV7xUBhpGnH393k7MNJ1ZfP/b0woIhwuPEI2WfrfwIoOfszrb3pMohLPZ9SRlGgqZDuk4zudeZLy8lDhq2xRZdQkbeg/eIyld3WyyvsqgsIk4OtsU2QIe1lVrTUsU41XzXzSN34IeYHA6LX9S2prmXbPAkdFYRAyib8i+oHIUDhOT6GWVoiPCYLJDMAzyaX4sH1W3+KhN3q8yviKW+GHZT/lj9YZj+SFb1vUExjiVlowiOul6JWNPlXFQMu5ETaccyShoGGN0lkaVwxjZaerVG7p0Ip6RDy+1eeGMmei4MignjISRMBJGwkgYNy7jOLpJr0EZLmb6t4ZxOiPLunOY0n7sY3xQZQwRPxRzejDTlTKCqsZitXKXG/qgySTDQT8yKBr6UMwwllyM9qOo4YsyvjRRyYLbp+dSHUZzhqWztcnT2LAy/tciUaZuhUP2Vt/zO8u2NEGiYZ/g2NRhcEiMiGXjErV7eaFqFHYIqsLUFlPnM0UCQiG/Qd3Ndw+GX6Pw+Sp1Ox44ii6A4EUo7B8c3BPR4OCHw1frczV35CPcdt8voET4Y6JJSKn2sYlC5ilEo9kEVdmy5AjiRhKjCunGkQcmDRJYq/Ox8UYAVI4cRPVNUXkGwuG8NPn6CvAGEBObO5Xeeu2XipZQ+D4w+QNYPGK0Szg6C5f4xg4cQuEHy7Fsq+PPWAbjU7cRR+0TLZt8gUIoHBXbl0HseIYHr8k9ylDtO5ax/Bp2HNcEg9MVsXvtCNaQxhkMztwkY4Zl2TuyUTkyZtiLHeY0w5gMYp+RmSszUfWEz0taZ8zFV+PoLK+J4f4z4xj3eFTtZTQQiyaM65FR3Wpm6ZGAUaLu3E+8TYzQd0YDxrl4r9sUg/Pp/qc29W3s8/WQdBDGY/JhY98zT76Jb5vNtoPBYaVj6yzwtjB8iJPy941gc/Eds5BtOfatvysGv/kxd+ET4SYj+6XpDIPXtrnrwq5IwiJSnwMqREvrw4NX64/2fd/stnMNcg+eq4U4ZECNaG2di9D98XB3OeQF3V1Ua76E8cvrFiAy0+Rt91cMpu4hVhXx8DVtlrSwRzEXufNT+kQKpa7gMsQiq//Re8V5RiH+LKMuZhrN+AGNRbKTMTHxfMwwVJ4oR7VSHTN48K1hCcriX+PCbgbnOqVrsx1MsoR8jC4vTyx4R7O8w7evOTMuhhvH+9uFd4lmeYdr8468u1PeldmkN5yfhDJgdwb6d8LV+MyWs8ur/TtIVW4gVsGPoQ6PSTWUO+HJHu294v4aRH7n9m1z2rpt68CA+FN93r6rpIZc2tKtOvnpenY8hKBwyNLV55YiZ8pczS0VUBUv1iSEFJ4gaVupNHlFOQN09+41WzSDRw1NQ2yjXzPLFP8+UP8PBAw2WClTqQ7z+QZmcuxEf0t/XXugDak29964L9ej0Jp1u+F/OPvhbfmIbjPiFBJdv/oXPOsPuw=="
+   "icon": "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"
+  },
+  {
+   "id": "pocketbeam",
+   "version": "0.6.1",
+   "category": "library",
+   "license": "MIT",
+   "author": "haraldpdl",
+   "source": "https://github.com/haraldpdl/pocketbeam",
+   "name": {
+    "en": "pocketbeam"
+   },
+   "summary": {
+    "sk": "Sťahuje nové knihy z vášho servera",
+    "cs": "Stahuje nové knihy z vašeho serveru",
+    "en": "Brings new books from your server",
+    "de": "Holt neue Bücher von Ihrem Server",
+    "pl": "Pobiera nowe książki z Twojego serwera",
+    "fr": "Récupère les nouveaux livres de votre serveur",
+    "es": "Trae los libros nuevos de su servidor",
+    "it": "Scarica i nuovi libri dal proprio server"
+   },
+   "description": {
+    "sk": "Cez Wi-Fi sťahuje nové a zmenené knihy z OPDS servera, napríklad Calibre-Web, alebo z WebDAV, napríklad Nextcloud. Potrebuje vlastný server. Po anglicky.",
+    "cs": "Přes Wi-Fi stahuje nové a změněné knihy z OPDS serveru, například Calibre-Web, nebo z WebDAV, například Nextcloud. Potřebuje vlastní server. Anglicky.",
+    "en": "Downloads new and changed books over Wi-Fi from an OPDS server such as Calibre-Web, or from WebDAV such as Nextcloud. Needs your own server.",
+    "de": "Lädt neue und geänderte Bücher über WLAN von einem OPDS-Server wie Calibre-Web oder per WebDAV, etwa Nextcloud. Braucht einen eigenen Server. Auf Englisch.",
+    "pl": "Pobiera przez Wi-Fi nowe i zmienione książki z serwera OPDS, na przykład Calibre-Web, albo z WebDAV, na przykład Nextcloud. Wymaga własnego serwera. Po angielsku.",
+    "fr": "Télécharge par Wi-Fi les livres nouveaux et modifiés d'un serveur OPDS comme Calibre-Web, ou en WebDAV comme Nextcloud. Nécessite votre propre serveur. En anglais.",
+    "es": "Descarga por wifi los libros nuevos y modificados de un servidor OPDS como Calibre-Web, o por WebDAV como Nextcloud. Necesita su propio servidor. En inglés.",
+    "it": "Scarica via Wi-Fi i libri nuovi e modificati da un server OPDS come Calibre-Web o via WebDAV come Nextcloud. Richiede un proprio server. In inglese."
+   },
+   "main": "applications/pocketbeam.app",
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_pocketbeam",
+     "path": "applications/pocketbeam.app",
+     "title": {
+      "en": "pocketbeam"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/haraldpdl/pocketbeam/releases/download/v0.6.1/pocketbeam-app.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "max_firmware": "6.10",
+     "size": 3859178,
+     "sha256": "41b4afefe164dbcb73e1ce7eb1a2e7ba4d6fe2d53313b3347158b6bccce40f8f"
+    }
+   ],
+   "data": [
+    "system/config/pocketbeam.cfg",
+    "system/config/pocketbeam.db"
+   ],
+   "icon": "eNrtmH9IFEEUx+e6yt+nR4liIdkPApEiCfoBiWFGZVh/dJYUgYVQBhkSQRCcEBSmBkKaQYQJEkgWWXJGWYh1p6EgiSKRpqV2ReWPNMnS6c59s7d7N7O7t3v+E/v965j3Zj47M2/fe3sY69KlS5cuXbp0BU6zdmvGerN5Xc6rhSKMX01ARMenF4Lwt2wZEmjXDDGc+x4oRN8WJNZFYkHmkt8BQTyJ8kKg4M+EgVDy+wAgbi9GPqr0MFBknWZEpcEXgfIEDGQo0YioWeRZ2bC5IJn7lSVkIFSmCfFoCU+IKRzE2ML9togZhlsaEN2h/DUXTrkH6Ay09I1qxPRGskhiFzfixeAjbs24WsZZssTOMUxlvF1BPI6pRLSSkNo2iekM3BdLrqRNHSMN5sc5MYuBO8NJglGFeE7OoRGzGbiaeL3Qso0sLMXAR8DtoArEFyM3N2JYmjEcAfH7TUUSgecrwNIMfAkcy/0uew5IG8Y+OYYzWNWtt+SSmET7sRyDDJpm/SA4tgtSbIU8owZcuxUTJk+LsnmvPGMEXO8qRXxIElWK5ViegaO50StKM22MuBptIIYZXwbfOmzlRs8rQ/THelW8NDDYEzq8GR0JdjDu4UZPKruLJFHVK62ufQ0IE4pqFTNao5AJIIe40VWFj53yjHyeEF44Ihh3IVyx2SJktMwP2YUn6H6w9Lo/0gg7X7wtogeaRyAU1uRhNIVx74RdzHBp7UvJdjCRPI11joJAKMRGGLYQGJqHiBjIcEqiWX1IvLyaGZ6BgqDrTQhCbAZC6VNMRiq45PqcoQkxRDkrt1J+MhBd4LDat4VlQXzunCibwSgC+z1aNJgkELjU4tbuJEG/x+i4MmAbc1ghhCB4fb0RR2whH6lRFclZ8xlxbZJFuDSVTaxnaIt8AqMNK4PQEBjPkdc4eIhi7aQmcyaEjnAV0H3gcF2i1WF3le1mAcLB8hqAd2cvxfYAZku8pJ6dsHbh1gnOJZTyFdcA0wcksg3ZCXsXgnTRT+kTwOSQzJomuV24DgsWavU1DYGpCMtBpBH4FyxUT4k6OOwdMvnfJIPAo2wGqZjGHhmIXa4lAEYzxVaqoTkWqhzWGaTYhqGJRg3aGCncKmZq23gAGFG9WhA2WCWTam3jS/I79YgR8olYRbcfJRBzo2rEJrLEBN3BGc3XfYu687LxH7pWlstTTyUzpl6zD/r1b9hYd0UKPz1+kulXhgIjo9QX6OXAMIold3zTGADEBZljbV6p+aCKZe/uR562rcQr+jegJydINcFsnVQYh6N3DsepAWRWTfj1Po22P7tf64fqmwdnsS5dunTp0qXrP9U/qW+hDQ==",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pocketbeam-9e3a5d4f9a0f.mkp",
+     "sha256": "9e3a5d4f9a0fb881b7b202061a6aa292fe744d35fc72ba72d0bb84b679d2b604"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pocketbeam-afe51531c146.mkp",
+     "sha256": "afe51531c14691265ecb46077c3669e1970cc04f9a0049da346e2621faa86d3a"
+    }
+   ]
+  },
+  {
+   "id": "pocketbook-statistics",
+   "version": "2.1.1",
+   "category": "reading",
+   "license": "MIT",
+   "author": "winst0niuss",
+   "source": "https://github.com/winst0niuss/pocketbook-statistics",
+   "name": {
+    "en": "PocketBook Statistics"
+   },
+   "summary": {
+    "sk": "Čas čítania, kalendár kníh a séria dní",
+    "cs": "Čas čtení, kalendář knih a série dní",
+    "en": "Reading time, a calendar of books and streaks",
+    "de": "Lesezeit, Bücherkalender und Serien",
+    "pl": "Czas czytania, kalendarz książek i serie dni",
+    "fr": "Temps de lecture, calendrier des livres et séries",
+    "es": "Tiempo de lectura, calendario de libros y rachas",
+    "it": "Tempo di lettura, calendario dei libri e serie di giorni"
+   },
+   "description": {
+    "sk": "Ukáže, koľko a ako rýchlo čítate, kalendár s obálkami a koľko dní po sebe ste čítali. Údaje berie z databázy čítačky a nikam ich neposiela. Podľa autora ju treba raz otvoriť a čítačku reštartovať. Ikonu si do ponuky pridáva aj sama.",
+    "cs": "Ukáže, kolik a jak rychle čtete, kalendář s obálkami a kolik dní po sobě jste četli. Údaje bere z databáze čtečky a nikam je neposílá. Podle autora ji je třeba jednou otevřít a čtečku restartovat. Ikonu si do nabídky přidává i sama.",
+    "en": "Shows how much and how fast you read, a calendar of covers and your streak. It takes the data from the reader's database and sends them nowhere. The author asks to open it once and restart the reader. It also adds its own icon to the menu.",
+    "de": "Zeigt, wie viel und wie schnell Sie lesen, einen Kalender mit Covern und Ihre Serie. Die Daten kommen aus der Datenbank des Readers und werden nirgendwohin gesendet. Laut Autor einmal öffnen und den Reader neu starten. Die App fügt dem Menü auch selbst ein Symbol hinzu.",
+    "pl": "Pokazuje, ile i jak szybko czytasz, kalendarz z okładkami i serię dni. Dane pochodzą z bazy czytnika i nigdzie nie są wysyłane. Autor zaleca otworzyć ją raz i uruchomić czytnik ponownie. Sama też dodaje ikonę do menu.",
+    "fr": "Montre combien et à quelle vitesse vous lisez, un calendrier de couvertures et votre série. Les données viennent de la base de la liseuse et ne sont envoyées nulle part. L'auteur demande de l'ouvrir une fois puis de redémarrer la liseuse. Elle ajoute aussi sa propre icône au menu.",
+    "es": "Muestra cuánto y a qué ritmo lee, un calendario de portadas y su racha. Toma los datos de la base del lector y no los envía a ningún sitio. El autor pide abrirla una vez y reiniciar el lector. También añade su propio icono al menú.",
+    "it": "Mostra quanto e a che velocità legge, un calendario di copertine e la serie di giorni. Prende i dati dal database del lettore e non li invia da nessuna parte. L'autore chiede di aprirla una volta e riavviare il lettore. Aggiunge anche da sola un'icona al menu."
+   },
+   "main": "applications/PocketBookStatistics.app",
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_pocketbook_statistics",
+     "path": "applications/PocketBookStatistics.app",
+     "title": {
+      "en": "PocketBook Statistics"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/winst0niuss/pocketbook-statistics/releases/download/v2.1.1/PocketBookStatistics.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "min_firmware": "6.10",
+     "max_firmware": "6.10",
+     "size": 696602,
+     "sha256": "bfa5a8a891b1d29c67cc29687fe299fcffde6566afd40a42456da073b9e17e5f"
+    }
+   ],
+   "data": [
+    "system/pocketbook-statistics"
+   ],
+   "icon": "eNrt18EJgDAMQNGO5SBZy0VcxLEqiJeAoFIrFd4/BppHjq1VkqQfFGUvGAwGo7tRUsFgMBiM14wltXYxzrcxGAwGYwQjUnMX4/Z1DAaDwWA0GNPxq8nvnkyvjfYYjI8NSZIGagMMO38k",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pocketbook-statistics-ff14210009d7.mkp",
+     "sha256": "ff14210009d7a2b83accbc57c2fe054e85027ef72cc6164f71f3a7a4e9241710"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pocketbook-statistics-8513881f6467.mkp",
+     "sha256": "8513881f6467a68ac7ba9e9144fe890f62555d24fd7f814cd7edb1e8dd509eb3"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pocketbook-statistics-363e8fb0d57a.mkp",
+     "sha256": "363e8fb0d57abfcc0b9a4248217fb024525e069795fa8f3f091c4e602bae79b3"
+    }
+   ]
   },
   {
    "id": "pocketdeck",
@@ -827,7 +1171,17 @@
      "sha256": "31b216c4c7be21b75117e2bf47d847eefbc5315cd432a089d9fd80f32c8df710"
     }
    ],
-   "icon": "eNrt2T9IAlEcB/BXilCUCEFNhQg19EeIlmrrz9DQEMG1tDS1CNIStgUtNTgEhXO33hRGEQRBiAU1NWkQDoVRLoIIWZKX0IX6Oq/7vjtJ6Pcdz+d99Mu7N/xOVSkUStMneayYyUVGFChGfMxkHDNxISI7zYC0bov8C4goJ4Ib+yDB2h5gw4cabAMlEjDB/KhxghsdjXyKFA0hg4y/M9KRgGQmK1s3gsbrmsv8Ezd1J2LkxqHH2nMpYCyCZ0fPM2ycwwdUADaWYcP9hhp9+El7jRranpows3e1mx6ihrZQMbPLa9eSQQYZZJBBBhlkkEEGGWSQQcb/NhLrRx8NNUqncy2M9e/ljNbeDlowCvKwdrVzNWm0NiY5xIynza7qlw/zZyWD33Mf8uBGfMnJj2BGDwoGvWbDmPGuTOoOerpDj/Ae1DcyO711x0ku6coGIxlsN55ajclFi4aXv+VQeMHBXfJaNLhXWbPR8m5K1+ywSuww3MHU9+hX9jfEGNjNV38ek5w2G18lcZNyvjJLRqUkblouj9hkcCXVproyUUOvpHqViRn1StKvTMQwLEmnMtj4vaQflcFGCv2Cmn9RKRRKM+cT9nMnTg=="
+   "icon": "eNrt2T9IAlEcB/BXilCUCEFNhQg19EeIlmrrz9DQEMG1tDS1CNIStgUtNTgEhXO33hRGEQRBiAU1NWkQDoVRLoIIWZKX0IX6Oq/7vjtJ6Pcdz+d99Mu7N/xOVSkUStMneayYyUVGFChGfMxkHDNxISI7zYC0bov8C4goJ4Ib+yDB2h5gw4cabAMlEjDB/KhxghsdjXyKFA0hg4y/M9KRgGQmK1s3gsbrmsv8Ezd1J2LkxqHH2nMpYCyCZ0fPM2ycwwdUADaWYcP9hhp9+El7jRranpows3e1mx6ihrZQMbPLa9eSQQYZZJBBBhlkkEEGGWSQQcb/NhLrRx8NNUqncy2M9e/ljNbeDlowCvKwdrVzNWm0NiY5xIynza7qlw/zZyWD33Mf8uBGfMnJj2BGDwoGvWbDmPGuTOoOerpDj/Ae1DcyO711x0ku6coGIxlsN55ajclFi4aXv+VQeMHBXfJaNLhXWbPR8m5K1+ywSuww3MHU9+hX9jfEGNjNV38ek5w2G18lcZNyvjJLRqUkblouj9hkcCXVproyUUOvpHqViRn1StKvTMQwLEmnMtj4vaQflcFGCv2Cmn9RKRRKM+cT9nMnTg==",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pocketdeck-072940ec5f68.mkp",
+     "sha256": "072940ec5f68445b2a9155b9ab0c1da8871f50272b2c9b92cac737eb84e5351c"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pocketdeck-2469e534b240.mkp",
+     "sha256": "2469e534b240fdbb32fb59c04c688f79862ee3d52dc4413b03165da98d6d9e0d"
+    }
+   ]
   },
   {
    "id": "pocketpuzzles",
@@ -884,7 +1238,21 @@
      "sha256": "a2fac267b26c6a587d05fc8d724c3c650b4c95d2e791ddea028943e3981f182b"
     }
    ],
-   "icon": "eNrtmctPE0Ecx6fAAVofCRwwUPRmiIGYGNQQIWgIiBAhShqkPQgYH5D0IG0wJogP9CYgRiWYEI8GolEgvv8KFWMF4tvwUOQisCClNu7Mstsdwu83nb3t97az399+Zjs78/vNNBKxZcuWLVtYLbxo99f6218uWEb4cNxJVDnrRi0hKGcTyaoSA4vyERO7iFF5k7IRP3NIrHJ/yUWEi4hZxStSGd2Ep9syEX9S2WOT8qvyk9hF2pxExh321Kbp6NXUGXbZK5FRSJ/ZRa876HWRxKmRrD7ykNZSqjakxDNJFh4HvB5NZbTbz7X7T2lL2arJGxhELTH3M7nf0axm+M29n9UPR1wkfOksaziugN+CCDPIAHAsMuNgZCkgxiMSB4MMgRjNcTGCIIZXNbs9JulM5ptuNcwHYnhUswc5pVBhNsNmWMjIGbGeQRyVIcsZ0TTXGbacEY1QsIyyRSyDFM8jGSS5sGcOxyBeLCOq1FvrVZC9DRXZOkgHnkHIAUAt/PHSJm3gPwswSC6kqp8uZ/ZqEQbJg4z9Mqs4HSERBiwhLrPSrVmIkTQGifpBt3/piH3G7DPWM9IACjhH3ag1JdJJo1yg+fuauvtwq+NpGvYK5KbV3AUcY5Jugq6B3PtUcyMylexVw/wgcyVyPTGG+ax8jz2Y98iwfjzYd3UPxziJ+a5aqHkMhbiOmR/f6TzPQABmnpSweX4CYP/L3C1i69U4YEk8Rc0J40IMQM8mtbXtmFD+2L20XsB42wZmdn0TYeycWi+fb9e5b4rk85IZTIfqBeqStJ4VTIfKFSwjZf/dedRL+4wj976vtbGmsbUvJK9OdBlqsVBzunZnS2BUSr2bcFQ/Mb5UOwzj5PB8lbD/eKdv7HKadvuubqn7KKWOe6ZQOy+PsXRwjYOLYkUWI1yz5umId0US44buoe6CqgI3dxWIixFK0Ub5/Nv/LW9atC/AOSqFUanN+YnV9FXKGo/IYIywedG0rE9gLGknjIgwYs6v2B8Gh8P8qj5H5PwqwP2CNsfuvqY2xnEONwg8VW3j+oZh56JZvNhP5lzJs20D5oJ+TuwOji/bbHM8gKaby+bgCo6t3Iy4Cq/EBkw/F2/jVR9r2voQ9W/EUNBnOFnl/ZvSa3D4gsNKxJYtW7ZsgfQPEWJmPw=="
+   "icon": "eNrtmctPE0Ecx6fAAVofCRwwUPRmiIGYGNQQIWgIiBAhShqkPQgYH5D0IG0wJogP9CYgRiWYEI8GolEgvv8KFWMF4tvwUOQisCClNu7Mstsdwu83nb3t97az399+Zjs78/vNNBKxZcuWLVtYLbxo99f6218uWEb4cNxJVDnrRi0hKGcTyaoSA4vyERO7iFF5k7IRP3NIrHJ/yUWEi4hZxStSGd2Ep9syEX9S2WOT8qvyk9hF2pxExh321Kbp6NXUGXbZK5FRSJ/ZRa876HWRxKmRrD7ykNZSqjakxDNJFh4HvB5NZbTbz7X7T2lL2arJGxhELTH3M7nf0axm+M29n9UPR1wkfOksaziugN+CCDPIAHAsMuNgZCkgxiMSB4MMgRjNcTGCIIZXNbs9JulM5ptuNcwHYnhUswc5pVBhNsNmWMjIGbGeQRyVIcsZ0TTXGbacEY1QsIyyRSyDFM8jGSS5sGcOxyBeLCOq1FvrVZC9DRXZOkgHnkHIAUAt/PHSJm3gPwswSC6kqp8uZ/ZqEQbJg4z9Mqs4HSERBiwhLrPSrVmIkTQGifpBt3/piH3G7DPWM9IACjhH3ag1JdJJo1yg+fuauvtwq+NpGvYK5KbV3AUcY5Jugq6B3PtUcyMylexVw/wgcyVyPTGG+ax8jz2Y98iwfjzYd3UPxziJ+a5aqHkMhbiOmR/f6TzPQABmnpSweX4CYP/L3C1i69U4YEk8Rc0J40IMQM8mtbXtmFD+2L20XsB42wZmdn0TYeycWi+fb9e5b4rk85IZTIfqBeqStJ4VTIfKFSwjZf/dedRL+4wj976vtbGmsbUvJK9OdBlqsVBzunZnS2BUSr2bcFQ/Mb5UOwzj5PB8lbD/eKdv7HKadvuubqn7KKWOe6ZQOy+PsXRwjYOLYkUWI1yz5umId0US44buoe6CqgI3dxWIixFK0Ub5/Nv/LW9atC/AOSqFUanN+YnV9FXKGo/IYIywedG0rE9gLGknjIgwYs6v2B8Gh8P8qj5H5PwqwP2CNsfuvqY2xnEONwg8VW3j+oZh56JZvNhP5lzJs20D5oJ+TuwOji/bbHM8gKaby+bgCo6t3Iy4Cq/EBkw/F2/jVR9r2voQ9W/EUNBnOFnl/ZvSa3D4gsNKxJYtW7ZsgfQPEWJmPw==",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pocketpuzzles-892425469ca5.mkp",
+     "sha256": "892425469ca5b861eb94276daebcafa8d4aa69a6314d69708932fcbe2b3d1903"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pocketpuzzles-32211b89b804.mkp",
+     "sha256": "32211b89b8045aad8646c82b48e594bb2341657a1b7b2df7704d2eacb09a605f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pocketpuzzles-bef6416da5ec.mkp",
+     "sha256": "bef6416da5ec101161eb073bca370a2ad14fb9f95fb32b13fba549e263ea4651"
+    }
+   ]
   },
   {
    "id": "reading-stats",
@@ -1017,7 +1385,151 @@
      "sha256": "487b0c9ceea1f04dbb58060c46c48091520ca8d15ef9aa2e57a1ab6d99aba7c6"
     }
    ],
-   "icon": "eNrtmVtIFFEYx3fdzTY1L1EqpWUXKzB90EoKo5QIIlILL5FlWqSRsBE+VC9JmpVhkIlSIFhglBdKCd1SK4pMUQmJoNLMMtOk0optL667J935Znbdnd2Zc2aLHub/sLvzP983P2b2nDnnzIeQKFGiRIniVFd+RjKGMvK7cAmvt0iwFfsWC9HmKyGQ73MMxLC/hEgBX/gzjkgIlcMboZtLyvDW82V0SIjVyZdRDwnQLYPszhRk33ehpZ4vowYS4DDZjpFsnwMtNSJDZIgMkSEyRIbI+L8Z8/4+I02914Yx0NVS1/zio8ZljFwTMuUyDH1r7gZviJNFZFe6giEtNv8ulpoZPdne7Gs4IQz3m3BQ5T51pHC4ThTA8FQxjQ+9na1FyRkB3ZbGu063JukThIzl75gmQ67U+aI6ZpiIccGyc9Hv4ly5B/WRMCzS7rA6mTy2QNU/htQjT8tT/az8RX1CGKYUy5kWFo1Y74pqN1pdybAARiFzGs+LOtvG+yst/8kEMaPFjT5J9AAETusVfS1KpjscI2Voltl1UPNRHhNhHp/TcmsjZJyiEUdNiJ2BGmlIhIGI8YnOTzEiRwxURd+uciLGcTBDfyHHDKSEqKUGAsZ3L7jVncgZQxcKudUEjHLwspBTBmqCuK0EjDjKmvWBg4FgMMq/YjO+ySkrFXExqiG5EpvRAFYTJ0MLz/792Iw8yvHQcTJQEhUajs1IoJw4xM0ogz9Ei8sIpxwlD8YTyH6DywimnBIejCHI7sBlwAi8zoOhhmwVLgO67i0eDANk38FlwGRawcKIejnTHIfsZlzGEso5z7aQlivHrc1eyG7HZaynnEzWxbrEv8LyvEf3wBzEZWTC3GMz+66mKZFttsPV04TLuEQ50lGbB8eZOfT0epBuiqGMtdjjvB2sMtvY9/HMm/DL5nlpSAZbCWzG5HzKirKPblxBU7ZZL5Aa8eePfeC12IdrCzyotttTB78DqN8+GnxGK3jrjCwJA4nMZRRA3CGCedC0CsxS1hRVqETRO/XdR/cBrjKFzbtwSvRdV/Sw1wEKi6Y/I+l6i7B3+iGfHSYa99BBjwXWJsIcQSYP0yEpgmssIey362cCHeAzxKNWtMA5RHFlkqWGxYwTzgWcWc98OHZkUQ9sMvoPSHErRty1u8hSy0ZK05Akt7TEGxBPdZ9lqUHutN7VSsMyzl2rqSzJ2TzjnUCcRmD1s07BdX2JWiRUjwKdEmSnjUi4Rrc7QSxuRa5RbbADgvsJNXKV9DdCWQizswaRK2VoSpv5vJFtujqGXC5De1F6dLCfxCtwze6TDT+QKFH/WH8AJ7sAdg=="
+   "icon": "eNrtmVtIFFEYx3fdzTY1L1EqpWUXKzB90EoKo5QIIlILL5FlWqSRsBE+VC9JmpVhkIlSIFhglBdKCd1SK4pMUQmJoNLMMtOk0optL667J935Znbdnd2Zc2aLHub/sLvzP983P2b2nDnnzIeQKFGiRIniVFd+RjKGMvK7cAmvt0iwFfsWC9HmKyGQ73MMxLC/hEgBX/gzjkgIlcMboZtLyvDW82V0SIjVyZdRDwnQLYPszhRk33ehpZ4vowYS4DDZjpFsnwMtNSJDZIgMkSEyRIbI+L8Z8/4+I02914Yx0NVS1/zio8ZljFwTMuUyDH1r7gZviJNFZFe6giEtNv8ulpoZPdne7Gs4IQz3m3BQ5T51pHC4ThTA8FQxjQ+9na1FyRkB3ZbGu063JukThIzl75gmQ67U+aI6ZpiIccGyc9Hv4ly5B/WRMCzS7rA6mTy2QNU/htQjT8tT/az8RX1CGKYUy5kWFo1Y74pqN1pdybAARiFzGs+LOtvG+yst/8kEMaPFjT5J9AAETusVfS1KpjscI2Voltl1UPNRHhNhHp/TcmsjZJyiEUdNiJ2BGmlIhIGI8YnOTzEiRwxURd+uciLGcTBDfyHHDKSEqKUGAsZ3L7jVncgZQxcKudUEjHLwspBTBmqCuK0EjDjKmvWBg4FgMMq/YjO+ySkrFXExqiG5EpvRAFYTJ0MLz/792Iw8yvHQcTJQEhUajs1IoJw4xM0ogz9Ei8sIpxwlD8YTyH6DywimnBIejCHI7sBlwAi8zoOhhmwVLgO67i0eDANk38FlwGRawcKIejnTHIfsZlzGEso5z7aQlivHrc1eyG7HZaynnEzWxbrEv8LyvEf3wBzEZWTC3GMz+66mKZFttsPV04TLuEQ50lGbB8eZOfT0epBuiqGMtdjjvB2sMtvY9/HMm/DL5nlpSAZbCWzG5HzKirKPblxBU7ZZL5Aa8eePfeC12IdrCzyotttTB78DqN8+GnxGK3jrjCwJA4nMZRRA3CGCedC0CsxS1hRVqETRO/XdR/cBrjKFzbtwSvRdV/Sw1wEKi6Y/I+l6i7B3+iGfHSYa99BBjwXWJsIcQSYP0yEpgmssIey362cCHeAzxKNWtMA5RHFlkqWGxYwTzgWcWc98OHZkUQ9sMvoPSHErRty1u8hSy0ZK05Akt7TEGxBPdZ9lqUHutN7VSsMyzl2rqSzJ2TzjnUCcRmD1s07BdX2JWiRUjwKdEmSnjUi4Rrc7QSxuRa5RbbADgvsJNXKV9DdCWQizswaRK2VoSpv5vJFtujqGXC5De1F6dLCfxCtwze6TDT+QKFH/WH8AJ7sAdg==",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/storyback-6ee5967d1f35.mkp",
+     "sha256": "6ee5967d1f35af7f7241bfb72ff02f16531b2d55f054f0218066374be6e46511"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/storyback-e071f4205d8d.mkp",
+     "sha256": "e071f4205d8d26bedf23cb32e975311dedcc8013f4863eac502a2565ac7c5d85"
+    }
+   ]
+  },
+  {
+   "id": "taranis",
+   "version": "1.21.1",
+   "category": "tools",
+   "license": "GPL-3.0",
+   "author": "Matthias Meulien",
+   "source": "https://github.com/orontee/taranis",
+   "name": {
+    "en": "Taranis"
+   },
+   "summary": {
+    "sk": "Počasie pre vaše miesto",
+    "cs": "Počasí pro vaše místo",
+    "en": "The weather where you are",
+    "de": "Das Wetter an Ihrem Ort",
+    "pl": "Pogoda dla Twojej okolicy",
+    "fr": "La météo de votre région",
+    "es": "El tiempo en su localidad",
+    "it": "Il meteo della sua località"
+   },
+   "description": {
+    "sk": "Aktuálne počasie, predpoveď na 48 hodín a 8 dní, vietor, zrážky aj výstrahy. Údaje berie z Open-Meteo alebo OpenWeather. Miesto si nastavíte sami alebo ho zistí podľa internetovej adresy.",
+    "cs": "Aktuální počasí, předpověď na 48 hodin a 8 dní, vítr, srážky i výstrahy. Údaje bere z Open-Meteo nebo OpenWeather. Místo si nastavíte sami nebo ho zjistí podle internetové adresy.",
+    "en": "Current weather, forecasts for 48 hours and 8 days, wind, rain and alerts. The data come from Open-Meteo or OpenWeather. You set the place yourself, or it is found from your internet address.",
+    "de": "Aktuelles Wetter, Vorhersage für 48 Stunden und 8 Tage, Wind, Niederschlag und Warnungen. Die Daten kommen von Open-Meteo oder OpenWeather. Den Ort legen Sie selbst fest, oder er wird über die Internetadresse bestimmt.",
+    "pl": "Bieżąca pogoda, prognoza na 48 godzin i 8 dni, wiatr, opady i ostrzeżenia. Dane pochodzą z Open-Meteo lub OpenWeather. Miejsce ustawisz samodzielnie albo zostanie ustalone na podstawie adresu internetowego.",
+    "fr": "Météo actuelle, prévisions sur 48 heures et 8 jours, vent, pluie et alertes. Les données viennent d'Open-Meteo ou d'OpenWeather. Vous choisissez le lieu, ou il est trouvé d'après votre adresse internet.",
+    "es": "Tiempo actual, previsión para 48 horas y 8 días, viento, lluvia y avisos. Los datos son de Open-Meteo u OpenWeather. El lugar lo fija usted o se averigua por su dirección de internet.",
+    "it": "Meteo attuale, previsioni per 48 ore e 8 giorni, vento, pioggia e allerte. I dati vengono da Open-Meteo o OpenWeather. Il luogo si imposta a mano o si ricava dall'indirizzo internet."
+   },
+   "main": "applications/taranis.app",
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_Taranis",
+     "path": "applications/taranis.app",
+     "title": {
+      "en": "Taranis"
+     },
+     "icon": "applications/taranis/icon_taranis.bmp",
+     "icon_focused": "applications/taranis/icon_taranis_f.bmp"
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/orontee/taranis/releases/download/v1.21.1/taranis-1.21.1_firmware-6.10-B300.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "min_firmware": "6.10",
+     "max_firmware": "6.10",
+     "size": 732017,
+     "sha256": "aa8507da29fa5b9f08e28974f5c999c9a400b1b73dcb29955793a6b77babc96c"
+    },
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/orontee/taranis/releases/download/v1.21.1/taranis-1.21.1_firmware-6.8-B288.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "min_firmware": "6.8",
+     "max_firmware": "6.9",
+     "size": 710616,
+     "sha256": "0a74115ca6b19218004d60c9eaec1d9a6bba867a8e9dcec09b92e12e718169b5"
+    }
+   ],
+   "icon": "eNr7/38UjIJRMAqGO3hAcxsuhwr8oq0NN2KZGBj20tKGR2ksDECQR6Exf4vXv8Ah9TyXnQEM5P9RZscXoBmq8bOuYBrzJlaEAQrOUWbHK6gxgt4tZ9Hl/l2okAZL1lGYMGFuVZ/6GYv0n20WQDl9yuy4BrFBcSOuMP+3VpOB4R5FdpwF2cBS8hWPkt+tLP0U2XEYaIXCGQKKTiRRZMdOBgaH1wRVfaXIjvUMMb+R+d8OTiqMDY3N7dv5kWpZeWkwkhVf53uwwdIZA4vttPfUsePqTzjzU60wAyrgKnxO3cJpqTgDJuCb8I96NnyJYMAO/KkWL8+MGXABjZvUseKVFgNuIEWVivCbEZKRLPpu4R6abEgi2tRIX/Fw4xj91n4AC31e5s8EF/Wg3IqNcMMckWuKi05w8UUUh5QMzBPVf1DryDaYV0TfUGhHP8y1MzGk5sMsKYMKnHtGlhV/pKHmVGORbIHKCX+D8K8IzPhLhh3bocaYYtP81xEqOw8qIM9gfYV0O6AZnPEwVtmLzBBpZyg/hYGBreY7qY0fPvzp0wdaPEIbi9NBHNV9xJl98xC04IUGxiqcFQwEHINwT0I8nUBMrfVE/iiEsQBiBDOuvPwBGlgToQkdwkshojh+qw1razRBmz5oeebSvo3rdl/6BGRqQhTUQGXArdOgP0SU5MBW0xcIsxBihBuSy1cmqkAdz6ASu8IGwsqEynIC2U4/CFvx0x2oENpkS4YY4QuTu5DCjbX0jYDKA5OI8ScikhI4ub6CcApQ0ubdSEYcJXwaVDMPg9orIuI7G6zpIUpOVgO3CSdx4qxFamFtcGliqpMGiKbL0CIJwmMCpqtPXnhqqskQ5beFiMnmfwohEboa2heDmrHs/xM9PFYwGEOK3jPHict+ZwxBmupR87n7a00GvECXtPL9dzcXMI1DOcHQ8koDYRyTVefxl7++3DjYaYWoDBnsfpJWSt3zYBCCNhA3oDuYLQepkniazQqXyCC5ySYGLbB+iqFa4XIHVeFteJXLuI1US96egDL6UKzI+40RsjkwORmy2+/fZZGsaMemohWvLFFgHcKKeOwqYmE90y9kW5IKs0IfR2H3XReqYA45xv871ZsdCc/fu3Ep2wFVYEFGzzlHGjm+3XCrdIHmnJck2vC+iB012W4gHGckthhvaaB3m/Akza9cEDW5JFmxjx89g/viUw5tnziRYsV1DCtgpSR2UAtRo0BKXKhilqx4E+ZsaA4hwY4ihNHqXqEQcASfhuXQNtL/p4fXH7xJTKP3ASxFsWTeJc5Rq2DdQzAplnKRoA5YMSdA9FjhKrSAZUog0OH9B816LMQPR67CiD6tO3g1nIQqy/5PgR0MCngbQb1QVXcpsgPeYcAKsqDx958yOxjW4tEQTXqfGKsdeng0JFLU7/5zpQDWXMEzzlGNtUNAAuiG2jEJt5IpUCV3yLXjjzzEgGLcSk6T22KCA1+IATF48iB0aIFlN7l2mEIMyMKjJBdWlpBpyUFopLfiUfOQA1YmppMTJwdhQywH8KkqQSRyNc9Q0kCICSzpCv/GZ8cHNQYqgAb83r0hQLkVUp8JhOl+ii1hO0Qw4m5QGFxsS4hIHR9KOSgJqMPEpcGHebJk2iDc8JnolP7vTH9ONIlpNzSnZf+f/6NgFIyCUTAK8AIA00dnug=="
+  },
+  {
+   "id": "teleink",
+   "version": "1.0.8",
+   "category": "tools",
+   "license": "MIT",
+   "author": "LOGO.UA",
+   "source": "https://github.com/logo-ua/teleink",
+   "name": {
+    "en": "Teleink"
+   },
+   "summary": {
+    "sk": "Neoficiálny klient pre Telegram",
+    "cs": "Neoficiální klient pro Telegram",
+    "en": "An unofficial client for Telegram",
+    "de": "Inoffizieller Client für Telegram",
+    "pl": "Nieoficjalny klient Telegrama",
+    "fr": "Un client non officiel pour Telegram",
+    "es": "Un cliente no oficial de Telegram",
+    "it": "Un client non ufficiale per Telegram"
+   },
+   "description": {
+    "sk": "Číta a posiela správy, otvára kanály a sťahuje súbory do čítačky. Nie je od Telegramu. Po prihlásení má prístup k celému vášmu účtu, preto sa prihláste len vtedy, ak autorovi dôverujete. Po anglicky, ukrajinsky a rusky.",
+    "cs": "Čte a posílá zprávy, otevírá kanály a stahuje soubory do čtečky. Není od Telegramu. Po přihlášení má přístup k celému vašemu účtu, proto se přihlaste jen tehdy, pokud autorovi důvěřujete. Anglicky, ukrajinsky a rusky.",
+    "en": "Reads and sends messages, opens channels and downloads files to the reader. Not made by Telegram. Once you sign in it has access to your whole account, so do so only if you trust the author. In English, Ukrainian and Russian.",
+    "de": "Liest und sendet Nachrichten, öffnet Kanäle und lädt Dateien auf den Reader. Nicht von Telegram. Nach der Anmeldung hat die App Zugriff auf Ihr ganzes Konto, melden Sie sich also nur an, wenn Sie dem Autor vertrauen. Auf Englisch, Ukrainisch und Russisch.",
+    "pl": "Czyta i wysyła wiadomości, otwiera kanały i pobiera pliki do czytnika. Nie pochodzi od Telegrama. Po zalogowaniu ma dostęp do całego konta, więc loguj się tylko, jeśli ufasz autorowi. Po angielsku, ukraińsku i rosyjsku.",
+    "fr": "Lit et envoie des messages, ouvre des canaux et télécharge des fichiers sur la liseuse. Pas créé par Telegram. Une fois connecté, il a accès à tout votre compte : ne le faites que si vous faites confiance à l'auteur. En anglais, ukrainien et russe.",
+    "es": "Lee y envía mensajes, abre canales y descarga archivos al lector. No es de Telegram. Al iniciar sesión tiene acceso a toda su cuenta; hágalo solo si confía en el autor. En inglés, ucraniano y ruso.",
+    "it": "Legge e invia messaggi, apre canali e scarica file sul lettore. Non è di Telegram. Dopo l'accesso può usare tutto il suo account, quindi acceda solo se si fida dell'autore. In inglese, ucraino e russo."
+   },
+   "main": "applications/Teleink.app",
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_Teleink",
+     "path": "applications/Teleink.app",
+     "title": {
+      "en": "Teleink"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/logo-ua/teleink/releases/download/v1.0.8/Teleink-Telegram-for-PocketBook-v1.0.8.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "max_firmware": "6.10",
+     "size": 10165046,
+     "sha256": "53a64f9ba810b16d77845a466e6e5e67bc1b6e5520b4909ad3942ae8198d6ed8"
+    }
+   ],
+   "data": [
+    "system/teleink"
+   ],
+   "icon": "eNrtmKFPw0AUhwskg0BCgsKNZA6BoYJ/oCh0FQjUDBm2bkGROmbrEKhJbB2pIRlBoqYgISCAYMgSxqOQsnTNbaO997uO8H624st9vXv37hFJJBKJRPIHcuDdwhmuVXFDOCOOHbzBGZa1ilSWMCyksgEDqCzNQCkbZmCUZRkIZQoGuzIlg1lZwtj2q1nM1lmPl+FS/9yZASkbMOLcHC5ClKUZRC+tNcAuG2bQlzL2XZZlxLmuMytTMIieW1VOZUoGs7Kf+2OveXpx95H+crU/n1W2e6l/zis1p+63O6/Jt0efR5mylqzYrheE3T69sygbUa++s7C+0zhpbs7qKhvHGJ18yoox8ik73lgqSMml7KnT9utObQ6tLE6vGwaeay/DlBVflk4ty7Es7fL/q2Xx3JiTlsXZZIxZFltfhmRMdhVN5z+H7t3cZzCakloCr4kmaruJO6rsuxbaMyB7n0wP98Dbw5noRU301KbfBqo3TqRzL5h/q+HfnKq3c0T6MTgDMDHLsCCSyp0twWdkrJJKmlnCZ68ISaZn4fCZPlBSksbRPUkkEolE8o/yCTMsd5o=",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/teleink-a28b3cd86a7f.mkp",
+     "sha256": "a28b3cd86a7fad4bf6126e045661a6301ce46efc51f02b884aa5d0572f7726ec"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/teleink-1c9f0cb921f2.mkp",
+     "sha256": "1c9f0cb921f2bbbf23be5a3a4569b079d4c65801f8b03d79af27a9c2042c21c8"
+    }
+   ]
   }
  ]
 }

@@ -27,6 +27,8 @@ private:
 int pagerBottom(int top, int screenBottom, int footerHeight, int rowHeight, int count);
 
 int busyPercent(long long now, long long total, int elapsedSeconds);
+// The serial of a catalogue is the time it was made, YYYYMMDDhhmm (the first eight were only counted).
+std::string catalogDate(long long serial);
 std::string sizeText(long long bytes);  // "850 kB", "12,3 MB"
 std::string categoryName(const std::string& category);
 // "Overené na vašej čítačke", "Malo by fungovať", "Potrebuje firmvér 6.10 …"

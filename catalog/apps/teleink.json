@@ -1,0 +1,54 @@
+{
+  "id": "teleink",
+  "version": "1.0.8",
+  "category": "tools",
+  "license": "MIT",
+  "author": "LOGO.UA",
+  "source": "https://github.com/logo-ua/teleink",
+  "name": {
+    "en": "Teleink"
+  },
+  "summary": {
+    "sk": "Neoficiálny klient pre Telegram",
+    "cs": "Neoficiální klient pro Telegram",
+    "en": "An unofficial client for Telegram",
+    "de": "Inoffizieller Client für Telegram",
+    "pl": "Nieoficjalny klient Telegrama",
+    "fr": "Un client non officiel pour Telegram",
+    "es": "Un cliente no oficial de Telegram",
+    "it": "Un client non ufficiale per Telegram"
+  },
+  "description": {
+    "sk": "Číta a posiela správy, otvára kanály a sťahuje súbory do čítačky. Nie je od Telegramu. Po prihlásení má prístup k celému vášmu účtu, preto sa prihláste len vtedy, ak autorovi dôverujete. Po anglicky, ukrajinsky a rusky.",
+    "cs": "Čte a posílá zprávy, otevírá kanály a stahuje soubory do čtečky. Není od Telegramu. Po přihlášení má přístup k celému vašemu účtu, proto se přihlaste jen tehdy, pokud autorovi důvěřujete. Anglicky, ukrajinsky a rusky.",
+    "en": "Reads and sends messages, opens channels and downloads files to the reader. Not made by Telegram. Once you sign in it has access to your whole account, so do so only if you trust the author. In English, Ukrainian and Russian.",
+    "de": "Liest und sendet Nachrichten, öffnet Kanäle und lädt Dateien auf den Reader. Nicht von Telegram. Nach der Anmeldung hat die App Zugriff auf Ihr ganzes Konto, melden Sie sich also nur an, wenn Sie dem Autor vertrauen. Auf Englisch, Ukrainisch und Russisch.",
+    "pl": "Czyta i wysyła wiadomości, otwiera kanały i pobiera pliki do czytnika. Nie pochodzi od Telegrama. Po zalogowaniu ma dostęp do całego konta, więc loguj się tylko, jeśli ufasz autorowi. Po angielsku, ukraińsku i rosyjsku.",
+    "fr": "Lit et envoie des messages, ouvre des canaux et télécharge des fichiers sur la liseuse. Pas créé par Telegram. Une fois connecté, il a accès à tout votre compte : ne le faites que si vous faites confiance à l'auteur. En anglais, ukrainien et russe.",
+    "es": "Lee y envía mensajes, abre canales y descarga archivos al lector. No es de Telegram. Al iniciar sesión tiene acceso a toda su cuenta; hágalo solo si confía en el autor. En inglés, ucraniano y ruso.",
+    "it": "Legge e invia messaggi, apre canali e scarica file sul lettore. Non è di Telegram. Dopo l'accesso può usare tutto il suo account, quindi acceda solo se si fida dell'autore. In inglese, ucraino e russo."
+  },
+  "main": "applications/Teleink.app",
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_Teleink",
+      "path": "applications/Teleink.app",
+      "title": {
+        "en": "Teleink"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/logo-ua/teleink/releases/download/v1.0.8/Teleink-Telegram-for-PocketBook-v1.0.8.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "max_firmware": "6.10"
+    }
+  ],
+  "data": [
+    "system/teleink"
+  ]
+}

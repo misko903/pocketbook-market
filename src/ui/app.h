@@ -38,7 +38,7 @@ public:
     };
 
 private:
-    enum class Screen { Main, List, Detail, About };
+    enum class Screen { Main, List, Detail, About, Shots };
     enum class Filter { All, Updates, Installed, Category, Unsuitable };
     struct Row {
         std::string title, subtitle;
@@ -65,9 +65,11 @@ private:
     void draw();
     void buildRows();
     void drawHeader();
+    void drawFooter(int page, int count);
     void drawRow(int index);
     void drawDetail();
     void drawAbout();
+    void drawShot();
     void drawButtons();
     void tap(int x, int y);
     void turn(int step);
@@ -76,6 +78,7 @@ private:
     void updateAll(std::vector<std::string> ids, int done);  // one after another, stops at the first error
     void startInstall(const App& app, std::function<void(bool, const std::string&)> finish);
     void launch(const App& app);
+    void showShots(const App& app);  // downloads the missing ones first
     void checkQuietly();  // once a day, only when the reader is online anyway
     void askRemove(const App& app);
     void remove(const App& app, bool withData);
@@ -97,6 +100,7 @@ private:
     Screen screen_ = Screen::Main;
     Filter filter_ = Filter::All;
     std::string category_, appId_;
+    int shot_ = 0;  // the screenshot shown
     int listPage_ = 0, startPage_ = 0;
     std::vector<Row> rows_;
     std::vector<Button> buttons_;

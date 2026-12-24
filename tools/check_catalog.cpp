@@ -1,5 +1,5 @@
 // Reads catalog.json as the reader does and takes the downloaded packages apart, without installing them.
-// check_catalog catalog.json [<app id> <number of its build> <file>]...
+// check_catalog catalog.json [<app id> <number of its build> <file>]... [--shots <file>...]
 #include <algorithm>
 #include <cstdlib>
 #include <iostream>
@@ -9,6 +9,7 @@
 #include "catalog.h"
 #include "fsutil.h"
 #include "package.h"
+#include "picture.h"
 #include "util.h"
 
 int main(int argc, char** argv) {
@@ -20,7 +21,15 @@ int main(int argc, char** argv) {
     }
     std::set<std::string> owners;
     int bad = 0;
-    for (int i = 2; i + 2 < argc; i += 3) {
+    const int shots = static_cast<int>(std::find(argv + 2, argv + argc, std::string("--shots")) - argv);
+    for (int i = shots + 1; i < argc; ++i) {
+        std::string file;
+        mk::Picture p;
+        if (mk::readFile(argv[i], file) && mk::decodePicture(file, p)) continue;
+        std::cout << "REFUSED " << argv[i] << "\n";
+        ++bad;
+    }
+    for (int i = 2; i + 2 < shots; i += 3) {
         const mk::App* app = c.find(argv[i]);
         const size_t n = static_cast<size_t>(std::atoi(argv[i + 1]));
         if (!app || n >= app->builds.size()) return 1;

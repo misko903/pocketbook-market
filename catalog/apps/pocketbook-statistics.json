@@ -1,0 +1,55 @@
+{
+  "id": "pocketbook-statistics",
+  "version": "2.1.1",
+  "category": "reading",
+  "license": "MIT",
+  "author": "winst0niuss",
+  "source": "https://github.com/winst0niuss/pocketbook-statistics",
+  "name": {
+    "en": "PocketBook Statistics"
+  },
+  "summary": {
+    "sk": "Čas čítania, kalendár kníh a séria dní",
+    "cs": "Čas čtení, kalendář knih a série dní",
+    "en": "Reading time, a calendar of books and streaks",
+    "de": "Lesezeit, Bücherkalender und Serien",
+    "pl": "Czas czytania, kalendarz książek i serie dni",
+    "fr": "Temps de lecture, calendrier des livres et séries",
+    "es": "Tiempo de lectura, calendario de libros y rachas",
+    "it": "Tempo di lettura, calendario dei libri e serie di giorni"
+  },
+  "description": {
+    "sk": "Ukáže, koľko a ako rýchlo čítate, kalendár s obálkami a koľko dní po sebe ste čítali. Údaje berie z databázy čítačky a nikam ich neposiela. Podľa autora ju treba raz otvoriť a čítačku reštartovať. Ikonu si do ponuky pridáva aj sama.",
+    "cs": "Ukáže, kolik a jak rychle čtete, kalendář s obálkami a kolik dní po sobě jste četli. Údaje bere z databáze čtečky a nikam je neposílá. Podle autora ji je třeba jednou otevřít a čtečku restartovat. Ikonu si do nabídky přidává i sama.",
+    "en": "Shows how much and how fast you read, a calendar of covers and your streak. It takes the data from the reader's database and sends them nowhere. The author asks to open it once and restart the reader. It also adds its own icon to the menu.",
+    "de": "Zeigt, wie viel und wie schnell Sie lesen, einen Kalender mit Covern und Ihre Serie. Die Daten kommen aus der Datenbank des Readers und werden nirgendwohin gesendet. Laut Autor einmal öffnen und den Reader neu starten. Die App fügt dem Menü auch selbst ein Symbol hinzu.",
+    "pl": "Pokazuje, ile i jak szybko czytasz, kalendarz z okładkami i serię dni. Dane pochodzą z bazy czytnika i nigdzie nie są wysyłane. Autor zaleca otworzyć ją raz i uruchomić czytnik ponownie. Sama też dodaje ikonę do menu.",
+    "fr": "Montre combien et à quelle vitesse vous lisez, un calendrier de couvertures et votre série. Les données viennent de la base de la liseuse et ne sont envoyées nulle part. L'auteur demande de l'ouvrir une fois puis de redémarrer la liseuse. Elle ajoute aussi sa propre icône au menu.",
+    "es": "Muestra cuánto y a qué ritmo lee, un calendario de portadas y su racha. Toma los datos de la base del lector y no los envía a ningún sitio. El autor pide abrirla una vez y reiniciar el lector. También añade su propio icono al menú.",
+    "it": "Mostra quanto e a che velocità legge, un calendario di copertine e la serie di giorni. Prende i dati dal database del lettore e non li invia da nessuna parte. L'autore chiede di aprirla una volta e riavviare il lettore. Aggiunge anche da sola un'icona al menu."
+  },
+  "main": "applications/PocketBookStatistics.app",
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_pocketbook_statistics",
+      "path": "applications/PocketBookStatistics.app",
+      "title": {
+        "en": "PocketBook Statistics"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/winst0niuss/pocketbook-statistics/releases/download/v2.1.1/PocketBookStatistics.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "min_firmware": "6.10",
+      "max_firmware": "6.10"
+    }
+  ],
+  "data": [
+    "system/pocketbook-statistics"
+  ]
+}

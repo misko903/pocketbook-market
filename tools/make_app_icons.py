@@ -12,6 +12,8 @@ ICONS = {
     "abs-client": "headphones", "brogue": "sword-cross", "everyday-apps": "view-grid-outline", "hassframe": "home-automation",
     "inkrss": "rss", "inkshelf": "bookshelf", "pocketdeck": "bookmark-multiple-outline",
     "pocketpuzzles": "puzzle-outline", "reading-stats": "chart-line", "storyback": "book-clock-outline",
+    "koreader": "book-open-page-variant-outline", "pocketbook-statistics": "chart-bar", "teleink": "send-outline",
+    "pocketbeam": "cloud-download-outline", "taranis": "weather-partly-cloudy", "inkstation": "train", "game2048": "numeric-2-box-multiple-outline",
 }
 target = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "catalog", "icons")
 os.makedirs(target, exist_ok=True)

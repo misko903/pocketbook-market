@@ -1,0 +1,53 @@
+{
+  "id": "koreader",
+  "version": "2026.07.1",
+  "category": "reading",
+  "license": "AGPL-3.0",
+  "author": "KOReader",
+  "source": "https://github.com/koreader/koreader",
+  "name": {
+    "en": "KOReader"
+  },
+  "summary": {
+    "sk": "Čítačka kníh s množstvom nastavení",
+    "cs": "Čtečka knih se spoustou nastavení",
+    "en": "A book reader with countless settings",
+    "de": "Lese-App mit unzähligen Einstellungen",
+    "pl": "Czytnik książek z mnóstwem ustawień",
+    "fr": "Un lecteur de livres aux innombrables réglages",
+    "es": "Un lector de libros con infinidad de ajustes",
+    "it": "Un lettore di libri con tantissime impostazioni"
+  },
+  "description": {
+    "sk": "Otvára EPUB, PDF, DjVu, FB2, komiksy a ďalšie formáty. Má slovníky, štatistiky, doplnky a synchronizáciu, aj po slovensky. Je veľký: na inštaláciu treba asi 210 MB voľného miesta a niekoľko minút.",
+    "cs": "Otevírá EPUB, PDF, DjVu, FB2, komiksy a další formáty. Má slovníky, statistiky, doplňky a synchronizaci, i česky. Je velký: k instalaci je potřeba asi 210 MB volného místa a několik minut.",
+    "en": "Opens EPUB, PDF, DjVu, FB2, comics and more. With dictionaries, statistics, plugins and sync, in many languages. It is large: installing needs about 210 MB of free space and a few minutes.",
+    "de": "Öffnet EPUB, PDF, DjVu, FB2, Comics und mehr. Mit Wörterbüchern, Statistik, Erweiterungen und Synchronisierung, auch auf Deutsch. Die App ist groß: Die Installation braucht etwa 210 MB freien Speicher und einige Minuten.",
+    "pl": "Otwiera EPUB, PDF, DjVu, FB2, komiksy i inne. Ma słowniki, statystyki, wtyczki i synchronizację, także po polsku. Jest duży: instalacja wymaga około 210 MB wolnego miejsca i kilku minut.",
+    "fr": "Ouvre EPUB, PDF, DjVu, FB2, bandes dessinées et plus. Avec dictionnaires, statistiques, extensions et synchronisation, aussi en français. Il est volumineux : l'installation demande environ 210 Mo libres et quelques minutes.",
+    "es": "Abre EPUB, PDF, DjVu, FB2, cómics y más. Con diccionarios, estadísticas, complementos y sincronización, también en español. Es grande: la instalación necesita unos 210 MB libres y unos minutos.",
+    "it": "Apre EPUB, PDF, DjVu, FB2, fumetti e altro. Con dizionari, statistiche, plugin e sincronizzazione, anche in italiano. È grande: l'installazione richiede circa 210 MB liberi e alcuni minuti."
+  },
+  "main": "applications/koreader.app",
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_koreader",
+      "path": "applications/koreader.app",
+      "title": {
+        "en": "KOReader"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/koreader/koreader/releases/download/v2026.07.1/koreader-pocketbook-v2026.07.1.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ],
+  "data": [
+    "applications/koreader"
+  ]
+}

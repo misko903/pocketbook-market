@@ -1,5 +1,7 @@
 #include "view.h"
 
+#include <ctime>
+
 #include <algorithm>
 #include <cmath>
 #include <cstring>
@@ -31,6 +33,18 @@ int pagerBottom(int top, int screenBottom, int footerHeight, int rowHeight, int 
 int busyPercent(long long now, long long total, int elapsedSeconds) {
     if (total > 0) return static_cast<int>(std::min(100LL, now * 100 / total));
     return static_cast<int>(95.0 * (1.0 - std::exp(-elapsedSeconds / 40.0)));  // never looks finished
+}
+
+std::string catalogDate(long long serial) {
+    if (serial < 200000000000LL) return "#" + std::to_string(serial);
+    std::tm t = {};
+    t.tm_min = static_cast<int>(serial % 100);
+    t.tm_hour = static_cast<int>(serial / 100 % 100);
+    t.tm_mday = static_cast<int>(serial / 10000 % 100);
+    t.tm_mon = static_cast<int>(serial / 1000000 % 100) - 1;
+    t.tm_year = static_cast<int>(serial / 100000000) - 1900;
+    char text[64];
+    return std::string(text, std::strftime(text, sizeof text, T("date_format"), &t));
 }
 
 std::string sizeText(long long bytes) {

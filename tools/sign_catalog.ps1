@@ -29,10 +29,15 @@ if (git -C $root ls-tree --name-only origin/main catalog/catalog.json.minisig) {
 }
 $changed = $published -and [bool](git -C $root diff --name-only origin/main -- catalog/catalog.json)
 if ($serial -lt $published -or ($changed -and $serial -eq $published)) {
-    Stop-Signing "serial je $serial, zverejnený je $published; zvýšte ho"
+    Stop-Signing "katalóg ($serial) nie je novší ako zverejnený ($published); zostavte ho znova cez tools/build_catalog.py"
 }
 
-Write-Host "Katalóg $serial (zverejnený: $published)" -ForegroundColor Cyan
+function Format-Serial([long]$n) {  # YYYYMMDDhhmm; the first eight were only counted
+    if ($n -lt 200000000000) { return "č. $n" }
+    'z ' + [datetime]::ParseExact("$n", 'yyyyMMddHHmm', [cultureinfo]::InvariantCulture).ToString("d'. 'M'. 'yyyy' 'HH':'mm")
+}
+$name = Format-Serial $serial
+Write-Host "Katalóg $name (zverejnený: $(Format-Serial $published))" -ForegroundColor Cyan
 foreach ($app in $catalog.apps) {
     Write-Host "  $($app.id) $($app.version)"
     foreach ($b in $app.builds) { Write-Host "      $($b.url)`n      $($b.sha256)" }
@@ -63,4 +68,4 @@ try {
 } finally {
     if (Test-Path $new) { Remove-Item $new }
 }
-Write-Host "Katalóg $serial je podpísaný. Zapíšte ho do gitu aj s podpisom a dostaňte do vetvy main." -ForegroundColor Green
+Write-Host "Katalóg $name je podpísaný. Zapíšte ho do gitu aj s podpisom a dostaňte do vetvy main." -ForegroundColor Green

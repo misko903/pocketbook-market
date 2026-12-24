@@ -1,6 +1,8 @@
 #include "appicon.h"
 #include "desktop.h"
 #include "fsutil.h"
+#include "miniz.h"
+#include "picture.h"
 #include "test.h"
 
 TEST(icons_of_the_catalogue) {
@@ -36,4 +38,30 @@ TEST(menu_refresh_leaves_out_what_is_not_there) {
     CHECK(mk::refreshMenuEntries(with, mk::menuWithIcons(a), "en", fixed));
     CHECK(fixed.find("applications/icons/market_notes.bmp") != std::string::npos);
     CHECK(!mk::refreshMenuEntries(fixed, mk::menuWithIcons(a), "en", again));
+}
+
+TEST(pictures) {
+    std::string file = std::string("MKP1\x02\x00\x01\x00", 8);
+    const unsigned char pixels[2] = {0, 255};
+    unsigned char packed[64];
+    mz_ulong size = sizeof packed;
+    CHECK(mz_compress(packed, &size, pixels, 2) == MZ_OK);
+    mk::Picture p;
+    CHECK(mk::decodePicture(file + std::string(reinterpret_cast<char*>(packed), size), p));
+    CHECK_EQ(p.width, 2);
+    CHECK_EQ(p.height, 1);
+    CHECK_EQ(p.pixels, std::string("\x00\xff", 2));
+    CHECK(!mk::decodePicture(file, p));                                                      // cut off
+    file[4] = 3;
+    CHECK(!mk::decodePicture(file + std::string(reinterpret_cast<char*>(packed), size), p));  // another size
+    file[5] = '\x7f';
+    CHECK(!mk::decodePicture(file + std::string(reinterpret_cast<char*>(packed), size), p));  // too large
+    p.width = 1000;
+    p.height = 500;
+    int w = 0, h = 0;
+    mk::fitPicture(p, 800, 300, w, h);
+    CHECK_EQ(w, 600);
+    CHECK_EQ(h, 300);
+    mk::fitPicture(p, 2000, 2000, w, h);
+    CHECK_EQ(w, 1000);
 }

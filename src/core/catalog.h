@@ -30,6 +30,10 @@ struct Build {
     std::string program;   // with launcher, the name of the program in the zip
 };
 
+struct Shot {  // a screenshot, see picture.h
+    std::string url, sha256;
+};
+
 struct App {
     std::string id, version, category, license, author, source;
     Texts name, summary, description;
@@ -40,6 +44,7 @@ struct App {
     std::vector<std::string> tested;  // models it was tried on, "634"
     std::vector<MenuItem> menu;
     std::vector<Build> builds;
+    std::vector<Shot> shots;
 };
 
 struct Catalog {

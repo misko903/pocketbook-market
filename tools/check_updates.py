@@ -36,7 +36,10 @@ def exists(url):
 def check(path):
     with open(path, encoding="utf-8") as f:
         app = json.load(f)
-    repo, tag = DOWNLOAD.match(app["builds"][0]["url"]).groups()
+    release = DOWNLOAD.match(app["builds"][0]["url"])
+    if not release:  # a file straight from the repository
+        return None
+    repo, tag = release.groups()
     new_tag = latest(repo)
     old, new = app["version"], new_tag.lstrip("v")
     if number(new) <= number(old):

@@ -121,6 +121,14 @@ bool readApp(const cJSON* j, App& a, std::string& err) {
         a.builds.push_back(build);
     }
     if (a.builds.empty()) err = "builds";
+    cJSON* s = nullptr;
+    cJSON_ArrayForEach(s, item(j, "shots")) {
+        Shot shot;
+        shot.url = str(s, "url");
+        shot.sha256 = str(s, "sha256");
+        if (!startsWith(shot.url, "https://") || !isHash(shot.sha256)) err = "shots";
+        a.shots.push_back(shot);
+    }
     return err.empty();
 }
 

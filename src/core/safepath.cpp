@@ -64,6 +64,7 @@ bool installablePath(const std::string& path, const std::string& appId) {
         bool own = p[1] == MARKET_ID || p[1] == std::string(MARKET_ID) + ".app";
         return !own || appId == MARKET_ID;
     }
+    if (appId == "koreader" && path == "system/bin/koreader.app") return true;  // starts applications/koreader.app
     return p[0] == "system" && p.size() >= 3 && !firmwareFolder(p[1]);
 }
 

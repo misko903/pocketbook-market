@@ -1,0 +1,60 @@
+{
+  "id": "inkstation",
+  "version": "1.1.0",
+  "category": "tools",
+  "license": "MIT",
+  "author": "N-Combinator",
+  "source": "https://github.com/N-Combinator/inkstation",
+  "name": {
+    "en": "InkStation"
+  },
+  "summary": {
+    "sk": "Odchody vlakov v Británii",
+    "cs": "Odjezdy vlaků v Británii",
+    "en": "Train departures in the UK",
+    "de": "Zugabfahrten in Großbritannien",
+    "pl": "Odjazdy pociągów w Wielkiej Brytanii",
+    "fr": "Départs des trains au Royaume-Uni",
+    "es": "Salidas de trenes en el Reino Unido",
+    "it": "Partenze dei treni nel Regno Unito"
+  },
+  "description": {
+    "sk": "Tabuľa odchodov a príchodov vlakov z britských staníc. Potrebuje kľúč zo služby Realtime Trains zapísaný v súbore system/config/inkstation.conf podľa návodu autora. Po anglicky.",
+    "cs": "Tabule odjezdů a příjezdů vlaků z britských stanic. Potřebuje klíč ze služby Realtime Trains zapsaný v souboru system/config/inkstation.conf podle návodu autora. Anglicky.",
+    "en": "A board of live departures and arrivals at UK stations. Needs a key from Realtime Trains in the file system/config/inkstation.conf, as the author describes.",
+    "de": "Tafel mit Abfahrten und Ankünften britischer Bahnhöfe. Braucht einen Schlüssel von Realtime Trains in der Datei system/config/inkstation.conf, wie vom Autor beschrieben. Auf Englisch.",
+    "pl": "Tablica odjazdów i przyjazdów na brytyjskich stacjach. Wymaga klucza Realtime Trains w pliku system/config/inkstation.conf według opisu autora. Po angielsku.",
+    "fr": "Un tableau des départs et arrivées des gares britanniques. Nécessite une clé Realtime Trains dans le fichier system/config/inkstation.conf, comme l'auteur l'indique. En anglais.",
+    "es": "Un panel de salidas y llegadas de estaciones británicas. Necesita una clave de Realtime Trains en el archivo system/config/inkstation.conf, como describe el autor. En inglés.",
+    "it": "Un tabellone di partenze e arrivi delle stazioni britanniche. Richiede una chiave di Realtime Trains nel file system/config/inkstation.conf, come descritto dall'autore. In inglese."
+  },
+  "main": "applications/inkstation.app",
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_inkstation",
+      "path": "applications/inkstation.app",
+      "title": {
+        "en": "InkStation"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/N-Combinator/inkstation/releases/download/v1.1.0/inkstation-v1.1.0-b288.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "max_firmware": "6.10"
+    },
+    {
+      "platform": "rk3566",
+      "url": "https://github.com/N-Combinator/inkstation/releases/download/v1.1.0/inkstation-v1.1.0-rk3566.zip",
+      "kind": "zip",
+      "to": "applications/"
+    }
+  ],
+  "data": [
+    "system/config/inkstation.conf"
+  ]
+}
