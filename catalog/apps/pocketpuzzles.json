@@ -11,12 +11,22 @@
   "summary": {
     "sk": "Zbierka logických hier",
     "cs": "Sbírka logických her",
-    "en": "A collection of logic puzzles"
+    "en": "A collection of logic puzzles",
+    "de": "Eine Sammlung von Logikrätseln",
+    "pl": "Zbiór łamigłówek logicznych",
+    "fr": "Une collection de jeux de logique",
+    "es": "Una colección de juegos de lógica",
+    "it": "Una raccolta di giochi di logica"
   },
   "description": {
     "sk": "Logické hry Simona Tathama upravené pre čítačky PocketBook. Po anglicky, bez internetu.",
     "cs": "Logické hry Simona Tathama upravené pro čtečky PocketBook. Anglicky, bez internetu.",
-    "en": "Simon Tatham's Portable Puzzle Collection for PocketBook readers. Works offline."
+    "en": "Simon Tatham's Portable Puzzle Collection for PocketBook readers. Works offline.",
+    "de": "Simon Tathams Portable Puzzle Collection für PocketBook-Reader. Auf Englisch, läuft ohne Internet.",
+    "pl": "Zbiór łamigłówek Simona Tathama dla czytników PocketBook. Po angielsku, działa bez internetu.",
+    "fr": "La collection de puzzles de Simon Tatham pour les liseuses PocketBook. En anglais, fonctionne hors ligne.",
+    "es": "La colección de rompecabezas de Simon Tatham para lectores PocketBook. En inglés, funciona sin conexión.",
+    "it": "La raccolta di rompicapi di Simon Tatham per i lettori PocketBook. In inglese, funziona senza internet."
   },
   "main": "applications/SGTPuzzles.app",
   "tested": [

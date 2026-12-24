@@ -93,6 +93,7 @@ private:
     Installer installer_;
     Device device_;
     std::string lang_;
+    std::string updatedTo_;  // version of the market installed since the start
     Screen screen_ = Screen::Main;
     Filter filter_ = Filter::All;
     std::string category_, appId_;

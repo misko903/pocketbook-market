@@ -11,12 +11,22 @@
   "summary": {
     "sk": "E-knihy zo slovenských a českých knižníc",
     "cs": "E-knihy ze slovenských a českých knihoven",
-    "en": "E-books from Slovak and Czech libraries"
+    "en": "E-books from Slovak and Czech libraries",
+    "de": "E-Books aus slowakischen und tschechischen Bibliotheken",
+    "pl": "E-booki ze słowackich i czeskich bibliotek",
+    "fr": "E-books de bibliothèques slovaques et tchèques",
+    "es": "Libros electrónicos de bibliotecas eslovacas y checas",
+    "it": "E-book da biblioteche slovacche e ceche"
   },
   "description": {
     "sk": "Požičia e-knihu z vašej knižnice cez Palmknihy a stiahne ju rovno do čítačky. Bez počítača a bez kábla.",
     "cs": "Půjčí e-knihu z vaší knihovny přes Palmknihy a stáhne ji rovnou do čtečky. Bez počítače a bez kabelu.",
-    "en": "Borrows e-books from your library through Palmknihy and downloads them straight to the reader. No computer, no cable."
+    "en": "Borrows e-books from your library through Palmknihy and downloads them straight to the reader. No computer, no cable.",
+    "de": "Leiht E-Books Ihrer Bibliothek über Palmknihy aus und lädt sie direkt auf den Reader. Ohne Computer, ohne Kabel.",
+    "pl": "Wypożycza e-booki z Twojej biblioteki przez Palmknihy i pobiera je prosto do czytnika. Bez komputera, bez kabla.",
+    "fr": "Emprunte les e-books de votre bibliothèque via Palmknihy et les télécharge directement sur la liseuse. Sans ordinateur, sans câble.",
+    "es": "Toma prestados libros electrónicos de su biblioteca a través de Palmknihy y los descarga directamente al lector. Sin ordenador ni cable.",
+    "it": "Prende in prestito e-book dalla propria biblioteca tramite Palmknihy e li scarica direttamente sul lettore. Senza computer, senza cavo."
   },
   "main": "applications/knihovnicek/knihovnicek",
   "tested": [
@@ -52,6 +62,11 @@
   "news": {
     "sk": "Limit výpožičiek pri ďalších knižniciach. Zrozumiteľná správa, keď je katalóg blokovaný podľa krajiny alebo sa do priečinka nedá zapisovať.",
     "cs": "Limit výpůjček u dalších knihoven. Srozumitelná zpráva, když je katalog blokovaný podle země nebo se do složky nedá zapisovat.",
-    "en": "The loan limit of more libraries. Clear messages for catalogues blocked by country and folders that cannot be written to."
+    "en": "The loan limit of more libraries. Clear messages for catalogues blocked by country and folders that cannot be written to.",
+    "de": "Das Ausleihlimit weiterer Bibliotheken. Klare Meldungen, wenn ein Katalog im Land gesperrt ist oder ein Ordner nicht beschreibbar ist.",
+    "pl": "Limit wypożyczeń w kolejnych bibliotekach. Jasne komunikaty o katalogach zablokowanych w danym kraju i folderach bez możliwości zapisu.",
+    "fr": "La limite de prêts d'autres bibliothèques. Des messages clairs pour les catalogues bloqués selon le pays et les dossiers non modifiables.",
+    "es": "El límite de préstamos de más bibliotecas. Mensajes claros sobre catálogos bloqueados por país y carpetas sin permiso de escritura.",
+    "it": "Il limite di prestiti di altre biblioteche. Messaggi chiari per i cataloghi bloccati in base al paese e le cartelle non scrivibili."
   }
 }

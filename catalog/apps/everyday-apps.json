@@ -8,17 +8,32 @@
   "name": {
     "en": "24 everyday apps",
     "sk": "24 appiek na každý deň",
-    "cs": "24 aplikací na každý den"
+    "cs": "24 aplikací na každý den",
+    "de": "24 Alltags-Apps",
+    "pl": "24 aplikacje na co dzień",
+    "fr": "24 applis du quotidien",
+    "es": "24 apps para cada día",
+    "it": "24 app per ogni giorno"
   },
   "summary": {
     "sk": "Poznámky, úlohy, kalendár, recepty, hry a ďalšie",
     "cs": "Poznámky, úkoly, kalendář, recepty, hry a další",
-    "en": "Notes, tasks, calendar, recipes, games and more"
+    "en": "Notes, tasks, calendar, recipes, games and more",
+    "de": "Notizen, Aufgaben, Kalender, Rezepte, Spiele und mehr",
+    "pl": "Notatki, zadania, kalendarz, przepisy, gry i inne",
+    "fr": "Notes, tâches, calendrier, recettes, jeux et plus",
+    "es": "Notas, tareas, calendario, recetas, juegos y más",
+    "it": "Note, attività, calendario, ricette, giochi e altro"
   },
   "description": {
     "sk": "Balík 24 malých appiek, ktoré fungujú bez internetu. Sú po anglicky. Údaje ukladajú nešifrované do priečinka Daten, ktorý po odstránení appiek ostane. Lieky, KPR a núdzová karta sú len pomôcky, nie lekárska rada.",
     "cs": "Balík 24 malých aplikací, které fungují bez internetu. Jsou anglicky. Údaje ukládají nešifrované do složky Daten, která po odebrání aplikací zůstane. Léky, KPR a nouzová karta jsou jen pomůcky, ne lékařská rada.",
-    "en": "A pack of 24 small apps that work offline, in English. They keep their data unencrypted in the folder Daten, which stays when the apps are removed. Medicines, CPR beat and Emergency card are memory aids, not medical advice."
+    "en": "A pack of 24 small apps that work offline, in English. They keep their data unencrypted in the folder Daten, which stays when the apps are removed. Medicines, CPR beat and Emergency card are memory aids, not medical advice.",
+    "de": "Ein Paket mit 24 kleinen Apps, die ohne Internet laufen, auf Englisch. Die Daten liegen unverschlüsselt im Ordner Daten, der beim Entfernen der Apps bleibt. Medikamente, Reanimationstakt und Notfallkarte sind nur Gedächtnisstützen, kein ärztlicher Rat.",
+    "pl": "Pakiet 24 małych aplikacji działających bez internetu, po angielsku. Dane są zapisywane bez szyfrowania w folderze Daten, który zostaje po usunięciu aplikacji. Leki, rytm RKO i karta alarmowa to tylko pomoce, nie porada lekarska.",
+    "fr": "Un ensemble de 24 petites applis hors ligne, en anglais. Leurs données sont stockées sans chiffrement dans le dossier Daten, qui reste après leur suppression. Médicaments, rythme de RCP et carte d'urgence sont des aide-mémoire, pas des conseils médicaux.",
+    "es": "Un paquete de 24 apps pequeñas que funcionan sin conexión, en inglés. Guardan los datos sin cifrar en la carpeta Daten, que permanece al quitar las apps. Medicinas, ritmo de RCP y tarjeta de emergencia son solo ayudas, no consejo médico.",
+    "it": "Un pacchetto di 24 piccole app che funzionano senza internet, in inglese. I dati sono salvati non cifrati nella cartella Daten, che resta dopo la rimozione delle app. Farmaci, ritmo RCP e scheda di emergenza sono solo promemoria, non consigli medici."
   },
   "main": "applications/eigene/notizen",
   "tested": [

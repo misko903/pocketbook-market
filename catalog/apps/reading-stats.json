@@ -8,17 +8,32 @@
   "name": {
     "en": "Reading Stats",
     "sk": "Štatistiky čítania",
-    "cs": "Statistiky čtení"
+    "cs": "Statistiky čtení",
+    "de": "Lesestatistik",
+    "pl": "Statystyki czytania",
+    "fr": "Statistiques de lecture",
+    "es": "Estadísticas de lectura",
+    "it": "Statistiche di lettura"
   },
   "summary": {
     "sk": "Prečítané knihy, tempo a ročný cieľ",
     "cs": "Přečtené knihy, tempo a roční cíl",
-    "en": "Finished books, pace and a yearly goal"
+    "en": "Finished books, pace and a yearly goal",
+    "de": "Gelesene Bücher, Tempo und Jahresziel",
+    "pl": "Przeczytane książki, tempo i cel roczny",
+    "fr": "Livres terminés, rythme et objectif annuel",
+    "es": "Libros terminados, ritmo y objetivo anual",
+    "it": "Libri finiti, ritmo e obiettivo annuale"
   },
   "description": {
     "sk": "Ukáže rozčítané a prečítané knihy, tempo čítania, sériu dní a ročný cieľ. Číta len knižnicu čítačky, nič v nej nemení. Po anglicky a francúzsky, bez internetu.",
     "cs": "Ukáže rozečtené a přečtené knihy, tempo čtení, sérii dní a roční cíl. Čte jen knihovnu čtečky, nic v ní nemění. Anglicky a francouzsky, bez internetu.",
-    "en": "Shows the books you read and finished, your pace, streak and yearly goal. It only reads the library of the reader. In English and French, works offline."
+    "en": "Shows the books you read and finished, your pace, streak and yearly goal. It only reads the library of the reader. In English and French, works offline.",
+    "de": "Zeigt gelesene und beendete Bücher, Tempo, Serie und Jahresziel. Die App liest nur die Bibliothek des Readers. Auf Englisch und Französisch, läuft ohne Internet.",
+    "pl": "Pokazuje czytane i ukończone książki, tempo, serię dni i cel roczny. Tylko odczytuje bibliotekę czytnika. Po angielsku i francusku, działa bez internetu.",
+    "fr": "Affiche les livres lus et terminés, votre rythme, votre série et votre objectif annuel. Elle ne fait que lire la bibliothèque de la liseuse. En anglais et en français, fonctionne hors ligne.",
+    "es": "Muestra los libros leídos y terminados, su ritmo, su racha y el objetivo anual. Solo lee la biblioteca del lector. En inglés y francés, funciona sin conexión.",
+    "it": "Mostra i libri letti e finiti, il ritmo, la serie di giorni e l'obiettivo annuale. Si limita a leggere la libreria del lettore. In inglese e francese, funziona senza internet."
   },
   "main": "applications/Reading Stats.app",
   "data": [

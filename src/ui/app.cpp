@@ -113,8 +113,7 @@ int Ui::onEvent(int type, int par1, int par2) {
     switch (type) {
         case EVT_INIT: {
             const std::string code = toLower(orUnknown(currentLang()).substr(0, 2));
-            setLang(code);
-            lang_ = code == "sk" ? "sk" : code == "cs" || code == "cz" ? "cs" : "en";
+            lang_ = setLang(code);
             device_ = deviceFrom(MK_PLATFORM, orUnknown(GetSoftwareVersion()));
             SetPanelType(PANEL_ENABLED);
             appLog("start %s, lang %s, reader %s, firmware %s -> model %s, %s", MK_VERSION, code.c_str(),
@@ -259,7 +258,9 @@ void Ui::pollQuiet() {
 
 State Ui::stateOf(const App& a) const {
     if (a.id != MARKET_ID) return installer_.state(a);
-    return compareVersions(MK_VERSION, a.version) < 0 ? State::Update : State::Installed;  // it is running
+    // it is running; the new version is on the storage already, but starts only the next time
+    const std::string version = updatedTo_.empty() ? MK_VERSION : updatedTo_;
+    return compareVersions(version, a.version) < 0 ? State::Update : State::Installed;
 }
 
 std::vector<const App*> Ui::filtered(Filter f, const std::string& category) const {
@@ -466,8 +467,11 @@ void Ui::drawDetail() {
     if (state == State::Changed) text(subFont, BLACK, Tf("changed_note", app->version.c_str()), margin_ / 2);
     if (state == State::Manual) text(subFont, BLACK, Tf("manual_note", app->version.c_str()), margin_ / 2);
     const auto record = installer_.installed().find(app->id);
-    if (state == State::Update && record != installer_.installed().end())
-        text(subFont, BLACK, Tf("installed_version", record->second.version.c_str()), margin_ / 2);
+    const std::string oldVersion = app->id == MARKET_ID                     ? MK_VERSION
+                                        : record != installer_.installed().end() ? record->second.version
+                                                                                 : "";
+    if (state == State::Update && !oldVersion.empty())
+        text(subFont, BLACK, Tf("installed_version", oldVersion.c_str()), margin_ / 2);
     const std::string description = app->description.empty() ? pick(app->summary, lang_) : pick(app->description, lang_);
     text(rowFont, BLACK, description, margin_);
     if (!app->news.empty()) text(rowFont, BLACK, Tf("news", pick(app->news, lang_).c_str()), margin_);
@@ -571,7 +575,7 @@ void Ui::updateAll(std::vector<std::string> ids, int done) {
     if (ids.empty()) {
         startPage_ = 0;
         open(Screen::Main);
-        return info(ICON_INFORMATION, Tf("updated_all", done));
+        return info(ICON_INFORMATION, Tf("updated_all", done) + (updatedTo_.empty() ? "" : "\n\n" + std::string(T("market_updated"))));
     }
     const App* app = catalog_.find(ids.front());
     ids.erase(ids.begin());
@@ -623,6 +627,7 @@ void Ui::startInstall(const App& chosen, std::function<void(bool, const std::str
         t.setText(Tf("installing", name.c_str()));
         return installer_.install(app, build, data, err);
     }, [this, app, finish](bool ok, const std::string& err) {
+        if (ok && app.id == MARKET_ID) updatedTo_ = app.version;
         if (ok && app.id != MARKET_ID) {
             writeIcons(app);
             changeMenu([&](const std::string& in, std::string& out) {

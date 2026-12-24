@@ -11,12 +11,22 @@
   "summary": {
     "sk": "Audioknihy z vlastného servera",
     "cs": "Audioknihy z vlastního serveru",
-    "en": "Audiobooks from your own server"
+    "en": "Audiobooks from your own server",
+    "de": "Hörbücher vom eigenen Server",
+    "pl": "Audiobooki z własnego serwera",
+    "fr": "Livres audio de votre serveur",
+    "es": "Audiolibros de su propio servidor",
+    "it": "Audiolibri dal proprio server"
   },
   "description": {
     "sk": "Stiahne audioknihy zo servera Audiobookshelf a prehrá ich v prehrávači čítačky. Potrebuje vlastný server a čítačku so zvukom.",
     "cs": "Stáhne audioknihy ze serveru Audiobookshelf a přehraje je v přehrávači čtečky. Potřebuje vlastní server a čtečku se zvukem.",
-    "en": "Downloads audiobooks from an Audiobookshelf server and plays them in the reader's own player. Needs your own server and a reader with audio."
+    "en": "Downloads audiobooks from an Audiobookshelf server and plays them in the reader's own player. Needs your own server and a reader with audio.",
+    "de": "Lädt Hörbücher von einem Audiobookshelf-Server und spielt sie im Player des Readers ab. Braucht einen eigenen Server und einen Reader mit Ton.",
+    "pl": "Pobiera audiobooki z serwera Audiobookshelf i odtwarza je w odtwarzaczu czytnika. Wymaga własnego serwera i czytnika z dźwiękiem.",
+    "fr": "Télécharge les livres audio d'un serveur Audiobookshelf et les lit dans le lecteur audio de la liseuse. Nécessite votre propre serveur et une liseuse avec son.",
+    "es": "Descarga audiolibros de un servidor Audiobookshelf y los reproduce en el reproductor del lector. Necesita su propio servidor y un lector con sonido.",
+    "it": "Scarica audiolibri da un server Audiobookshelf e li riproduce nel lettore audio del dispositivo. Richiede un proprio server e un lettore con audio."
   },
   "main": "applications/ABSClient.app",
   "data": [

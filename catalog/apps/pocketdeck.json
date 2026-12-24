@@ -11,12 +11,22 @@
   "summary": {
     "sk": "Uložené články zo servera Readeck",
     "cs": "Uložené články ze serveru Readeck",
-    "en": "Saved articles from a Readeck server"
+    "en": "Saved articles from a Readeck server",
+    "de": "Gespeicherte Artikel von einem Readeck-Server",
+    "pl": "Zapisane artykuły z serwera Readeck",
+    "fr": "Articles enregistrés sur un serveur Readeck",
+    "es": "Artículos guardados en un servidor Readeck",
+    "it": "Articoli salvati su un server Readeck"
   },
   "description": {
     "sk": "Stiahne neprečítané články z vášho Readecku ako EPUB, prenesie späť pozíciu čítania a dočítané archivuje. Potrebuje vlastný server Readeck.",
     "cs": "Stáhne nepřečtené články z vašeho Readecku jako EPUB, přenese zpět pozici čtení a dočtené archivuje. Potřebuje vlastní server Readeck.",
-    "en": "Downloads unread articles from your Readeck as EPUB, syncs the reading progress back and archives finished ones. Needs your own Readeck server."
+    "en": "Downloads unread articles from your Readeck as EPUB, syncs the reading progress back and archives finished ones. Needs your own Readeck server.",
+    "de": "Lädt ungelesene Artikel aus Ihrem Readeck als EPUB, gleicht den Lesefortschritt ab und archiviert gelesene. Braucht einen eigenen Readeck-Server.",
+    "pl": "Pobiera nieprzeczytane artykuły z Readeck jako EPUB, synchronizuje postęp czytania i archiwizuje przeczytane. Wymaga własnego serwera Readeck.",
+    "fr": "Télécharge les articles non lus de votre Readeck en EPUB, synchronise la progression et archive les articles terminés. Nécessite votre propre serveur Readeck.",
+    "es": "Descarga los artículos sin leer de su Readeck como EPUB, sincroniza el progreso de lectura y archiva los terminados. Necesita su propio servidor Readeck.",
+    "it": "Scarica gli articoli non letti dal proprio Readeck come EPUB, sincronizza l'avanzamento e archivia quelli finiti. Richiede un proprio server Readeck."
   },
   "main": "applications/pocketdeck.app",
   "data": [

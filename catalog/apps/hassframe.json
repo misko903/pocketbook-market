@@ -11,12 +11,22 @@
   "summary": {
     "sk": "Displej pre Home Assistant",
     "cs": "Displej pro Home Assistant",
-    "en": "A display for Home Assistant"
+    "en": "A display for Home Assistant",
+    "de": "Anzeige für Home Assistant",
+    "pl": "Ekran dla Home Assistant",
+    "fr": "Un écran pour Home Assistant",
+    "es": "Una pantalla para Home Assistant",
+    "it": "Un display per Home Assistant"
   },
   "description": {
     "sk": "Spraví z čítačky nástenný displej pre Home Assistant: čas, počasie a hodnoty podľa vlastného návrhu. Pred spustením treba podľa návodu autora pripraviť Home Assistant a súbor applications/hassframe.cfg. Texty na displeji sú po nemecky.",
     "cs": "Udělá ze čtečky nástěnný displej pro Home Assistant: čas, počasí a hodnoty podle vlastního návrhu. Před spuštěním je třeba podle návodu autora připravit Home Assistant a soubor applications/hassframe.cfg. Texty na displeji jsou německy.",
-    "en": "Turns the reader into a wall display for Home Assistant: time, weather and values in your own layout. First prepare Home Assistant and the file applications/hassframe.cfg as the author describes. The texts on the display are German."
+    "en": "Turns the reader into a wall display for Home Assistant: time, weather and values in your own layout. First prepare Home Assistant and the file applications/hassframe.cfg as the author describes. The texts on the display are German.",
+    "de": "Macht den Reader zur Wandanzeige für Home Assistant: Uhrzeit, Wetter und Werte im eigenen Layout. Bereiten Sie zuerst Home Assistant und die Datei applications/hassframe.cfg nach der Anleitung des Autors vor. Die Texte der Anzeige sind deutsch.",
+    "pl": "Zamienia czytnik w ścienny ekran dla Home Assistant: godzina, pogoda i wartości we własnym układzie. Najpierw przygotuj Home Assistant i plik applications/hassframe.cfg według opisu autora. Teksty na ekranie są po niemiecku.",
+    "fr": "Transforme la liseuse en écran mural pour Home Assistant : heure, météo et valeurs dans votre propre mise en page. Préparez d'abord Home Assistant et le fichier applications/hassframe.cfg comme l'auteur l'indique. Les textes affichés sont en allemand.",
+    "es": "Convierte el lector en una pantalla de pared para Home Assistant: hora, tiempo y valores con su propio diseño. Prepare antes Home Assistant y el archivo applications/hassframe.cfg como describe el autor. Los textos de la pantalla están en alemán.",
+    "it": "Trasforma il lettore in un display da parete per Home Assistant: ora, meteo e valori con un layout personale. Prima prepari Home Assistant e il file applications/hassframe.cfg come descritto dall'autore. I testi sul display sono in tedesco."
   },
   "main": "applications/hassframe.app",
   "tested": [],

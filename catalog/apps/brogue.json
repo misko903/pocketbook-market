@@ -1,6 +1,6 @@
 {
   "id": "brogue",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "category": "games",
   "license": "AGPL-3.0",
   "author": "Brian Walker, Brogue CE, misko903",
@@ -11,12 +11,22 @@
   "summary": {
     "sk": "Podzemie, ktoré je zakaždým iné",
     "cs": "Podzemí, které je pokaždé jiné",
-    "en": "A dungeon that is different every time"
+    "en": "A dungeon that is different every time",
+    "de": "Ein Verlies, das jedes Mal anders ist",
+    "pl": "Podziemia za każdym razem inne",
+    "fr": "Un donjon différent à chaque partie",
+    "es": "Una mazmorra distinta cada vez",
+    "it": "Un sotterraneo ogni volta diverso"
   },
   "description": {
-    "sk": "Skúšobná verzia. Ťahová hra Brogue: Community Edition upravená pre čítačky PocketBook. Po slovensky aj po anglicky, hrá sa bez internetu.",
-    "cs": "Zkušební verze. Tahová hra Brogue: Community Edition upravená pro čtečky PocketBook. Slovensky a anglicky, hraje se bez internetu.",
-    "en": "Test version. The turn-based roguelike Brogue: Community Edition, adapted to PocketBook readers. In English and Slovak, works offline."
+    "sk": "Skúšobná verzia. Ťahová hra Brogue: Community Edition upravená pre čítačky PocketBook. V šiestich jazykoch vrátane slovenčiny, hrá sa bez internetu.",
+    "cs": "Zkušební verze. Tahová hra Brogue: Community Edition upravená pro čtečky PocketBook. V šesti jazycích včetně češtiny, hraje se bez internetu.",
+    "en": "Test version. The turn-based roguelike Brogue: Community Edition, adapted to PocketBook readers. In six languages, works offline.",
+    "de": "Testversion. Das rundenbasierte Spiel Brogue: Community Edition, angepasst für PocketBook-Reader. In sechs Sprachen, auch auf Deutsch, läuft ohne Internet.",
+    "pl": "Wersja testowa. Turowa gra Brogue: Community Edition dostosowana do czytników PocketBook. W sześciu językach, ale nie po polsku, działa bez internetu.",
+    "fr": "Version de test. Le jeu au tour par tour Brogue: Community Edition, adapté aux liseuses PocketBook. En six langues, dont le français, fonctionne hors ligne.",
+    "es": "Versión de prueba. El juego por turnos Brogue: Community Edition, adaptado a los lectores PocketBook. En seis idiomas, también en español, funciona sin conexión.",
+    "it": "Versione di prova. Il gioco a turni Brogue: Community Edition, adattato ai lettori PocketBook. In sei lingue, ma non in italiano, funziona senza internet."
   },
   "main": "applications/brogue/brogue",
   "tested": [
@@ -41,7 +51,7 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.2.0/brogue-pocketbook.zip",
+      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.0/brogue-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
@@ -52,8 +62,13 @@
     "system/brogue.log"
   ],
   "news": {
-    "sk": "Slovenčina a výber jazyka. Aktualizácie priamo z ponuky hry.",
-    "cs": "Slovenština a výběr jazyka. Aktualizace přímo z nabídky hry.",
-    "en": "Slovak and a choice of languages. Updates from the menu of the game."
+    "en": "Czech, German, French and Spanish. Frames around all buttons, a guide for the first game, faster long moves.",
+    "sk": "Čeština, nemčina, francúzština a španielčina. Rámčeky okolo všetkých tlačidiel, návod pri prvej hre a rýchlejšie dlhé kroky.",
+    "cs": "Čeština, němčina, francouzština a španělština. Rámečky kolem všech tlačítek, návod při první hře a rychlejší dlouhé kroky.",
+    "de": "Tschechisch, Deutsch, Französisch und Spanisch. Rahmen um alle Tasten, eine Anleitung beim ersten Spiel und schnellere lange Züge.",
+    "pl": "Czeski, niemiecki, francuski i hiszpański. Ramki wokół wszystkich przycisków, poradnik przy pierwszej grze i szybsze długie ruchy.",
+    "fr": "Le tchèque, l'allemand, le français et l'espagnol. Des cadres autour de tous les boutons, un guide à la première partie et de longs déplacements plus rapides.",
+    "es": "Checo, alemán, francés y español. Marcos en todos los botones, una guía en la primera partida y movimientos largos más rápidos.",
+    "it": "Ceco, tedesco, francese e spagnolo. Cornici attorno a tutti i pulsanti, una guida alla prima partita e mosse lunghe più veloci."
   }
 }

@@ -11,12 +11,22 @@
   "summary": {
     "sk": "Zhrnie, čo ste v knihe už prečítali",
     "cs": "Shrne, co jste v knize už přečetli",
-    "en": "A recap of what you have read so far"
+    "en": "A recap of what you have read so far",
+    "de": "Rückblick auf das bisher Gelesene",
+    "pl": "Streszczenie tego, co już przeczytane",
+    "fr": "Un résumé de ce que vous avez déjà lu",
+    "es": "Un resumen de lo leído hasta ahora",
+    "it": "Un riassunto di quanto letto finora"
   },
   "description": {
     "sk": "Pripomenie dej rozčítanej knihy presne po miesto, kde ste skončili. Prečítaný text pošle službe umelej inteligencie, ktorú si nastavíte, napríklad Google Gemini, a potrebuje k nej vlastný kľúč. Po anglicky a nemecky, slovensky nie.",
     "cs": "Připomene děj rozečtené knihy přesně po místo, kde jste skončili. Přečtený text pošle službě umělé inteligence, kterou si nastavíte, například Google Gemini, a potřebuje k ní vlastní klíč. Anglicky a německy, česky ne.",
-    "en": "Recalls the story of a half-read book up to the page where you stopped. It sends the text you have read to the AI service you choose, such as Google Gemini, and needs your own key for it."
+    "en": "Recalls the story of a half-read book up to the page where you stopped. It sends the text you have read to the AI service you choose, such as Google Gemini, and needs your own key for it.",
+    "de": "Erinnert an die Handlung eines angefangenen Buchs bis zu der Seite, auf der Sie aufgehört haben. Die App sendet den gelesenen Text an den gewählten KI-Dienst, etwa Google Gemini, und braucht dafür einen eigenen Schlüssel.",
+    "pl": "Przypomina fabułę zaczętej książki aż do strony, na której przerwano czytanie. Wysyła przeczytany tekst do wybranej usługi AI, na przykład Google Gemini, i wymaga własnego klucza.",
+    "fr": "Rappelle l'histoire d'un livre entamé jusqu'à la page où vous vous êtes arrêté. Elle envoie le texte lu au service d'IA choisi, comme Google Gemini, et nécessite votre propre clé.",
+    "es": "Recuerda la historia de un libro empezado hasta la página donde lo dejó. Envía el texto leído al servicio de IA que elija, como Google Gemini, y necesita su propia clave.",
+    "it": "Ricorda la trama di un libro iniziato fino alla pagina in cui ci si è fermati. Invia il testo letto al servizio di IA scelto, come Google Gemini, e richiede una propria chiave."
   },
   "main": "applications/StoryBack.app",
   "data": [

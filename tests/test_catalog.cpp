@@ -1,6 +1,7 @@
 #include "catalog.h"
 #include "i18n.h"
 #include "view.h"
+#include "fsutil.h"
 #include "helpers.h"
 #include "safepath.h"
 #include "test.h"
@@ -143,4 +144,35 @@ TEST(catalog_signature_and_serial) {
     CHECK(!mk::openCatalog(json, good, {}, 0, c, err));
     CHECK(!mk::openCatalog(json, s.sign(json, "market catalog 6"), {s.key}, 0, c, err));  // not its serial
     CHECK(!mk::openCatalog(json, s.sign(json, "something else"), {s.key}, 0, c, err));
+}
+
+TEST(translations_are_complete) {
+    auto formats = [](const std::string& s) {
+        std::string out;
+        for (size_t i = s.find('%'); i != std::string::npos; i = s.find('%', i + 1)) out += s.substr(i, s[i + 1] == 'l' ? 4 : 2);
+        return out;
+    };
+    CHECK_EQ(std::string(mk::setLang("de_DE")), std::string("de"));
+    CHECK_EQ(std::string(mk::setLang("cz")), std::string("cs"));
+    CHECK_EQ(std::string(mk::setLang("ja")), std::string("en"));
+    for (const std::string& lang : mk::languages()) {
+        int same = 0;  // left out, so shown in English
+        for (const char* const* k = mk::allKeys(); *k; ++k) {
+            mk::setLang("en");
+            const std::string english = mk::T(*k);
+            mk::setLang(lang);
+            CHECK_EQ(formats(mk::T(*k)), formats(english));
+            same += english == mk::T(*k);
+        }
+        CHECK(lang == "en" || same < 12);
+    }
+    std::string json, err;
+    mk::Catalog c;
+    CHECK(mk::readFile("catalog/catalog.json", json) && mk::parseCatalog(json, c, err));
+    for (const mk::App& a : c.apps)
+        for (const std::string& lang : mk::languages()) {
+            CHECK(a.summary.count(lang) && a.description.count(lang));
+            CHECK(a.news.empty() || a.news.count(lang));
+        }
+    mk::setLang("en");
 }

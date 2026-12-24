@@ -11,12 +11,22 @@
   "summary": {
     "sk": "Čítačka RSS, aj s Minifluxom",
     "cs": "Čtečka RSS, i s Minifluxem",
-    "en": "RSS reader, also with Miniflux"
+    "en": "RSS reader, also with Miniflux",
+    "de": "RSS-Reader, auch mit Miniflux",
+    "pl": "Czytnik RSS, także z Miniflux",
+    "fr": "Lecteur RSS, aussi avec Miniflux",
+    "es": "Lector de RSS, también con Miniflux",
+    "it": "Lettore RSS, anche con Miniflux"
   },
   "description": {
     "sk": "Stiahne plné texty článkov z RSS na čítanie bez internetu. Používa Qt 5, preto je len pre firmvér do 6.9.",
     "cs": "Stáhne plné texty článků z RSS ke čtení bez internetu. Používá Qt 5, proto je jen pro firmware do 6.9.",
-    "en": "Downloads the full text of RSS articles for reading offline. It uses Qt 5 and is therefore offered only up to firmware 6.9."
+    "en": "Downloads the full text of RSS articles for reading offline. It uses Qt 5 and is therefore offered only up to firmware 6.9.",
+    "de": "Lädt den vollen Text von RSS-Artikeln zum Lesen ohne Internet. Die App benutzt Qt 5 und wird deshalb nur bis Firmware 6.9 angeboten.",
+    "pl": "Pobiera pełny tekst artykułów RSS do czytania bez internetu. Używa Qt 5, dlatego jest oferowana tylko do oprogramowania 6.9.",
+    "fr": "Télécharge le texte intégral des articles RSS pour les lire hors ligne. Elle utilise Qt 5 et n'est donc proposée que jusqu'au micrologiciel 6.9.",
+    "es": "Descarga el texto completo de los artículos RSS para leerlos sin conexión. Usa Qt 5 y por eso solo se ofrece hasta el firmware 6.9.",
+    "it": "Scarica il testo completo degli articoli RSS per leggerli senza internet. Usa Qt 5 ed è quindi offerta solo fino al firmware 6.9."
   },
   "main": "system/inkrss/bin/inkrss",
   "data": [

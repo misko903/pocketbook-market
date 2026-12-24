@@ -11,12 +11,22 @@
   "summary": {
     "sk": "Knihy z OPDS katalógov a prenos cez Wi-Fi",
     "cs": "Knihy z OPDS katalogů a přenos přes Wi-Fi",
-    "en": "Books from OPDS catalogues and over Wi-Fi"
+    "en": "Books from OPDS catalogues and over Wi-Fi",
+    "de": "Bücher aus OPDS-Katalogen und über WLAN",
+    "pl": "Książki z katalogów OPDS i przez Wi-Fi",
+    "fr": "Livres de catalogues OPDS et par Wi-Fi",
+    "es": "Libros de catálogos OPDS y por wifi",
+    "it": "Libri da cataloghi OPDS e via Wi-Fi"
   },
   "description": {
     "sk": "Prehliada OPDS katalógy, napríklad Calibre, a sťahuje z nich knihy. Knihy sa dajú poslať aj z prehliadača v telefóne alebo počítači.",
     "cs": "Prochází OPDS katalogy, například Calibre, a stahuje z nich knihy. Knihy lze poslat i z prohlížeče v telefonu nebo počítači.",
-    "en": "Browses OPDS catalogues such as Calibre and downloads books from them. Books can also be sent from a browser on a phone or computer."
+    "en": "Browses OPDS catalogues such as Calibre and downloads books from them. Books can also be sent from a browser on a phone or computer.",
+    "de": "Durchsucht OPDS-Kataloge wie Calibre und lädt Bücher daraus. Bücher lassen sich auch aus dem Browser eines Telefons oder Computers senden.",
+    "pl": "Przegląda katalogi OPDS, na przykład Calibre, i pobiera z nich książki. Książki można też wysyłać z przeglądarki w telefonie lub komputerze.",
+    "fr": "Parcourt des catalogues OPDS comme Calibre et en télécharge les livres. On peut aussi envoyer des livres depuis le navigateur d'un téléphone ou d'un ordinateur.",
+    "es": "Explora catálogos OPDS como Calibre y descarga libros de ellos. También se pueden enviar libros desde el navegador de un teléfono u ordenador.",
+    "it": "Sfoglia cataloghi OPDS come Calibre e ne scarica i libri. I libri si possono anche inviare dal browser di un telefono o computer."
   },
   "main": "applications/inkshelf.app",
   "tested": [],

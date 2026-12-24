@@ -2,7 +2,13 @@ name: Build
 
 on:
   push:
+    branches: ["**"]
   pull_request:
+  workflow_call:
+    inputs:
+      version:
+        type: string
+        default: dev
   workflow_dispatch:
     inputs:
       version:
@@ -58,6 +64,7 @@ jobs:
       - name: Build
         run: |
           [ -n "$VERSION" ] || VERSION="dev-${GITHUB_SHA::7}"
+          VERSION="${VERSION#v}"
           cmake -B build-arm -DMK_DEVICE=ON -DMK_VERSION="$VERSION" -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_TOOLCHAIN_FILE="$SDK/SDK-B288/share/cmake/arm_conf.cmake"
           cmake --build build-arm -j
