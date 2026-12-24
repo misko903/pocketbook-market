@@ -1,0 +1,54 @@
+{
+  "id": "brogue",
+  "version": "0.1.0",
+  "category": "games",
+  "license": "AGPL-3.0",
+  "author": "Brian Walker, Brogue CE, misko903",
+  "source": "https://github.com/misko903/brogue-pocketbook",
+  "name": {
+    "en": "Brogue"
+  },
+  "summary": {
+    "sk": "Podzemie, ktoré je zakaždým iné",
+    "cs": "Podzemí, které je pokaždé jiné",
+    "en": "A dungeon that is different every time"
+  },
+  "description": {
+    "sk": "Skúšobná verzia. Ťahová hra Brogue: Community Edition upravená pre čítačky PocketBook. Po anglicky, bez internetu.",
+    "cs": "Zkušební verze. Tahová hra Brogue: Community Edition upravená pro čtečky PocketBook. Anglicky, bez internetu.",
+    "en": "Test version. The turn-based roguelike Brogue: Community Edition, adapted to PocketBook readers. Works offline."
+  },
+  "main": "applications/brogue/brogue",
+  "tested": [
+    "634"
+  ],
+  "menu": [
+    {
+      "id": "U_brogue",
+      "path": "applications/brogue.app",
+      "title": {
+        "en": "Brogue"
+      }
+    },
+    {
+      "id": "U_brogue-test",
+      "path": "applications/brogue-test.app",
+      "title": {
+        "en": "Brogue test"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.1.0/brogue-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ],
+  "data": [
+    "system/brogue",
+    "system/brogue-test",
+    "system/brogue.log"
+  ]
+}
