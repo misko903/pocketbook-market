@@ -5,7 +5,8 @@ The serial is the time in Slovakia when the catalogue was made, YYYYMMDDhhmm; re
 the same when nothing has changed.
 Then sign it: pwsh tools/sign_catalog.ps1
 """
-import base64, datetime, glob, hashlib, json, os, struct, subprocess, sys, urllib.request, zlib, zoneinfo
+import base64, datetime, glob, hashlib, json, os, struct, subprocess, sys, time
+import urllib.request, zlib, zoneinfo
 
 from PIL import Image
 
@@ -20,8 +21,15 @@ def package(url):
     path = os.path.join(cache, hashlib.sha256(url.encode()).hexdigest()[:16])
     if not os.path.exists(path):
         print("downloading", url)
-        with urllib.request.urlopen(url, timeout=120) as r:
-            data = r.read()
+        for attempt in range(4):
+            try:
+                with urllib.request.urlopen(url, timeout=120) as r:
+                    data = r.read()
+                break
+            except OSError as e:  # a busy server gets another chance, a missing file does not
+                if attempt == 3 or getattr(e, "code", 503) < 500:
+                    raise
+                time.sleep(5 * (attempt + 1))
         with open(path, "wb") as f:
             f.write(data)
     with open(path, "rb") as f:
