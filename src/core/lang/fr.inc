@@ -72,3 +72,6 @@
 {"pictures", "Captures d'écran : %d"},
 {"downloading_pictures", "Téléchargement des captures d'écran…"},
 {"date_format", "%d/%m/%Y %H:%M"},
+{"check_updates", "Rechercher une mise à jour"},
+{"update_to", "Mettre à jour vers la version %s"},
+{"market_newest", "Vous avez la dernière version du Market."},

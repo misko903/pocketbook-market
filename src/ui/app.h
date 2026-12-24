@@ -54,7 +54,7 @@ private:
     };
 
     void loadCatalog();  // the newer of the built-in and the downloaded one
-    void refreshCatalog();
+    void refreshCatalog(std::function<void()> finish = nullptr);  // finish instead of the usual message
     // Downloads the catalogue, checks and stores it. Runs in a background thread.
     static bool fetchCatalog(const std::atomic<bool>* cancel, long long current, Catalog& out, std::string& err);
     State stateOf(const App& a) const;

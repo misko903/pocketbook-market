@@ -199,7 +199,7 @@ bool Ui::fetchCatalog(const std::atomic<bool>* cancel, long long current, Catalo
     return false;
 }
 
-void Ui::refreshCatalog() {
+void Ui::refreshCatalog(std::function<void()> finish) {
     if (quiet_) {  // both would write the same files
         quiet_->cancel = true;
         quietThread_.join();
@@ -210,13 +210,14 @@ void Ui::refreshCatalog() {
     const long long current = catalog_.serial;
     run(T("refreshing"), [fresh, current](Task& t, std::string& err) {
         return fetchCatalog(&t.cancel, current, *fresh, err);
-    }, [this, fresh](bool ok, const std::string& err) {
+    }, [this, fresh, finish](bool ok, const std::string& err) {
         if (ok) {
             catalog_ = *fresh;
             refreshMenu();
         }
         draw();
         if (!ok) return error(err);
+        if (finish) return finish();
         const int updates = static_cast<int>(filtered(Filter::Updates, "").size());
         info(ICON_INFORMATION, updates ? Tf("refreshed_updates", updates) : std::string(T("refreshed")));
     });
@@ -571,6 +572,33 @@ void Ui::drawAbout() {
     SetFont(rowFont, BLACK);
     DrawTextRect(margin_, headerH_ + margin_, width_ - 2 * margin_, height_ - headerH_ - 2 * margin_, text.c_str(),
                  ALIGN_LEFT);
+
+    const App* market = catalog_.find(MARKET_ID);
+    const int h = height_ / 11;  // as in the details of an application
+    Button b = {margin_, height_ - margin_ - h, width_ - 2 * margin_, h, "", true, nullptr};
+    if (market && stateOf(*market) == State::Update && compatibility(*market, device_).build) {
+        b.text = Tf("update_to", market->version.c_str());
+        b.action = [this] {
+            if (const App* a = catalog_.find(MARKET_ID)) install(*a);
+        };
+        const std::string news = pick(market->news, lang_);
+        if (!news.empty()) {
+            SetFont(subFont, BLACK);
+            const int nh = rowH_ * 3 / 2;
+            DrawTextRect(margin_, b.y - nh - margin_ / 2, b.w, nh, Tf("news", news.c_str()).c_str(), ALIGN_LEFT | VALIGN_BOTTOM);
+        }
+    } else {
+        b.text = T("check_updates");
+        b.action = [this] {
+            refreshCatalog([this] {  // a new version has its own button on the screen now
+                const App* a = catalog_.find(MARKET_ID);
+                if (a && stateOf(*a) == State::Update) return;
+                info(ICON_INFORMATION, T(updatedTo_.empty() ? "market_newest" : "market_updated"));
+            });
+        };
+    }
+    buttons_.push_back(b);
+    drawButtons();
 }
 
 void Ui::drawButtons() {

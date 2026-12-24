@@ -72,3 +72,6 @@
 {"pictures", "Zrzuty ekranu: %d"},
 {"downloading_pictures", "Pobieranie zrzutów ekranu…"},
 {"date_format", "%d.%m.%Y %H:%M"},
+{"check_updates", "Sprawdź aktualizacje"},
+{"update_to", "Aktualizuj do wersji %s"},
+{"market_newest", "Masz najnowszą wersję Marketu."},

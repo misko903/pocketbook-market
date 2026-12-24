@@ -72,3 +72,6 @@
 {"pictures", "Imágenes: %d"},
 {"downloading_pictures", "Descargando imágenes…"},
 {"date_format", "%d/%m/%Y %H:%M"},
+{"check_updates", "Buscar actualizaciones"},
+{"update_to", "Actualizar a la versión %s"},
+{"market_newest", "Tiene la última versión de Market."},

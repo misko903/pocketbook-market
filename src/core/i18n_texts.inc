@@ -89,3 +89,6 @@
 {"pictures", "Pictures: %d", "Obrázky: %d", "Obrázky: %d"},
 {"downloading_pictures", "Downloading pictures…", "Stahuji obrázky…", "Sťahujem obrázky…"},
 {"date_format", "%Y-%m-%d %H:%M", "%d. %m. %Y %H:%M", "%d. %m. %Y %H:%M"},
+{"check_updates", "Check for updates", "Zkontrolovat aktualizace", "Skontrolovať aktualizáciu"},
+{"update_to", "Update to version %s", "Aktualizovat na verzi %s", "Aktualizovať na verziu %s"},
+{"market_newest", "You have the newest version of the market.", "Máte nejnovější verzi marketu.", "Máte najnovšiu verziu marketu."},

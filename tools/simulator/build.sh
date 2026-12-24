@@ -10,6 +10,6 @@ cmake -S . -B build >/dev/null
 cmake --build build -j4 --target core
 gcc -w -O1 -g "${INC[@]}" -c tools/simulator/inkview_nachbau.c -o build/nachbau.o
 g++ -std=c++14 -O1 -g -Wall "${INC[@]}" -Isrc/core -Isrc/net -Isrc/ui -Ithird_party/cjson \
-    -DMK_VERSION='"sim"' -DMK_PLATFORM="\"${SIM_PLATFORM:-allwinner}\"" -DMK_STORAGE="\"$STORAGE\"" -DMK_ROOT="\"$PWD\"" \
+    -DMK_VERSION="\"${SIM_VERSION:-sim}\"" -DMK_PLATFORM="\"${SIM_PLATFORM:-allwinner}\"" -DMK_STORAGE="\"$STORAGE\"" -DMK_ROOT="\"$PWD\"" \
     src/ui/*.cpp src/net/http.cpp tools/simulator/extras.cpp build/nachbau.o build/libcore.a \
     -o build/market-sim $(pkg-config --libs freetype2) -rdynamic -ldl -lcurl -lpthread -lm
