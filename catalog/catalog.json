@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612242225,
+ "serial": 202612242233,
  "apps": [
   {
    "id": "abs-client",
@@ -920,7 +920,7 @@
   },
   {
    "id": "market",
-   "version": "0.3.0",
+   "version": "0.4.0",
    "category": "system",
    "license": "GPL-3.0",
    "author": "misko903",
@@ -949,14 +949,14 @@
     "it": "Il negozio non ufficiale di app per lettori PocketBook che sta usando ora."
    },
    "news": {
-    "sk": "Nemčina, poľština, francúzština, španielčina a taliančina. Market sa aktualizuje sám, bez kábla.",
-    "cs": "Němčina, polština, francouzština, španělština a italština. Market se aktualizuje sám, bez kabelu.",
-    "en": "German, Polish, French, Spanish and Italian. The market updates itself, without a cable.",
-    "de": "Deutsch, Polnisch, Französisch, Spanisch und Italienisch. Der Market aktualisiert sich selbst, ohne Kabel.",
-    "pl": "Niemiecki, polski, francuski, hiszpański i włoski. Market aktualizuje się sam, bez kabla.",
-    "fr": "L'allemand, le polonais, le français, l'espagnol et l'italien. Le Market se met à jour lui-même, sans câble.",
-    "es": "Alemán, polaco, francés, español e italiano. Market se actualiza solo, sin cable.",
-    "it": "Tedesco, polacco, francese, spagnolo e italiano. Market si aggiorna da solo, senza cavo."
+    "sk": "Sedem nových appiek vrátane KOReadera, obrázky z appiek, katalóg označený dátumom a nová ikona.",
+    "cs": "Sedm nových aplikací včetně KOReaderu, obrázky z aplikací, katalog označený datem a nová ikona.",
+    "en": "Seven new apps including KOReader, pictures from the apps, a dated catalogue and a new icon.",
+    "de": "Sieben neue Apps, darunter KOReader, Bilder aus den Apps, ein Katalog mit Datum und ein neues Symbol.",
+    "pl": "Siedem nowych aplikacji, w tym KOReader, obrazy z aplikacji, katalog z datą i nowa ikona.",
+    "fr": "Sept nouvelles applications dont KOReader, des images des applications, un catalogue daté et une nouvelle icône.",
+    "es": "Siete aplicaciones nuevas, entre ellas KOReader, imágenes de las aplicaciones, catálogo con fecha y un icono nuevo.",
+    "it": "Sette nuove app tra cui KOReader, immagini delle app, catalogo con data e una nuova icona."
    },
    "main": "applications/market/market",
    "tested": [
@@ -965,11 +965,11 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.3.0/market-pocketbook.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.4.0/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 393148,
-     "sha256": "6a4674fafeb0a3941dc1f5051fa4e077e5e5cdefe62d2b02d1181fdabb99d282"
+     "size": 418104,
+     "sha256": "fe3c14808cca539b2731c8863bf70345e8afe621aab42de9e9221ba937ac9cc9"
     }
    ],
    "icon": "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"

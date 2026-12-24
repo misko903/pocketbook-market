@@ -1,6 +1,6 @@
 {
   "id": "market",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "category": "system",
   "license": "GPL-3.0",
   "author": "misko903",
@@ -29,14 +29,14 @@
     "it": "Il negozio non ufficiale di app per lettori PocketBook che sta usando ora."
   },
   "news": {
-    "sk": "Nemčina, poľština, francúzština, španielčina a taliančina. Market sa aktualizuje sám, bez kábla.",
-    "cs": "Němčina, polština, francouzština, španělština a italština. Market se aktualizuje sám, bez kabelu.",
-    "en": "German, Polish, French, Spanish and Italian. The market updates itself, without a cable.",
-    "de": "Deutsch, Polnisch, Französisch, Spanisch und Italienisch. Der Market aktualisiert sich selbst, ohne Kabel.",
-    "pl": "Niemiecki, polski, francuski, hiszpański i włoski. Market aktualizuje się sam, bez kabla.",
-    "fr": "L'allemand, le polonais, le français, l'espagnol et l'italien. Le Market se met à jour lui-même, sans câble.",
-    "es": "Alemán, polaco, francés, español e italiano. Market se actualiza solo, sin cable.",
-    "it": "Tedesco, polacco, francese, spagnolo e italiano. Market si aggiorna da solo, senza cavo."
+    "sk": "Sedem nových appiek vrátane KOReadera, obrázky z appiek, katalóg označený dátumom a nová ikona.",
+    "cs": "Sedm nových aplikací včetně KOReaderu, obrázky z aplikací, katalog označený datem a nová ikona.",
+    "en": "Seven new apps including KOReader, pictures from the apps, a dated catalogue and a new icon.",
+    "de": "Sieben neue Apps, darunter KOReader, Bilder aus den Apps, ein Katalog mit Datum und ein neues Symbol.",
+    "pl": "Siedem nowych aplikacji, w tym KOReader, obrazy z aplikacji, katalog z datą i nowa ikona.",
+    "fr": "Sept nouvelles applications dont KOReader, des images des applications, un catalogue daté et une nouvelle icône.",
+    "es": "Siete aplicaciones nuevas, entre ellas KOReader, imágenes de las aplicaciones, catálogo con fecha y un icono nuevo.",
+    "it": "Sette nuove app tra cui KOReader, immagini delle app, catalogo con data e una nuova icona."
   },
   "main": "applications/market/market",
   "tested": [
@@ -45,7 +45,7 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.3.0/market-pocketbook.zip",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.4.0/market-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
