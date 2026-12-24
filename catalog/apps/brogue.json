@@ -1,6 +1,6 @@
 {
   "id": "brogue",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "category": "games",
   "license": "AGPL-3.0",
   "author": "Brian Walker, Brogue CE, misko903",
@@ -39,19 +39,12 @@
       "title": {
         "en": "Brogue"
       }
-    },
-    {
-      "id": "U_brogue-test",
-      "path": "applications/brogue-test.app",
-      "title": {
-        "en": "Brogue test"
-      }
     }
   ],
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.0/brogue-pocketbook.zip",
+      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.1/brogue-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
@@ -62,13 +55,13 @@
     "system/brogue.log"
   ],
   "news": {
-    "en": "Czech, German, French and Spanish. Frames around all buttons, a guide for the first game, faster long moves.",
-    "sk": "Čeština, nemčina, francúzština a španielčina. Rámčeky okolo všetkých tlačidiel, návod pri prvej hre a rýchlejšie dlhé kroky.",
-    "cs": "Čeština, němčina, francouzština a španělština. Rámečky kolem všech tlačítek, návod při první hře a rychlejší dlouhé kroky.",
-    "de": "Tschechisch, Deutsch, Französisch und Spanisch. Rahmen um alle Tasten, eine Anleitung beim ersten Spiel und schnellere lange Züge.",
-    "pl": "Czeski, niemiecki, francuski i hiszpański. Ramki wokół wszystkich przycisków, poradnik przy pierwszej grze i szybsze długie ruchy.",
-    "fr": "Le tchèque, l'allemand, le français et l'espagnol. Des cadres autour de tous les boutons, un guide à la première partie et de longs déplacements plus rapides.",
-    "es": "Checo, alemán, francés y español. Marcos en todos los botones, una guía en la primera partida y movimientos largos más rápidos.",
-    "it": "Ceco, tedesco, francese e spagnolo. Cornici attorno a tutti i pulsanti, una guida alla prima partita e mosse lunghe più veloci."
+    "en": "The second app, Brogue test, is gone. Long names in the pack stay inside their frames. Saved games stay.",
+    "sk": "Druhá appka Brogue test zmizla. Dlhé názvy v batohu už nevychádzajú z rámčeka. Uložené hry ostanú.",
+    "cs": "Druhá aplikace Brogue test zmizela. Dlouhé názvy v batohu už nevycházejí z rámečku. Uložené hry zůstanou.",
+    "de": "Die zweite App Brogue test ist weg. Lange Namen im Rucksack bleiben im Rahmen. Spielstände bleiben erhalten.",
+    "pl": "Druga aplikacja Brogue test zniknęła. Długie nazwy w plecaku mieszczą się w ramce. Zapisane gry pozostają.",
+    "fr": "La seconde application, Brogue test, a disparu. Les longs noms du sac restent dans leur cadre. Les parties sauvegardées sont conservées.",
+    "es": "La segunda aplicación, Brogue test, ha desaparecido. Los nombres largos de la mochila caben en su marco. Las partidas guardadas se conservan.",
+    "it": "La seconda app, Brogue test, non c'è più. I nomi lunghi nello zaino restano nella cornice. Le partite salvate restano."
   }
 }
