@@ -70,6 +70,8 @@ bool installablePath(const std::string& path, const std::string& appId) {
 bool removableData(const std::string& path) {
     if (!cleanPath(path)) return false;
     std::vector<std::string> p = parts(path);
+    if (p[0] == "applications")  // "icons" is shared by several applications
+        return p.size() == 2 && p[1] != MARKET_ID && p[1] != "icons" && p[1].find('.') == std::string::npos;
     if (p[0] != "system" || p.size() < 2) return false;
     if (p[1] == "config") return p.size() == 3 && p[2] != MARKET_ID && !firmwareConfig(p[2]);
     return p.size() == 2 && !firmwareFolder(p[1]);

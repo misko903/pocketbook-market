@@ -1,0 +1,50 @@
+{
+  "id": "inkshelf",
+  "version": "1.3.2",
+  "category": "library",
+  "license": "MIT",
+  "author": "N-Combinator",
+  "source": "https://github.com/N-Combinator/inkshelf",
+  "name": {
+    "en": "Inkshelf"
+  },
+  "summary": {
+    "sk": "Knihy z OPDS katalógov a prenos cez Wi-Fi",
+    "cs": "Knihy z OPDS katalogů a přenos přes Wi-Fi",
+    "en": "Books from OPDS catalogues and over Wi-Fi"
+  },
+  "description": {
+    "sk": "Prehliada OPDS katalógy, napríklad Calibre, a sťahuje z nich knihy. Knihy sa dajú poslať aj z prehliadača v telefóne alebo počítači.",
+    "cs": "Prochází OPDS katalogy, například Calibre, a stahuje z nich knihy. Knihy lze poslat i z prohlížeče v telefonu nebo počítači.",
+    "en": "Browses OPDS catalogues such as Calibre and downloads books from them. Books can also be sent from a browser on a phone or computer."
+  },
+  "main": "applications/inkshelf.app",
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_inkshelf",
+      "path": "applications/inkshelf.app",
+      "title": {
+        "en": "Inkshelf"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.3.2/inkshelf-v1.3.2-b288.zip",
+      "kind": "zip",
+      "to": "applications/"
+    },
+    {
+      "platform": "rk3566",
+      "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.3.2/inkshelf-v1.3.2-rk3566.zip",
+      "kind": "zip",
+      "to": "applications/"
+    }
+  ],
+  "data": [
+    "system/config/inkshelf.conf",
+    "system/config/inkshelf-catalogs.txt"
+  ]
+}

@@ -58,6 +58,7 @@ bool readBuild(const cJSON* j, const std::string& id, Build& b, std::string& err
     b.zip = kind == "zip";
     b.to = str(j, "to");
     b.launcher = cJSON_IsTrue(item(j, "launcher"));
+    b.program = str(j, "program");
     if (b.platform.empty()) err = "platform";
     else if (!isFirmware(b.minFirmware) || !isFirmware(b.maxFirmware)) err = "firmware";
     else if (!startsWith(b.url, "https://")) err = "url";
@@ -68,7 +69,7 @@ bool readBuild(const cJSON* j, const std::string& id, Build& b, std::string& err
     else if (b.zip && !b.to.empty() && b.to != "applications/" &&
              (b.to.back() != '/' || !installablePath(b.to + "x", id))) err = "to";
     else if (!b.zip && !b.launcher && !installablePath(b.to, id)) err = "to";
-    else if (b.launcher && (b.zip || !b.to.empty())) err = "launcher";
+    else if (b.launcher ? b.program.empty() == b.zip || (!b.zip && !b.to.empty()) : !b.program.empty()) err = "launcher";
     return err.empty();
 }
 
@@ -227,6 +228,10 @@ int compareVersions(const std::string& a, const std::string& b) {
         y = *ey == '.' ? ey + 1 : ey;
     }
     return 0;
+}
+
+std::string mainFile(const App& app, const Build& build) {
+    return build.launcher ? "applications/" + app.id + "/" + app.id : app.main;
 }
 
 Compatibility compatibility(const App& app, const Device& device) {

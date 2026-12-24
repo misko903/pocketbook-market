@@ -1,0 +1,46 @@
+{
+  "id": "pocketdeck",
+  "version": "0.1.5",
+  "category": "reading",
+  "license": "MIT",
+  "author": "AndreasUfert",
+  "source": "https://github.com/AndreasUfert/pocketdeck",
+  "name": {
+    "en": "Pocketdeck"
+  },
+  "summary": {
+    "sk": "Uložené články zo servera Readeck",
+    "cs": "Uložené články ze serveru Readeck",
+    "en": "Saved articles from a Readeck server"
+  },
+  "description": {
+    "sk": "Stiahne neprečítané články z vášho Readecku ako EPUB, prenesie späť pozíciu čítania a dočítané archivuje. Potrebuje vlastný server Readeck.",
+    "cs": "Stáhne nepřečtené články z vašeho Readecku jako EPUB, přenese zpět pozici čtení a dočtené archivuje. Potřebuje vlastní server Readeck.",
+    "en": "Downloads unread articles from your Readeck as EPUB, syncs the reading progress back and archives finished ones. Needs your own Readeck server."
+  },
+  "main": "applications/pocketdeck.app",
+  "data": [
+    "system/config/pocketdeck"
+  ],
+  "tested": [
+    "634"
+  ],
+  "menu": [
+    {
+      "id": "U_pocketdeck",
+      "path": "applications/pocketdeck.app",
+      "title": {
+        "en": "Pocketdeck"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/AndreasUfert/pocketdeck/releases/download/v0.1.5/pocketdeck-0.1.5.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "max_firmware": "6.10"
+    }
+  ]
+}

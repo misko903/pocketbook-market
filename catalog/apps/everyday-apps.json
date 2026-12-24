@@ -1,0 +1,302 @@
+{
+  "id": "everyday-apps",
+  "version": "1.0.0",
+  "category": "tools",
+  "license": "MIT",
+  "author": "eVersor-HN",
+  "source": "https://github.com/eVersor-HN/POCKETBOOK-APPS",
+  "name": {
+    "en": "24 everyday apps",
+    "sk": "24 appiek na každý deň",
+    "cs": "24 aplikací na každý den"
+  },
+  "summary": {
+    "sk": "Poznámky, úlohy, kalendár, recepty, hry a ďalšie",
+    "cs": "Poznámky, úkoly, kalendář, recepty, hry a další",
+    "en": "Notes, tasks, calendar, recipes, games and more"
+  },
+  "description": {
+    "sk": "Balík 24 malých appiek, ktoré fungujú bez internetu. Sú po anglicky. Údaje ukladajú nešifrované do priečinka Daten, ktorý po odstránení appiek ostane. Lieky, KPR a núdzová karta sú len pomôcky, nie lekárska rada.",
+    "cs": "Balík 24 malých aplikací, které fungují bez internetu. Jsou anglicky. Údaje ukládají nešifrované do složky Daten, která po odebrání aplikací zůstane. Léky, KPR a nouzová karta jsou jen pomůcky, ne lékařská rada.",
+    "en": "A pack of 24 small apps that work offline, in English. They keep their data unencrypted in the folder Daten, which stays when the apps are removed. Medicines, CPR beat and Emergency card are memory aids, not medical advice."
+  },
+  "main": "applications/eigene/notizen",
+  "tested": [
+    "634"
+  ],
+  "menu": [
+    {
+      "id": "U_Search",
+      "path": "applications/Search.app",
+      "title": {
+        "en": "Search",
+        "sk": "Hľadanie kníh",
+        "cs": "Hledání knih"
+      },
+      "icon": "applications/icons/Suche.bmp",
+      "icon_focused": "applications/icons/Suche_aus.bmp"
+    },
+    {
+      "id": "U_Contacts",
+      "path": "applications/Contacts.app",
+      "title": {
+        "en": "Contacts",
+        "sk": "Kontakty",
+        "cs": "Kontakty"
+      },
+      "icon": "applications/icons/Kontakte.bmp",
+      "icon_focused": "applications/icons/Kontakte_aus.bmp"
+    },
+    {
+      "id": "U_Shopping",
+      "path": "applications/Shopping.app",
+      "title": {
+        "en": "Shopping",
+        "sk": "Nákup",
+        "cs": "Nákup"
+      },
+      "icon": "applications/icons/Einkauf.bmp",
+      "icon_focused": "applications/icons/Einkauf_aus.bmp"
+    },
+    {
+      "id": "U_Notes",
+      "path": "applications/Notes.app",
+      "title": {
+        "en": "Notes",
+        "sk": "Poznámky",
+        "cs": "Poznámky"
+      },
+      "icon": "applications/icons/Notizen.bmp",
+      "icon_focused": "applications/icons/Notizen_aus.bmp"
+    },
+    {
+      "id": "U_Calendar",
+      "path": "applications/Calendar.app",
+      "title": {
+        "en": "Calendar",
+        "sk": "Kalendár",
+        "cs": "Kalendář"
+      },
+      "icon": "applications/icons/Kalender.bmp",
+      "icon_focused": "applications/icons/Kalender_aus.bmp"
+    },
+    {
+      "id": "U_Tasks",
+      "path": "applications/Tasks.app",
+      "title": {
+        "en": "Tasks",
+        "sk": "Úlohy",
+        "cs": "Úkoly"
+      },
+      "icon": "applications/icons/Aufgaben.bmp",
+      "icon_focused": "applications/icons/Aufgaben_aus.bmp"
+    },
+    {
+      "id": "U_Timers",
+      "path": "applications/Timers.app",
+      "title": {
+        "en": "Timers",
+        "sk": "Časovač",
+        "cs": "Časovač"
+      },
+      "icon": "applications/icons/Timer.bmp",
+      "icon_focused": "applications/icons/Timer_aus.bmp"
+    },
+    {
+      "id": "U_Converter",
+      "path": "applications/Converter.app",
+      "title": {
+        "en": "Converter",
+        "sk": "Prevody jednotiek",
+        "cs": "Převody jednotek"
+      },
+      "icon": "applications/icons/Umrechner.bmp",
+      "icon_focused": "applications/icons/Umrechner_aus.bmp"
+    },
+    {
+      "id": "U_Budget",
+      "path": "applications/Budget.app",
+      "title": {
+        "en": "Budget",
+        "sk": "Rozpočet",
+        "cs": "Rozpočet"
+      },
+      "icon": "applications/icons/Haushalt.bmp",
+      "icon_focused": "applications/icons/Haushalt_aus.bmp"
+    },
+    {
+      "id": "U_Faith",
+      "path": "applications/Faith.app",
+      "title": {
+        "en": "Faith",
+        "sk": "Viera",
+        "cs": "Víra"
+      },
+      "icon": "applications/icons/Glaube.bmp",
+      "icon_focused": "applications/icons/Glaube_aus.bmp"
+    },
+    {
+      "id": "U_Pantry",
+      "path": "applications/Pantry.app",
+      "title": {
+        "en": "Pantry",
+        "sk": "Zásoby",
+        "cs": "Zásoby"
+      },
+      "icon": "applications/icons/Vorrat.bmp",
+      "icon_focused": "applications/icons/Vorrat_aus.bmp"
+    },
+    {
+      "id": "U_Recipes",
+      "path": "applications/Recipes.app",
+      "title": {
+        "en": "Recipes",
+        "sk": "Recepty",
+        "cs": "Recepty"
+      },
+      "icon": "applications/icons/Rezepte.bmp",
+      "icon_focused": "applications/icons/Rezepte_aus.bmp"
+    },
+    {
+      "id": "U_Medicines",
+      "path": "applications/Medicines.app",
+      "title": {
+        "en": "Medicines",
+        "sk": "Lieky",
+        "cs": "Léky"
+      },
+      "icon": "applications/icons/Medikamente.bmp",
+      "icon_focused": "applications/icons/Medikamente_aus.bmp"
+    },
+    {
+      "id": "U_Emergency",
+      "path": "applications/Emergency.app",
+      "title": {
+        "en": "Emergency card",
+        "sk": "Núdzová karta",
+        "cs": "Nouzová karta"
+      },
+      "icon": "applications/icons/Notfall.bmp",
+      "icon_focused": "applications/icons/Notfall_aus.bmp"
+    },
+    {
+      "id": "U_Checkplan",
+      "path": "applications/Checkplan.app",
+      "title": {
+        "en": "Check plan",
+        "sk": "Plán kontrol",
+        "cs": "Plán kontrol"
+      },
+      "icon": "applications/icons/Pruefplan.bmp",
+      "icon_focused": "applications/icons/Pruefplan_aus.bmp"
+    },
+    {
+      "id": "U_Logbook",
+      "path": "applications/Logbook.app",
+      "title": {
+        "en": "Logbook",
+        "sk": "Denník",
+        "cs": "Deník"
+      },
+      "icon": "applications/icons/Logbuch.bmp",
+      "icon_focused": "applications/icons/Logbuch_aus.bmp"
+    },
+    {
+      "id": "U_Beat",
+      "path": "applications/Beat.app",
+      "title": {
+        "en": "CPR beat",
+        "sk": "Rytmus KPR",
+        "cs": "Rytmus KPR"
+      },
+      "icon": "applications/icons/Takt.bmp",
+      "icon_focused": "applications/icons/Takt_aus.bmp"
+    },
+    {
+      "id": "U_Sun",
+      "path": "applications/Sun.app",
+      "title": {
+        "en": "Sun and moon",
+        "sk": "Slnko a Mesiac",
+        "cs": "Slunce a Měsíc"
+      },
+      "icon": "applications/icons/Sonne.bmp",
+      "icon_focused": "applications/icons/Sonne_aus.bmp"
+    },
+    {
+      "id": "U_Garden",
+      "path": "applications/Garden.app",
+      "title": {
+        "en": "Garden calendar",
+        "sk": "Záhradný kalendár",
+        "cs": "Zahradní kalendář"
+      },
+      "icon": "applications/icons/Garten.bmp",
+      "icon_focused": "applications/icons/Garten_aus.bmp"
+    },
+    {
+      "id": "U_Flashcards",
+      "path": "applications/Flashcards.app",
+      "title": {
+        "en": "Flashcards",
+        "sk": "Kartičky",
+        "cs": "Kartičky"
+      },
+      "icon": "applications/icons/Karten.bmp",
+      "icon_focused": "applications/icons/Karten_aus.bmp"
+    },
+    {
+      "id": "U_MorseCode",
+      "path": "applications/MorseCode.app",
+      "title": {
+        "en": "Morse code",
+        "sk": "Morzeovka",
+        "cs": "Morseovka"
+      },
+      "icon": "applications/icons/Morse.bmp",
+      "icon_focused": "applications/icons/Morse_aus.bmp"
+    },
+    {
+      "id": "U_Words",
+      "path": "applications/Words.app",
+      "title": {
+        "en": "Word games",
+        "sk": "Slovné hry",
+        "cs": "Slovní hry"
+      },
+      "icon": "applications/icons/Woerter.bmp",
+      "icon_focused": "applications/icons/Woerter_aus.bmp"
+    },
+    {
+      "id": "U_Games",
+      "path": "applications/Games.app",
+      "title": {
+        "en": "Game night",
+        "sk": "Herný večer",
+        "cs": "Herní večer"
+      },
+      "icon": "applications/icons/Spiele.bmp",
+      "icon_focused": "applications/icons/Spiele_aus.bmp"
+    },
+    {
+      "id": "U_Help",
+      "path": "applications/Help.app",
+      "title": {
+        "en": "Help",
+        "sk": "Pomoc k appkám",
+        "cs": "Nápověda k aplikacím"
+      },
+      "icon": "applications/icons/Hilfe.bmp",
+      "icon_focused": "applications/icons/Hilfe_aus.bmp"
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/eVersor-HN/POCKETBOOK-APPS/releases/download/v1.0.0/POCKETBOOK-APPS-1.0.0-en.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "max_firmware": "6.10"
+    }
+  ]
+}

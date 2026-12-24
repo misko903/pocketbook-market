@@ -63,6 +63,8 @@ bool unpack(const std::string& data, const App& app, const Build& build,
     std::set<std::string> seen;
     unsigned long long total = 0;
     bool hasMain = false;
+    const std::string launcher = "applications/" + app.id + ".app";
+    if (build.launcher) seen.insert(toLower(launcher));  // the package must not bring its own
     const unsigned count = mz_zip_reader_get_num_files(&zip.z);
     if (count > MAX_FILES) {
         err = "package: too many files";
@@ -75,7 +77,8 @@ bool unpack(const std::string& data, const App& app, const Build& build,
             return false;
         }
         if (st.m_is_directory) continue;
-        const std::string path = build.to + st.m_filename;
+        const bool program = build.launcher && build.program == st.m_filename;
+        const std::string path = program ? mainFile(app, build) : build.to + st.m_filename;
         const bool link = (st.m_external_attr >> 16 & 0170000) == 0120000;  // a symbolic link made on Unix
         if (link || !installablePath(path, app.id) || !seen.insert(toLower(path)).second) {
             err = "package: file not allowed: " + path;
@@ -86,11 +89,11 @@ bool unpack(const std::string& data, const App& app, const Build& build,
             err = "package: too big";
             return false;
         }
-        hasMain = hasMain || path == app.main;
+        hasMain = hasMain || path == mainFile(app, build);
         entries.push_back({i, path, static_cast<size_t>(st.m_uncomp_size)});
     }
     if (!hasMain) {
-        err = "package: " + app.main + " is missing";
+        err = "package: " + mainFile(app, build) + " is missing";
         return false;
     }
     for (const Entry& e : entries) {
@@ -101,6 +104,7 @@ bool unpack(const std::string& data, const App& app, const Build& build,
         }
         if (!sink(e.path, content)) return false;
     }
+    if (build.launcher) return sink(launcher, launcherScript(app.id));
     return true;
 }
 

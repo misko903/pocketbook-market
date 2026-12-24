@@ -1,4 +1,2 @@
-* text=auto eol=lf
-*.pem -text
-*.bmp binary
-tests/fixtures/** -text
+catalog/catalog.json -text
+catalog/catalog.json.minisig -text

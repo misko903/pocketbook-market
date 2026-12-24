@@ -68,7 +68,8 @@ TEST(paths_an_app_may_use) {
     CHECK(mk::installablePath("applications/market/market", "market"));
     CHECK(mk::removableData("system/inkrss"));
     CHECK(mk::removableData("system/config/pocketdeck"));
-    for (const char* p : {"system", "system/config", "system/config/market", "system/fonts", "applications/x", "Notes",
+    CHECK(mk::removableData("applications/ABSClient"));
+    for (const char* p : {"system", "system/config", "system/config/market", "system/fonts", "applications/icons", "applications/market", "applications/x.app", "Notes",
                           "system/config/books"})
         CHECK(!mk::removableData(p));
 }

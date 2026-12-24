@@ -30,17 +30,19 @@ katalógu inštaluje, aktualizuje a odstraňuje cudzie appky.
 
 `{"format":1,"serial":N,"apps":[…]}`; podpísaný komentár je `market catalog N`, nižší serial sa odmietne.
 Appka: `id, version, category, license, author, source, name{}, summary{}, description{}, main, data[], tested[], menu[], builds[]`.
-Zostavenie: `platform (allwinner|rk3566), min_firmware, max_firmware, url, size, sha256, kind (zip|file), to, launcher`.
+Zostavenie: `platform (allwinner|rk3566), min_firmware, max_firmware, url, size, sha256, kind (zip|file), to, launcher, program`.
 `to` je cieľ, kam sa rozbalí obsah (`applications/` alebo prázdne = koreň pamäte).
-`launcher: true` = program ide do `applications/<id>/` a market vytvorí spúšťací skript pre firmvér 6.11.
+`launcher: true` = program ide do `applications/<id>/` a market vytvorí spúšťací skript pre firmvér 6.11. V zipe určí `program` meno programu.
+
+Nastavenia appky (`data`) môžu byť len v `system/config/` alebo vo vlastnom priečinku appky v `applications/`.
 
 ## Úlohy
 
-- [ ] **1. Katalóg** `core/catalog.{h,cpp}`: `openCatalog(json, minisig, keys, minSerial, out)`, `parseFirmware("U634.6.10.3425")`, `compareVersions`, `compatibility(app, device)` → Tested / Likely / No + dôvod. Testy: neplatný podpis, starší serial, neznáma platforma, zlé cesty, PB634 na 6.10.
-- [ ] **2. Balík** `core/package.{h,cpp}`: `readPackage(data, build, id, files, err)` nad miniz. Testy: `../`, absolútna cesta, `\\`, cudzí systémový priečinok, zlý hash, príliš veľký obsah, launcher.
-- [ ] **3. Inštalácia** `core/installer.{h,cpp}`: `install`, `remove(keepData)`, `recover`, `state`. Žurnál, záloha, záznam `installed.json`. Testy: pád po každom kroku, konflikt súborov, zvyšky starej verzie, samoaktualizovaná appka.
-- [ ] **4. Menu** `core/desktop.{h,cpp}`: `addMenuEntries`, `removeMenuEntries`. Testy: pridanie, opakované pridanie, odstránenie, poškodený súbor.
-- [ ] **5. Obrazovky** `ui/`: zoznam podľa kategórií, detail, nastavenia, priebeh s možnosťou zrušiť.
-- [ ] **6. Zostavenie** `cmake/device.cmake`, GitHub Actions, kontrola ABI a symbolov.
-- [ ] **7. Katalóg appiek** `catalog/apps/*.json` + `tools/build_catalog.py` (stiahne vydania, spočíta hash, overí balík tým istým kódom) + `tools/sign_catalog.ps1`.
+- [x] **1. Katalóg** `core/catalog.{h,cpp}`: `openCatalog(json, minisig, keys, minSerial, out)`, `parseFirmware("U634.6.10.3425")`, `compareVersions`, `compatibility(app, device)` → Tested / Likely / No + dôvod. Testy: neplatný podpis, starší serial, neznáma platforma, zlé cesty, PB634 na 6.10.
+- [x] **2. Balík** `core/package.{h,cpp}`: `readPackage(data, build, id, files, err)` nad miniz. Testy: `../`, absolútna cesta, `\\`, cudzí systémový priečinok, zlý hash, príliš veľký obsah, launcher.
+- [x] **3. Inštalácia** `core/installer.{h,cpp}`: `install`, `remove(keepData)`, `recover`, `state`. Žurnál, záloha, záznam `installed.json`. Testy: pád po každom kroku, konflikt súborov, zvyšky starej verzie, samoaktualizovaná appka.
+- [x] **4. Menu** `core/desktop.{h,cpp}`: `addMenuEntries`, `removeMenuEntries`. Testy: pridanie, opakované pridanie, odstránenie, poškodený súbor.
+- [x] **5. Obrazovky** `ui/`: zoznam podľa kategórií, detail, nastavenia, priebeh s možnosťou zrušiť.
+- [x] **6. Zostavenie** `cmake/device.cmake`, GitHub Actions, kontrola ABI a symbolov.
+- [x] **7. Katalóg appiek** `catalog/apps/*.json` + `tools/build_catalog.py` (stiahne vydania, spočíta hash, overí balík tým istým kódom) + `tools/sign_catalog.ps1`.
 - [ ] **8. Skúška na PB634** robí Michal: inštalácia, spustenie, aktualizácia a odstránenie každej appky z katalógu.

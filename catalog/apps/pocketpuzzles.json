@@ -1,0 +1,43 @@
+{
+  "id": "pocketpuzzles",
+  "version": "0.8.2",
+  "category": "games",
+  "license": "MIT",
+  "author": "Steffen Bauer, Simon Tatham",
+  "source": "https://github.com/SteffenBauer/PocketPuzzles",
+  "name": {
+    "en": "PocketPuzzles"
+  },
+  "summary": {
+    "sk": "Zbierka logických hier",
+    "cs": "Sbírka logických her",
+    "en": "A collection of logic puzzles"
+  },
+  "description": {
+    "sk": "Logické hry Simona Tathama upravené pre čítačky PocketBook. Po anglicky, bez internetu.",
+    "cs": "Logické hry Simona Tathama upravené pro čtečky PocketBook. Anglicky, bez internetu.",
+    "en": "Simon Tatham's Portable Puzzle Collection for PocketBook readers. Works offline."
+  },
+  "main": "applications/SGTPuzzles.app",
+  "tested": [
+    "632"
+  ],
+  "menu": [
+    {
+      "id": "U_SGTPuzzles",
+      "path": "applications/SGTPuzzles.app",
+      "title": {
+        "en": "PocketPuzzles"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/SteffenBauer/PocketPuzzles/releases/download/0.8.2/SGTPuzzles.app.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "max_firmware": "6.10"
+    }
+  ]
+}

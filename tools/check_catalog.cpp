@@ -1,0 +1,56 @@
+// Reads catalog.json as the reader does and takes the downloaded packages apart, without installing them.
+// check_catalog catalog.json [<app id> <number of its build> <file>]...
+#include <algorithm>
+#include <cstdlib>
+#include <iostream>
+#include <set>
+
+#include "catalog.h"
+#include "fsutil.h"
+#include "package.h"
+#include "util.h"
+
+int main(int argc, char** argv) {
+    std::string json, err;
+    mk::Catalog c;
+    if (argc < 2 || !mk::readFile(argv[1], json) || !mk::parseCatalog(json, c, err)) {
+        std::cerr << "refused: " << err << "\n";
+        return 1;
+    }
+    std::set<std::string> owners;
+    int bad = 0;
+    for (int i = 2; i + 2 < argc; i += 3) {
+        const mk::App* app = c.find(argv[i]);
+        const size_t n = static_cast<size_t>(std::atoi(argv[i + 1]));
+        if (!app || n >= app->builds.size()) return 1;
+        const mk::Build& build = app->builds[n];
+        std::string data;
+        std::set<std::string> files;
+        bool ok = mk::readFile(argv[i + 2], data) &&
+                  mk::unpack(data, *app, build, [&](const std::string& path, const std::string& content) {
+                      files.insert(path);
+                      // soft-float and hard-float programs do not run on each other's readers
+                      if (content.compare(0, 4, "\x7f" "ELF") == 0 && content.size() > 40) {
+                          const bool hard = content[37] & 4;
+                          if (hard != (build.platform == "rk3566")) err = path + " is for another platform";
+                      }
+                      return err.empty();
+                  }, err);
+        for (const mk::MenuItem& m : app->menu)
+            for (const std::string& f : {m.path, m.icon, m.iconFocused})
+                if (ok && !f.empty() && !files.count(f)) {
+                    ok = false;
+                    err = "menu: " + f + " is not in the package";
+                }
+        for (const std::string& f : files)
+            if (n == 0 && !owners.insert(mk::toLower(f)).second) {
+                ok = false;
+                err = f + " belongs to two applications";
+            }
+        std::cout << (ok ? "ok      " : "REFUSED ") << app->id << " " << app->version << " (" << files.size()
+                  << " files) " << err << "\n";
+        bad += !ok;
+        err.clear();
+    }
+    return bad ? 1 : 0;
+}

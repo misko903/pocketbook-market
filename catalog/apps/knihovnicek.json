@@ -1,0 +1,49 @@
+{
+  "id": "knihovnicek",
+  "version": "0.6.0",
+  "category": "library",
+  "license": "GPL-3.0",
+  "author": "misko903",
+  "source": "https://github.com/misko903/knihovnicek",
+  "name": {
+    "en": "Knihovníček"
+  },
+  "summary": {
+    "sk": "E-knihy zo slovenských a českých knižníc",
+    "cs": "E-knihy ze slovenských a českých knihoven",
+    "en": "E-books from Slovak and Czech libraries"
+  },
+  "description": {
+    "sk": "Požičia e-knihu z vašej knižnice cez Palmknihy a stiahne ju rovno do čítačky. Bez počítača a bez kábla.",
+    "cs": "Půjčí e-knihu z vaší knihovny přes Palmknihy a stáhne ji rovnou do čtečky. Bez počítače a bez kabelu.",
+    "en": "Borrows e-books from your library through Palmknihy and downloads them straight to the reader. No computer, no cable."
+  },
+  "main": "applications/knihovnicek/knihovnicek",
+  "tested": [
+    "634",
+    "632"
+  ],
+  "menu": [
+    {
+      "id": "U_knihovnicek",
+      "path": "applications/knihovnicek.app",
+      "title": {
+        "en": "Knihovníček"
+      },
+      "icon": "applications/knihovnicek/icon.bmp",
+      "icon_focused": "applications/knihovnicek/icon_f.bmp"
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/misko903/knihovnicek/releases/download/v0.6.0/knihovnicek-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ],
+  "data": [
+    "system/config/knihovnicek.cfg",
+    "system/config/knihovnicek-books.json"
+  ]
+}

@@ -1,0 +1,607 @@
+{
+ "format": 1,
+ "serial": 1,
+ "apps": [
+  {
+   "id": "abs-client",
+   "version": "1.0.0",
+   "category": "audio",
+   "license": "MIT",
+   "author": "leelynne",
+   "source": "https://github.com/leelynne/abs-pocketbook",
+   "name": {
+    "en": "Audiobookshelf"
+   },
+   "summary": {
+    "sk": "Audioknihy z vlastného servera",
+    "cs": "Audioknihy z vlastního serveru",
+    "en": "Audiobooks from your own server"
+   },
+   "description": {
+    "sk": "Stiahne audioknihy zo servera Audiobookshelf a prehrá ich v prehrávači čítačky. Potrebuje vlastný server a čítačku so zvukom.",
+    "cs": "Stáhne audioknihy ze serveru Audiobookshelf a přehraje je v přehrávači čtečky. Potřebuje vlastní server a čtečku se zvukem.",
+    "en": "Downloads audiobooks from an Audiobookshelf server and plays them in the reader's own player. Needs your own server and a reader with audio."
+   },
+   "main": "applications/ABSClient.app",
+   "data": [
+    "applications/ABSClient"
+   ],
+   "tested": [
+    "634"
+   ],
+   "menu": [
+    {
+     "id": "U_ABSClient",
+     "path": "applications/ABSClient.app",
+     "title": {
+      "en": "Audiobookshelf"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/leelynne/abs-pocketbook/releases/download/v1.0.0/ABSClient-v1.0.0.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "max_firmware": "6.10",
+     "size": 430053,
+     "sha256": "674166e8c0f7812200129033c3973b7f59121a8e47a27f3a1a516bd4c555d617"
+    }
+   ]
+  },
+  {
+   "id": "everyday-apps",
+   "version": "1.0.0",
+   "category": "tools",
+   "license": "MIT",
+   "author": "eVersor-HN",
+   "source": "https://github.com/eVersor-HN/POCKETBOOK-APPS",
+   "name": {
+    "en": "24 everyday apps",
+    "sk": "24 appiek na každý deň",
+    "cs": "24 aplikací na každý den"
+   },
+   "summary": {
+    "sk": "Poznámky, úlohy, kalendár, recepty, hry a ďalšie",
+    "cs": "Poznámky, úkoly, kalendář, recepty, hry a další",
+    "en": "Notes, tasks, calendar, recipes, games and more"
+   },
+   "description": {
+    "sk": "Balík 24 malých appiek, ktoré fungujú bez internetu. Sú po anglicky. Údaje ukladajú nešifrované do priečinka Daten, ktorý po odstránení appiek ostane. Lieky, KPR a núdzová karta sú len pomôcky, nie lekárska rada.",
+    "cs": "Balík 24 malých aplikací, které fungují bez internetu. Jsou anglicky. Údaje ukládají nešifrované do složky Daten, která po odebrání aplikací zůstane. Léky, KPR a nouzová karta jsou jen pomůcky, ne lékařská rada.",
+    "en": "A pack of 24 small apps that work offline, in English. They keep their data unencrypted in the folder Daten, which stays when the apps are removed. Medicines, CPR beat and Emergency card are memory aids, not medical advice."
+   },
+   "main": "applications/eigene/notizen",
+   "tested": [
+    "634"
+   ],
+   "menu": [
+    {
+     "id": "U_Search",
+     "path": "applications/Search.app",
+     "title": {
+      "en": "Search",
+      "sk": "Hľadanie kníh",
+      "cs": "Hledání knih"
+     },
+     "icon": "applications/icons/Suche.bmp",
+     "icon_focused": "applications/icons/Suche_aus.bmp"
+    },
+    {
+     "id": "U_Contacts",
+     "path": "applications/Contacts.app",
+     "title": {
+      "en": "Contacts",
+      "sk": "Kontakty",
+      "cs": "Kontakty"
+     },
+     "icon": "applications/icons/Kontakte.bmp",
+     "icon_focused": "applications/icons/Kontakte_aus.bmp"
+    },
+    {
+     "id": "U_Shopping",
+     "path": "applications/Shopping.app",
+     "title": {
+      "en": "Shopping",
+      "sk": "Nákup",
+      "cs": "Nákup"
+     },
+     "icon": "applications/icons/Einkauf.bmp",
+     "icon_focused": "applications/icons/Einkauf_aus.bmp"
+    },
+    {
+     "id": "U_Notes",
+     "path": "applications/Notes.app",
+     "title": {
+      "en": "Notes",
+      "sk": "Poznámky",
+      "cs": "Poznámky"
+     },
+     "icon": "applications/icons/Notizen.bmp",
+     "icon_focused": "applications/icons/Notizen_aus.bmp"
+    },
+    {
+     "id": "U_Calendar",
+     "path": "applications/Calendar.app",
+     "title": {
+      "en": "Calendar",
+      "sk": "Kalendár",
+      "cs": "Kalendář"
+     },
+     "icon": "applications/icons/Kalender.bmp",
+     "icon_focused": "applications/icons/Kalender_aus.bmp"
+    },
+    {
+     "id": "U_Tasks",
+     "path": "applications/Tasks.app",
+     "title": {
+      "en": "Tasks",
+      "sk": "Úlohy",
+      "cs": "Úkoly"
+     },
+     "icon": "applications/icons/Aufgaben.bmp",
+     "icon_focused": "applications/icons/Aufgaben_aus.bmp"
+    },
+    {
+     "id": "U_Timers",
+     "path": "applications/Timers.app",
+     "title": {
+      "en": "Timers",
+      "sk": "Časovač",
+      "cs": "Časovač"
+     },
+     "icon": "applications/icons/Timer.bmp",
+     "icon_focused": "applications/icons/Timer_aus.bmp"
+    },
+    {
+     "id": "U_Converter",
+     "path": "applications/Converter.app",
+     "title": {
+      "en": "Converter",
+      "sk": "Prevody jednotiek",
+      "cs": "Převody jednotek"
+     },
+     "icon": "applications/icons/Umrechner.bmp",
+     "icon_focused": "applications/icons/Umrechner_aus.bmp"
+    },
+    {
+     "id": "U_Budget",
+     "path": "applications/Budget.app",
+     "title": {
+      "en": "Budget",
+      "sk": "Rozpočet",
+      "cs": "Rozpočet"
+     },
+     "icon": "applications/icons/Haushalt.bmp",
+     "icon_focused": "applications/icons/Haushalt_aus.bmp"
+    },
+    {
+     "id": "U_Faith",
+     "path": "applications/Faith.app",
+     "title": {
+      "en": "Faith",
+      "sk": "Viera",
+      "cs": "Víra"
+     },
+     "icon": "applications/icons/Glaube.bmp",
+     "icon_focused": "applications/icons/Glaube_aus.bmp"
+    },
+    {
+     "id": "U_Pantry",
+     "path": "applications/Pantry.app",
+     "title": {
+      "en": "Pantry",
+      "sk": "Zásoby",
+      "cs": "Zásoby"
+     },
+     "icon": "applications/icons/Vorrat.bmp",
+     "icon_focused": "applications/icons/Vorrat_aus.bmp"
+    },
+    {
+     "id": "U_Recipes",
+     "path": "applications/Recipes.app",
+     "title": {
+      "en": "Recipes",
+      "sk": "Recepty",
+      "cs": "Recepty"
+     },
+     "icon": "applications/icons/Rezepte.bmp",
+     "icon_focused": "applications/icons/Rezepte_aus.bmp"
+    },
+    {
+     "id": "U_Medicines",
+     "path": "applications/Medicines.app",
+     "title": {
+      "en": "Medicines",
+      "sk": "Lieky",
+      "cs": "Léky"
+     },
+     "icon": "applications/icons/Medikamente.bmp",
+     "icon_focused": "applications/icons/Medikamente_aus.bmp"
+    },
+    {
+     "id": "U_Emergency",
+     "path": "applications/Emergency.app",
+     "title": {
+      "en": "Emergency card",
+      "sk": "Núdzová karta",
+      "cs": "Nouzová karta"
+     },
+     "icon": "applications/icons/Notfall.bmp",
+     "icon_focused": "applications/icons/Notfall_aus.bmp"
+    },
+    {
+     "id": "U_Checkplan",
+     "path": "applications/Checkplan.app",
+     "title": {
+      "en": "Check plan",
+      "sk": "Plán kontrol",
+      "cs": "Plán kontrol"
+     },
+     "icon": "applications/icons/Pruefplan.bmp",
+     "icon_focused": "applications/icons/Pruefplan_aus.bmp"
+    },
+    {
+     "id": "U_Logbook",
+     "path": "applications/Logbook.app",
+     "title": {
+      "en": "Logbook",
+      "sk": "Denník",
+      "cs": "Deník"
+     },
+     "icon": "applications/icons/Logbuch.bmp",
+     "icon_focused": "applications/icons/Logbuch_aus.bmp"
+    },
+    {
+     "id": "U_Beat",
+     "path": "applications/Beat.app",
+     "title": {
+      "en": "CPR beat",
+      "sk": "Rytmus KPR",
+      "cs": "Rytmus KPR"
+     },
+     "icon": "applications/icons/Takt.bmp",
+     "icon_focused": "applications/icons/Takt_aus.bmp"
+    },
+    {
+     "id": "U_Sun",
+     "path": "applications/Sun.app",
+     "title": {
+      "en": "Sun and moon",
+      "sk": "Slnko a Mesiac",
+      "cs": "Slunce a Měsíc"
+     },
+     "icon": "applications/icons/Sonne.bmp",
+     "icon_focused": "applications/icons/Sonne_aus.bmp"
+    },
+    {
+     "id": "U_Garden",
+     "path": "applications/Garden.app",
+     "title": {
+      "en": "Garden calendar",
+      "sk": "Záhradný kalendár",
+      "cs": "Zahradní kalendář"
+     },
+     "icon": "applications/icons/Garten.bmp",
+     "icon_focused": "applications/icons/Garten_aus.bmp"
+    },
+    {
+     "id": "U_Flashcards",
+     "path": "applications/Flashcards.app",
+     "title": {
+      "en": "Flashcards",
+      "sk": "Kartičky",
+      "cs": "Kartičky"
+     },
+     "icon": "applications/icons/Karten.bmp",
+     "icon_focused": "applications/icons/Karten_aus.bmp"
+    },
+    {
+     "id": "U_MorseCode",
+     "path": "applications/MorseCode.app",
+     "title": {
+      "en": "Morse code",
+      "sk": "Morzeovka",
+      "cs": "Morseovka"
+     },
+     "icon": "applications/icons/Morse.bmp",
+     "icon_focused": "applications/icons/Morse_aus.bmp"
+    },
+    {
+     "id": "U_Words",
+     "path": "applications/Words.app",
+     "title": {
+      "en": "Word games",
+      "sk": "Slovné hry",
+      "cs": "Slovní hry"
+     },
+     "icon": "applications/icons/Woerter.bmp",
+     "icon_focused": "applications/icons/Woerter_aus.bmp"
+    },
+    {
+     "id": "U_Games",
+     "path": "applications/Games.app",
+     "title": {
+      "en": "Game night",
+      "sk": "Herný večer",
+      "cs": "Herní večer"
+     },
+     "icon": "applications/icons/Spiele.bmp",
+     "icon_focused": "applications/icons/Spiele_aus.bmp"
+    },
+    {
+     "id": "U_Help",
+     "path": "applications/Help.app",
+     "title": {
+      "en": "Help",
+      "sk": "Pomoc k appkám",
+      "cs": "Nápověda k aplikacím"
+     },
+     "icon": "applications/icons/Hilfe.bmp",
+     "icon_focused": "applications/icons/Hilfe_aus.bmp"
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/eVersor-HN/POCKETBOOK-APPS/releases/download/v1.0.0/POCKETBOOK-APPS-1.0.0-en.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "max_firmware": "6.10",
+     "size": 716211,
+     "sha256": "8c19d281e6c3ee3bc227e6062a7697aa8ac9ca08d3842fb5bedf4e517bbe09fc"
+    }
+   ]
+  },
+  {
+   "id": "inkrss",
+   "version": "0.1.1",
+   "category": "reading",
+   "license": "GPL-3.0",
+   "author": "0rb1ta",
+   "source": "https://github.com/0rb1ta/InkRSS",
+   "name": {
+    "en": "InkRSS"
+   },
+   "summary": {
+    "sk": "Čítačka RSS, aj s Minifluxom",
+    "cs": "Čtečka RSS, i s Minifluxem",
+    "en": "RSS reader, also with Miniflux"
+   },
+   "description": {
+    "sk": "Stiahne plné texty článkov z RSS na čítanie bez internetu. Používa Qt 5, preto je len pre firmvér do 6.9.",
+    "cs": "Stáhne plné texty článků z RSS ke čtení bez internetu. Používá Qt 5, proto je jen pro firmware do 6.9.",
+    "en": "Downloads the full text of RSS articles for reading offline. It uses Qt 5 and is therefore offered only up to firmware 6.9."
+   },
+   "main": "system/inkrss/bin/inkrss",
+   "data": [
+    "system/inkrss"
+   ],
+   "tested": [
+    "970"
+   ],
+   "menu": [
+    {
+     "id": "U_InkRSS",
+     "path": "applications/InkRSS.app",
+     "title": {
+      "en": "InkRSS"
+     },
+     "icon": "applications/icons/inkrss.bmp",
+     "icon_focused": "applications/icons/inkrss_f.bmp"
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/0rb1ta/InkRSS/releases/download/v0.1.1/InkRSS-0.1.1.zip",
+     "kind": "zip",
+     "to": "",
+     "min_firmware": "6.8",
+     "max_firmware": "6.9",
+     "size": 1714403,
+     "sha256": "8272f59b16c0002adacb55d36eefec186f9af76abc2a17f3ec7c290f560f607f"
+    }
+   ]
+  },
+  {
+   "id": "inkshelf",
+   "version": "1.3.2",
+   "category": "library",
+   "license": "MIT",
+   "author": "N-Combinator",
+   "source": "https://github.com/N-Combinator/inkshelf",
+   "name": {
+    "en": "Inkshelf"
+   },
+   "summary": {
+    "sk": "Knihy z OPDS katalógov a prenos cez Wi-Fi",
+    "cs": "Knihy z OPDS katalogů a přenos přes Wi-Fi",
+    "en": "Books from OPDS catalogues and over Wi-Fi"
+   },
+   "description": {
+    "sk": "Prehliada OPDS katalógy, napríklad Calibre, a sťahuje z nich knihy. Knihy sa dajú poslať aj z prehliadača v telefóne alebo počítači.",
+    "cs": "Prochází OPDS katalogy, například Calibre, a stahuje z nich knihy. Knihy lze poslat i z prohlížeče v telefonu nebo počítači.",
+    "en": "Browses OPDS catalogues such as Calibre and downloads books from them. Books can also be sent from a browser on a phone or computer."
+   },
+   "main": "applications/inkshelf.app",
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_inkshelf",
+     "path": "applications/inkshelf.app",
+     "title": {
+      "en": "Inkshelf"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.3.2/inkshelf-v1.3.2-b288.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "size": 38057,
+     "sha256": "17b451397db5de884aad62a2840e7eada9145a2e56361a7da967c21371bdc0d2"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.3.2/inkshelf-v1.3.2-rk3566.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "size": 44649,
+     "sha256": "eb0b26fb40837787c56515b379a9cf4f2c981c8197a5a7f232113a8285d11777"
+    }
+   ],
+   "data": [
+    "system/config/inkshelf.conf",
+    "system/config/inkshelf-catalogs.txt"
+   ]
+  },
+  {
+   "id": "knihovnicek",
+   "version": "0.6.0",
+   "category": "library",
+   "license": "GPL-3.0",
+   "author": "misko903",
+   "source": "https://github.com/misko903/knihovnicek",
+   "name": {
+    "en": "Knihovníček"
+   },
+   "summary": {
+    "sk": "E-knihy zo slovenských a českých knižníc",
+    "cs": "E-knihy ze slovenských a českých knihoven",
+    "en": "E-books from Slovak and Czech libraries"
+   },
+   "description": {
+    "sk": "Požičia e-knihu z vašej knižnice cez Palmknihy a stiahne ju rovno do čítačky. Bez počítača a bez kábla.",
+    "cs": "Půjčí e-knihu z vaší knihovny přes Palmknihy a stáhne ji rovnou do čtečky. Bez počítače a bez kabelu.",
+    "en": "Borrows e-books from your library through Palmknihy and downloads them straight to the reader. No computer, no cable."
+   },
+   "main": "applications/knihovnicek/knihovnicek",
+   "tested": [
+    "634",
+    "632"
+   ],
+   "menu": [
+    {
+     "id": "U_knihovnicek",
+     "path": "applications/knihovnicek.app",
+     "title": {
+      "en": "Knihovníček"
+     },
+     "icon": "applications/knihovnicek/icon.bmp",
+     "icon_focused": "applications/knihovnicek/icon_f.bmp"
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/knihovnicek/releases/download/v0.6.0/knihovnicek-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 703644,
+     "sha256": "8c3aa48c937a044dfdb47b213040254eb85eec055ba3758122fcb7158189977e"
+    }
+   ],
+   "data": [
+    "system/config/knihovnicek.cfg",
+    "system/config/knihovnicek-books.json"
+   ]
+  },
+  {
+   "id": "pocketdeck",
+   "version": "0.1.5",
+   "category": "reading",
+   "license": "MIT",
+   "author": "AndreasUfert",
+   "source": "https://github.com/AndreasUfert/pocketdeck",
+   "name": {
+    "en": "Pocketdeck"
+   },
+   "summary": {
+    "sk": "Uložené články zo servera Readeck",
+    "cs": "Uložené články ze serveru Readeck",
+    "en": "Saved articles from a Readeck server"
+   },
+   "description": {
+    "sk": "Stiahne neprečítané články z vášho Readecku ako EPUB, prenesie späť pozíciu čítania a dočítané archivuje. Potrebuje vlastný server Readeck.",
+    "cs": "Stáhne nepřečtené články z vašeho Readecku jako EPUB, přenese zpět pozici čtení a dočtené archivuje. Potřebuje vlastní server Readeck.",
+    "en": "Downloads unread articles from your Readeck as EPUB, syncs the reading progress back and archives finished ones. Needs your own Readeck server."
+   },
+   "main": "applications/pocketdeck.app",
+   "data": [
+    "system/config/pocketdeck"
+   ],
+   "tested": [
+    "634"
+   ],
+   "menu": [
+    {
+     "id": "U_pocketdeck",
+     "path": "applications/pocketdeck.app",
+     "title": {
+      "en": "Pocketdeck"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/AndreasUfert/pocketdeck/releases/download/v0.1.5/pocketdeck-0.1.5.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "max_firmware": "6.10",
+     "size": 1790962,
+     "sha256": "31b216c4c7be21b75117e2bf47d847eefbc5315cd432a089d9fd80f32c8df710"
+    }
+   ]
+  },
+  {
+   "id": "pocketpuzzles",
+   "version": "0.8.2",
+   "category": "games",
+   "license": "MIT",
+   "author": "Steffen Bauer, Simon Tatham",
+   "source": "https://github.com/SteffenBauer/PocketPuzzles",
+   "name": {
+    "en": "PocketPuzzles"
+   },
+   "summary": {
+    "sk": "Zbierka logických hier",
+    "cs": "Sbírka logických her",
+    "en": "A collection of logic puzzles"
+   },
+   "description": {
+    "sk": "Logické hry Simona Tathama upravené pre čítačky PocketBook. Po anglicky, bez internetu.",
+    "cs": "Logické hry Simona Tathama upravené pro čtečky PocketBook. Anglicky, bez internetu.",
+    "en": "Simon Tatham's Portable Puzzle Collection for PocketBook readers. Works offline."
+   },
+   "main": "applications/SGTPuzzles.app",
+   "tested": [
+    "632"
+   ],
+   "menu": [
+    {
+     "id": "U_SGTPuzzles",
+     "path": "applications/SGTPuzzles.app",
+     "title": {
+      "en": "PocketPuzzles"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/SteffenBauer/PocketPuzzles/releases/download/0.8.2/SGTPuzzles.app.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "max_firmware": "6.10",
+     "size": 673818,
+     "sha256": "a2fac267b26c6a587d05fc8d724c3c650b4c95d2e791ddea028943e3981f182b"
+    }
+   ]
+  }
+ ]
+}

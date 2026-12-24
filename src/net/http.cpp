@@ -76,6 +76,8 @@ void common(CURL* c, long timeoutSec, bool follow, void* share) {
         curl_easy_setopt(c, CURLOPT_COOKIEFILE, "");  // switches the cookie engine on
     }
     curl_easy_setopt(c, CURLOPT_MAXREDIRS, 10L);
+    curl_easy_setopt(c, CURLOPT_PROTOCOLS, static_cast<long>(CURLPROTO_HTTPS));
+    curl_easy_setopt(c, CURLOPT_REDIR_PROTOCOLS, static_cast<long>(CURLPROTO_HTTPS));
     curl_easy_setopt(c, CURLOPT_CONNECTTIMEOUT, 30L);
     curl_easy_setopt(c, CURLOPT_TIMEOUT, timeoutSec);
     curl_easy_setopt(c, CURLOPT_NOSIGNAL, 1L);

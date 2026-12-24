@@ -128,7 +128,7 @@ bool Installer::install(const App& app, const Build& build, const std::string& p
 
     Installed record;
     record.version = app.version;
-    record.main = app.main;
+    record.main = mainFile(app, build);
     record.data = app.data;
     for (const MenuItem& m : app.menu) record.menu.push_back(m.id);
     std::vector<Move> moves;
@@ -149,7 +149,7 @@ bool Installer::install(const App& app, const Build& build, const std::string& p
             return false;
         }
         if (isExecutable(path, content)) chmod(to.c_str(), 0755);
-        if (path == app.main) record.mainHash = sha256Hex(content);
+        if (path == record.main) record.mainHash = sha256Hex(content);
         Move m;
         m.path = path;
         m.isNew = !fileExistsOnDisk(abs(path));
@@ -159,7 +159,7 @@ bool Installer::install(const App& app, const Build& build, const std::string& p
         return true;
     }, err);
     if (ok && record.mainHash.empty()) {
-        err = "package: " + app.main + " is missing";
+        err = "package: " + record.main + " is missing";
         ok = false;
     }
     if (!ok) {

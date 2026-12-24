@@ -24,9 +24,10 @@ struct Build {
     long long size = 0;
     bool zip = true;       // false: the download is the program itself
     std::string to;        // where the content goes: "applications/..." or "" (root of the storage)
-    // The program (kind "file") goes to applications/<id>/<id> and applications/<id>.app becomes a
-    // script that starts it so that firmware 6.11 accepts it.
+    // Firmware 6.11 does not start a bare program: it goes to applications/<id>/<id>, and
+    // applications/<id>.app becomes a script that starts it.
     bool launcher = false;
+    std::string program;   // with launcher, the name of the program in the zip
 };
 
 struct App {
@@ -70,6 +71,8 @@ struct Compatibility {
     const Build* build = nullptr;  // the one to install; null when fit is No
     std::string firmware;          // the limit that is not met
 };
+// The installed file by which the application is recognised, when installed from this build.
+std::string mainFile(const App& app, const Build& build);
 Compatibility compatibility(const App& app, const Device& device);
 
 }  // namespace mk

@@ -1,0 +1,68 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      version:
+        type: string
+        default: dev
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -B build && cmake --build build -j
+      - run: ./build/tests
+      - name: Catalogue is complete and every package fits
+        run: python3 tools/build_catalog.py && git diff --exit-code catalog/catalog.json
+
+  pocketbook:
+    runs-on: ubuntu-latest
+    env:
+      SDK: ${{ github.workspace }}/../sdk
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: SDK revision
+        id: sdkrev
+        run: echo "sha=$(git ls-remote https://github.com/pocketbook/SDK_6.3.0.git refs/heads/6.5 | cut -f1)" >> "$GITHUB_OUTPUT"
+      - name: Cache SDK
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ env.SDK }}
+          key: pocketbook-sdk-b288-${{ steps.sdkrev.outputs.sha }}
+      - name: Fetch SDK (SDK-B288 only)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse -b 6.5 https://github.com/pocketbook/SDK_6.3.0.git "$SDK"
+          git -C "$SDK" sparse-checkout set SDK-B288
+          rm -rf "$SDK/.git"
+      - name: Prepare toolchain
+        run: |
+          # the SDK's clang needs libtinfo.so.5, which Ubuntu 24.04 no longer ships
+          if [ ! -e /usr/lib/x86_64-linux-gnu/libtinfo.so.5 ]; then
+            curl -sSfLo /tmp/libtinfo5.deb \
+              https://archive.ubuntu.com/ubuntu/pool/universe/n/ncurses/libtinfo5_6.3-2_amd64.deb
+            echo "d2597b5aec92a930cf549e1b429ad892595813e72ec7814685ea146a9fb715e5  /tmp/libtinfo5.deb" | sha256sum -c -
+            sudo dpkg -i /tmp/libtinfo5.deb
+          fi
+          "$SDK/SDK-B288/bin/update_path.sh"
+      - name: Build
+        run: |
+          [ -n "$VERSION" ] || VERSION="dev-${GITHUB_SHA::7}"
+          cmake -B build-arm -DMK_DEVICE=ON -DMK_VERSION="$VERSION" -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$SDK/SDK-B288/share/cmake/arm_conf.cmake"
+          cmake --build build-arm -j
+          file build-arm/market
+          tools/package.sh build-arm dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-pocketbook
+          path: dist/

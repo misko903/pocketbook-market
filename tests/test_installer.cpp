@@ -72,6 +72,24 @@ TEST(package_with_launcher) {
     CHECK_EQ(access((r.root + "/applications/notes/notes").c_str(), X_OK), 0);
 }
 
+TEST(zip_with_launcher) {
+    const std::string zip = makeZip({{"Notes.app", "program"}, {"notes/help.txt", "h"}});
+    mk::App a = makeApp("1.0", zip);
+    a.main = "applications/Notes.app";
+    a.builds[0].launcher = true;
+    a.builds[0].program = "Notes.app";
+    Reader r;
+    CHECK(r.install(a, zip));
+    CHECK_EQ(r.at("applications/notes/notes"), "program");
+    CHECK_EQ(r.at("applications/notes/help.txt"), "h");
+    CHECK(r.at("applications/notes.app").find("exec ") != std::string::npos);
+    CHECK_EQ(r.at("applications/Notes.app"), "<none>");
+    CHECK(r.in.state(a) == mk::State::Installed);
+    a.builds[0].program = "missing";
+    CHECK(!r.install(a, zip));
+    CHECK_EQ(r.at("applications/notes/notes"), "program");
+}
+
 TEST(install_update_remove) {
     Reader r;
     mk::App one = makeApp("1.0", V1), two = makeApp("2.0", V2);

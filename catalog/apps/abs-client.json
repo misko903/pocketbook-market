@@ -1,0 +1,46 @@
+{
+  "id": "abs-client",
+  "version": "1.0.0",
+  "category": "audio",
+  "license": "MIT",
+  "author": "leelynne",
+  "source": "https://github.com/leelynne/abs-pocketbook",
+  "name": {
+    "en": "Audiobookshelf"
+  },
+  "summary": {
+    "sk": "Audioknihy z vlastného servera",
+    "cs": "Audioknihy z vlastního serveru",
+    "en": "Audiobooks from your own server"
+  },
+  "description": {
+    "sk": "Stiahne audioknihy zo servera Audiobookshelf a prehrá ich v prehrávači čítačky. Potrebuje vlastný server a čítačku so zvukom.",
+    "cs": "Stáhne audioknihy ze serveru Audiobookshelf a přehraje je v přehrávači čtečky. Potřebuje vlastní server a čtečku se zvukem.",
+    "en": "Downloads audiobooks from an Audiobookshelf server and plays them in the reader's own player. Needs your own server and a reader with audio."
+  },
+  "main": "applications/ABSClient.app",
+  "data": [
+    "applications/ABSClient"
+  ],
+  "tested": [
+    "634"
+  ],
+  "menu": [
+    {
+      "id": "U_ABSClient",
+      "path": "applications/ABSClient.app",
+      "title": {
+        "en": "Audiobookshelf"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/leelynne/abs-pocketbook/releases/download/v1.0.0/ABSClient-v1.0.0.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "max_firmware": "6.10"
+    }
+  ]
+}

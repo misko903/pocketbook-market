@@ -1,0 +1,39 @@
+// Screen-independent pieces of the interface.
+#pragma once
+#include <string>
+#include <vector>
+
+#include "catalog.h"
+#include "installer.h"
+
+namespace mk {
+
+// A list drawn as rows of equal height between top and bottom, page by page.
+class Pager {
+public:
+    Pager(int top, int bottom, int rowHeight, int count);
+    int perPage() const { return perPage_; }
+    int pageCount() const;
+    int page() const { return page_; }
+    int first() const { return page_ * perPage_; }
+    void next();
+    void prev();
+    int itemAt(int y) const;  // index of the item under screen y, or -1
+
+private:
+    int top_, rowHeight_, perPage_, count_, page_ = 0;
+};
+// Bottom of the list area: the whole screen when all rows fit on it, else without the paging footer.
+int pagerBottom(int top, int screenBottom, int footerHeight, int rowHeight, int count);
+
+int busyPercent(long long now, long long total, int elapsedSeconds);
+std::string sizeText(long long bytes);  // "850 kB", "12,3 MB"
+std::string categoryName(const std::string& category);
+// "Overené na vašej čítačke", "Malo by fungovať", "Potrebuje firmvér 6.10 …"
+std::string fitText(const Compatibility& c);
+// Second line of an application in a list.
+std::string rowText(const App& app, State state, const Compatibility& c, const std::string& lang);
+// Text for the user instead of an error of the core, the network or the server.
+std::string errorText(const std::string& err, const Catalog& catalog, const std::string& lang);
+
+}  // namespace mk

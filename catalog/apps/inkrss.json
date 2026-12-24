@@ -1,0 +1,49 @@
+{
+  "id": "inkrss",
+  "version": "0.1.1",
+  "category": "reading",
+  "license": "GPL-3.0",
+  "author": "0rb1ta",
+  "source": "https://github.com/0rb1ta/InkRSS",
+  "name": {
+    "en": "InkRSS"
+  },
+  "summary": {
+    "sk": "Čítačka RSS, aj s Minifluxom",
+    "cs": "Čtečka RSS, i s Minifluxem",
+    "en": "RSS reader, also with Miniflux"
+  },
+  "description": {
+    "sk": "Stiahne plné texty článkov z RSS na čítanie bez internetu. Používa Qt 5, preto je len pre firmvér do 6.9.",
+    "cs": "Stáhne plné texty článků z RSS ke čtení bez internetu. Používá Qt 5, proto je jen pro firmware do 6.9.",
+    "en": "Downloads the full text of RSS articles for reading offline. It uses Qt 5 and is therefore offered only up to firmware 6.9."
+  },
+  "main": "system/inkrss/bin/inkrss",
+  "data": [
+    "system/inkrss"
+  ],
+  "tested": [
+    "970"
+  ],
+  "menu": [
+    {
+      "id": "U_InkRSS",
+      "path": "applications/InkRSS.app",
+      "title": {
+        "en": "InkRSS"
+      },
+      "icon": "applications/icons/inkrss.bmp",
+      "icon_focused": "applications/icons/inkrss_f.bmp"
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/0rb1ta/InkRSS/releases/download/v0.1.1/InkRSS-0.1.1.zip",
+      "kind": "zip",
+      "to": "",
+      "min_firmware": "6.8",
+      "max_firmware": "6.9"
+    }
+  ]
+}
