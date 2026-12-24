@@ -6,7 +6,7 @@
 #include "monocypher-ed25519.h"
 #include "monocypher.h"
 
-namespace kn {
+namespace mk {
 
 namespace {
 
@@ -68,4 +68,4 @@ bool verifyMinisign(const std::string& data, const std::string& minisig, const s
     return false;
 }
 
-}  // namespace kn
+}  // namespace mk

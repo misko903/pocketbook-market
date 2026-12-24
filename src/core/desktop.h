@@ -1,0 +1,21 @@
+// The entries of the installed applications in the menu of the firmware (config/desktop/view.json).
+#pragma once
+#include <string>
+#include <vector>
+
+#include "catalog.h"
+
+namespace mk {
+
+extern const char* const VIEW_JSON;  // relative to the storage
+
+// Adds (or corrects) the entries with titles in lang and lists them in the group "@General", or in the first one.
+// The firmware's own entry of the same program ("UR_<file name>") is dropped, or it would be shown twice.
+// True and the new text in out when something changed; false when all is in place or the file does not have the
+// expected shape - it must then stay as it is.
+bool addMenuEntries(const std::string& viewJson, const std::vector<MenuItem>& items, const std::string& lang,
+                    std::string& out);
+// Takes the entries with these ids out of the applications and of all groups.
+bool removeMenuEntries(const std::string& viewJson, const std::vector<std::string>& ids, std::string& out);
+
+}  // namespace mk

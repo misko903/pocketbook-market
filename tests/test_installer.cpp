@@ -1,0 +1,166 @@
+#include <unistd.h>
+
+#include "fsutil.h"
+#include "helpers.h"
+#include "installer.h"
+#include "package.h"
+#include "test.h"
+
+namespace {
+
+const std::string V1 = makeZip({{"notes.app", "program 1"}, {"notes/old.dat", "old"}, {"notes/same.dat", "a"}});
+const std::string V2 = makeZip({{"notes.app", "program 2"}, {"notes/new.dat", "new"}, {"notes/same.dat", "b"}});
+
+struct Reader {
+    std::string root = tempReader(), err;
+    mk::Installer in{root};
+    Reader() { in.load(); }
+    bool install(const mk::App& a, const std::string& zip) { return in.install(a, a.builds[0], zip, err); }
+    std::string at(const std::string& p) const { return get(root + "/" + p); }
+    bool hasV1() const {
+        return at("applications/notes.app") == "program 1" && at("applications/notes/old.dat") == "old" &&
+               at("applications/notes/same.dat") == "a" && at("applications/notes/new.dat") == "<none>";
+    }
+    bool hasV2() const {
+        return at("applications/notes.app") == "program 2" && at("applications/notes/old.dat") == "<none>" &&
+               at("applications/notes/same.dat") == "b" && at("applications/notes/new.dat") == "new";
+    }
+    bool hasNothing() const { return at("applications/notes.app") == "<none>" && !mk::isDir(root + "/applications/notes"); }
+    bool clean() const {
+        const std::string d = root + "/system/config/market/";
+        return get(d + "journal.json") == "<none>" && !mk::isDir(d + "stage") && !mk::isDir(d + "backup");
+    }
+};
+
+bool unpacks(const std::string& zip, const std::string& to, std::string& err) {
+    mk::App a = makeApp("1.0", zip, to);
+    bool touched = false;
+    bool ok = mk::unpack(zip, a, a.builds[0], [&](const std::string&, const std::string&) { return touched = true; }, err);
+    CHECK(ok || !touched);  // a refused package hands over nothing
+    return ok;
+}
+
+}  // namespace
+
+TEST(package_refuses_bad_files) {
+    std::string err;
+    CHECK(unpacks(V1, "applications/", err));
+    CHECK(unpacks(makeZip({{"applications/notes.app", "x"}, {"system/notes/a", "y"}}), "", err));
+    for (const char* bad : {"../../etc/passwd", "a\\b", "market/market", "market.app", ".hidden"})
+        CHECK(!unpacks(makeZip({{"notes.app", "x"}, {bad, "y"}}), "applications/", err));
+    CHECK(!unpacks(makeZip({{"applications/notes.app", "x"}, {"system/config/desktop/view.json", "y"}}), "", err));
+    CHECK(!unpacks(makeZip({{"notes.app", "x"}, {"NOTES.APP", "y"}}), "applications/", err));
+    CHECK(!unpacks(makeZip({{"other.app", "x"}}), "applications/", err));
+    CHECK(!unpacks("<html>error</html>", "applications/", err));
+    CHECK(!unpacks("", "applications/", err));
+    mk::App a = makeApp("1.0", V1);
+    CHECK(!mk::unpack(V2, a, a.builds[0], [](const std::string&, const std::string&) { return true; }, err));
+    CHECK_EQ(err, "package: not the approved file");
+}
+
+TEST(package_with_launcher) {
+    const std::string program = "\x7f" "ELF program";
+    mk::App a = makeApp("1.0", program, "");
+    a.main = "applications/notes/notes";
+    a.builds[0].zip = false;
+    a.builds[0].launcher = true;
+    Reader r;
+    CHECK(r.install(a, program));
+    CHECK_EQ(r.at("applications/notes/notes"), program);
+    CHECK(r.at("applications/notes.app").find("execstack=2") != std::string::npos);
+    CHECK(r.at("applications/notes.app").find("exec /mnt/ext1/applications/notes/notes") != std::string::npos);
+    CHECK_EQ(access((r.root + "/applications/notes/notes").c_str(), X_OK), 0);
+}
+
+TEST(install_update_remove) {
+    Reader r;
+    mk::App one = makeApp("1.0", V1), two = makeApp("2.0", V2);
+    CHECK(r.in.state(one) == mk::State::None);
+    CHECK(r.install(one, V1));
+    CHECK(r.hasV1() && r.clean());
+    CHECK(r.in.state(one) == mk::State::Installed);
+    CHECK(r.in.state(two) == mk::State::Update);
+    mk::Installer again(r.root);  // after a restart
+    again.load();
+    CHECK(again.state(two) == mk::State::Update);
+    put(r.root + "/system/config/notes/settings", "mine");
+    CHECK(r.install(two, V2));
+    CHECK(r.hasV2() && r.clean());
+    CHECK(r.in.remove("notes", false, r.err));
+    CHECK(r.hasNothing());
+    CHECK(mk::isDir(r.root + "/applications"));
+    CHECK_EQ(r.at("system/config/notes/settings"), "mine");
+    CHECK(r.install(two, V2));
+    CHECK(r.in.remove("notes", true, r.err));
+    CHECK_EQ(r.at("system/config/notes/settings"), "<none>");
+    CHECK(!r.in.remove("notes", true, r.err));
+}
+
+// The power goes at every single change of the disk in turn.
+TEST(install_survives_a_power_cut) {
+    for (bool update : {false, true}) {
+        bool finished = false;
+        for (int cut = 0; !finished; ++cut) {
+            Reader r;
+            mk::App one = makeApp("1.0", V1), two = makeApp("2.0", V2);
+            if (update) CHECK(r.install(one, V1));
+            int left = cut;
+            r.in.beforeStep = [&] { return left-- > 0; };
+            finished = r.install(two, V2);
+            mk::Installer after(r.root);
+            after.load();
+            const bool isNew = r.hasV2(), isOld = update ? r.hasV1() : r.hasNothing();
+            CHECK(isNew || isOld);
+            CHECK(r.clean());
+            CHECK(after.state(two) == (isNew ? mk::State::Installed : update ? mk::State::Update : mk::State::None));
+            if (cut > 50) break;
+        }
+        CHECK(finished);
+    }
+}
+
+TEST(install_conflict_with_another_app) {
+    Reader r;
+    CHECK(r.install(makeApp("1.0", V1), V1));
+    const std::string zip = makeZip({{"other.app", "x"}, {"Notes/SAME.dat", "stolen"}});
+    mk::App other = makeApp("1.0", zip);
+    other.id = "other";
+    other.main = "applications/other.app";
+    CHECK(!r.install(other, zip));
+    CHECK_EQ(r.err, "conflict: notes");
+    CHECK(r.hasV1() && r.clean());
+    CHECK_EQ(r.at("applications/other.app"), "<none>");
+}
+
+TEST(app_that_updated_itself_or_was_copied) {
+    Reader r;
+    mk::App one = makeApp("1.0", V1), two = makeApp("2.0", V2);
+    CHECK(r.install(one, V1));
+    put(r.root + "/applications/notes.app", "program 3");
+    CHECK(r.in.state(two) == mk::State::Changed);
+    CHECK(r.install(two, V2));  // wanted by the user: replaced
+    CHECK(r.hasV2());
+    Reader m;
+    put(m.root + "/applications/notes.app", "by hand");
+    CHECK(m.in.state(one) == mk::State::Manual);
+    CHECK(m.install(one, V1));
+    CHECK(m.hasV1());
+    CHECK(m.in.state(one) == mk::State::Installed);
+}
+
+TEST(damaged_records_touch_nothing) {
+    Reader r;
+    put(r.root + "/Books/book.epub", "book");
+    put(r.root + "/system/config/market/journal.json", R"({"id":"notes","moves":[{"path":"../Books/book.epub","new":true}]})");
+    put(r.root + "/system/config/market/installed.json",
+        R"({"notes":{"version":"1","main":"applications/notes.app","files":["Books/book.epub"],"data":["Books"]}})");
+    put(r.root + "/applications/notes.app", "x");
+    r.in.load();
+    CHECK(r.in.remove("notes", true, r.err));
+    CHECK_EQ(r.at("Books/book.epub"), "book");
+    put(r.root + "/system/config/market/installed.json", "{broken");
+    put(r.root + "/system/config/market/journal.json", "{broken");
+    r.in.load();
+    CHECK(r.in.installed().empty());
+    CHECK(r.clean());
+}

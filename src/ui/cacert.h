@@ -2,8 +2,8 @@
 #pragma once
 #include <string>
 
-namespace kn {
+namespace mk {
 
 std::string caCertificates();
 
-}  // namespace kn
+}  // namespace mk

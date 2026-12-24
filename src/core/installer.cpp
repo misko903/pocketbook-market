@@ -1,0 +1,349 @@
+#include "installer.h"
+
+#include <dirent.h>
+#include <sys/stat.h>
+#include <unistd.h>
+
+#include <cstdio>
+#include <memory>
+#include <set>
+
+#include "brand.h"
+#include "cJSON.h"
+#include "fsutil.h"
+#include "package.h"
+#include "safepath.h"
+#include "sha256.h"
+#include "util.h"
+
+namespace mk {
+
+namespace {
+
+using Json = std::unique_ptr<cJSON, void (*)(cJSON*)>;
+
+std::string print(const cJSON* j) {
+    char* s = cJSON_Print(j);
+    std::string out = s ? s : "";
+    cJSON_free(s);
+    return out;
+}
+
+std::string str(const cJSON* o, const char* key) {
+    cJSON* s = cJSON_GetObjectItemCaseSensitive(o, key);
+    return cJSON_IsString(s) ? s->valuestring : std::string();
+}
+
+void addList(cJSON* o, const char* key, const std::vector<std::string>& list) {
+    cJSON* a = cJSON_AddArrayToObject(o, key);
+    for (const std::string& s : list) cJSON_AddItemToArray(a, cJSON_CreateString(s.c_str()));
+}
+
+std::vector<std::string> list(const cJSON* o, const char* key) {
+    std::vector<std::string> out;
+    cJSON* s = nullptr;
+    cJSON_ArrayForEach(s, cJSON_GetObjectItemCaseSensitive(o, key)) if (cJSON_IsString(s)) out.push_back(s->valuestring);
+    return out;
+}
+
+std::string parent(const std::string& path) { return path.substr(0, path.find_last_of('/')); }
+
+bool isLink(const std::string& path) {
+    struct stat st;
+    return lstat(path.c_str(), &st) == 0 && S_ISLNK(st.st_mode);
+}
+
+bool isExecutable(const std::string& path, const std::string& content) {
+    return content.compare(0, 4, "\x7f" "ELF") == 0 || content.compare(0, 2, "#!") == 0 ||
+           (path.size() > 4 && path.compare(path.size() - 4, 4, ".app") == 0);
+}
+
+}  // namespace
+
+Installer::Installer(const std::string& root) : root_(root), dir_(root + "/system/config/" + MARKET_ID) {}
+
+std::string Installer::stage(size_t n) const { return dir_ + "/stage/" + std::to_string(n); }
+std::string Installer::backup(size_t n) const { return dir_ + "/backup/" + std::to_string(n); }
+
+void Installer::load() {
+    recover();
+    records_.clear();
+    std::string text;
+    if (!readFile(dir_ + "/installed.json", text)) return;
+    Json root(cJSON_Parse(text.c_str()), cJSON_Delete);
+    cJSON* j = nullptr;
+    cJSON_ArrayForEach(j, root.get()) {
+        if (!validId(j->string ? j->string : "")) continue;
+        Installed r;
+        r.version = str(j, "version");
+        r.main = str(j, "main");
+        r.mainHash = str(j, "main_sha256");
+        r.menu = list(j, "menu");
+        // checked again: this file lies on a storage anybody can write to over USB
+        for (const std::string& f : list(j, "files"))
+            if (installablePath(f, j->string)) r.files.push_back(f);
+        for (const std::string& d : list(j, "data"))
+            if (removableData(d)) r.data.push_back(d);
+        if (installablePath(r.main, j->string)) records_[j->string] = r;
+    }
+}
+
+bool Installer::save(std::string& err) const {
+    Json root(cJSON_CreateObject(), cJSON_Delete);
+    for (const auto& e : records_) {
+        cJSON* j = cJSON_AddObjectToObject(root.get(), e.first.c_str());
+        cJSON_AddStringToObject(j, "version", e.second.version.c_str());
+        cJSON_AddStringToObject(j, "main", e.second.main.c_str());
+        cJSON_AddStringToObject(j, "main_sha256", e.second.mainHash.c_str());
+        addList(j, "files", e.second.files);
+        addList(j, "data", e.second.data);
+        addList(j, "menu", e.second.menu);
+    }
+    if (makeDirs(dir_) && writeFileAtomic(dir_ + "/installed.json", print(root.get()))) return true;
+    err = "write: installed.json";
+    return false;
+}
+
+State Installer::state(const App& app) const {
+    auto it = records_.find(app.id);
+    if (it == records_.end() || !fileExistsOnDisk(abs(it->second.main)))
+        return fileExistsOnDisk(abs(app.main)) ? State::Manual : State::None;
+    std::string content;
+    if (!readFile(abs(it->second.main), content) || sha256Hex(content) != it->second.mainHash) return State::Changed;
+    return compareVersions(it->second.version, app.version) < 0 ? State::Update : State::Installed;
+}
+
+bool Installer::install(const App& app, const Build& build, const std::string& package, std::string& err) {
+    recover();
+    removeTree(dir_ + "/stage");
+    removeTree(dir_ + "/backup");
+    if (!makeDirs(dir_ + "/stage") || !makeDirs(dir_ + "/backup")) {
+        err = "write: " + dir_;
+        return false;
+    }
+    std::map<std::string, std::string> owners;  // lower case: FAT does not tell "A" from "a"
+    for (const auto& e : records_)
+        if (e.first != app.id)
+            for (const std::string& f : e.second.files) owners[toLower(f)] = e.first;
+
+    Installed record;
+    record.version = app.version;
+    record.main = app.main;
+    record.data = app.data;
+    for (const MenuItem& m : app.menu) record.menu.push_back(m.id);
+    std::vector<Move> moves;
+    std::set<std::string> fresh;
+    bool ok = unpack(package, app, build, [&](const std::string& path, const std::string& content) {
+        auto owner = owners.find(toLower(path));
+        if (owner != owners.end()) {
+            err = "conflict: " + owner->second;
+            return false;
+        }
+        if (isDir(abs(path)) || isLink(abs(path))) {
+            err = "write: " + path;
+            return false;
+        }
+        const std::string to = stage(moves.size());
+        if (!writeFileAtomic(to, content)) {
+            err = "write: " + path;
+            return false;
+        }
+        if (isExecutable(path, content)) chmod(to.c_str(), 0755);
+        if (path == app.main) record.mainHash = sha256Hex(content);
+        Move m;
+        m.path = path;
+        m.isNew = !fileExistsOnDisk(abs(path));
+        moves.push_back(m);
+        record.files.push_back(path);
+        fresh.insert(toLower(path));
+        return true;
+    }, err);
+    if (ok && record.mainHash.empty()) {
+        err = "package: " + app.main + " is missing";
+        ok = false;
+    }
+    if (!ok) {
+        finish();
+        return false;
+    }
+    auto old = records_.find(app.id);
+    if (old != records_.end())
+        for (const std::string& f : old->second.files)
+            if (!fresh.count(toLower(f)) && fileExistsOnDisk(abs(f))) {
+                Move m;
+                m.path = f;
+                m.drop = true;
+                moves.push_back(m);
+            }
+
+    Json journal(cJSON_CreateObject(), cJSON_Delete);
+    cJSON* a = cJSON_AddArrayToObject(journal.get(), "moves");
+    for (const Move& m : moves) {
+        cJSON* j = cJSON_CreateObject();
+        cJSON_AddStringToObject(j, "path", m.path.c_str());
+        cJSON_AddBoolToObject(j, "new", m.isNew);
+        cJSON_AddBoolToObject(j, "drop", m.drop);
+        cJSON_AddItemToArray(a, j);
+    }
+    cJSON_AddStringToObject(journal.get(), "id", app.id.c_str());
+    cJSON_AddStringToObject(journal.get(), "version", app.version.c_str());
+    if (!writeFileAtomic(dir_ + "/journal.json", print(journal.get()))) {
+        err = "write: journal.json";
+        finish();
+        return false;
+    }
+    sync();
+    for (size_t n = 0; n < moves.size(); ++n) {
+        const Move& m = moves[n];
+        const std::string file = abs(m.path);
+        if (!m.isNew) {
+            if (!step()) return false;
+            if (std::rename(file.c_str(), backup(n).c_str()) != 0) {
+                ok = false;
+                err = "write: " + m.path;
+                break;
+            }
+        }
+        if (m.drop) continue;
+        if (!step()) return false;
+        if (!makeDirs(parent(file)) || std::rename(stage(n).c_str(), file.c_str()) != 0) {
+            ok = false;
+            err = "write: " + m.path;
+            break;
+        }
+    }
+    const std::map<std::string, Installed> before = records_;
+    if (ok) {
+        sync();
+        records_[app.id] = record;
+        if (!step()) return false;
+        ok = save(err);  // from here on it is the new version
+    }
+    if (!ok) {
+        records_ = before;
+        undo(moves);
+        finish();
+        return false;
+    }
+    sync();
+    if (!step()) return false;
+    finish();
+    for (const Move& m : moves)
+        if (m.drop) removeEmptyDirs(m.path);
+    return true;
+}
+
+void Installer::undo(const std::vector<Move>& moves) {
+    for (size_t n = moves.size(); n-- > 0;) {
+        const std::string file = abs(moves[n].path);
+        if (fileExistsOnDisk(backup(n))) {
+            std::remove(file.c_str());
+            std::rename(backup(n).c_str(), file.c_str());
+        } else if (moves[n].isNew && !fileExistsOnDisk(stage(n))) {
+            std::remove(file.c_str());
+            removeEmptyDirs(moves[n].path);
+        }
+    }
+    sync();
+}
+
+// The journal goes first: without it the rest is only litter.
+void Installer::finish() {
+    std::remove((dir_ + "/journal.json").c_str());
+    sync();
+    removeTree(dir_ + "/stage");
+    removeTree(dir_ + "/backup");
+}
+
+void Installer::recover() {
+    std::string text;
+    if (!readFile(dir_ + "/journal.json", text)) return;
+    Json root(cJSON_Parse(text.c_str()), cJSON_Delete);
+    const std::string id = str(root.get(), "id");
+    std::vector<Move> moves;
+    std::set<std::string> fresh;
+    cJSON* j = nullptr;
+    cJSON_ArrayForEach(j, cJSON_GetObjectItemCaseSensitive(root.get(), "moves")) {
+        Move m;
+        m.path = str(j, "path");
+        m.isNew = cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(j, "new"));
+        m.drop = cJSON_IsTrue(cJSON_GetObjectItemCaseSensitive(j, "drop"));
+        if (!installablePath(m.path, id)) {  // not written by the market: touch nothing
+            finish();
+            return;
+        }
+        if (!m.drop) fresh.insert(m.path);
+        moves.push_back(m);
+    }
+    // installed.json is written after the last move: all moves done and the record naming exactly the new
+    // files with the hash of the new program means that only the cleaning was left
+    std::string records;
+    readFile(dir_ + "/installed.json", records);
+    Json r(cJSON_Parse(records.c_str()), cJSON_Delete);
+    cJSON* record = cJSON_GetObjectItemCaseSensitive(r.get(), id.c_str());
+    const std::vector<std::string> names = list(record, "files");
+    std::string program;
+    const bool committed = !moves.empty() && str(record, "version") == str(root.get(), "version") &&
+                           std::set<std::string>(names.begin(), names.end()) == fresh &&
+                           readFile(abs(str(record, "main")), program) &&
+                           sha256Hex(program) == str(record, "main_sha256");
+    bool allMoved = true;
+    for (size_t n = 0; n < moves.size(); ++n)
+        if (!moves[n].drop && fileExistsOnDisk(stage(n))) allMoved = false;
+    if (!(committed && allMoved)) undo(moves);
+    finish();
+}
+
+bool Installer::remove(const std::string& id, bool withData, std::string& err) {
+    recover();
+    auto it = records_.find(id);
+    if (it == records_.end()) {
+        err = "not installed";
+        return false;
+    }
+    const Installed r = it->second;
+    // the main file last: until it is gone the application still counts as installed and can be removed again
+    for (const std::string& f : r.files)
+        if (f != r.main) {
+            std::remove(abs(f).c_str());
+            removeEmptyDirs(f);
+        }
+    if (fileExistsOnDisk(abs(r.main)) && std::remove(abs(r.main).c_str()) != 0) {
+        err = "write: " + r.main;
+        return false;
+    }
+    removeEmptyDirs(r.main);
+    if (withData)
+        for (const std::string& d : r.data) {
+            if (isDir(abs(d)) && !isLink(abs(d))) removeTree(abs(d));
+            else std::remove(abs(d).c_str());
+        }
+    records_.erase(it);
+    return save(err);
+}
+
+// The folders above file (relative) that are empty now, but never applications/ or system/ themselves.
+void Installer::removeEmptyDirs(const std::string& file) const {
+    std::string d = file;
+    while ((d = parent(d)).find('/') != std::string::npos)
+        if (rmdir(abs(d).c_str()) != 0) return;
+}
+
+void Installer::removeTree(const std::string& dir) const {
+    DIR* d = opendir(dir.c_str());
+    if (!d) return;
+    std::vector<std::string> names;
+    while (dirent* e = readdir(d)) {
+        const std::string name = e->d_name;
+        if (name != "." && name != "..") names.push_back(name);
+    }
+    closedir(d);
+    for (const std::string& name : names) {
+        const std::string path = dir + "/" + name;
+        if (isDir(path) && !isLink(path)) removeTree(path);
+        else std::remove(path.c_str());
+    }
+    rmdir(dir.c_str());
+}
+
+}  // namespace mk

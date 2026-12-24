@@ -2,8 +2,8 @@
 #pragma once
 #include <string>
 
-namespace kn {
+namespace mk {
 
 std::string sha256Hex(const std::string& data);  // 64 lower-case hex digits
 
-}  // namespace kn
+}  // namespace mk

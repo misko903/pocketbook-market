@@ -1,0 +1,75 @@
+// The signed list of applications (catalog.json) and the check whether one of them suits this reader.
+#pragma once
+#include <map>
+#include <string>
+#include <vector>
+
+namespace mk {
+
+using Texts = std::map<std::string, std::string>;  // language ("sk", "cs", "en") -> text
+// The text in lang, else in English, else any.
+std::string pick(const Texts& t, const std::string& lang);
+
+struct MenuItem {
+    std::string id;     // "U_..." key in view.json
+    std::string path;   // relative to the storage, "applications/x.app"
+    Texts title;
+    std::string icon, iconFocused;  // relative to the storage; empty = no icon
+};
+
+struct Build {
+    std::string platform;  // "allwinner" (soft-float) or "rk3566" (hard-float)
+    std::string minFirmware, maxFirmware;  // "6.8"; empty = any. The maximum includes its own sub-versions
+    std::string url, sha256;
+    long long size = 0;
+    bool zip = true;       // false: the download is the program itself
+    std::string to;        // where the content goes: "applications/..." or "" (root of the storage)
+    // The program (kind "file") goes to applications/<id>/<id> and applications/<id>.app becomes a
+    // script that starts it so that firmware 6.11 accepts it.
+    bool launcher = false;
+};
+
+struct App {
+    std::string id, version, category, license, author, source;
+    Texts name, summary, description;
+    std::string main;                 // installed file by which the application is recognised
+    std::vector<std::string> data;    // its settings, deleted only when the user asks for it
+    std::vector<std::string> tested;  // models it was tried on, "634"
+    std::vector<MenuItem> menu;
+    std::vector<Build> builds;
+};
+
+struct Catalog {
+    long long serial = 0;
+    std::vector<App> apps;
+    const App* find(const std::string& id) const;
+};
+
+// Reads catalog.json without the signature. All or nothing: one bad entry refuses the catalogue.
+bool parseCatalog(const std::string& json, Catalog& out, std::string& err);
+// Checks the minisign signature by one of keys, that the signed serial is the one in the catalogue and that it
+// is not lower than minSerial (an old catalogue passed off as a new one), then parses it.
+bool openCatalog(const std::string& json, const std::string& minisig, const std::vector<std::string>& keys,
+                 long long minSerial, Catalog& out, std::string& err);
+
+struct Device {
+    std::string platform;  // what the market itself is built for
+    std::string model;     // "634", "743k3" (lower case); empty = not known
+    std::string firmware;  // "6.10.3425"; empty = not known
+};
+// "U634.6.10.3425" (GetSoftwareVersion) -> model "634", firmware "6.10.3425".
+Device deviceFrom(const std::string& platform, const std::string& softwareVersion);
+// -1, 0, 1; a missing part counts as 0, a leading "v" and anything after "-" or "+" is ignored.
+int compareVersions(const std::string& a, const std::string& b);
+
+enum class Fit { Tested, Likely, No };
+enum class Why { None, Platform, FirmwareOld, FirmwareNew };
+struct Compatibility {
+    Fit fit = Fit::No;
+    Why why = Why::Platform;
+    const Build* build = nullptr;  // the one to install; null when fit is No
+    std::string firmware;          // the limit that is not met
+};
+Compatibility compatibility(const App& app, const Device& device);
+
+}  // namespace mk

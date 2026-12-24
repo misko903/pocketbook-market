@@ -1,0 +1,123 @@
+#include "catalog.h"
+#include "helpers.h"
+#include "safepath.h"
+#include "test.h"
+
+namespace {
+
+const std::string HASH(64, 'a');
+
+std::string app(const std::string& id, const std::string& extra = "", const std::string& build = "") {
+    return R"({"id":")" + id + R"(","version":"1.2.0","license":"MIT","category":"tools","name":{"en":"App","sk":"Appka"},)" +
+           R"("summary":{"en":"s"},"main":"applications/)" + id + R"(.app","tested":["634"],)" + extra +
+           R"("builds":[{"platform":"allwinner","min_firmware":"6.8","url":"https://x/y.zip","size":10,"kind":"zip",)" +
+           R"("to":"applications/","sha256":")" + HASH + "\"" + build + "}]}";
+}
+
+std::string catalog(const std::string& apps, int serial = 3) {
+    return R"({"format":1,"serial":)" + std::to_string(serial) + R"(,"apps":[)" + apps + "]}";
+}
+
+bool parses(const std::string& json) {
+    mk::Catalog c;
+    std::string err;
+    return mk::parseCatalog(json, c, err);
+}
+
+}  // namespace
+
+TEST(catalog_reads_an_app) {
+    mk::Catalog c;
+    std::string err;
+    CHECK(mk::parseCatalog(catalog(app("notes", R"("data":["system/config/notes"],)")), c, err));
+    CHECK_EQ(err, "");
+    CHECK_EQ(c.serial, 3);
+    CHECK_EQ(c.apps.size(), 1u);
+    const mk::App* a = c.find("notes");
+    CHECK(a && a->builds[0].to == "applications/");
+    CHECK_EQ(mk::pick(a->name, "sk"), "Appka");
+    CHECK_EQ(mk::pick(a->name, "cs"), "App");
+}
+
+TEST(catalog_refuses_bad_entries) {
+    CHECK(!parses(""));
+    CHECK(!parses("[]"));
+    CHECK(!parses(R"({"format":2,"serial":1,"apps":[]})"));
+    CHECK(!parses(catalog(app("notes") + "," + app("notes"))));
+    CHECK(!parses(catalog(app("../x"))));
+    CHECK(!parses(catalog(app("market2", R"("data":["system/config"],)"))));
+    CHECK(!parses(catalog(app("notes", R"("data":["system/config/desktop"],)"))));
+    CHECK(!parses(catalog(app("notes", R"("data":["Books"],)"))));
+    std::string http = catalog(app("notes"));
+    http.replace(http.find("https://"), 8, "http://");
+    CHECK(!parses(http));
+    std::string to = catalog(app("notes"));
+    to.replace(to.find("applications/\",\"sha"), 13, "system/config/desktop/");
+    CHECK(!parses(to));
+}
+
+TEST(paths_an_app_may_use) {
+    CHECK(mk::installablePath("applications/a.app", "a"));
+    CHECK(mk::installablePath("applications/eigene/daten/karten/Märchen und Sagen.txt", "a"));
+    CHECK(mk::installablePath("system/inkrss/feeds.txt", "a"));
+    for (const char* p : {"applications", "applications/../system/x", "/applications/a.app", "applications//a", "books/a.epub",
+                          "applications/a\\b", "applications/.hidden", "system/config/desktop/view.json",
+                          "System/Config/global.cfg", "system/bin/x", "system/a.txt", "applications/market/market",
+                          "Applications/MARKET.app", "applications/a ", "applications/a:b"})
+        CHECK(!mk::installablePath(p, "a"));
+    CHECK(mk::installablePath("applications/market/market", "market"));
+    CHECK(mk::removableData("system/inkrss"));
+    CHECK(mk::removableData("system/config/pocketdeck"));
+    for (const char* p : {"system", "system/config", "system/config/market", "system/fonts", "applications/x", "Notes",
+                          "system/config/books"})
+        CHECK(!mk::removableData(p));
+}
+
+TEST(device_from_software_version) {
+    mk::Device d = mk::deviceFrom("allwinner", "U634.6.10.3425");
+    CHECK_EQ(d.model, "634");
+    CHECK_EQ(d.firmware, "6.10.3425");
+    CHECK_EQ(mk::deviceFrom("allwinner", "U743k3.6.10.2854").model, "743k3");
+    CHECK_EQ(mk::deviceFrom("allwinner", "6.5.1").firmware, "6.5.1");
+    CHECK_EQ(mk::deviceFrom("allwinner", "?").firmware, "");
+    CHECK_EQ(mk::deviceFrom("allwinner", "").model, "");
+}
+
+TEST(versions) {
+    CHECK_EQ(mk::compareVersions("6.10", "6.9"), 1);
+    CHECK_EQ(mk::compareVersions("v1.2", "1.2.0"), 0);
+    CHECK_EQ(mk::compareVersions("1.2.0", "1.10"), -1);
+    CHECK_EQ(mk::compareVersions("20251102", "20260523"), -1);
+}
+
+TEST(compatibility_of_a_reader) {
+    mk::Catalog c;
+    std::string err;
+    CHECK(mk::parseCatalog(catalog(app("notes", "", R"(,"max_firmware":"6.10")")), c, err));
+    const mk::App& a = c.apps[0];
+    auto on = [&](const char* platform, const char* fw) { return mk::compatibility(a, mk::deviceFrom(platform, fw)); };
+    CHECK(on("allwinner", "U634.6.10.3425").fit == mk::Fit::Tested);
+    CHECK(on("allwinner", "U700.6.8.1").fit == mk::Fit::Likely);
+    CHECK(on("allwinner", "U700.6.8.1").build == &a.builds[0]);
+    CHECK(on("allwinner", "U634.6.5.1").why == mk::Why::FirmwareOld);
+    CHECK_EQ(on("allwinner", "U634.6.5.1").firmware, "6.8");
+    CHECK(on("allwinner", "U632.6.11.2001").why == mk::Why::FirmwareNew);
+    CHECK(on("rk3566", "U1030.6.11.1").why == mk::Why::Platform);
+    CHECK(on("rk3566", "U1030.6.11.1").build == nullptr);
+    CHECK(on("allwinner", "").fit == mk::Fit::Likely);
+}
+
+TEST(catalog_signature_and_serial) {
+    Signer s;
+    mk::Catalog c;
+    std::string err;
+    const std::string json = catalog(app("notes"), 5), good = s.sign(json, "market catalog 5");
+    CHECK(mk::openCatalog(json, good, {s.key}, 5, c, err));
+    CHECK_EQ(c.serial, 5);
+    CHECK(!mk::openCatalog(json, good, {s.key}, 6, c, err));
+    CHECK_EQ(err, "catalog: older than the last one");
+    CHECK(!mk::openCatalog(json + " ", good, {s.key}, 0, c, err));
+    CHECK(!mk::openCatalog(json, good, {}, 0, c, err));
+    CHECK(!mk::openCatalog(json, s.sign(json, "market catalog 6"), {s.key}, 0, c, err));  // not its serial
+    CHECK(!mk::openCatalog(json, s.sign(json, "something else"), {s.key}, 0, c, err));
+}

@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-namespace kn {
+namespace mk {
 
 struct HttpResponse {
     long code = 0;
@@ -46,11 +46,6 @@ public:
     // method "GET" or "POST"; body is sent for POST. Follows redirects.
     bool request(const std::string& method, const std::string& url, const std::vector<std::string>& headers,
                  const std::string& body, long timeoutSec, HttpResponse& out, std::string& err);
-    // Downloads url into finalPathNoExt + ".part", then renames it to finalPathNoExt + ext
-    // (ext from the answer's headers). On failure the .part file is removed.
-    bool download(const std::string& url, const std::string& finalPathNoExt, long timeoutSec, std::string& ext,
-                  std::string& err);
-
     // Downloads url into path (via path + ".part", removed on failure).
     bool fetchFile(const std::string& url, const std::string& path, long timeoutSec, std::string& err);
 
@@ -68,4 +63,4 @@ private:
     Progress progress_;
 };
 
-}  // namespace kn
+}  // namespace mk

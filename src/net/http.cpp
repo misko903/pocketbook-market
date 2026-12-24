@@ -9,15 +9,15 @@
 
 #include "util.h"
 
-namespace kn {
+namespace mk {
 
 namespace {
 
-const char* const USER_AGENT = "Knihovnicek-PocketBook (+https://github.com/misko903/knihovnicek)";
+const char* const USER_AGENT = "PocketBook-Market";
 
 // CA bundles tried when the system default does not verify the server.
 const char* const CA_CANDIDATES[] = {
-    "/mnt/ext1/applications/knihovnicek/cacert.pem",
+    "/mnt/ext1/applications/market/cacert.pem",
     "/etc/ssl/certs/ca-certificates.crt",
     "/etc/ssl/cert.pem",
     "/ebrmain/config/ssl/cacert.pem",
@@ -188,15 +188,6 @@ bool Http::request(const std::string& method, const std::string& url, const std:
     return rc == CURLE_OK;
 }
 
-bool Http::download(const std::string& url, const std::string& finalPathNoExt, long timeoutSec, std::string& ext,
-                    std::string& err) {
-    std::string part = finalPathNoExt + ".part";
-    HttpResponse r;
-    if (!fetchPart(url, part, timeoutSec, r, err)) return false;
-    ext = extensionFor(r.contentType, r.contentDisposition);
-    return finishPart(part, finalPathNoExt + ext, err);
-}
-
 bool Http::fetchFile(const std::string& url, const std::string& path, long timeoutSec, std::string& err) {
     HttpResponse r;
     return fetchPart(url, path + ".part", timeoutSec, r, err) && finishPart(path + ".part", path, err);
@@ -248,4 +239,4 @@ bool Http::fetchPart(const std::string& url, const std::string& part, long timeo
     return true;
 }
 
-}  // namespace kn
+}  // namespace mk

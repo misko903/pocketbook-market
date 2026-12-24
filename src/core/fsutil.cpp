@@ -7,7 +7,7 @@
 #include <cerrno>
 #include <cstdio>
 
-namespace kn {
+namespace mk {
 
 bool readFile(const std::string& path, std::string& out) {
     FILE* f = std::fopen(path.c_str(), "rb");
@@ -54,24 +54,6 @@ bool makeDirs(const std::string& dir) {
     return stat(dir.c_str(), &st) == 0 && S_ISDIR(st.st_mode);
 }
 
-bool dirWritable(const std::string& dir) {
-    if (!makeDirs(dir)) return false;
-    std::string probe = dir + "/.knihovnicek-test";
-    FILE* f = std::fopen(probe.c_str(), "wb");
-    if (!f) return false;
-    bool ok = std::fputs("ok", f) >= 0;
-    ok = (std::fclose(f) == 0) && ok;
-    std::remove(probe.c_str());
-    return ok;
-}
-
-Fs diskFs() {
-    return Fs{fileExistsOnDisk, removeFile, [](const std::string& path) {
-                  struct stat st;
-                  return stat(path.c_str(), &st) == 0 ? static_cast<long long>(st.st_size) : 0LL;
-              }};
-}
-
 bool isDir(const std::string& path) {
     struct stat st;
     return stat(path.c_str(), &st) == 0 && S_ISDIR(st.st_mode);
@@ -90,4 +72,4 @@ std::vector<std::string> listSubdirs(const std::string& dir) {
     return out;
 }
 
-}  // namespace kn
+}  // namespace mk

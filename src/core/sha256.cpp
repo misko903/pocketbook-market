@@ -2,7 +2,7 @@
 
 #include <cstdint>
 
-namespace kn {
+namespace mk {
 
 namespace {
 
@@ -59,4 +59,4 @@ std::string sha256Hex(const std::string& data) {
     return out;
 }
 
-}  // namespace kn
+}  // namespace mk

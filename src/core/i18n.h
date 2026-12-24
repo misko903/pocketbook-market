@@ -2,7 +2,7 @@
 #pragma once
 #include <string>
 
-namespace kn {
+namespace mk {
 
 // "sk", "sk_SK", "cs", "cz"... ; anything else -> English.
 void setLang(const std::string& code);
@@ -13,4 +13,4 @@ std::string Tf(const char* key, ...);
 // nullptr-terminated list of all keys.
 const char* const* allKeys();
 
-}  // namespace kn
+}  // namespace mk

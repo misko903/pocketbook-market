@@ -10,7 +10,7 @@
 #include <map>
 #include <utility>
 
-namespace kn {
+namespace mk {
 
 namespace {
 
@@ -58,4 +58,4 @@ void drawIcon(Icon icon, int x, int y, int size, int /*color*/) {
     DrawBitmap(x, y, scaled(index, size));
 }
 
-}  // namespace kn
+}  // namespace mk

@@ -7,7 +7,7 @@
 
 #include "util.h"
 
-namespace kn {
+namespace mk {
 
 namespace {
 
@@ -65,4 +65,4 @@ const char* const* allKeys() {
     return keys.data();
 }
 
-}  // namespace kn
+}  // namespace mk

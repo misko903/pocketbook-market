@@ -1,7 +1,7 @@
 // Icons (Material Design Icons, pre-rendered bitmaps; independent of the fonts on the device).
 #pragma once
 
-namespace kn {
+namespace mk {
 
 enum class Icon {
     None,
@@ -32,4 +32,4 @@ enum class Icon {
 // Draws the icon into the square (x, y, size, size).
 void drawIcon(Icon icon, int x, int y, int size, int color);
 
-}  // namespace kn
+}  // namespace mk

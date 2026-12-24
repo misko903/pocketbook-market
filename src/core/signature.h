@@ -3,7 +3,7 @@
 #include <string>
 #include <vector>
 
-namespace kn {
+namespace mk {
 
 // True when minisig (the text of a .minisig file) is a signature of data by one of the public keys
 // ("RW...", the second line of a .pub file) and its signed ("trusted") comment is exactly comment.
@@ -12,4 +12,4 @@ namespace kn {
 bool verifyMinisign(const std::string& data, const std::string& minisig, const std::vector<std::string>& keys,
                     const std::string& comment);
 
-}  // namespace kn
+}  // namespace mk
