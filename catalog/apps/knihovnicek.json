@@ -1,6 +1,6 @@
 {
   "id": "knihovnicek",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "category": "library",
   "license": "GPL-3.0",
   "author": "misko903",
@@ -37,13 +37,16 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/knihovnicek/releases/download/v0.6.0/knihovnicek-pocketbook.zip",
+      "url": "https://github.com/misko903/knihovnicek/releases/download/v0.7.0/knihovnicek-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
   ],
   "data": [
     "system/config/knihovnicek.cfg",
-    "system/config/knihovnicek-books.json"
+    "system/config/knihovnicek-books.json",
+    "system/config/knihovnicek-later.json",
+    "system/config/knihovnicek-kniznice.json",
+    "system/config/knihovnicek-kniznice.json.minisig"
   ]
 }
