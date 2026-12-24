@@ -16,7 +16,7 @@ katalógu inštaluje, aktualizuje a odstraňuje cudzie appky.
 - Pracovný názov `market`; názov určí Michal, preto je na jednom mieste (`src/core/brand.h`).
 - Jazyky sk, cs, en. Texty označujú market ako neoficiálny, bez loga PocketBooku.
 - Súkromný kľúč nikdy nie je v repozitári ani na GitHube. Podpisuje Michal.
-- Zapisuje sa len do `applications/`, `system/<priečinok appky>/`, `system/config/market/` a do `view.json`.
+- Zapisuje sa len do `applications/`, `system/<priečinok appky>/`, vlastného `applications/market/` a do `view.json`.
 
 ## Na čo dať pozor (každé má test)
 

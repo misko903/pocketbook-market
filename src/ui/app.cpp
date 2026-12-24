@@ -26,8 +26,8 @@ namespace {
 #define MK_STORAGE "/mnt/ext1"
 #endif
 const std::string ROOT = MK_STORAGE;
-const std::string CONFIG = ROOT + "/system/config/" + MARKET_ID;
 const std::string PROGRAM_DIR = ROOT + "/applications/" + MARKET_ID;
+const std::string CONFIG = PROGRAM_DIR + "/data";
 const std::string LOG_PATH = CONFIG + "/log.txt";
 const std::string CATALOG_PATH = CONFIG + "/catalog.json";
 const long MAX_LOG = 256 * 1024;

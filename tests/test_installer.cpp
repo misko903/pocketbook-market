@@ -27,7 +27,7 @@ struct Reader {
     }
     bool hasNothing() const { return at("applications/notes.app") == "<none>" && !mk::isDir(root + "/applications/notes"); }
     bool clean() const {
-        const std::string d = root + "/system/config/market/";
+        const std::string d = root + "/applications/market/data/";
         return get(d + "journal.json") == "<none>" && !mk::isDir(d + "stage") && !mk::isDir(d + "backup");
     }
 };
@@ -169,15 +169,15 @@ TEST(app_that_updated_itself_or_was_copied) {
 TEST(damaged_records_touch_nothing) {
     Reader r;
     put(r.root + "/Books/book.epub", "book");
-    put(r.root + "/system/config/market/journal.json", R"({"id":"notes","moves":[{"path":"../Books/book.epub","new":true}]})");
-    put(r.root + "/system/config/market/installed.json",
+    put(r.root + "/applications/market/data/journal.json", R"({"id":"notes","moves":[{"path":"../Books/book.epub","new":true}]})");
+    put(r.root + "/applications/market/data/installed.json",
         R"({"notes":{"version":"1","main":"applications/notes.app","files":["Books/book.epub"],"data":["Books"]}})");
     put(r.root + "/applications/notes.app", "x");
     r.in.load();
     CHECK(r.in.remove("notes", true, r.err));
     CHECK_EQ(r.at("Books/book.epub"), "book");
-    put(r.root + "/system/config/market/installed.json", "{broken");
-    put(r.root + "/system/config/market/journal.json", "{broken");
+    put(r.root + "/applications/market/data/installed.json", "{broken");
+    put(r.root + "/applications/market/data/journal.json", "{broken");
     r.in.load();
     CHECK(r.in.installed().empty());
     CHECK(r.clean());

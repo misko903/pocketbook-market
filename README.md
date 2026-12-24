@@ -8,6 +8,7 @@ nenainštaluje sa.
 
 ## Inštalácia
 Obsah balíka (priečinok `applications`) skopírujte cez USB do pamäte čítačky. Market je potom medzi aplikáciami.
+Záznam pre hľadanie chýb je v `applications/market/data/log.txt`.
 
 ## Pridanie alebo zmena appky
 1. Upravte `catalog/apps/<id>.json`. Do katalógu patria len appky s licenciou, ktorá dovoľuje šírenie. Do `tested`

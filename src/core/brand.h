@@ -3,7 +3,7 @@
 
 namespace mk {
 
-const char* const MARKET_ID = "market";                       // folder in applications/ and system/config/
+const char* const MARKET_ID = "market";                       // folder in applications/
 const char* const SIGNED_COMMENT_PREFIX = "market catalog ";  // + serial, see openCatalog
 
 // The published catalogue; its signature is at the same address + ".minisig".

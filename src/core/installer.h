@@ -1,6 +1,7 @@
 // Installs, updates and removes applications on the reader's storage.
 //
-// Below root (/mnt/ext1), in system/config/market/:
+// Below root (/mnt/ext1), in applications/market/data/ (system/config may be a link to a profile on another storage,
+// and files are only renamed from here to applications/):
 //   installed.json   what the market has installed: version, files, hash of the main file
 //   journal.json     exists only while files are being replaced; recover() finishes or takes back that work
 //   stage/, backup/  new files before, and old files after they are moved

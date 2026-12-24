@@ -60,7 +60,7 @@ bool isExecutable(const std::string& path, const std::string& content) {
 
 }  // namespace
 
-Installer::Installer(const std::string& root) : root_(root), dir_(root + "/system/config/" + MARKET_ID) {}
+Installer::Installer(const std::string& root) : root_(root), dir_(root + "/applications/" + MARKET_ID + "/data") {}
 
 std::string Installer::stage(size_t n) const { return dir_ + "/stage/" + std::to_string(n); }
 std::string Installer::backup(size_t n) const { return dir_ + "/backup/" + std::to_string(n); }
