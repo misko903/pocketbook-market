@@ -47,7 +47,7 @@
 {"downloading", "Downloading %s…", "Stahuji %s…", "Sťahujem %s…"},
 {"installed_ok", "%s is installed. You will find it among the applications; its name and icon may appear only after the reader is restarted.",
  "%s je nainstalovaná. Najdete ji mezi aplikacemi; název a ikona se mohou objevit až po restartu čtečky.",
- "%s je nainštalovaná. Nájdete ju medzi aplikáciami; názov a ikona sa môžu ukázať až po reštarte čítačky."},
+ "Nainštalované: %s. Appku nájdete medzi aplikáciami; názov a ikona sa môžu ukázať až po reštarte čítačky."},
 {"market_updated", "The market is updated. The new version starts the next time you open it.",
  "Market je aktualizovaný. Nová verze se spustí při příštím otevření.",
  "Market je aktualizovaný. Nová verzia sa spustí pri ďalšom otvorení."},
