@@ -5,6 +5,7 @@
 #include <iostream>
 #include <set>
 
+#include "appicon.h"
 #include "catalog.h"
 #include "fsutil.h"
 #include "package.h"
@@ -47,6 +48,10 @@ int main(int argc, char** argv) {
                 ok = false;
                 err = f + " belongs to two applications";
             }
+        if (ok && mk::decodeIcon(app->icon).empty()) {
+            ok = false;
+            err = "icon";
+        }
         std::cout << (ok ? "ok      " : "REFUSED ") << app->id << " " << app->version << " (" << files.size()
                   << " files) " << err << "\n";
         bad += !ok;

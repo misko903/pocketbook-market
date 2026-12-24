@@ -84,6 +84,8 @@ bool readApp(const cJSON* j, App& a, std::string& err) {
     a.name = texts(j, "name");
     a.summary = texts(j, "summary");
     a.description = texts(j, "description");
+    a.news = texts(j, "news");
+    a.icon = str(j, "icon");
     if (!validId(a.id)) err = "id";
     else if (a.version.empty()) err = "version";
     else if (a.license.empty()) err = "license";

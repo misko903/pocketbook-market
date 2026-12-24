@@ -40,3 +40,11 @@ void DrawBitmap(int x, int y, const ibitmap* b) {
         }
 }
 }
+
+extern "C" {
+int QueryNetwork() { return NET_CONNECTED; }
+int NewTask(const char* path, const char* const*, const char*, const char*, const ibitmap*, unsigned int) {
+    std::printf("LAUNCH %s\n", path);
+    return 1;
+}
+}

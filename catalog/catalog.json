@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 4,
+ "serial": 6,
  "apps": [
   {
    "id": "abs-client",
@@ -48,7 +48,8 @@
      "size": 430053,
      "sha256": "674166e8c0f7812200129033c3973b7f59121a8e47a27f3a1a516bd4c555d617"
     }
-   ]
+   ],
+   "icon": "eNr7/38UjIJRMGTAr5und2/YsPvMrd80Mf7PyQ4/NVYGKGBVD+g+84eqFvzdHcfHgAEEkw78o5YNH9ulGXAAhb4v1LDhU60AAx4g0vqNYis2yTEQADILKbPhhQcDESDoHQVW7JdiIArIHiHbisnMKCappk3bc+fdr5/vbu+ZlqqCIsW6gEwrapFN0e58iCr7oEMLSZqxkywr8pGMcNmPTcVeJyQl1WRY0YLQrrUfl6K9mghVE0i2Yi4jTC9L0y/cyn7Ww+OMaSWJVpzjgGmVPkgg7UnCVPJcJ8mKzxowjRoPCal9oA5Tq/OVFDtSYdoMXxNW/NoAprqQBCtOMUE1KT8nRvkrNahy5vPE1xVGsNL7LnEabvNDNVgTXdgvh2WsdcTqWA0LrU1EavinD9WQTnzoJkO1mBGpfgtUvSgJxekbYaim3cSp94cqn0VKSpwG1RRKnJPYoAX2T5KaLNC6jOM9MaqnQF00kbSSoZ8U33tC1LK9Ic2Ot+wQfQFEqP0NbeWEkFqKBkD0CRDR7DoO9fMSUu1YANV4hvjoeEKqHU+gGmcSVpoHUalCeq2mRHTB6A5R6Ue6Hd4Qnd6EVUJrjlLS7SiGti4Iq4S2bftJt6MPmncJq4Qm3Tmk2zELmngJq4S2AVaQbge0SmAmrBKaAleRbscqqNZRO0btGFA70ADlakftGLVj1I5RO0btGLVjKNjBRqkdbITtkKXUDnnCdthQaocdYTuaKbWjjbAdVxkps4ORmNG4cMrsiCamKXaXjxI7BO4T1d7bwUy+HUybiWxUruAk1w4u4puwZ4zJs8P0HAnN438rvThItYPDexWpU0efL21bhQA4WuoIsO0yVWaNRsEoGAWjYBSMglEwSAEAjzAMeA=="
   },
   {
    "id": "brogue",
@@ -104,7 +105,13 @@
     "system/brogue",
     "system/brogue-test",
     "system/brogue.log"
-   ]
+   ],
+   "news": {
+    "sk": "Slovenčina a výber jazyka. Aktualizácie priamo z ponuky hry.",
+    "cs": "Slovenština a výběr jazyka. Aktualizace přímo z nabídky hry.",
+    "en": "Slovak and a choice of languages. Updates from the menu of the game."
+   },
+   "icon": "eNrt2M1PE0EUAPDhAFw1xKOoUULkK004qAcPaFOjCCiERILBeNB4LHiwTTzWeOFCiCc9eTaBmBjjUf8EjwYaI6ih1QYQLNQt43bb2c7Mzs68nZ2kl3mn7vZNf3m7szNvi7ENGzZs2Ght7JVI7MIH7fqD9iDps4hE+wqUeNfpD5qNZoARiohsABGaiG6AEIbQMAAIS+gYSoQjtAwFwhN6hhQJEJqGBAkSukYoIiBgxovgONSxKspc7Qhmtr0EPbWLCFaJqIq2JeDqA0NiETAkJgFBYhNqxAChQowQGD+XTGFnyAghr2Sr3wgRDdEkFMiAEQKOxCCgSCxCgQwaIeRIYdAIoUYMECrECCF/4guvDXXZ0E3LIhZpMfKXO/5UVj8noYPFsXNxnmtyUmVwJdnhEohAaJ5rcq5BkSxCAKRG0Ei9A7l+AEKytWMlUieaCGlybkCQbP1YgRACoTTXR01WlEiGHMuR/auIRuhWbeqfAvEJdPkPBiNsNzgtR8CEi4z4uRPcK8xdR/KcTPgfR/aVE4uqhI971fBK4FV4yJXQ8ffVCIiQIQ+qWIEAiXDkYVW6QEYhwpBHR4pVOAohRh4rl/pIBD4cD/xARt0SjR9GICq3AuOfQDYtsnQaI2IhAuIZtIMEXi4B0ViFA5FBepVUbotmZRpIuEhZkxAiGXGmEqlMcuup/2mBT10QJHkxJr8nzh02vfvLTFglzSqm1s5GqMSZYZNP5Wk1LSbcXfjbOTDCE6fz7DRLiwivm9joASLVaTaxZ6O+roz5Z3IkNcdf/M1e7p44YmOJTev93jh/MEruzjpJXe9unBolj8OP8+zoRbHRJybcSm56Z06uNXO/nvFOpZrXhLytN6JfbBync/p+Ut+UU0wVfiUp+rIXmD+cusQGvWcMbLHdeJIjPCTJNunFBH3XxcbHdj9jqMBvWnN5Pj0/xzc5v4f9H+j8HDKx3hAkUdR7c9m+IP3PmUYSv3TftbYvqQiMV465GckS1o6d2hQ88V6as7n89O1RrNfGD7lXRWzDhg0bNloZ/wHnhyes"
   },
   {
    "id": "everyday-apps",
@@ -408,7 +415,52 @@
      "size": 716211,
      "sha256": "8c19d281e6c3ee3bc227e6062a7697aa8ac9ca08d3842fb5bedf4e517bbe09fc"
     }
-   ]
+   ],
+   "icon": "eNrt2EEKgCAQQNHO7LHmWh7EFq0EGaiFNvD+MgbfJlIbQ5KkIl1Z8cxEOsRgHDVaTK2Neaa9NSJ7GsvVgsFgMBjfDfsgo5wRWf2Z6emQe4nOtOPd9S1hFDec4RgMBmOvseNfn32QUc6QJOkn3cUh31k="
+  },
+  {
+   "id": "hassframe",
+   "version": "1.4.0",
+   "category": "tools",
+   "license": "MIT",
+   "author": "gtedriver81",
+   "source": "https://github.com/gtedriver81/pocketbook-hass",
+   "name": {
+    "en": "hassframe"
+   },
+   "summary": {
+    "sk": "Displej pre Home Assistant",
+    "cs": "Displej pro Home Assistant",
+    "en": "A display for Home Assistant"
+   },
+   "description": {
+    "sk": "Spraví z čítačky nástenný displej pre Home Assistant: čas, počasie a hodnoty podľa vlastného návrhu. Pred spustením treba podľa návodu autora pripraviť Home Assistant a súbor applications/hassframe.cfg. Texty na displeji sú po nemecky.",
+    "cs": "Udělá ze čtečky nástěnný displej pro Home Assistant: čas, počasí a hodnoty podle vlastního návrhu. Před spuštěním je třeba podle návodu autora připravit Home Assistant a soubor applications/hassframe.cfg. Texty na displeji jsou německy.",
+    "en": "Turns the reader into a wall display for Home Assistant: time, weather and values in your own layout. First prepare Home Assistant and the file applications/hassframe.cfg as the author describes. The texts on the display are German."
+   },
+   "main": "applications/hassframe.app",
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_hassframe",
+     "path": "applications/hassframe.app",
+     "title": {
+      "en": "hassframe"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/gtedriver81/pocketbook-hass/releases/download/v1.4.0/hassframe-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "max_firmware": "6.10",
+     "size": 46029,
+     "sha256": "4d58c6f22c6e83e859212159e4bfd34af7bacc0bba676a470f8245d9c73eab6f"
+    }
+   ],
+   "icon": "eNr7/38UjIJRMApGwSgYHuBfed5fGlvxM4qBIfgHTa344skABE4faWjFC2MGMNB9SjMr7qkxQIHiTRpZcUacAQ6Ej9PEir18DEiAexsNrFjCxoACWOZS3YoJTAxogLGe2jmPAQugam4E5TxsIPg7lXMeNkC13AjLedgAlXIjIudhA1TJjcg5DxugQm5EzXnYAMW5ET3nYQMU5kbMnIcNUJIbsec8quZGXDmPirnxkyuaOeohVQu2Hzxz5uD2BVUh6miSrp8oznm8ccueoco/WxrLi6zC+AXJVtxRRtLvsOwbNjVfl9kjKVK+Q37OY/TDk8uO+SIsET9Dbs5T34lf6QFd8nIjIuexdvwmpPhXOytMNdsSoq3oYYRpUjqFLP5kU092dGBgdHbPJpTi9qQSPFx7iMx5RXDPO35AiB7OVEVORmpZR/7BJd87wMWL/pGW88Lhjc6vE5Uw853S5K8w+R/hcNGonyTlvOlQsT/TRLDnbtEZsDJkOgm5ESXnMU4Di102wl2GmFwBK5nGSHxuRMl5QEsmAcVmceIrqLjmAJVMYkQRw5sbMeo8xr5/hch1nldRz8yZPUVewkiCxf/6GNG0EZkbQ2GBAdcoUXIWXoL/PVOMcA5MSSip5VUomtMkZ6CV3t+nSaApodAOxhwsDakPWYxUtINvI3ZFG3ipZgfXOVyqznFRzR/wAuLXkcW9vYuP/MIsdiiPj1ywJScj+CFc/ghwWfkvl5pxzpD+9//TIKQoZgx+9v9vOlXTFbCoOymHKiB1NImBynYwMBIUoNwOwoBqdugFB+vS1g7/6yC56340tKMCmk/+ldHMDg94Xf3PlVZ2nERIH6eRHeJITY5/orSxwwRZ3oQ2dqgjy6vRxg7mVwjpl8w0ivNWhHQTrdIVzwWsdRN186DoXojkHlFalldeC44dW+BJ4zKRHuXuqB0DY8exVSSDY6OzKqNgFIyCUTAKRsHwBQBE3m/M"
   },
   {
    "id": "inkrss",
@@ -459,7 +511,8 @@
      "size": 1714403,
      "sha256": "8272f59b16c0002adacb55d36eefec186f9af76abc2a17f3ec7c290f560f607f"
     }
-   ]
+   ],
+   "icon": "eNrtWFtIlEEU/l27mWloGfVQlERmaXl5CEpCKiosnxLL1NxuD2naQ5BWkBWi4iXpwYIgyMoMqWwl2cgoMks3CyLoJZHEJbMgTPC+saa1/5wzs3/Q7D8DPsz3+J2z/8fMmXPbiQkFBQUFBQUFhemLFynWnPzS6ifdbnka9ZoHATGpxW0uuRp/ELSr8r1sjSmsLuySrqFpli03RmRrTGJR4U/pGpq2oPCHdA1NC650SdfQtIin8jU0v8xvAjTakrfGRyz+t0qYXVRUBt7cOps0z/goBSKT3/W6KNFioLKpR2xKOkvXGjzjl6Kry9v0GaxIgE14DfucN4cR8b8mvlI60/2YyBfL6F1RzFFkiIyXzKZPcl1G+3q3ko7JfRkiA/vo19Xi43cehoRHbz5SZus1tFZQoV/oNFkTI7MbRr3Nt2dikQSXOY1JhB5r87LbA7HIaRG1feMjds56hUUsdgEamhbTzJ4EX1fYdzE9ajdTZ+/gYnxIUB8Mvkn7lONUbBXVazMHKac0ZIoaF9XPo6n76g9HpiphM8PSj9irYxZY5vfzanSVnc/dsdxAJNSB3YqRpci3bP9aZw326rD4JGORqKQM+loAh2vj2evCMXmGKleliTprj2ECP4SM+4FfYmaq/3WZvjGccD0o7DWmWkb3BkoEf+ww0NvM9aXRTCrjv4Cl0x9Ko9OciDsfi6QZR6TUbIs9iUXQdtAB7BqzGu4MpBGH+gnKkQ/cXx28dyor7wpJh5FYJNJkmOyXeF9secjfSGb1eZhPQagzoucLjSSZT2IoCTJbv4IqdJB2cN0MhZFvekjF5cNzEtd64LLB9SKwDh6JBirprB62CdXGMeLbCmwJjwad2P6e7HLHAQfLxzisc3s5JHqZJeCqPrwBdRy8dxIylkPjOVPQT+gvIcgo4c4QMpDj/y4bo6EHZOIAjCIwC9eAI8ci2s5oFOiGWuAaibcDyGaO9sds5Y0GgaqAAcU7cP+DLPpvhWFiWEbIo+AdRsgLPEtsANaoBsN2QiYCuYqQuTwJUode7x70WnIIuw5ImCsyuIrJ3bn67w7iLecc+dwKIBMJmcLZxK1TyWBJeEzvaTBQAZnsa+Wd7BgOW0sfw3XW63iA/ooipK8LqIKCgoKCgsK0x2+TpuMt"
   },
   {
    "id": "inkshelf",
@@ -513,7 +566,8 @@
    "data": [
     "system/config/inkshelf.conf",
     "system/config/inkshelf-catalogs.txt"
-   ]
+   ],
+   "icon": "eNrt2DFKA2EQxfENIloKHiDYWqdL+uQCqfQOewTBNGkEq9jkBHsCG7e1VuIJxEKwETsVPhWDO1+zM9k3DxXmVd8QyK8J/yIpxWKxWCz2r1c0C6OLcfdGNlbzYVEzjdXJ4dezpBlr4HN97EvPpj+7zo2ReN9AxrT5oio3jsV7RjIq8R6QjJfd5t275xhpIo4FyViIY0IyHnrNsfPMMdKgyD9kGDNxHZGMW3HtvXKMdCDOmmSU4ixJRi3OPsl433fpYquRfLrYbvh0sd3w6WK74dNFxbjw6KJiuHRRMVy6qBkeXdQMjy5qhkcXVcOhi6rh0EXVcOiiamRdPCUZeBd1A++ibuBdNBhwFw0G3EWDAXfRYqBdtBhoFy1G1sUrkgF20WSAXTQZYBdNBthFm4F10WZgXbQZWBeNRtPF7fElyVh3cWt4/kj67X53sRuwgTEfL5/ib2PiKngb/TvZcWGE8TtGLBaLxWJ/ZB+fDmO2"
   },
   {
    "id": "knihovnicek",
@@ -567,7 +621,13 @@
     "system/config/knihovnicek-later.json",
     "system/config/knihovnicek-kniznice.json",
     "system/config/knihovnicek-kniznice.json.minisig"
-   ]
+   ],
+   "news": {
+    "sk": "Limit výpožičiek pri ďalších knižniciach. Zrozumiteľná správa, keď je katalóg blokovaný podľa krajiny alebo sa do priečinka nedá zapisovať.",
+    "cs": "Limit výpůjček u dalších knihoven. Srozumitelná zpráva, když je katalog blokovaný podle země nebo se do složky nedá zapisovat.",
+    "en": "The loan limit of more libraries. Clear messages for catalogues blocked by country and folders that cannot be written to."
+   },
+   "icon": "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"
   },
   {
    "id": "pocketdeck",
@@ -615,7 +675,8 @@
      "size": 1790962,
      "sha256": "31b216c4c7be21b75117e2bf47d847eefbc5315cd432a089d9fd80f32c8df710"
     }
-   ]
+   ],
+   "icon": "eNrt2T9IAlEcB/BXilCUCEFNhQg19EeIlmrrz9DQEMG1tDS1CNIStgUtNTgEhXO33hRGEQRBiAU1NWkQDoVRLoIIWZKX0IX6Oq/7vjtJ6Pcdz+d99Mu7N/xOVSkUStMneayYyUVGFChGfMxkHDNxISI7zYC0bov8C4goJ4Ib+yDB2h5gw4cabAMlEjDB/KhxghsdjXyKFA0hg4y/M9KRgGQmK1s3gsbrmsv8Ezd1J2LkxqHH2nMpYCyCZ0fPM2ycwwdUADaWYcP9hhp9+El7jRranpows3e1mx6ihrZQMbPLa9eSQQYZZJBBBhlkkEEGGWSQQcb/NhLrRx8NNUqncy2M9e/ljNbeDlowCvKwdrVzNWm0NiY5xIynza7qlw/zZyWD33Mf8uBGfMnJj2BGDwoGvWbDmPGuTOoOerpDj/Ae1DcyO711x0ku6coGIxlsN55ajclFi4aXv+VQeMHBXfJaNLhXWbPR8m5K1+ywSuww3MHU9+hX9jfEGNjNV38ek5w2G18lcZNyvjJLRqUkblouj9hkcCXVproyUUOvpHqViRn1StKvTMQwLEmnMtj4vaQflcFGCv2Cmn9RKRRKM+cT9nMnTg=="
   },
   {
    "id": "pocketpuzzles",
@@ -639,7 +700,8 @@
    },
    "main": "applications/SGTPuzzles.app",
    "tested": [
-    "632"
+    "632",
+    "634"
    ],
    "menu": [
     {
@@ -660,7 +722,116 @@
      "size": 673818,
      "sha256": "a2fac267b26c6a587d05fc8d724c3c650b4c95d2e791ddea028943e3981f182b"
     }
-   ]
+   ],
+   "icon": "eNrtmctPE0Ecx6fAAVofCRwwUPRmiIGYGNQQIWgIiBAhShqkPQgYH5D0IG0wJogP9CYgRiWYEI8GolEgvv8KFWMF4tvwUOQisCClNu7Mstsdwu83nb3t97az399+Zjs78/vNNBKxZcuWLVtYLbxo99f6218uWEb4cNxJVDnrRi0hKGcTyaoSA4vyERO7iFF5k7IRP3NIrHJ/yUWEi4hZxStSGd2Ep9syEX9S2WOT8qvyk9hF2pxExh321Kbp6NXUGXbZK5FRSJ/ZRa876HWRxKmRrD7ykNZSqjakxDNJFh4HvB5NZbTbz7X7T2lL2arJGxhELTH3M7nf0axm+M29n9UPR1wkfOksaziugN+CCDPIAHAsMuNgZCkgxiMSB4MMgRjNcTGCIIZXNbs9JulM5ptuNcwHYnhUswc5pVBhNsNmWMjIGbGeQRyVIcsZ0TTXGbacEY1QsIyyRSyDFM8jGSS5sGcOxyBeLCOq1FvrVZC9DRXZOkgHnkHIAUAt/PHSJm3gPwswSC6kqp8uZ/ZqEQbJg4z9Mqs4HSERBiwhLrPSrVmIkTQGifpBt3/piH3G7DPWM9IACjhH3ag1JdJJo1yg+fuauvtwq+NpGvYK5KbV3AUcY5Jugq6B3PtUcyMylexVw/wgcyVyPTGG+ax8jz2Y98iwfjzYd3UPxziJ+a5aqHkMhbiOmR/f6TzPQABmnpSweX4CYP/L3C1i69U4YEk8Rc0J40IMQM8mtbXtmFD+2L20XsB42wZmdn0TYeycWi+fb9e5b4rk85IZTIfqBeqStJ4VTIfKFSwjZf/dedRL+4wj976vtbGmsbUvJK9OdBlqsVBzunZnS2BUSr2bcFQ/Mb5UOwzj5PB8lbD/eKdv7HKadvuubqn7KKWOe6ZQOy+PsXRwjYOLYkUWI1yz5umId0US44buoe6CqgI3dxWIixFK0Ub5/Nv/LW9atC/AOSqFUanN+YnV9FXKGo/IYIywedG0rE9gLGknjIgwYs6v2B8Gh8P8qj5H5PwqwP2CNsfuvqY2xnEONwg8VW3j+oZh56JZvNhP5lzJs20D5oJ+TuwOji/bbHM8gKaby+bgCo6t3Iy4Cq/EBkw/F2/jVR9r2voQ9W/EUNBnOFnl/ZvSa3D4gsNKxJYtW7ZsgfQPEWJmPw=="
+  },
+  {
+   "id": "reading-stats",
+   "version": "0.2.1",
+   "category": "reading",
+   "license": "GPL-3.0",
+   "author": "Aluriak",
+   "source": "https://github.com/Aluriak/pb-stats",
+   "name": {
+    "en": "Reading Stats",
+    "sk": "Štatistiky čítania",
+    "cs": "Statistiky čtení"
+   },
+   "summary": {
+    "sk": "Prečítané knihy, tempo a ročný cieľ",
+    "cs": "Přečtené knihy, tempo a roční cíl",
+    "en": "Finished books, pace and a yearly goal"
+   },
+   "description": {
+    "sk": "Ukáže rozčítané a prečítané knihy, tempo čítania, sériu dní a ročný cieľ. Číta len knižnicu čítačky, nič v nej nemení. Po anglicky a francúzsky, bez internetu.",
+    "cs": "Ukáže rozečtené a přečtené knihy, tempo čtení, sérii dní a roční cíl. Čte jen knihovnu čtečky, nic v ní nemění. Anglicky a francouzsky, bez internetu.",
+    "en": "Shows the books you read and finished, your pace, streak and yearly goal. It only reads the library of the reader. In English and French, works offline."
+   },
+   "main": "applications/Reading Stats.app",
+   "data": [
+    "system/config/reading-stats.cfg",
+    "system/config/reading-stats-journal.tsv"
+   ],
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_ReadingStats",
+     "path": "applications/Reading Stats.app",
+     "title": {
+      "en": "Reading Stats",
+      "sk": "Štatistiky čítania",
+      "cs": "Statistiky čtení"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/Aluriak/pb-stats/releases/download/v0.2.1/reading-stats-allwinner.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "max_firmware": "6.10",
+     "size": 507574,
+     "sha256": "b0f773159f00c8ee670b6a2d79646f68e0a4d89c761ac815556fe95f68144af9"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/Aluriak/pb-stats/releases/download/v0.2.1/reading-stats-rk3566.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "size": 507984,
+     "sha256": "3e173956bc74c646978cc6cdea2f6049d55e5fafa216ae856979e390d3865609"
+    }
+   ],
+   "icon": "eNr7/38UjIJRMApGwSgYAiCUAQxCR+0YtYN48KPjC83taGOQmvmXtna84ANqNzlKUzviwPoZQx/Szo4zTBADGHbSzI5/1lArgmgXVguhVrDdopkdn6WgdlTRLs6roFaIf6SZHfc4oHYspF3+CIJaYUy7PLgPagXjYZqVJX/0oHbEkV9eHd6BX+s0qBU8T8i2448ug8tVPDrfiUDtaCW/bJ8MFGbNw50oc6FWKH4n2w6oMyVxldvXWKF2rCW/joI5k8EYe7ntDpV2JL8ehDsTVG4/wtS3ASrJfJF8OzwYkAB3PXqY/1SDSmWRX59vZEAFKqtQ5Tug4oKvybYD7kwEcL6MXMHyQ0Unkt8u6WLABCxpCDcnQsU0f5Ftx0uYMwNEkG0RmwVNx6dhFewO8ttXKVAjlH+8L2dHtsXwELiCtYVy/chvw51nhpqxEci56YMSYj4P/v9fAqtgb5Jvhz0smiHc3drIlnDVv5WDMkvJb4uugkXyFajArz4BlNxCVAWL145vClAz8hBib/OYMRPaHPLb1I1QI4TeoJQtHuhWGP4l244nsKCYiqZykxKqHQfJ7xtEQ43Q+o2u9OcEPiQrIsnvfxxnxNN+fZYGy3wMnA/ItuOfGf726xkbqHwD+f2o+VAj2HG1X/+tkgfJy3wh2w54+7Uat46vHTwMDCvI7w9WQq2QwJu9Hsda/yPbDiLbr///f/9Pth1Etl8p6TvD268naNY//6MPtSOedmMA02Ht16c0s+O9KNSONtqNZRRArVD6TjM7rsMahutoNybjCbXCiXbjPltJaL+SaYe/OtSObNqNX8FaUYJvaGcHDEz6T3M7iGu/UmbHjv80t8P/P+3taFtFPjhGdJyTD0JH7Ri1g752jIJRMApGwSgYBYMIAAAFGD4j"
+  },
+  {
+   "id": "storyback",
+   "version": "1.2.0",
+   "category": "reading",
+   "license": "MIT",
+   "author": "sualci",
+   "source": "https://github.com/sualci/storyback",
+   "name": {
+    "en": "StoryBack"
+   },
+   "summary": {
+    "sk": "Zhrnie, čo ste v knihe už prečítali",
+    "cs": "Shrne, co jste v knize už přečetli",
+    "en": "A recap of what you have read so far"
+   },
+   "description": {
+    "sk": "Pripomenie dej rozčítanej knihy presne po miesto, kde ste skončili. Prečítaný text pošle službe umelej inteligencie, ktorú si nastavíte, napríklad Google Gemini, a potrebuje k nej vlastný kľúč. Po anglicky a nemecky, slovensky nie.",
+    "cs": "Připomene děj rozečtené knihy přesně po místo, kde jste skončili. Přečtený text pošle službě umělé inteligence, kterou si nastavíte, například Google Gemini, a potřebuje k ní vlastní klíč. Anglicky a německy, česky ne.",
+    "en": "Recalls the story of a half-read book up to the page where you stopped. It sends the text you have read to the AI service you choose, such as Google Gemini, and needs your own key for it."
+   },
+   "main": "applications/StoryBack.app",
+   "data": [
+    "system/storyback"
+   ],
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_StoryBack",
+     "path": "applications/StoryBack.app",
+     "title": {
+      "en": "StoryBack"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/sualci/storyback/releases/download/v1.2.0/StoryBack-v1.2.0.app.zip",
+     "min_firmware": "6.8",
+     "kind": "zip",
+     "to": "applications/",
+     "max_firmware": "6.10",
+     "size": 123178,
+     "sha256": "487b0c9ceea1f04dbb58060c46c48091520ca8d15ef9aa2e57a1ab6d99aba7c6"
+    }
+   ],
+   "icon": "eNrtmVtIFFEYx3fdzTY1L1EqpWUXKzB90EoKo5QIIlILL5FlWqSRsBE+VC9JmpVhkIlSIFhglBdKCd1SK4pMUQmJoNLMMtOk0optL667J935Znbdnd2Zc2aLHub/sLvzP983P2b2nDnnzIeQKFGiRIniVFd+RjKGMvK7cAmvt0iwFfsWC9HmKyGQ73MMxLC/hEgBX/gzjkgIlcMboZtLyvDW82V0SIjVyZdRDwnQLYPszhRk33ehpZ4vowYS4DDZjpFsnwMtNSJDZIgMkSEyRIbI+L8Z8/4+I02914Yx0NVS1/zio8ZljFwTMuUyDH1r7gZviJNFZFe6giEtNv8ulpoZPdne7Gs4IQz3m3BQ5T51pHC4ThTA8FQxjQ+9na1FyRkB3ZbGu063JukThIzl75gmQ67U+aI6ZpiIccGyc9Hv4ly5B/WRMCzS7rA6mTy2QNU/htQjT8tT/az8RX1CGKYUy5kWFo1Y74pqN1pdybAARiFzGs+LOtvG+yst/8kEMaPFjT5J9AAETusVfS1KpjscI2Voltl1UPNRHhNhHp/TcmsjZJyiEUdNiJ2BGmlIhIGI8YnOTzEiRwxURd+uciLGcTBDfyHHDKSEqKUGAsZ3L7jVncgZQxcKudUEjHLwspBTBmqCuK0EjDjKmvWBg4FgMMq/YjO+ySkrFXExqiG5EpvRAFYTJ0MLz/792Iw8yvHQcTJQEhUajs1IoJw4xM0ogz9Ei8sIpxwlD8YTyH6DywimnBIejCHI7sBlwAi8zoOhhmwVLgO67i0eDANk38FlwGRawcKIejnTHIfsZlzGEso5z7aQlivHrc1eyG7HZaynnEzWxbrEv8LyvEf3wBzEZWTC3GMz+66mKZFttsPV04TLuEQ50lGbB8eZOfT0epBuiqGMtdjjvB2sMtvY9/HMm/DL5nlpSAZbCWzG5HzKirKPblxBU7ZZL5Aa8eePfeC12IdrCzyotttTB78DqN8+GnxGK3jrjCwJA4nMZRRA3CGCedC0CsxS1hRVqETRO/XdR/cBrjKFzbtwSvRdV/Sw1wEKi6Y/I+l6i7B3+iGfHSYa99BBjwXWJsIcQSYP0yEpgmssIey362cCHeAzxKNWtMA5RHFlkqWGxYwTzgWcWc98OHZkUQ9sMvoPSHErRty1u8hSy0ZK05Akt7TEGxBPdZ9lqUHutN7VSsMyzl2rqSzJ2TzjnUCcRmD1s07BdX2JWiRUjwKdEmSnjUi4Rrc7QSxuRa5RbbADgvsJNXKV9DdCWQizswaRK2VoSpv5vJFtujqGXC5De1F6dLCfxCtwze6TDT+QKFH/WH8AJ7sAdg=="
   }
  ]
 }

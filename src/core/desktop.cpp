@@ -105,6 +105,18 @@ bool addMenuEntries(const std::string& viewJson, const std::vector<MenuItem>& it
     return changed && v.print(out);
 }
 
+bool refreshMenuEntries(const std::string& viewJson, const std::vector<MenuItem>& items, const std::string& lang,
+                        std::string& out) {
+    std::vector<MenuItem> present;
+    {
+        View v(viewJson);
+        if (!v.valid()) return false;
+        for (const MenuItem& m : items)
+            if (item(v.apps, m.id.c_str())) present.push_back(m);
+    }
+    return !present.empty() && addMenuEntries(viewJson, present, lang, out);
+}
+
 bool removeMenuEntries(const std::string& viewJson, const std::vector<std::string>& ids, std::string& out) {
     View v(viewJson);
     if (!v.valid()) return false;

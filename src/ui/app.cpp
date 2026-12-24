@@ -1,5 +1,6 @@
 #include "app.h"
 
+#include <dlfcn.h>
 #include <inkview.h>
 #include <sys/stat.h>
 #include <sys/statvfs.h>
@@ -9,6 +10,7 @@
 #include <cstdio>
 #include <ctime>
 
+#include "appicon.h"
 #include "brand.h"
 #include "desktop.h"
 #include "embedded.h"
@@ -30,6 +32,7 @@ const std::string PROGRAM_DIR = ROOT + "/applications/" + MARKET_ID;
 const std::string CONFIG = PROGRAM_DIR + "/data";
 const std::string LOG_PATH = CONFIG + "/log.txt";
 const std::string CATALOG_PATH = CONFIG + "/catalog.json";
+const std::string CHECKED_PATH = CONFIG + "/checked";  // time of the last quiet check
 const long MAX_LOG = 256 * 1024;
 const char* const CATEGORIES[] = {"library", "reading", "audio", "tools", "games", "system"};
 
@@ -53,6 +56,7 @@ void later(std::function<void()> fn) {
     SetHardTimer("mk_later", laterTrampoline, 150);
 }
 void taskTimer() { ui->pollTask(); }
+void quietTrampoline() { ui->pollQuiet(); }
 void progressTrampoline(int) { ui->cancelTask(); }
 void dialogTrampoline(int button) {
     auto fn = std::move(dialogDone);
@@ -125,6 +129,8 @@ int Ui::onEvent(int type, int par1, int par2) {
             if (!started_) {
                 started_ = true;
                 prepareFiles();
+                refreshMenu();
+                checkQuietly();
             }
             break;
         case EVT_POINTERUP:
@@ -149,6 +155,8 @@ int Ui::onEvent(int type, int par1, int par2) {
                 task_->cancel = true;
                 if (thread_.joinable()) thread_.join();
             }
+            if (quiet_) quiet_->cancel = true;
+            if (quietThread_.joinable()) quietThread_.join();
             break;
         default:
             break;
@@ -169,35 +177,84 @@ void Ui::loadCatalog() {
     appLog("catalogue %lld, %d apps", catalog_.serial, static_cast<int>(catalog_.apps.size()));
 }
 
+bool Ui::fetchCatalog(const std::atomic<bool>* cancel, long long current, Catalog& out, std::string& err) {
+    Http http;
+    http.setCancel(cancel);
+    std::string body[2];
+    const std::string url[2] = {std::string(CATALOG_URL) + ".minisig", CATALOG_URL};
+    for (int i = 0; i < 2; ++i) {
+        HttpResponse r;
+        if (!http.request("GET", url[i], {}, "", 60, r, err)) return false;
+        if (r.code != 200) {
+            err = r.code == 404 ? "catalog: not published" : "HTTP " + std::to_string(r.code);
+            return false;
+        }
+        body[i] = r.body;
+    }
+    if (!openCatalog(body[1], body[0], KEYS, current, out, err)) return false;
+    // the signature last: a pair torn by a power cut is refused at the next start and the built-in one is used
+    if (writeFileAtomic(CATALOG_PATH, body[1]) && writeFileAtomic(CATALOG_PATH + ".minisig", body[0])) return true;
+    err = "write: catalog.json";
+    return false;
+}
+
 void Ui::refreshCatalog() {
+    if (quiet_) {  // both would write the same files
+        quiet_->cancel = true;
+        quietThread_.join();
+        quiet_.reset();
+    }
     if (!online()) return;
     auto fresh = std::make_shared<Catalog>();
     const long long current = catalog_.serial;
     run(T("refreshing"), [fresh, current](Task& t, std::string& err) {
-        Http http;
-        http.setCancel(&t.cancel);
-        std::string body[2];
-        const std::string url[2] = {std::string(CATALOG_URL) + ".minisig", CATALOG_URL};
-        for (int i = 0; i < 2; ++i) {
-            HttpResponse r;
-            if (!http.request("GET", url[i], {}, "", 60, r, err)) return false;
-            if (r.code != 200) {
-                err = r.code == 404 ? "catalog: not published" : "HTTP " + std::to_string(r.code);
-                return false;
-            }
-            body[i] = r.body;
-        }
-        if (!openCatalog(body[1], body[0], KEYS, current, *fresh, err)) return false;
-        // the signature last: a pair torn by a power cut is refused at the next start and the built-in one is used
-        if (writeFileAtomic(CATALOG_PATH, body[1]) && writeFileAtomic(CATALOG_PATH + ".minisig", body[0])) return true;
-        err = "write: catalog.json";
-        return false;
+        return fetchCatalog(&t.cancel, current, *fresh, err);
     }, [this, fresh](bool ok, const std::string& err) {
-        if (ok) catalog_ = *fresh;
+        if (ok) {
+            catalog_ = *fresh;
+            refreshMenu();
+        }
         draw();
-        if (ok) info(ICON_INFORMATION, T("refreshed"));
-        else error(err);
+        if (!ok) return error(err);
+        const int updates = static_cast<int>(filtered(Filter::Updates, "").size());
+        info(ICON_INFORMATION, updates ? Tf("refreshed_updates", updates) : std::string(T("refreshed")));
     });
+}
+
+void Ui::checkQuietly() {
+    if ((QueryNetwork() & NET_CONNECTED) == 0) return;  // never switches Wi-Fi on by itself
+    std::string last;
+    const long long now = std::time(nullptr);
+    if (readFile(CHECKED_PATH, last)) {
+        const long long age = now - std::atoll(last.c_str());
+        if (age >= 0 && age < 24 * 60 * 60) return;
+    }
+    writeFileAtomic(CHECKED_PATH, std::to_string(now));
+    quiet_.reset(new Quiet());
+    Quiet* q = quiet_.get();
+    const long long current = catalog_.serial;
+    quietThread_ = std::thread([q, current] {
+        q->ok = fetchCatalog(&q->cancel, current, q->catalog, q->err);
+        q->done = true;
+    });
+    SetHardTimer("mk_quiet", quietTrampoline, 1000);
+}
+
+// The new catalogue comes in only while the main menu is shown and nothing else is going on.
+void Ui::pollQuiet() {
+    if (!quiet_) return;
+    if (!quiet_->done.load() || task_ || dialogDone || laterFn || screen_ != Screen::Main) {
+        SetHardTimer("mk_quiet", quietTrampoline, 1000);
+        return;
+    }
+    quietThread_.join();
+    appLog("quiet check: %s", quiet_->ok ? "ok" : quiet_->err.c_str());
+    const bool newer = quiet_->ok && quiet_->catalog.serial > catalog_.serial;
+    if (newer) catalog_ = quiet_->catalog;
+    quiet_.reset();
+    if (!newer) return;
+    refreshMenu();
+    draw();
 }
 
 State Ui::stateOf(const App& a) const {
@@ -218,6 +275,9 @@ std::vector<const App*> Ui::filtered(Filter f, const std::string& category) cons
             (f == Filter::Installed && s != State::None))
             out.push_back(&a);
     }
+    std::stable_sort(out.begin(), out.end(), [this](const App* a, const App* b) {
+        return toLower(pick(a->name, lang_)) < toLower(pick(b->name, lang_));
+    });
     return out;
 }
 
@@ -251,7 +311,7 @@ void Ui::buildRows() {
     };
     auto add = [&](const std::string& title, Icon icon, Filter f, const std::string& category, bool always) {
         const int n = static_cast<int>(filtered(f, category).size());
-        if (n || always) rows_.push_back({title, Tf("count", n), icon, list(f, category)});
+        if (n || always) rows_.push_back({title, Tf("count", n), icon, list(f, category), ""});
     };
     if (screen_ == Screen::Main) {
         add(T("updates"), Icon::Update, Filter::Updates, "", false);
@@ -260,11 +320,21 @@ void Ui::buildRows() {
             if (std::string(c) != "system") add(categoryName(c), Icon::Folder, Filter::Category, c, false);
         add(T("installed_apps"), Icon::Check, Filter::Installed, "", true);
         add(T("unsuitable"), Icon::Info, Filter::Unsuitable, "", false);
-        rows_.push_back({T("refresh"), Tf("refresh_sub", catalog_.serial), Icon::Download, [this] { refreshCatalog(); }});
-        rows_.push_back({T("about"), "", Icon::Info, [this] { open(Screen::About); }});
-        rows_.push_back({T("exit_app"), "", Icon::Exit, [] { CloseApp(); }});
+        rows_.push_back({T("refresh"), Tf("refresh_sub", catalog_.serial), Icon::Download, [this] { refreshCatalog(); }, ""});
+        rows_.push_back({T("about"), "", Icon::Info, [this] { open(Screen::About); }, ""});
+        rows_.push_back({T("exit_app"), "", Icon::Exit, [] { CloseApp(); }, ""});
     } else if (screen_ == Screen::List) {
-        for (const App* a : filtered(filter_, category_)) {
+        const std::vector<const App*> apps = filtered(filter_, category_);
+        if (filter_ == Filter::Updates && apps.size() > 1) {
+            std::vector<std::string> ids;
+            for (const App* a : apps)
+                if (a->id != MARKET_ID) ids.push_back(a->id);
+            for (const App* a : apps)
+                if (a->id == MARKET_ID) ids.push_back(a->id);  // itself the last
+            rows_.push_back({T("update_all"), Tf("count", static_cast<int>(ids.size())), Icon::Update,
+                             [this, ids] { updateAll(ids, 0); }, ""});
+        }
+        for (const App* a : apps) {
             const State s = stateOf(*a);
             const Compatibility c = compatibility(*a, device_);
             const Icon icon = !offered(s, c) ? Icon::Info : s == State::Update ? Icon::Update : s != State::None ? Icon::Check : Icon::Download;
@@ -273,9 +343,9 @@ void Ui::buildRows() {
                 listPage_ = pager_ ? pager_->page() : 0;
                 appId_ = id;
                 open(Screen::Detail);
-            }});
+            }, a->icon});
         }
-        if (rows_.empty()) rows_.push_back({T("empty"), "", Icon::None, nullptr});
+        if (rows_.empty()) rows_.push_back({T("empty"), "", Icon::None, nullptr, ""});
     }
 }
 
@@ -340,8 +410,12 @@ void Ui::drawHeader() {
 void Ui::drawRow(int index) {
     const Row& row = rows_[index];
     const int y = headerH_ + (index - pager_->first()) * rowH_, s = rowH_ * 9 / 20;
-    drawIcon(row.icon, margin_, y + (rowH_ - s) / 2, s, BLACK);
-    const int x = row.icon == Icon::None ? margin_ : margin_ * 2 + s, w = width_ - x - margin_;
+    const int big = rowH_ * 3 / 5, small = rowH_ / 3;
+    const bool own = drawAppIcon(row.appIcon, margin_, y + (rowH_ - big) / 2, big);
+    if (own) drawIcon(row.icon, width_ - margin_ - small, y + (rowH_ - small) / 2, small, BLACK);
+    else drawIcon(row.icon, margin_, y + (rowH_ - s) / 2, s, BLACK);
+    const int x = own ? margin_ * 3 / 2 + big : row.icon == Icon::None ? margin_ : margin_ * 2 + s;
+    const int w = width_ - x - margin_ - (own ? small + margin_ / 2 : 0);
     SetFont(rowFont, row.action ? BLACK : DGRAY);
     if (row.subtitle.empty()) {
         DrawTextRect(x, y, w, rowH_, row.title.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
@@ -358,57 +432,74 @@ void Ui::drawDetail() {
     if (!app) return;
     const State state = stateOf(*app);
     const Compatibility c = compatibility(*app, device_);
-    const int w = width_ - 2 * margin_;
-    int y = headerH_ + margin_;
-    auto text = [&](ifont* font, int color, const std::string& s, int gap) {
-        if (s.empty()) return;
+    const int bh = height_ / 11, by = height_ - margin_ - bh, gap = margin_ / 2;
+    const int side = height_ / 9;
+    int left = margin_, w = width_ - 2 * margin_, y = headerH_ + margin_;
+    auto text = [&](ifont* font, int color, const std::string& s, int below) {
+        const int room = by - margin_ / 2 - y;  // never over the buttons
+        if (s.empty() || room < height_ / 40) return;
         SetFont(font, color);
-        const int h = TextRectHeight(w, s.c_str(), ALIGN_LEFT);
-        DrawTextRect(margin_, y, w, h, s.c_str(), ALIGN_LEFT);
-        y += h + gap;
+        int h = TextRectHeight(w, s.c_str(), ALIGN_LEFT);
+        if (h > room) {
+            SetFont(subFont, color);
+            h = std::min(room, TextRectHeight(w, s.c_str(), ALIGN_LEFT));
+        }
+        DrawTextRect(left, y, w, h, s.c_str(), ALIGN_LEFT);
+        y += h + below;
     };
+    if (drawAppIcon(app->icon, left, y, side)) {
+        left += side + margin_ * 3 / 4;
+        w -= side + margin_ * 3 / 4;
+    }
     text(titleFont, BLACK, pick(app->name, lang_), margin_ / 4);
     std::string facts = Tf("version", app->version.c_str());
     if (c.build) facts += " · " + sizeText(c.build->size);
     facts += " · " + app->license;
     text(subFont, DGRAY, facts, 0);
     text(subFont, DGRAY, app->author, margin_ / 2);
+    left = margin_;
+    w = width_ - 2 * margin_;
+    y = std::max(y, headerH_ + margin_ + side + margin_ / 2);
     text(rowFont, BLACK, fitText(c), margin_ / 2);
     FillArea(margin_, y, w, 1, LGRAY);
     y += margin_ / 2;
     if (state == State::Changed) text(subFont, BLACK, Tf("changed_note", app->version.c_str()), margin_ / 2);
     if (state == State::Manual) text(subFont, BLACK, Tf("manual_note", app->version.c_str()), margin_ / 2);
+    const auto record = installer_.installed().find(app->id);
+    if (state == State::Update && record != installer_.installed().end())
+        text(subFont, BLACK, Tf("installed_version", record->second.version.c_str()), margin_ / 2);
     const std::string description = app->description.empty() ? pick(app->summary, lang_) : pick(app->description, lang_);
     text(rowFont, BLACK, description, margin_);
+    if (!app->news.empty()) text(rowFont, BLACK, Tf("news", pick(app->news, lang_).c_str()), margin_);
     text(subFont, DGRAY, app->source, 0);
 
-    const int bh = height_ / 11, by = height_ - margin_ - bh, gap = margin_ / 2;
     const std::string id = app->id;
-    const bool removable = installer_.installed().count(id) && id != MARKET_ID;
+    const bool present = state != State::None && id != MARKET_ID;
     // the application is looked up again: the catalogue may be another one by the time of the tap
-    const bool installs = c.build && !(id == MARKET_ID && state == State::Installed);
-    const int bw = installs && removable ? (w - gap) / 2 : w;
-    int x = margin_;
-    if (removable) {
-        buttons_.push_back({x, by, bw, bh, T("remove"), false, [this, id] {
-            if (const App* a = catalog_.find(id)) askRemove(*a);
+    auto add = [&](const char* key, bool strong, void (Ui::*action)(const App&)) {
+        buttons_.push_back({0, by, 0, bh, T(key), strong, [this, id, action] {
+            if (const App* a = catalog_.find(id)) (this->*action)(*a);
         }});
-        x += bw + gap;
-    }
-    if (installs) {
-        const char* key = state == State::Update                                 ? "update"
-                          : state == State::None || state == State::Manual ? "install"
-                                                                                 : "reinstall";
-        buttons_.push_back({x, by, bw, bh, T(key), true, [this, id] {
-            if (const App* a = catalog_.find(id)) install(*a);
-        }});
+    };
+    if (present && installer_.installed().count(id)) add("remove", false, &Ui::askRemove);
+    if (c.build && !(id == MARKET_ID && state == State::Installed))
+        add(state == State::Update                               ? "update"
+            : state == State::None || state == State::Manual ? "install"
+                                                               : "reinstall",
+            state == State::None || state == State::Update, &Ui::install);
+    if (present && app->menu.size() <= 2) add("launch", state != State::Update, &Ui::launch);
+    const int n = static_cast<int>(buttons_.size());
+    for (int i = 0; i < n; ++i) {
+        buttons_[i].w = (width_ - 2 * margin_ - (n - 1) * gap) / n;
+        buttons_[i].x = margin_ + i * (buttons_[i].w + gap);
     }
     drawButtons();
 }
 
 void Ui::drawAbout() {
     const std::string text = Tf("about_text", MK_VERSION, orUnknown(GetDeviceModel()).c_str(),
-                                orUnknown(GetSoftwareVersion()).c_str(), catalog_.serial);
+                                orUnknown(GetSoftwareVersion()).c_str(), catalog_.serial,
+                                std::max(0LL, freeSpace()) / (1024 * 1024));
     SetFont(rowFont, BLACK);
     DrawTextRect(margin_, headerH_ + margin_, width_ - 2 * margin_, height_ - headerH_ - 2 * margin_, text.c_str(),
                  ALIGN_LEFT);
@@ -468,6 +559,46 @@ void Ui::tap(int x, int y) {
 
 void Ui::install(const App& chosen) {
     const App app = chosen;
+    startInstall(app, [this, app](bool ok, const std::string& err) {
+        draw();
+        if (!ok) error(err);
+        else info(ICON_INFORMATION, app.id == MARKET_ID ? std::string(T("market_updated"))
+                                                        : Tf("installed_ok", pick(app.name, lang_).c_str()));
+    });
+}
+
+void Ui::updateAll(std::vector<std::string> ids, int done) {
+    if (ids.empty()) {
+        startPage_ = 0;
+        open(Screen::Main);
+        return info(ICON_INFORMATION, Tf("updated_all", done));
+    }
+    const App* app = catalog_.find(ids.front());
+    ids.erase(ids.begin());
+    if (!app) return updateAll(ids, done);
+    startInstall(*app, [this, ids, done](bool ok, const std::string& err) {
+        if (ok) return updateAll(ids, done + 1);
+        draw();
+        error(err);
+    });
+}
+
+// Starts the application and closes the market. NewTask is looked up at run time, as in Knihovníček.
+void Ui::launch(const App& app) {
+    const std::string path = ROOT + "/" + (app.menu.empty() ? app.main : app.menu[0].path);
+    const std::string name = pick(app.name, lang_);
+    using NewTaskFn = int (*)(const char*, const char* const[], const char*, const char*, const ibitmap*, unsigned int);
+    auto newTask = reinterpret_cast<NewTaskFn>(dlsym(RTLD_DEFAULT, "NewTask"));
+    const char* const args[] = {path.c_str(), nullptr};
+    const int rc = newTask ? newTask(path.c_str(), args, app.id.c_str(), name.c_str(), nullptr, TASK_MAKEACTIVE) : -1;
+    appLog("launch %s: rc=%d", path.c_str(), rc);
+    if (rc >= 0) return CloseApp();
+    draw();
+    info(ICON_ERROR, Tf("launch_failed", name.c_str()));
+}
+
+void Ui::startInstall(const App& chosen, std::function<void(bool, const std::string&)> finish) {
+    const App app = chosen;
     const Compatibility c = compatibility(app, device_);
     if (!c.build) return draw();
     const Build build = *c.build;
@@ -491,12 +622,14 @@ void Ui::install(const App& chosen) {
         if (t.cancel.load()) return false;
         t.setText(Tf("installing", name.c_str()));
         return installer_.install(app, build, data, err);
-    }, [this, app, name](bool ok, const std::string& err) {
-        if (ok && app.id != MARKET_ID)
-            changeMenu([&](const std::string& in, std::string& out) { return addMenuEntries(in, app.menu, lang_, out); });
-        draw();
-        if (!ok) error(err);
-        else info(ICON_INFORMATION, app.id == MARKET_ID ? std::string(T("market_updated")) : Tf("installed_ok", name.c_str()));
+    }, [this, app, finish](bool ok, const std::string& err) {
+        if (ok && app.id != MARKET_ID) {
+            writeIcons(app);
+            changeMenu([&](const std::string& in, std::string& out) {
+                return addMenuEntries(in, menuWithIcons(app), lang_, out);
+            });
+        }
+        finish(ok, err);
     });
 }
 
@@ -523,7 +656,10 @@ void Ui::remove(const App& app, bool withData) {
     std::string err;
     const bool ok = installer_.remove(app.id, withData, err);
     appLog("remove %s (settings: %d): %s", app.id.c_str(), withData, ok ? "ok" : err.c_str());
-    if (ok) changeMenu([&](const std::string& in, std::string& out) { return removeMenuEntries(in, menu, out); });
+    if (ok) {
+        changeMenu([&](const std::string& in, std::string& out) { return removeMenuEntries(in, menu, out); });
+        for (bool focused : {false, true}) removeFile(ROOT + "/" + iconFileOf(app.id, focused));
+    }
     draw();
     if (!ok) error(err);
 }
@@ -606,6 +742,31 @@ void Ui::error(const std::string& err) {
 }
 
 // --- the market in the reader ---------------------------------------------------------------
+
+void Ui::writeIcons(const App& app) {
+    const std::string pixels = decodeIcon(app.icon);
+    if (pixels.empty()) return;
+    for (bool focused : {false, true}) {
+        const std::string path = ROOT + "/" + iconFileOf(app.id, focused), wanted = iconBmp(pixels, focused);
+        std::string current;
+        if (readFile(path, current) && current == wanted) continue;
+        makeDirs(ROOT + "/applications/icons");
+        if (!writeFileAtomic(path, wanted)) appLog("cannot write %s", path.c_str());
+    }
+}
+
+void Ui::refreshMenu() {
+    std::vector<MenuItem> items;
+    for (const auto& r : installer_.installed()) {
+        const App* app = catalog_.find(r.first);
+        if (!app || app->id == MARKET_ID) continue;
+        bool needed = false;
+        for (const MenuItem& m : app->menu) needed = needed || m.icon.empty();
+        if (needed) writeIcons(*app);
+        for (const MenuItem& m : menuWithIcons(*app)) items.push_back(m);
+    }
+    changeMenu([&](const std::string& in, std::string& out) { return refreshMenuEntries(in, items, lang_, out); });
+}
 
 void Ui::prepareFiles() {
     makeDirs(PROGRAM_DIR);

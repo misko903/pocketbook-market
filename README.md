@@ -11,7 +11,7 @@ Obsah balíka (priečinok `applications`) skopírujte cez USB do pamäte číta�
 Záznam pre hľadanie chýb je v `applications/market/data/log.txt`.
 
 ## Pridanie alebo zmena appky
-1. Upravte `catalog/apps/<id>.json`. Do katalógu patria len appky s licenciou, ktorá dovoľuje šírenie. Do `tested`
+1. Upravte `catalog/apps/<id>.json` a pridajte ikonu `catalog/icons/<id>.png` (100 × 100 bodov, šedá; `tools/make_app_icons.py`). Do katalógu patria len appky s licenciou, ktorá dovoľuje šírenie. Do `tested`
    píšte len modely, na ktorých appku niekto naozaj spustil.
 2. `cmake -B build && cmake --build build && python tools/build_catalog.py` stiahne balíky, doplní veľkosti a SHA-256
    a skontroluje ich tým istým kódom, aký je v čítačke.

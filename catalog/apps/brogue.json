@@ -50,5 +50,10 @@
     "system/brogue",
     "system/brogue-test",
     "system/brogue.log"
-  ]
+  ],
+  "news": {
+    "sk": "Slovenčina a výber jazyka. Aktualizácie priamo z ponuky hry.",
+    "cs": "Slovenština a výběr jazyka. Aktualizace přímo z nabídky hry.",
+    "en": "Slovak and a choice of languages. Updates from the menu of the game."
+  }
 }

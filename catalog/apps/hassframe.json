@@ -1,0 +1,41 @@
+{
+  "id": "hassframe",
+  "version": "1.4.0",
+  "category": "tools",
+  "license": "MIT",
+  "author": "gtedriver81",
+  "source": "https://github.com/gtedriver81/pocketbook-hass",
+  "name": {
+    "en": "hassframe"
+  },
+  "summary": {
+    "sk": "Displej pre Home Assistant",
+    "cs": "Displej pro Home Assistant",
+    "en": "A display for Home Assistant"
+  },
+  "description": {
+    "sk": "Spraví z čítačky nástenný displej pre Home Assistant: čas, počasie a hodnoty podľa vlastného návrhu. Pred spustením treba podľa návodu autora pripraviť Home Assistant a súbor applications/hassframe.cfg. Texty na displeji sú po nemecky.",
+    "cs": "Udělá ze čtečky nástěnný displej pro Home Assistant: čas, počasí a hodnoty podle vlastního návrhu. Před spuštěním je třeba podle návodu autora připravit Home Assistant a soubor applications/hassframe.cfg. Texty na displeji jsou německy.",
+    "en": "Turns the reader into a wall display for Home Assistant: time, weather and values in your own layout. First prepare Home Assistant and the file applications/hassframe.cfg as the author describes. The texts on the display are German."
+  },
+  "main": "applications/hassframe.app",
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_hassframe",
+      "path": "applications/hassframe.app",
+      "title": {
+        "en": "hassframe"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/gtedriver81/pocketbook-hass/releases/download/v1.4.0/hassframe-pocketbook.zip",
+      "kind": "zip",
+      "to": "",
+      "max_firmware": "6.10"
+    }
+  ]
+}

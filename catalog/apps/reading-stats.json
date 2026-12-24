@@ -1,0 +1,55 @@
+{
+  "id": "reading-stats",
+  "version": "0.2.1",
+  "category": "reading",
+  "license": "GPL-3.0",
+  "author": "Aluriak",
+  "source": "https://github.com/Aluriak/pb-stats",
+  "name": {
+    "en": "Reading Stats",
+    "sk": "Štatistiky čítania",
+    "cs": "Statistiky čtení"
+  },
+  "summary": {
+    "sk": "Prečítané knihy, tempo a ročný cieľ",
+    "cs": "Přečtené knihy, tempo a roční cíl",
+    "en": "Finished books, pace and a yearly goal"
+  },
+  "description": {
+    "sk": "Ukáže rozčítané a prečítané knihy, tempo čítania, sériu dní a ročný cieľ. Číta len knižnicu čítačky, nič v nej nemení. Po anglicky a francúzsky, bez internetu.",
+    "cs": "Ukáže rozečtené a přečtené knihy, tempo čtení, sérii dní a roční cíl. Čte jen knihovnu čtečky, nic v ní nemění. Anglicky a francouzsky, bez internetu.",
+    "en": "Shows the books you read and finished, your pace, streak and yearly goal. It only reads the library of the reader. In English and French, works offline."
+  },
+  "main": "applications/Reading Stats.app",
+  "data": [
+    "system/config/reading-stats.cfg",
+    "system/config/reading-stats-journal.tsv"
+  ],
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_ReadingStats",
+      "path": "applications/Reading Stats.app",
+      "title": {
+        "en": "Reading Stats",
+        "sk": "Štatistiky čítania",
+        "cs": "Statistiky čtení"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/Aluriak/pb-stats/releases/download/v0.2.1/reading-stats-allwinner.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "max_firmware": "6.10"
+    },
+    {
+      "platform": "rk3566",
+      "url": "https://github.com/Aluriak/pb-stats/releases/download/v0.2.1/reading-stats-rk3566.zip",
+      "kind": "zip",
+      "to": "applications/"
+    }
+  ]
+}

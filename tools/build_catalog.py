@@ -4,7 +4,9 @@ SHA-256 and checks it with the code of the market itself (build/check_catalog).
 Usage: python tools/build_catalog.py [--serial N]   (default: one more than the present one, when anything changed)
 Then sign it: pwsh tools/sign_catalog.ps1
 """
-import glob, hashlib, json, os, subprocess, sys, urllib.request
+import base64, glob, hashlib, json, os, subprocess, sys, urllib.request, zlib
+
+from PIL import Image
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cache = os.path.join(root, "build-packages")
@@ -34,6 +36,9 @@ for name in sorted(glob.glob(os.path.join(root, "catalog", "apps", "*.json"))):
         path, data = package(build["url"])
         build["size"], build["sha256"] = len(data), hashlib.sha256(data).hexdigest()
         checks += [app["id"], str(i), path]
+    with Image.open(os.path.join(root, "catalog", "icons", app["id"] + ".png")) as icon:
+        assert icon.size == (100, 100), app["id"]
+        app["icon"] = base64.b64encode(zlib.compress(icon.convert("L").tobytes(), 9)).decode()
     apps.append(app)
 
 old = {"serial": 0, "apps": None}

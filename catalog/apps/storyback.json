@@ -1,0 +1,45 @@
+{
+  "id": "storyback",
+  "version": "1.2.0",
+  "category": "reading",
+  "license": "MIT",
+  "author": "sualci",
+  "source": "https://github.com/sualci/storyback",
+  "name": {
+    "en": "StoryBack"
+  },
+  "summary": {
+    "sk": "Zhrnie, čo ste v knihe už prečítali",
+    "cs": "Shrne, co jste v knize už přečetli",
+    "en": "A recap of what you have read so far"
+  },
+  "description": {
+    "sk": "Pripomenie dej rozčítanej knihy presne po miesto, kde ste skončili. Prečítaný text pošle službe umelej inteligencie, ktorú si nastavíte, napríklad Google Gemini, a potrebuje k nej vlastný kľúč. Po anglicky a nemecky, slovensky nie.",
+    "cs": "Připomene děj rozečtené knihy přesně po místo, kde jste skončili. Přečtený text pošle službě umělé inteligence, kterou si nastavíte, například Google Gemini, a potřebuje k ní vlastní klíč. Anglicky a německy, česky ne.",
+    "en": "Recalls the story of a half-read book up to the page where you stopped. It sends the text you have read to the AI service you choose, such as Google Gemini, and needs your own key for it."
+  },
+  "main": "applications/StoryBack.app",
+  "data": [
+    "system/storyback"
+  ],
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_StoryBack",
+      "path": "applications/StoryBack.app",
+      "title": {
+        "en": "StoryBack"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/sualci/storyback/releases/download/v1.2.0/StoryBack-v1.2.0.app.zip",
+      "min_firmware": "6.8",
+      "kind": "zip",
+      "to": "applications/",
+      "max_firmware": "6.10"
+    }
+  ]
+}

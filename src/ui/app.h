@@ -21,6 +21,7 @@ public:
     Ui();
     int onEvent(int type, int par1, int par2);
     void pollTask();    // timer
+    void pollQuiet();   // timer
     void cancelTask();  // the Cancel button of the progress window
 
     struct Task {
@@ -43,6 +44,7 @@ private:
         std::string title, subtitle;
         Icon icon;
         std::function<void()> action;
+        std::string appIcon;  // drawn on the left; icon then tells the state on the right
     };
     struct Button {
         int x, y, w, h;
@@ -53,6 +55,8 @@ private:
 
     void loadCatalog();  // the newer of the built-in and the downloaded one
     void refreshCatalog();
+    // Downloads the catalogue, checks and stores it. Runs in a background thread.
+    static bool fetchCatalog(const std::atomic<bool>* cancel, long long current, Catalog& out, std::string& err);
     State stateOf(const App& a) const;
     std::vector<const App*> filtered(Filter f, const std::string& category) const;
 
@@ -69,6 +73,10 @@ private:
     void turn(int step);
 
     void install(const App& app);  // also update and reinstall
+    void updateAll(std::vector<std::string> ids, int done);  // one after another, stops at the first error
+    void startInstall(const App& app, std::function<void(bool, const std::string&)> finish);
+    void launch(const App& app);
+    void checkQuietly();  // once a day, only when the reader is online anyway
     void askRemove(const App& app);
     void remove(const App& app, bool withData);
     void run(const std::string& text, std::function<bool(Task&, std::string&)> work,
@@ -76,6 +84,8 @@ private:
     bool online();
     void error(const std::string& err);
 
+    void writeIcons(const App& app);
+    void refreshMenu();   // icons and titles of what is installed
     void prepareFiles();  // certificates and icons of the market, its own entry in the menu
     void changeMenu(const std::function<bool(const std::string&, std::string&)>& change);
 
@@ -91,6 +101,14 @@ private:
     std::vector<Button> buttons_;
     std::unique_ptr<Pager> pager_;
     std::unique_ptr<Task> task_;
+    struct Quiet {
+        std::atomic<bool> cancel{false}, done{false};
+        bool ok = false;
+        Catalog catalog;
+        std::string err;
+    };
+    std::unique_ptr<Quiet> quiet_;
+    std::thread quietThread_;
     std::thread thread_;
     std::function<void(bool, const std::string&)> finish_;
     long long taskStart_ = 0;

@@ -15,6 +15,10 @@ extern const char* const VIEW_JSON;  // relative to the storage
 // expected shape - it must then stay as it is.
 bool addMenuEntries(const std::string& viewJson, const std::vector<MenuItem>& items, const std::string& lang,
                     std::string& out);
+// Corrects the entries that are in the menu (another language, a new icon); one that the user or the firmware took out
+// stays out.
+bool refreshMenuEntries(const std::string& viewJson, const std::vector<MenuItem>& items, const std::string& lang,
+                        std::string& out);
 // Takes the entries with these ids out of the applications and of all groups.
 bool removeMenuEntries(const std::string& viewJson, const std::vector<std::string>& ids, std::string& out);
 

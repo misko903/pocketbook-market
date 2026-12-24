@@ -1,5 +1,6 @@
 // Icons (Material Design Icons, pre-rendered bitmaps; independent of the fonts on the device).
 #pragma once
+#include <string>
 
 namespace mk {
 
@@ -31,5 +32,7 @@ enum class Icon {
 
 // Draws the icon into the square (x, y, size, size).
 void drawIcon(Icon icon, int x, int y, int size, int color);
+// The same for the icon of an application (appicon.h); false when text is not one. Decoded and scaled only once.
+bool drawAppIcon(const std::string& text, int x, int y, int size);
 
 }  // namespace mk

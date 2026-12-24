@@ -20,7 +20,8 @@
   },
   "main": "applications/SGTPuzzles.app",
   "tested": [
-    "632"
+    "632",
+    "634"
   ],
   "menu": [
     {

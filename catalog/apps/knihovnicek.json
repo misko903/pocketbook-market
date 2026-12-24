@@ -48,5 +48,10 @@
     "system/config/knihovnicek-later.json",
     "system/config/knihovnicek-kniznice.json",
     "system/config/knihovnicek-kniznice.json.minisig"
-  ]
+  ],
+  "news": {
+    "sk": "Limit výpožičiek pri ďalších knižniciach. Zrozumiteľná správa, keď je katalóg blokovaný podľa krajiny alebo sa do priečinka nedá zapisovať.",
+    "cs": "Limit výpůjček u dalších knihoven. Srozumitelná zpráva, když je katalog blokovaný podle země nebo se do složky nedá zapisovat.",
+    "en": "The loan limit of more libraries. Clear messages for catalogues blocked by country and folders that cannot be written to."
+  }
 }
