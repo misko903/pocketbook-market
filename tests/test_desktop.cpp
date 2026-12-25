@@ -69,6 +69,9 @@ TEST(menu_groups) {
     CHECK(again.find("\"U_notes\"", again.find("@General")) == std::string::npos);
     CHECK(has(again, "PB_Calc") && has(again, "PB_Chess"));
     CHECK(!mk::refreshMenuEntries(again, {m}, "en", out));  // already there
+    CHECK_EQ(mk::groupOf(again, "U_notes"), "@Games");
+    CHECK_EQ(mk::groupOf(again, "U_other"), "");
+    CHECK_EQ(mk::groupOf("{", "U_notes"), "");
 
     m.group = "@Services";  // this menu has no such group: it stays, a new one goes to the general group
     m.moveFrom = "@Games";

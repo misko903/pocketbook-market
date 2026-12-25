@@ -20,6 +20,8 @@ bool addMenuEntries(const std::string& viewJson, const std::vector<MenuItem>& it
 // stays out.
 bool refreshMenuEntries(const std::string& viewJson, const std::vector<MenuItem>& items, const std::string& lang,
                         std::string& out);
+// The title of the group that lists the entry, "" for none.
+std::string groupOf(const std::string& viewJson, const std::string& id);
 // Takes the entries with these ids out of the applications and of all groups.
 bool removeMenuEntries(const std::string& viewJson, const std::vector<std::string>& ids, std::string& out);
 

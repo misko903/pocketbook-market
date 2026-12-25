@@ -5,6 +5,7 @@
 #include <functional>
 #include <memory>
 #include <mutex>
+#include <set>
 #include <string>
 #include <thread>
 #include <vector>
@@ -107,7 +108,10 @@ private:
     void error(const std::string& err);
 
     void writeIcons(const App& app);
-    void refreshMenu();   // icons and titles of what is installed
+    bool refreshMenu();   // icons, titles and groups of what is installed; true when one went to another group
+    // The firmware may read its menu only when the reader starts: the applications added since then have a note.
+    void loadWaiting();
+    void setWaiting(const std::string& id, bool waiting);
     void prepareFiles();  // certificates and icons of the market, its own entry in the menu
     bool changeMenu(const std::function<bool(const std::string&, std::string&)>& change);
 
@@ -115,6 +119,7 @@ private:
     Installer installer_;
     Device device_;
     std::string lang_;
+    std::set<std::string> waiting_;
     std::string updatedTo_;  // version of the market installed since the start
     Screen screen_ = Screen::Main;
     Filter filter_ = Filter::All;
