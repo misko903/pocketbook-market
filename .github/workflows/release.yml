@@ -1,6 +1,7 @@
 name: Release
 
-# A tag vX.Y.Z builds the market and attaches market-pocketbook.zip to the release of that name.
+# A tag vX.Y.Z builds the market and attaches market-pocketbook.zip and market-pocketbook-rk3566.zip to the
+# release of that name.
 # Afterwards catalog/apps/market.json gets the new version and the catalogue is signed: only then do readers update.
 on:
   push:
@@ -21,12 +22,17 @@ jobs:
         with:
           name: market-pocketbook
           path: dist
-      - name: Attach the package
+      - uses: actions/download-artifact@v5
+        with:
+          name: market-pocketbook-rk3566
+          path: dist-rk3566
+      - name: Attach the packages
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           TAG: ${{ github.ref_name }}
         run: |
           (cd dist && zip -X -r ../market-pocketbook.zip applications)
+          (cd dist-rk3566 && zip -X -r ../market-pocketbook-rk3566.zip applications)
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "PB Community Market ${TAG#v}" --notes ""
-          gh release upload "$TAG" market-pocketbook.zip
+          gh release upload "$TAG" market-pocketbook.zip market-pocketbook-rk3566.zip

@@ -7,6 +7,7 @@
 #include <cstring>
 
 #include "i18n.h"
+#include "qr.h"
 #include "util.h"
 
 namespace mk {
@@ -104,6 +105,24 @@ std::string errorText(const std::string& err, const Catalog& catalog, const std:
     if (is("curl ")) return T("err_network");
     if (is("HTTP ")) return Tf("err_server", err.c_str());
     return Tf("err_other", err.c_str());
+}
+
+std::string feedbackUrl(Feedback kind, const std::string& app, const std::string& version, const std::string& model,
+                        const std::string& firmware) {
+    const std::string form = std::string("https://github.com/misko903/pocketbook-market/issues/new?template=") +
+                             (kind == Feedback::Bug ? "chyba.yml" : kind == Feedback::Works ? "funguje.yml" : "napad.yml");
+    if (kind == Feedback::Idea) return form;
+    std::string url = form;
+    // in the order of importance: what does not fit any more is left for the user to write
+    auto add = [&url](const char* field, const std::string& value) {
+        const std::string part = std::string("&") + field + "=" + urlEncode(value);
+        if (!value.empty() && url.size() + part.size() <= QR_MAX_BYTES) url += part;
+    };
+    add("app", app);
+    add("model", model);
+    add("version", version);
+    add("firmware", firmware);
+    return url;
 }
 
 }  // namespace mk

@@ -321,6 +321,10 @@ void Ui::back() {
     } else if (screen_ == Screen::Detail) {
         startPage_ = listPage_;
         open(Screen::List);
+    } else if (screen_ == Screen::Address) {
+        open(Screen::Feedback);
+    } else if (screen_ == Screen::Feedback) {
+        open(feedbackId_ == MARKET_ID ? Screen::About : Screen::Detail);
     } else {
         open(Screen::Main);
     }
@@ -353,6 +357,23 @@ void Ui::buildRows() {
         rows_.push_back({T("refresh"), Tf("refresh_sub", catalogDate(catalog_.serial).c_str()), Icon::Download, [this] { refreshCatalog(); }, ""});
         const bool on = autoRefresh();
         rows_.push_back({T("auto_refresh"), T("auto_refresh_sub"), Icon::Update, [this, on] { setAutoRefresh(!on); }, "", on});
+    } else if (screen_ == Screen::Feedback) {
+        auto form = [this](const char* title, Icon icon, Feedback kind, const char* text) {
+            rows_.push_back({T(title), T("feedback_tap"), icon, [this, kind, text] {
+                const App* a = catalog_.find(feedbackId_);
+                const auto record = installer_.installed().find(feedbackId_);
+                const std::string version = feedbackId_ == MARKET_ID                 ? MK_VERSION
+                                            : record != installer_.installed().end() ? record->second.version
+                                                                                     : "";
+                const char* model = GetDeviceModel();
+                const char* firmware = GetSoftwareVersion();
+                showAddress(T(text), feedbackUrl(kind, a ? pick(a->name, "en") : feedbackId_, version,
+                                                 model ? model : "", firmware ? firmware : ""));
+            }, ""});
+        };
+        form("works_question", Icon::Check, Feedback::Works, "works_text");
+        form("report_bug", Icon::Mail, Feedback::Bug, "bug_text");
+        if (feedbackId_ == MARKET_ID) form("suggest_idea", Icon::Plus, Feedback::Idea, "idea_text");
     } else if (screen_ == Screen::List) {
         const std::vector<const App*> apps = filtered(filter_, category_);
         if (filter_ == Filter::Updates && apps.size() > 1) {
@@ -407,6 +428,7 @@ void Ui::draw() {
     if (screen_ == Screen::Detail) drawDetail();
     if (screen_ == Screen::About) drawAbout();
     if (screen_ == Screen::Shots) drawShot();
+    if (screen_ == Screen::Address) drawAddress();
     for (int i = pager_->first(); i < std::min(count, pager_->first() + pager_->perPage()); ++i) drawRow(i);
     if (pager_->pageCount() > 1) drawFooter(pager_->page(), pager_->pageCount());
     DrawPanel(nullptr, "", nullptr, -1);
@@ -424,11 +446,13 @@ void Ui::drawFooter(int page, int count) {
 }
 
 void Ui::drawHeader() {
+    const bool feedback = screen_ == Screen::Feedback || screen_ == Screen::Address;
     const App* app = screen_ == Screen::Shots ? catalog_.find(appId_) : nullptr;
     const std::string title = screen_ == Screen::Main     ? T("title")
                               : screen_ == Screen::About  ? T("about")
                               : screen_ == Screen::Settings ? T("settings")
                               : screen_ == Screen::Detail ? T("detail")
+                              : feedback                  ? T("feedback")
                               : app                       ? pick(app->name, lang_)
                               : filter_ == Filter::All    ? T("all_apps")
                               : filter_ == Filter::Updates   ? T("updates")
@@ -483,7 +507,9 @@ void Ui::drawDetail() {
     const State state = stateOf(*app);
     const Compatibility c = compatibility(*app, device_);
     const int bh = height_ / 11, by = height_ - margin_ - bh, gap = margin_ / 2;
-    const int bottom = app->shots.empty() ? by : by - bh * 3 / 4 - gap;  // the row with the screenshots
+    const bool present = state != State::None && app->id != MARKET_ID;
+    const bool extra = present || !app->shots.empty();  // the row with the screenshots and the feedback
+    const int bottom = extra ? by - bh * 3 / 4 - gap : by;
     const int side = height_ / 9;
     int left = margin_, w = width_ - 2 * margin_, y = headerH_ + margin_;
     auto text = [&](ifont* font, int color, const std::string& s, int below) {
@@ -528,7 +554,6 @@ void Ui::drawDetail() {
     text(subFont, DGRAY, app->source, 0);
 
     const std::string id = app->id;
-    const bool present = state != State::None && id != MARKET_ID;
     // the application is looked up again: the catalogue may be another one by the time of the tap
     auto add = [&](const char* key, bool strong, void (Ui::*action)(const App&)) {
         buttons_.push_back({0, by, 0, bh, T(key), strong, [this, id, action] {
@@ -547,11 +572,16 @@ void Ui::drawDetail() {
         buttons_[i].w = (width_ - 2 * margin_ - (n - 1) * gap) / n;
         buttons_[i].x = margin_ + i * (buttons_[i].w + gap);
     }
+    const bool both = present && !app->shots.empty();
+    const int half = both ? (width_ - 2 * margin_ - gap) / 2 : width_ - 2 * margin_;
     if (!app->shots.empty())
-        buttons_.push_back({margin_, bottom, width_ - 2 * margin_, bh * 3 / 4,
-                            Tf("pictures", static_cast<int>(app->shots.size())), false, [this, id] {
+        buttons_.push_back({margin_, bottom, half, bh * 3 / 4, Tf("pictures", static_cast<int>(app->shots.size())), false,
+                            [this, id] {
             if (const App* a = catalog_.find(id)) showShots(*a);
         }});
+    if (present)
+        buttons_.push_back({both ? margin_ + half + gap : margin_, bottom, half, bh * 3 / 4, T("works_question"), false,
+                            [this, id] { openFeedback(id); }});
     drawButtons();
 }
 
@@ -624,7 +654,7 @@ void Ui::drawAbout() {
         if (!news.empty()) {
             SetFont(subFont, BLACK);
             const int nh = rowH_ * 3 / 2;
-            DrawTextRect(margin_, b.y - nh - margin_ / 2, b.w, nh, Tf("news", news.c_str()).c_str(), ALIGN_LEFT | VALIGN_BOTTOM);
+            DrawTextRect(margin_, b.y - h * 3 / 4 - nh - margin_, b.w, nh, Tf("news", news.c_str()).c_str(), ALIGN_LEFT | VALIGN_BOTTOM);
         }
     } else {
         b.text = T("check_updates");
@@ -637,7 +667,42 @@ void Ui::drawAbout() {
         };
     }
     buttons_.push_back(b);
+    const int fh = h * 3 / 4;
+    buttons_.push_back({margin_, b.y - margin_ / 2 - fh, b.w, fh, T("feedback"), false, [this] { openFeedback(MARKET_ID); }});
     drawButtons();
+}
+
+void Ui::openFeedback(const std::string& appId) {
+    feedbackId_ = appId;
+    open(Screen::Feedback);
+}
+
+void Ui::showAddress(const std::string& text, const std::string& url) {
+    if (!makeQr(url, addressQr_)) return;  // feedbackUrl keeps to what fits
+    appLog("feedback: %s", url.c_str());
+    addressText_ = text;
+    open(Screen::Address);
+}
+
+void Ui::drawAddress() {
+    const int w = width_ - 2 * margin_, gap = margin_ / 2, top = headerH_ + margin_, bottom = height_ - margin_;
+    const int hintH = height_ / 18, cells = addressQr_.size + 2 * QR_QUIET;
+    SetFont(rowFont, BLACK);
+    int textH = TextRectHeight(w, addressText_.c_str(), ALIGN_LEFT);
+    if (textH > (bottom - top) / 2) {  // the code needs its half
+        SetFont(subFont, BLACK);
+        textH = std::min(TextRectHeight(w, addressText_.c_str(), ALIGN_LEFT), (bottom - top) / 2);
+    }
+    DrawTextRect(margin_, top, w, textH, addressText_.c_str(), ALIGN_LEFT);
+    const int qrTop = top + textH + gap, room = bottom - hintH - qrTop;
+    const int cell = std::max(1, std::min(w * 3 / 4, room) / cells);  // whole pixels: sharp edges
+    const int x0 = (width_ - cell * cells) / 2 + cell * QR_QUIET;
+    const int y0 = qrTop + (room - cell * cells) / 2 + cell * QR_QUIET;
+    for (int y = 0; y < addressQr_.size; ++y)
+        for (int x = 0; x < addressQr_.size; ++x)
+            if (addressQr_.at(x, y)) FillArea(x0 + x * cell, y0 + y * cell, cell, cell, BLACK);
+    SetFont(subFont, DGRAY);
+    DrawTextRect(margin_, bottom - hintH, w, hintH, T("address_hint"), ALIGN_CENTER | VALIGN_MIDDLE);
 }
 
 void Ui::drawButtons() {

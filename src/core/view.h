@@ -45,4 +45,9 @@ std::string rowText(const App& app, State state, const Compatibility& c, const s
 // Text for the user instead of an error of the core, the network or the server.
 std::string errorText(const std::string& err, const Catalog& catalog, const std::string& lang);
 
+// The form on GitHub with what the reader knows filled in, short enough for a QR code (qr.h). app: its name.
+enum class Feedback { Bug, Works, Idea };
+std::string feedbackUrl(Feedback kind, const std::string& app, const std::string& version, const std::string& model,
+                        const std::string& firmware);
+
 }  // namespace mk

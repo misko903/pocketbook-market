@@ -12,6 +12,7 @@
 #include "catalog.h"
 #include "icons.h"
 #include "installer.h"
+#include "qr.h"
 #include "view.h"
 
 namespace mk {
@@ -38,7 +39,7 @@ public:
     };
 
 private:
-    enum class Screen { Main, List, Detail, About, Shots, Settings };
+    enum class Screen { Main, List, Detail, About, Shots, Settings, Feedback, Address };
     enum class Filter { All, Updates, Installed, Category, Unsuitable };
     struct Row {
         std::string title, subtitle;
@@ -71,6 +72,9 @@ private:
     void drawDetail();
     void drawAbout();
     void drawShot();
+    void openFeedback(const std::string& appId);  // about an application, or MARKET_ID
+    void showAddress(const std::string& text, const std::string& url);  // as a QR code for a phone
+    void drawAddress();
     void drawButtons();
     void tap(int x, int y);
     void turn(int step);
@@ -104,6 +108,9 @@ private:
     Screen screen_ = Screen::Main;
     Filter filter_ = Filter::All;
     std::string category_, appId_;
+    std::string feedbackId_;
+    std::string addressText_;
+    QrCode addressQr_;
     int shot_ = 0;  // the screenshot shown
     int listPage_ = 0, startPage_ = 0;
     std::vector<Row> rows_;

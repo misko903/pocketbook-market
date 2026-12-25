@@ -7,7 +7,7 @@ mkdir -p "$own"
 cp assets/market.app "$2/applications/market.app"
 cp "$1/market" LICENSE "$own/"
 {
-    for part in cjson/LICENSE miniz/LICENSE monocypher/LICENCE.md MDI-LICENSE; do
+    for part in cjson/LICENSE miniz/LICENSE monocypher/LICENCE.md; do
         printf '===== %s =====\n\n' "$part"
         cat "third_party/$part"
         printf '\n'

@@ -1,4 +1,4 @@
-// Icons (Material Design Icons, pre-rendered bitmaps; independent of the fonts on the device).
+// Icons of the screens: bitmaps drawn by tools/make_ui_icons.py, independent of the fonts on the device.
 #pragma once
 #include <string>
 
@@ -8,28 +8,18 @@ namespace mk {
 
 enum class Icon {
     None,
-    Books,      // my loans
     Download,
-    Trash,
-    Gear,       // settings
+    Gear,    // settings
     Info,
-    Check,
+    Check,   // installed
     Plus,
-    Up,
     Folder,
-    Memory,     // internal storage
-    SdCard,
-    BookFull,   // downloaded loan
-    BookEmpty,  // not downloaded
     Mail,
-    Key,
-    Logout,
-    Back,       // header "‹"
-    Next,       // pager "›"
-    Exit,       // leave the application
-    Update,     // automatic updates
-    Search,     // library catalogue
-    App,        // the application icon (app_icon_data.inc)
+    Back,    // header "‹"
+    Next,    // pager "›"
+    Exit,    // leave the application
+    Update,
+    App,     // the application icon (app_icon_data.inc)
 };
 
 // Draws the icon into the square (x, y, size, size).

@@ -1,0 +1,11 @@
+name: Návrh na vylepšenie alebo appku / Suggestion
+description: Čo by market mohol vedieť alebo ktorá appka chýba / Co by market mohl umět nebo která aplikace chybí / What the market could do or which application is missing
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Čo by ste chceli? / Co byste chtěli? / What would you like?
+      description: Pri appke pridajte odkaz na jej stránku. Do marketu môžu ísť len appky, ktorých licencia dovoľuje šírenie. / For an application, add a link to its page. Only applications whose licence allows distribution can be offered.
+    validations:
+      required: true

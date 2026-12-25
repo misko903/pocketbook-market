@@ -74,3 +74,17 @@ jobs:
         with:
           name: market-pocketbook
           path: dist/
+      - name: Build for RK3566
+        run: |
+          [ -n "$VERSION" ] || VERSION="dev-${GITHUB_SHA::7}"
+          VERSION="${VERSION#v}"
+          sudo apt-get update -q && sudo apt-get install -qy g++-arm-linux-gnueabihf
+          cmake -B build-rk3566 -DMK_DEVICE=ON -DMK_VERSION="$VERSION" -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/rk3566.cmake" -DPB_SDK="$SDK/SDK-B288"
+          cmake --build build-rk3566 -j
+          file build-rk3566/market
+          tools/package.sh build-rk3566 dist-rk3566
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-pocketbook-rk3566
+          path: dist-rk3566/

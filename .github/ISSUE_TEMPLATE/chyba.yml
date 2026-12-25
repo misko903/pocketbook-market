@@ -1,0 +1,32 @@
+name: Chyba / Bug
+description: Niečo nefunguje / Něco nefunguje / Something does not work
+labels: [bug]
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Appka / Aplikace / Application
+      description: Názov appky, alebo PB Community Market, ak ide o samotný market. / The application, or PB Community Market for the market itself.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model čítačky / Model čtečky / Reader model
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmvér / Firmware
+  - type: input
+    id: version
+    attributes:
+      label: Verzia appky / Verze aplikace / Version of the application
+  - type: textarea
+    id: what
+    attributes:
+      label: Čo sa stalo? / Co se stalo? / What happened?
+      description: Čo ste urobili, čo ste čakali a čo sa ukázalo. Pomôže aj záznam z priečinka applications/market/data na čítačke; pred priložením si ho prezrite. / What you did, what you expected and what appeared. The log in applications/market/data on the reader helps too; read it before attaching it.
+    validations:
+      required: true

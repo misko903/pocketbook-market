@@ -1,0 +1,30 @@
+name: Funguje mi / Funguje mi / It works for me
+description: Appka mi na tejto čítačke ide / Aplikace mi na této čtečce jde / The application works on this reader
+title: Funguje mi / It works
+body:
+  - type: input
+    id: app
+    attributes:
+      label: Appka / Aplikace / Application
+      description: Názov appky, alebo PB Community Market, ak ide o samotný market. / The application, or PB Community Market for the market itself.
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model čítačky / Model čtečky / Reader model
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Firmvér / Firmware
+  - type: input
+    id: version
+    attributes:
+      label: Verzia appky / Verze aplikace / Version of the application
+  - type: textarea
+    id: what
+    attributes:
+      label: Poznámka / Poznámka / Note
+      description: Nepovinné, napríklad čo ste skúšali. / Optional, for example what you tried.

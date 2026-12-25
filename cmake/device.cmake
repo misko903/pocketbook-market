@@ -1,5 +1,19 @@
 # PocketBook build. Toolchain: SDK-B288/share/cmake/arm_conf.cmake after SDK-B288/bin/update_path.sh.
-set(PB_SYSROOT ${CMAKE_FIND_ROOT_PATH})
+# For the readers with RK3566: cmake/rk3566.cmake and -DPB_SDK=<SDK-B288>.
+if(MK_PLATFORM STREQUAL "rk3566")
+    include(cmake/rk3566_stubs.cmake)
+    set(PB_SYSROOT ${STUBS})
+    # only these headers; the rest of the sysroot belongs to another libc
+    foreach(header inkview.h hwconfig.h)
+        configure_file(${PB_SDK}/usr/arm-obreey-linux-gnueabi/sysroot/usr/local/include/${header}
+            ${STUBS}/usr/local/include/${header} COPYONLY)
+    endforeach()
+    file(COPY ${PB_SDK}/usr/arm-obreey-linux-gnueabi/sysroot/usr/include/curl
+        ${PB_SDK}/usr/arm-obreey-linux-gnueabi/sysroot/usr/include/zlib.h
+        ${PB_SDK}/usr/arm-obreey-linux-gnueabi/sysroot/usr/include/zconf.h DESTINATION ${STUBS}/usr/include)
+else()
+    set(PB_SYSROOT ${CMAKE_FIND_ROOT_PATH})
+endif()
 add_executable(market src/ui/main.cpp src/ui/app.cpp src/ui/icons.cpp src/ui/embedded.cpp src/net/http.cpp)
 target_include_directories(market PRIVATE src/net src/ui
     ${PB_SYSROOT}/usr/local/include ${PB_SYSROOT}/usr/include ${FREETYPE_INCLUDE_DIRS})

@@ -1,4 +1,4 @@
-// Material Design Icons (Pictogrammers, Apache 2.0) pre-rendered by tools/gen_icons.py,
+// The bitmaps of tools/make_ui_icons.py and tools/make_icon.py,
 // scaled to the needed size with area averaging and cached.
 #include "icons.h"
 

@@ -1,5 +1,6 @@
 #include "catalog.h"
 #include "i18n.h"
+#include "qr.h"
 #include "view.h"
 #include "fsutil.h"
 #include "helpers.h"
@@ -202,4 +203,18 @@ TEST(translations_are_complete) {
             CHECK(a.news.empty() || a.news.count(lang));
         }
     mk::setLang("en");
+}
+
+TEST(feedback_url) {
+    const std::string issues = "https://github.com/misko903/pocketbook-market/issues/new?template=";
+    CHECK_EQ(mk::feedbackUrl(mk::Feedback::Works, "Brogue", "0.3.4", "PB634", "U634.6.10.3425"),
+             issues + "funguje.yml&app=Brogue&model=PB634&version=0.3.4&firmware=U634.6.10.3425");
+    CHECK_EQ(mk::feedbackUrl(mk::Feedback::Idea, "Brogue", "0.3.4", "PB634", "U634.6.10.3425"), issues + "napad.yml");
+    // odd characters are encoded, unknown values left out
+    CHECK_EQ(mk::feedbackUrl(mk::Feedback::Bug, "A & \xC4\x8D", "", "PB634", ""), issues + "chyba.yml&app=A%20%26%20%C4%8D&model=PB634");
+    // never longer than a QR code holds: whole values are left out, the others stay
+    const std::string longer(300, 'x');
+    CHECK_EQ(mk::feedbackUrl(mk::Feedback::Bug, "Brogue", "1", longer, "U634"), issues + "chyba.yml&app=Brogue&version=1&firmware=U634");
+    mk::QrCode q;
+    CHECK(mk::makeQr(mk::feedbackUrl(mk::Feedback::Bug, "PB Community Market", "dev-f5fc8ea", "PocketBook InkPad Color 3", "V743K3.6.10.3425"), q));
 }
