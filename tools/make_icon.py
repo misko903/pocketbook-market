@@ -8,16 +8,20 @@ import subprocess
 from PIL import Image, ImageOps
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-STRIPES, TOP, EDGE, SCALLOP = 5, 10, 32, 9
-top = [25 + 50 * i / STRIPES for i in range(STRIPES + 1)]
-edge = [9 + 82 * i / STRIPES for i in range(STRIPES + 1)]
+STRIPES, TOP, EDGE, SCALLOP, BOTTOM = 4, 10, 27, 9, 90
+top = [19 + 62 * i / STRIPES for i in range(STRIPES + 1)]
+edge = [9.5 + 81 * i / STRIPES for i in range(STRIPES + 1)]
 half = (edge[1] - edge[0]) / 2
 
-awning = f"M{top[0]} {TOP}H{top[-1]}" + "".join(f"M{t} {TOP}L{e} {EDGE}" for t, e in zip(top, edge))
+# a striped roof with a border of scallops
+awning = f"M{top[0]} {TOP}H{top[-1]}L{edge[-1]} {EDGE}H{edge[0]}Z"
+awning += "".join(f"M{t} {TOP}L{e} {EDGE}" for t, e in zip(top[1:-1], edge[1:-1]))
 awning += "".join(f"M{e} {EDGE}a{half} {SCALLOP} 0 0 0 {2 * half} 0" for e in edge[:-1])
-stall = f"M17 {EDGE + SCALLOP}V90H83V{EDGE + SCALLOP}"
-people = "M50 51a7 7 0 1 0 .01 0M36 90V83a14 14 0 0 1 28 0V90"
-people += "M31 59a5 5 0 1 0 .01 0M24 90V83q0-7 7-7M69 59a5 5 0 1 0 .01 0M76 90V83q0-7-7-7"
+wall = EDGE + SCALLOP + 0.3
+stall = f"M18 {wall}V{BOTTOM}H82V{wall}"
+people = f"M50 52a6.8 6.8 0 1 0 .01 0M36.5 {BOTTOM}V83.5a13.5 13.5 0 0 1 27 0V{BOTTOM}"
+people += f"M32 60a4.8 4.8 0 1 0 .01 0M25.5 {BOTTOM}V83q0-6.5 6.5-6.5"
+people += f"M68 60a4.8 4.8 0 1 0 .01 0M74.5 {BOTTOM}V83q0-6.5-6.5-6.5"
 SVG = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="{awning}{stall}{people}" fill="none" '
        'stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 
