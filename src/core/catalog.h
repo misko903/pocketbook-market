@@ -15,7 +15,12 @@ struct MenuItem {
     std::string path;   // relative to the storage, "applications/x.app"
     Texts title;
     std::string icon, iconFocused;  // relative to the storage; empty = no icon
+    std::string group;     // of the firmware's menu, "@Games"; empty = "@General"
+    std::string moveFrom;  // the group the market once put it in; from there it goes to the right one
 };
+
+// The group for the entries of an application, by its menu_group ("general", "services", "games") or else its category.
+std::string menuGroup(const std::string& chosen, const std::string& category);
 
 struct Build {
     std::string platform;  // "allwinner" (soft-float) or "rk3566" (hard-float)

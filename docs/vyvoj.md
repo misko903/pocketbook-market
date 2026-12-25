@@ -18,6 +18,9 @@ ikonu možno doplniť pred podpisom.
    Polia zostavenia: `to` je priečinok, do ktorého balík patrí, `from` vyberie z balíka len jeden priečinok (s `/` na
    konci) alebo jeden súbor. Balík môže byť zip alebo tar.gz, `kind` je v oboch prípadoch `zip`. Nový druh `kind`
    nepridávajte, staré verzie marketu by odmietli celý katalóg.
+   Skupinu v ponuke čítačky určuje kategória: `games` patrí do Hier, `library` a `audio` do Služieb, ostatné do
+   Všeobecných. Iná sa dá nastaviť poľom `menu_group` pri appke: `general`, `services` alebo `games`. Do Služieb patria
+   appky, ktoré pracujú s online službou alebo serverom.
    Katalóg dostane číslo rok.mesiac.poradie, napríklad 2026.12.7. Poradie sa zvýši po každom podpísanom katalógu.
 3. `pwsh tools/sign_catalog.ps1` katalóg podpíše. Súkromný kľúč nepatrí do repozitára ani na GitHub.
 4. `catalog.json` a `catalog.json.minisig` patria do vetvy `main` vždy naraz. Čítačky ich berú odtiaľ, katalóg bez

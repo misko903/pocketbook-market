@@ -18,10 +18,10 @@ public:
     int first() const { return page_ * perPage_; }
     void next();
     void prev();
-    int itemAt(int y) const;  // index of the item under screen y, or -1
+    void show(int index);     // turns to the page with this item
 
 private:
-    int top_, rowHeight_, perPage_, count_, page_ = 0;
+    int perPage_, count_, page_ = 0;
 };
 // Bottom of the list area: the whole screen when all rows fit on it, else without the paging footer.
 int pagerBottom(int top, int screenBottom, int footerHeight, int rowHeight, int count);
@@ -30,6 +30,9 @@ int pagerBottom(int top, int screenBottom, int footerHeight, int rowHeight, int 
 // (negative: the clock was moved). Online once an hour; it switches Wi-Fi on for that at most once a day.
 enum class AutoCheck { No, Check, ConnectFirst };
 AutoCheck autoCheck(bool enabled, bool online, long long age);
+
+// The id before or after the given one, "" at the ends and for an unknown one.
+std::string neighbour(const std::vector<std::string>& ids, const std::string& id, int step);
 
 int busyPercent(long long now, long long total, int elapsedSeconds);
 // The serial of a catalogue is the time it was made, YYYYMMDDhhmm (the first eight were only counted).

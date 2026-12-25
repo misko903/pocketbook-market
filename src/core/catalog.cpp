@@ -107,6 +107,7 @@ bool readApp(const cJSON* j, App& a, std::string& err) {
         e.title = texts(m, "title");
         e.icon = str(m, "icon");
         e.iconFocused = str(m, "icon_focused");
+        e.group = menuGroup(str(j, "menu_group"), a.category);
         if (!startsWith(e.id, "U_") || e.id.size() < 3 || e.title.empty() || !installablePath(e.path, a.id) ||
             (!e.icon.empty() && !installablePath(e.icon, a.id)) ||
             (!e.iconFocused.empty() && !installablePath(e.iconFocused, a.id))) {
@@ -271,6 +272,13 @@ Compatibility compatibility(const App& app, const Device& device) {
         best = c;
     }
     return best;
+}
+
+std::string menuGroup(const std::string& chosen, const std::string& category) {
+    if (chosen == "general") return "@General";
+    if (chosen == "services" || (chosen.empty() && (category == "library" || category == "audio"))) return "@Services";
+    if (chosen == "games" || (chosen.empty() && category == "games")) return "@Games";
+    return "@General";
 }
 
 }  // namespace mk

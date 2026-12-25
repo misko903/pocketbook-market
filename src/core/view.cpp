@@ -13,17 +13,19 @@
 namespace mk {
 
 Pager::Pager(int top, int bottom, int rowHeight, int count)
-    : top_(top), rowHeight_(std::max(1, rowHeight)), perPage_(std::max(1, (bottom - top) / std::max(1, rowHeight))),
+    : perPage_(std::max(1, (bottom - top) / std::max(1, rowHeight))),
       count_(std::max(0, count)) {}
 
 int Pager::pageCount() const { return std::max(1, (count_ + perPage_ - 1) / perPage_); }
 void Pager::next() { page_ = std::min(page_ + 1, pageCount() - 1); }
 void Pager::prev() { page_ = std::max(page_ - 1, 0); }
+void Pager::show(int index) { page_ = std::max(0, std::min(index / perPage_, pageCount() - 1)); }
 
-int Pager::itemAt(int y) const {
-    if (y < top_) return -1;
-    int row = (y - top_) / rowHeight_, idx = first() + row;
-    return row < perPage_ && idx < count_ ? idx : -1;
+std::string neighbour(const std::vector<std::string>& ids, const std::string& id, int step) {
+    const auto it = std::find(ids.begin(), ids.end(), id);
+    if (it == ids.end()) return "";
+    const long at = (it - ids.begin()) + step;
+    return at < 0 || at >= static_cast<long>(ids.size()) ? "" : ids[at];
 }
 
 int pagerBottom(int top, int screenBottom, int footerHeight, int rowHeight, int count) {

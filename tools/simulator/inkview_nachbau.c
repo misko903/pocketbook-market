@@ -19,7 +19,7 @@
  *
  * Skriptbefehle, eine je Zeile:
  *   tap X Y            Fingertipp (EVT_POINTERUP)
- *   key back|next|prev Taste
+ *   key NAME           Taste: back next prev next2 prev2 up down left right ok menu home
  *   text ...           Antwort auf die offene Bildschirmtastatur
  *   dialog N           Knopf N (1 oder 2) im offenen Dialog
  *   timer              alle wartenden Zeitgeber ausloesen
@@ -350,7 +350,13 @@ void InkViewMain(iv_handler h)
         if (strcmp(cmd, "tap") == 0) handler(EVT_POINTERUP, a, b);
         else if (strcmp(cmd, "key") == 0) {
             const char *k = zeile + 4;
-            int code = strcmp(k, "back") == 0 ? IV_KEY_BACK : strcmp(k, "next") == 0 ? IV_KEY_NEXT : strcmp(k, "prev") == 0 ? IV_KEY_PREV : 0;
+            static const struct { const char *name; int code; } tasten[] = {
+                {"back", IV_KEY_BACK}, {"next", IV_KEY_NEXT}, {"prev", IV_KEY_PREV}, {"next2", IV_KEY_NEXT2}, {"prev2", IV_KEY_PREV2},
+                {"up", IV_KEY_UP}, {"down", IV_KEY_DOWN}, {"left", IV_KEY_LEFT}, {"right", IV_KEY_RIGHT},
+                {"ok", IV_KEY_OK}, {"menu", IV_KEY_MENU}, {"home", IV_KEY_HOME}};
+            int code = 0;
+            for (a = 0; a < (int)(sizeof tasten / sizeof tasten[0]); a++) if (strcmp(k, tasten[a].name) == 0) code = tasten[a].code;
+            if (!code) { printf("UNBEKANNT: %s\n", zeile); continue; }
             handler(EVT_KEYPRESS, code, 0);
         }
         else if (strcmp(cmd, "text") == 0) {

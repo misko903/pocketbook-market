@@ -1,6 +1,5 @@
 #include "desktop.h"
 
-#include <cstring>
 #include <memory>
 
 #include "cJSON.h"
@@ -43,6 +42,23 @@ int indexOf(const cJSON* array, const std::string& value) {
     return -1;
 }
 
+cJSON* groupNamed(const cJSON* groups, const std::string& name) {
+    cJSON* g = nullptr;
+    cJSON_ArrayForEach(g, groups) {
+        cJSON* title = item(g, "title");
+        if (!name.empty() && cJSON_IsString(title) && name == title->valuestring) return g;
+    }
+    return nullptr;
+}
+
+// The applications of a group, created when missing; null when it has another shape.
+cJSON* listOf(cJSON* group) {
+    if (!cJSON_IsObject(group)) return nullptr;
+    if (!item(group, "apps")) cJSON_AddArrayToObject(group, "apps");
+    cJSON* list = item(group, "apps");
+    return cJSON_IsArray(list) ? list : nullptr;
+}
+
 // The icons need a relative path, the program an absolute one (see Knihovníček's desktop.h).
 cJSON* newEntry(const MenuItem& m, const std::string& lang) {
     cJSON* e = cJSON_CreateObject();
@@ -67,17 +83,9 @@ bool addMenuEntries(const std::string& viewJson, const std::vector<MenuItem>& it
                     std::string& out) {
     View v(viewJson);
     if (!v.valid()) return false;
-    cJSON* target = nullptr;
-    cJSON* g = nullptr;
-    cJSON_ArrayForEach(g, v.groups) {
-        cJSON* title = item(g, "title");
-        if (!target && cJSON_IsString(title) && std::strcmp(title->valuestring, "@General") == 0) target = g;
-    }
-    if (!target) target = cJSON_GetArrayItem(v.groups, 0);
-    if (!cJSON_IsObject(target)) return false;
-    if (!item(target, "apps")) cJSON_AddArrayToObject(target, "apps");
-    cJSON* list = item(target, "apps");
-    if (!cJSON_IsArray(list)) return false;
+    cJSON* general = groupNamed(v.groups, "@General");
+    if (!general) general = cJSON_GetArrayItem(v.groups, 0);
+    if (!listOf(general)) return false;
 
     bool changed = false;
     for (const MenuItem& m : items) {
@@ -95,10 +103,14 @@ bool addMenuEntries(const std::string& viewJson, const std::vector<MenuItem>& it
             cJSON_AddItemToObject(v.apps, m.id.c_str(), wanted);
             changed = true;
         }
+        cJSON* own = listOf(groupNamed(v.groups, m.group));
+        cJSON* from = own && m.moveFrom != m.group ? item(groupNamed(v.groups, m.moveFrom), "apps") : nullptr;
+        for (int i; (i = indexOf(from, m.id)) >= 0; changed = true) cJSON_DeleteItemFromArray(from, i);
         bool listed = false;  // the user may have moved it to another group
+        cJSON* g = nullptr;
         cJSON_ArrayForEach(g, v.groups) listed = listed || indexOf(item(g, "apps"), m.id) >= 0;
         if (!listed) {
-            cJSON_AddItemToArray(list, cJSON_CreateString(m.id.c_str()));
+            cJSON_AddItemToArray(own ? own : listOf(general), cJSON_CreateString(m.id.c_str()));
             changed = true;
         }
     }
