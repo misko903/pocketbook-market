@@ -1,6 +1,6 @@
 {
   "id": "market",
-  "version": "0.5.1",
+  "version": "0.5.3",
   "category": "system",
   "license": "GPL-3.0",
   "author": "misko903",
@@ -29,14 +29,14 @@
     "it": "Il negozio non ufficiale di app per lettori PocketBook che sta usando ora."
   },
   "news": {
-    "sk": "Jeden balík pre všetky čítačky, katalóg má číslo a pribudlo šesť appiek, napríklad Easy Connect na prenos súborov.",
-    "cs": "Jeden balík pro všechny čtečky, katalog má číslo a přibylo šest aplikací, například Easy Connect pro přenos souborů.",
-    "en": "One package for all readers, a numbered catalogue and six more apps, such as Easy Connect for moving files.",
-    "de": "Ein Paket für alle Reader, ein nummerierter Katalog und sechs weitere Apps, etwa Easy Connect zum Übertragen von Dateien.",
-    "pl": "Jeden pakiet dla wszystkich czytników, numerowany katalog i sześć nowych aplikacji, np. Easy Connect do przesyłania plików.",
-    "fr": "Un seul paquet pour toutes les liseuses, un catalogue numéroté et six applis de plus, dont Easy Connect pour transférer des fichiers.",
-    "es": "Un solo paquete para todos los lectores, un catálogo numerado y seis aplicaciones más, como Easy Connect para pasar archivos.",
-    "it": "Un solo pacchetto per tutti i lettori, un catalogo numerato e altre sei app, come Easy Connect per trasferire file."
+    "sk": "Ovládanie tlačidlami čítačky, appky v skupinách Všeobecné, Služby a Hry a upozornenie, keď treba čítačku reštartovať.",
+    "cs": "Ovládání tlačítky čtečky, aplikace ve skupinách Obecné, Služby a Hry a upozornění, když je třeba čtečku restartovat.",
+    "en": "Control with the keys of the reader, apps sorted into General, Services and Games, and a note when the reader needs a restart.",
+    "de": "Bedienung mit den Tasten des Readers, Apps in den Gruppen Allgemein, Dienste und Spiele und ein Hinweis, wenn ein Neustart nötig ist.",
+    "pl": "Obsługa przyciskami czytnika, aplikacje w grupach Ogólne, Usługi i Gry oraz informacja, gdy czytnik trzeba uruchomić ponownie.",
+    "fr": "Utilisation avec les touches de la liseuse, applis rangées dans Général, Services et Jeux, et un message quand un redémarrage est nécessaire.",
+    "es": "Manejo con los botones del lector, aplicaciones en los grupos General, Servicios y Juegos, y un aviso cuando hay que reiniciar el lector.",
+    "it": "Uso con i tasti del lettore, app nei gruppi Generali, Servizi e Giochi e un avviso quando serve riavviare il lettore."
   },
   "main": "applications/market/market",
   "tested": [
@@ -45,13 +45,13 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.1/market-pocketbook.zip",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.3/market-pocketbook.zip",
       "kind": "zip",
       "to": ""
     },
     {
       "platform": "rk3566",
-      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.1/market-pocketbook.zip",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.3/market-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }

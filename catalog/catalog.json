@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612251524,
+ "serial": 202612252133,
  "version": "2026.12.8",
  "apps": [
   {
@@ -64,7 +64,7 @@
   },
   {
    "id": "brogue",
-   "version": "0.3.7",
+   "version": "0.3.8",
    "category": "games",
    "license": "AGPL-3.0",
    "author": "Brian Walker, Brogue CE, misko903",
@@ -108,19 +108,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.7/brogue-pocketbook.zip",
+     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.8/brogue-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 2041057,
-     "sha256": "661362643acf1d0d67f06fe92501ce704f079968ca6fdd46318de225c8686968"
+     "size": 2042166,
+     "sha256": "5202e2d40ecca1a040bd8845771d4478074be141f43444f2c955f8b5aa92d175"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.7/brogue-pocketbook.zip",
+     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.8/brogue-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 2041057,
-     "sha256": "661362643acf1d0d67f06fe92501ce704f079968ca6fdd46318de225c8686968"
+     "size": 2042166,
+     "sha256": "5202e2d40ecca1a040bd8845771d4478074be141f43444f2c955f8b5aa92d175"
     }
    ],
    "data": [
@@ -129,14 +129,14 @@
     "system/brogue.log"
    ],
    "news": {
-    "sk": "V menu sú vysvetlivky znakov. Tenšia nová ikona.",
-    "cs": "V nabídce jsou vysvětlivky znaků. Tenčí nová ikona.",
-    "en": "The menu explains the symbols on the map. New, thinner icon.",
-    "de": "Das Menü erklärt die Zeichen auf der Karte. Neues, dünneres Symbol.",
-    "pl": "Menu objaśnia znaki na mapie. Nowa, cieńsza ikona.",
-    "fr": "Le menu explique les symboles de la carte. Nouvelle icône plus fine.",
-    "es": "El menú explica los símbolos del mapa. Icono nuevo y más fino.",
-    "it": "Il menu spiega i simboli della mappa. Nuova icona più sottile."
+    "sk": "Ovládanie tlačidlami čítačky: Dopredu a Dozadu listujú, na mape Dopredu skúma a Dozadu ukáže celú úroveň.",
+    "cs": "Ovládání tlačítky čtečky: Vpřed a Zpět listují, na mapě Vpřed prozkoumává a Zpět ukáže celou úroveň.",
+    "en": "The keys of the reader work: Forward and Back turn pages; on the map Forward explores and Back shows the whole level.",
+    "de": "Bedienung mit den Tasten des Readers: Vor und Zurück blättern, auf der Karte erkundet Vor und Zurück zeigt die ganze Ebene.",
+    "pl": "Obsługa przyciskami czytnika: Dalej i Wstecz przewracają strony, na mapie Dalej zwiedza, a Wstecz pokazuje cały poziom.",
+    "fr": "Les touches de la liseuse fonctionnent : Avant et Arrière tournent les pages ; sur la carte, Avant explore et Arrière montre tout le niveau.",
+    "es": "Funcionan los botones del lector: Adelante y Atrás pasan páginas; en el mapa, Adelante explora y Atrás muestra todo el nivel.",
+    "it": "Funzionano i tasti del lettore: Avanti e Indietro sfogliano le pagine; sulla mappa Avanti esplora e Indietro mostra tutto il livello."
    },
    "icon": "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",
    "shots": [
@@ -1126,7 +1126,7 @@
   },
   {
    "id": "market",
-   "version": "0.5.1",
+   "version": "0.5.3",
    "category": "system",
    "license": "GPL-3.0",
    "author": "misko903",
@@ -1155,14 +1155,14 @@
     "it": "Il negozio non ufficiale di app per lettori PocketBook che sta usando ora."
    },
    "news": {
-    "sk": "Jeden balík pre všetky čítačky, katalóg má číslo a pribudlo šesť appiek, napríklad Easy Connect na prenos súborov.",
-    "cs": "Jeden balík pro všechny čtečky, katalog má číslo a přibylo šest aplikací, například Easy Connect pro přenos souborů.",
-    "en": "One package for all readers, a numbered catalogue and six more apps, such as Easy Connect for moving files.",
-    "de": "Ein Paket für alle Reader, ein nummerierter Katalog und sechs weitere Apps, etwa Easy Connect zum Übertragen von Dateien.",
-    "pl": "Jeden pakiet dla wszystkich czytników, numerowany katalog i sześć nowych aplikacji, np. Easy Connect do przesyłania plików.",
-    "fr": "Un seul paquet pour toutes les liseuses, un catalogue numéroté et six applis de plus, dont Easy Connect pour transférer des fichiers.",
-    "es": "Un solo paquete para todos los lectores, un catálogo numerado y seis aplicaciones más, como Easy Connect para pasar archivos.",
-    "it": "Un solo pacchetto per tutti i lettori, un catalogo numerato e altre sei app, come Easy Connect per trasferire file."
+    "sk": "Ovládanie tlačidlami čítačky, appky v skupinách Všeobecné, Služby a Hry a upozornenie, keď treba čítačku reštartovať.",
+    "cs": "Ovládání tlačítky čtečky, aplikace ve skupinách Obecné, Služby a Hry a upozornění, když je třeba čtečku restartovat.",
+    "en": "Control with the keys of the reader, apps sorted into General, Services and Games, and a note when the reader needs a restart.",
+    "de": "Bedienung mit den Tasten des Readers, Apps in den Gruppen Allgemein, Dienste und Spiele und ein Hinweis, wenn ein Neustart nötig ist.",
+    "pl": "Obsługa przyciskami czytnika, aplikacje w grupach Ogólne, Usługi i Gry oraz informacja, gdy czytnik trzeba uruchomić ponownie.",
+    "fr": "Utilisation avec les touches de la liseuse, applis rangées dans Général, Services et Jeux, et un message quand un redémarrage est nécessaire.",
+    "es": "Manejo con los botones del lector, aplicaciones en los grupos General, Servicios y Juegos, y un aviso cuando hay que reiniciar el lector.",
+    "it": "Uso con i tasti del lettore, app nei gruppi Generali, Servizi e Giochi e un avviso quando serve riavviare il lettore."
    },
    "main": "applications/market/market",
    "tested": [
@@ -1171,19 +1171,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.1/market-pocketbook.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.3/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1179572,
-     "sha256": "dcb7e1b79ea4d998e23d1676be85e3c435b5c58126167448ae65ad48d73e32ce"
+     "size": 1243360,
+     "sha256": "c0a9dca4da2495beeb19304dbbfce8bd8d26deba2311d2494c64293c970dc432"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.1/market-pocketbook.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.3/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1179572,
-     "sha256": "dcb7e1b79ea4d998e23d1676be85e3c435b5c58126167448ae65ad48d73e32ce"
+     "size": 1243360,
+     "sha256": "c0a9dca4da2495beeb19304dbbfce8bd8d26deba2311d2494c64293c970dc432"
     }
    ],
    "icon": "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"

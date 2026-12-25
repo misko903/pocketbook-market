@@ -1,6 +1,6 @@
 {
   "id": "brogue",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "category": "games",
   "license": "AGPL-3.0",
   "author": "Brian Walker, Brogue CE, misko903",
@@ -44,13 +44,13 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.7/brogue-pocketbook.zip",
+      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.8/brogue-pocketbook.zip",
       "kind": "zip",
       "to": ""
     },
     {
       "platform": "rk3566",
-      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.7/brogue-pocketbook.zip",
+      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.8/brogue-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
@@ -61,13 +61,13 @@
     "system/brogue.log"
   ],
   "news": {
-    "sk": "V menu sú vysvetlivky znakov. Tenšia nová ikona.",
-    "cs": "V nabídce jsou vysvětlivky znaků. Tenčí nová ikona.",
-    "en": "The menu explains the symbols on the map. New, thinner icon.",
-    "de": "Das Menü erklärt die Zeichen auf der Karte. Neues, dünneres Symbol.",
-    "pl": "Menu objaśnia znaki na mapie. Nowa, cieńsza ikona.",
-    "fr": "Le menu explique les symboles de la carte. Nouvelle icône plus fine.",
-    "es": "El menú explica los símbolos del mapa. Icono nuevo y más fino.",
-    "it": "Il menu spiega i simboli della mappa. Nuova icona più sottile."
+    "sk": "Ovládanie tlačidlami čítačky: Dopredu a Dozadu listujú, na mape Dopredu skúma a Dozadu ukáže celú úroveň.",
+    "cs": "Ovládání tlačítky čtečky: Vpřed a Zpět listují, na mapě Vpřed prozkoumává a Zpět ukáže celou úroveň.",
+    "en": "The keys of the reader work: Forward and Back turn pages; on the map Forward explores and Back shows the whole level.",
+    "de": "Bedienung mit den Tasten des Readers: Vor und Zurück blättern, auf der Karte erkundet Vor und Zurück zeigt die ganze Ebene.",
+    "pl": "Obsługa przyciskami czytnika: Dalej i Wstecz przewracają strony, na mapie Dalej zwiedza, a Wstecz pokazuje cały poziom.",
+    "fr": "Les touches de la liseuse fonctionnent : Avant et Arrière tournent les pages ; sur la carte, Avant explore et Arrière montre tout le niveau.",
+    "es": "Funcionan los botones del lector: Adelante y Atrás pasan páginas; en el mapa, Adelante explora y Atrás muestra todo el nivel.",
+    "it": "Funzionano i tasti del lettore: Avanti e Indietro sfogliano le pagine; sulla mappa Avanti esplora e Indietro mostra tutto il livello."
   }
 }
