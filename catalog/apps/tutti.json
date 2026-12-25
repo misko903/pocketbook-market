@@ -2,6 +2,7 @@
   "id": "tutti",
   "version": "2.8.9",
   "category": "tools",
+  "menu_group": "services",
   "license": "MIT",
   "author": "kastl0525",
   "source": "https://github.com/kastl0525/tutti",

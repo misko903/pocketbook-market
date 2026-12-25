@@ -2,6 +2,7 @@
   "id": "pbnotes",
   "version": "1.10.1",
   "category": "tools",
+  "menu_group": "services",
   "license": "MIT",
   "author": "voneinem",
   "source": "https://github.com/voneinem/notes-pocketbook",

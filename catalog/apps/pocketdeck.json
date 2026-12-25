@@ -2,6 +2,7 @@
   "id": "pocketdeck",
   "version": "0.1.5",
   "category": "reading",
+  "menu_group": "services",
   "license": "MIT",
   "author": "AndreasUfert",
   "source": "https://github.com/AndreasUfert/pocketdeck",

@@ -2,6 +2,7 @@
   "id": "inkrss",
   "version": "0.1.1",
   "category": "reading",
+  "menu_group": "services",
   "license": "GPL-3.0",
   "author": "0rb1ta",
   "source": "https://github.com/0rb1ta/InkRSS",

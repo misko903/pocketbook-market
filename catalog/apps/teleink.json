@@ -2,6 +2,7 @@
   "id": "teleink",
   "version": "1.0.8",
   "category": "tools",
+  "menu_group": "services",
   "license": "MIT",
   "author": "LOGO.UA",
   "source": "https://github.com/logo-ua/teleink",

@@ -2,6 +2,7 @@
   "id": "hassframe",
   "version": "1.4.0",
   "category": "tools",
+  "menu_group": "services",
   "license": "MIT",
   "author": "gtedriver81",
   "source": "https://github.com/gtedriver81/pocketbook-hass",

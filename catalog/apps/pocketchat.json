@@ -2,6 +2,7 @@
   "id": "pocketchat",
   "version": "1.0.0",
   "category": "tools",
+  "menu_group": "services",
   "license": "MIT",
   "author": "T3XMK2",
   "source": "https://github.com/T3XMK2/PocketChat",
