@@ -4,6 +4,7 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
+#include <algorithm>
 #include <cstdio>
 #include <memory>
 #include <set>
@@ -318,6 +319,10 @@ bool Installer::remove(const std::string& id, bool withData, std::string& err) {
             if (isDir(abs(d)) && !isLink(abs(d))) removeTree(abs(d));
             else std::remove(abs(d).c_str());
         }
+    const std::string share = "system/share/" + id;  // settings made there by the application itself
+    if (withData && validId(id) && isDir(abs(share)) && !isLink(abs(share)) &&
+        std::any_of(r.files.begin(), r.files.end(), [&](const std::string& f) { return startsWith(f, share + "/"); }))
+        removeTree(abs(share));
     records_.erase(it);
     return save(err);
 }

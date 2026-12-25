@@ -15,12 +15,15 @@ OWN = {
     "inkrss": ("app/third_party/inkrss/logo.svg", 56), "inktoday": ("app/third_party/inktoday/logo.svg", 60),
     "koreader": ("resources/koreader.svg", 88), "pocketbook-statistics": ("qt/qml/pocketbook-statistics.bmp", 78),
     "pocketdeck": ("assets/icon.svg", 88), "storyback": ("assets/launcher/storyback.bmp", 80),
+    "inkcanvas": ("assets/desktop_app_inkcanvas.bmp", 88), "mmiv": ("packaging/icons/mmiv.bmp", 88),
+    "pbnotes": ("applications/icons/pbnotes.bmp", 84), "pokopds": ("docs/assets/pokopds-mark.svg", 80),
     "taranis": ("icons/icon_taranis.bmp", 60), "teleink": ("docs/icon.png", 84), "tutti": ("docs/brand/pocketbook/tutti.bmp", 88),
 }
 
 DRAWN = {
     "abs-client": '<path d="M13 62V50a37 37 0 0 1 74 0V62"/><rect x="13" y="56" width="15" height="30" rx="5"/>'
                   '<rect x="72" y="56" width="15" height="30" rx="5"/>',
+    "easy-connect": '<path d="M9 39a58 58 0 0 1 82 0M22 53a40 40 0 0 1 56 0M35 67a22 22 0 0 1 30 0"/><circle cx="50" cy="81" r="5"/>',
     "everyday-apps": '<rect x="13" y="13" width="31" height="31" rx="4"/><rect x="56" y="13" width="31" height="31" rx="4"/>'
                      '<rect x="13" y="56" width="31" height="31" rx="4"/><circle cx="71.5" cy="71.5" r="15.5"/>',
     "game2048": '<rect x="13" y="13" width="74" height="74" rx="7"/><path d="M36 41a14 14 0 1 1 25 9L36 73H64"/>',
@@ -34,6 +37,8 @@ DRAWN = {
     "opds-client": '<path d="M50 28C41 19 26 16 10 18V74C26 72 41 75 50 84C59 75 74 72 90 74V18C74 16 59 19 50 28V84"/>'
                    '<path d="M77 75L91 90"/><circle cx="67" cy="63" r="15"/>',
     "pocketbeam": '<path d="M36 67H27a17 17 0 0 1-2-34a25 25 0 0 1 48-5a19.5 19.5 0 0 1 2 39H64M50 46V88M37 75L50 88L63 75"/>',
+    "pocketchat": '<path d="M21 13H79a10 10 0 0 1 10 10V59a10 10 0 0 1-10 10H48L28 87V69H21a10 10 0 0 1-10-10V23a10 10 0 0 1 10-10Z"/>'
+                  '<path d="M30 34H70M30 49H56"/>',
     "pocketpuzzles": '<path d="M12 34H34a10 10 0 1 1 17 0H73V54a10 10 0 1 1 0 17V91H51a10 10 0 1 0-17 0H12V71a10 10 0 1 0 0-17Z"/>',
     "reading-stats": '<path d="M13 12V87H90M25 69L42 47L58 58L82 25"/><circle cx="25" cy="69" r="4"/><circle cx="42" cy="47" r="4"/>'
                      '<circle cx="58" cy="58" r="4"/><circle cx="82" cy="25" r="4"/>',

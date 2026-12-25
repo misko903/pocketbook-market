@@ -92,6 +92,22 @@ TEST(part_of_a_package) {
     CHECK_EQ(one.at("applications/notes.app"), "program");
 }
 
+TEST(folder_in_system_share) {
+    const std::string zip = makeZip({{"applications/notes.app", "program"}, {"system/share/notes/bin/notes", "x"}});
+    const mk::App a = makeApp("1.0", zip, "");
+    Reader r;
+    put(r.root + "/system/share/firmware/a", "firmware");
+    CHECK(r.install(a, zip));
+    put(r.root + "/system/share/notes/password", "p");
+    CHECK(r.in.remove("notes", false, r.err));
+    CHECK_EQ(r.at("system/share/notes/bin/notes"), "<none>");
+    CHECK_EQ(r.at("system/share/notes/password"), "p");
+    CHECK(r.install(a, zip));
+    CHECK(r.in.remove("notes", true, r.err));
+    CHECK_EQ(r.at("system/share/notes/password"), "<none>");
+    CHECK_EQ(r.at("system/share/firmware/a"), "firmware");
+}
+
 TEST(package_with_launcher) {
     const std::string program = "\x7f" "ELF program";
     mk::App a = makeApp("1.0", program, "");
