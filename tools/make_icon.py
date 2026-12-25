@@ -22,6 +22,15 @@ def corner(a, c, b):
             for t in (i / 12 for i in range(13))]
 
 
+def person(x, head, r, w, floor):
+    """A head and shoulders behind the counter."""
+    d.ellipse((x - r - W // 2, head - r - W // 2, x + r + W // 2, head + r + W // 2), outline=0, width=W)
+    top = head + r + 50
+    d.arc((x - w - W // 2, top - W // 2, x + w + W // 2, top + 2 * w + W // 2), 180, 360, fill=0, width=W)
+    line(d, [(x - w, top + w), (x - w, floor)])
+    line(d, [(x + w, top + w), (x + w, floor)])
+
+
 im = Image.new("L", (S, S), 255)
 d = ImageDraw.Draw(im)
 # the awning: a slanted roof whose stripes end in scallops
@@ -35,9 +44,11 @@ for i in range(N):
     d.arc((edge[i] - W // 2, EDGE - 120 - W // 2, edge[i + 1] + W // 2, EDGE + 120 + W // 2), 0, 180, fill=0, width=W)
 # the stall under it
 line(d, [(200, 580), (200, 1060), (1000, 1060), (1000, 580)])
-# an application coming down
-line(d, [(600, 660), (600, 930)])
-line(d, [(485, 820), (600, 935), (715, 820)])
+# the community: three people
+person(600, 710, 75, 150, 1060)
+for x, side in ((385, -1), (815, 1)):
+    d.ellipse((x - 74, 676, x + 74, 824), outline=0, width=W)
+    line(d, corner((x, 900), (x + side * 95, 900), (x + side * 95, 1000)) + [(x + side * 95, 1060)])
 icon = im.resize((100, 100), Image.LANCZOS)
 icon.save(os.path.join(root, "assets/icon.bmp"))
 icon.save(os.path.join(root, "catalog/icons/market.png"), optimize=True)
