@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202612251418,
- "version": "2026.12.7",
+ "serial": 202612251420,
+ "version": "2026.12.8",
  "apps": [
   {
    "id": "abs-client",
@@ -982,7 +982,7 @@
   },
   {
    "id": "knihovnicek",
-   "version": "0.7.0",
+   "version": "0.8.0",
    "category": "library",
    "license": "GPL-3.0",
    "author": "misko903",
@@ -1013,7 +1013,8 @@
    "main": "applications/knihovnicek/knihovnicek",
    "tested": [
     "634",
-    "632"
+    "632",
+    "743K3"
    ],
    "menu": [
     {
@@ -1029,11 +1030,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/knihovnicek/releases/download/v0.7.0/knihovnicek-pocketbook.zip",
+     "url": "https://github.com/misko903/knihovnicek/releases/download/v0.8.0/knihovnicek-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 704713,
-     "sha256": "6c09fd4fa70ddaa3224ecf679dd6a3734189c1175acaab49cb771b7a402e63a7"
+     "size": 1565348,
+     "sha256": "96fb3df032c9e78237341a3b2c74b6a3eec7eb10ab8df7923108471416933404"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/knihovnicek/releases/download/v0.8.0/knihovnicek-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 1565348,
+     "sha256": "96fb3df032c9e78237341a3b2c74b6a3eec7eb10ab8df7923108471416933404"
     }
    ],
    "data": [
@@ -1044,14 +1053,14 @@
     "system/config/knihovnicek-kniznice.json.minisig"
    ],
    "news": {
-    "sk": "Limit výpožičiek pri ďalších knižniciach. Zrozumiteľná správa, keď je katalóg blokovaný podľa krajiny alebo sa do priečinka nedá zapisovať.",
-    "cs": "Limit výpůjček u dalších knihoven. Srozumitelná zpráva, když je katalog blokovaný podle země nebo se do složky nedá zapisovat.",
-    "en": "The loan limit of more libraries. Clear messages for catalogues blocked by country and folders that cannot be written to.",
-    "de": "Das Ausleihlimit weiterer Bibliotheken. Klare Meldungen, wenn ein Katalog im Land gesperrt ist oder ein Ordner nicht beschreibbar ist.",
-    "pl": "Limit wypożyczeń w kolejnych bibliotekach. Jasne komunikaty o katalogach zablokowanych w danym kraju i folderach bez możliwości zapisu.",
-    "fr": "La limite de prêts d'autres bibliothèques. Des messages clairs pour les catalogues bloqués selon le pays et les dossiers non modifiables.",
-    "es": "El límite de préstamos de más bibliotecas. Mensajes claros sobre catálogos bloqueados por país y carpetas sin permiso de escritura.",
-    "it": "Il limite di prestiti di altre biblioteche. Messaggi chiari per i cataloghi bloccati in base al paese e le cartelle non scrivibili."
+    "sk": "Prepadnutú knihu si požičiate znova z jej menu. Katalóg knižnice sa dá otvoriť v prehliadači čítačky. Hlavná obrazovka ukáže, ktorá výpožička končí.",
+    "cs": "Propadlou knihu si půjčíte znovu z její nabídky. Katalog knihovny lze otevřít v prohlížeči čtečky. Hlavní obrazovka ukáže, která výpůjčka končí.",
+    "en": "Borrow an expired book again from its menu. Library catalogues open in the reader's browser. The main screen names the loan that is ending.",
+    "de": "Ein abgelaufenes Buch lässt sich aus seinem Menü erneut ausleihen. Bibliothekskataloge öffnen im Browser des Readers. Der Startbildschirm nennt die endende Ausleihe.",
+    "pl": "Wygasłą książkę wypożyczysz ponownie z jej menu. Katalog biblioteki otworzysz w przeglądarce czytnika. Ekran główny pokazuje kończące się wypożyczenie.",
+    "fr": "Réempruntez un livre expiré depuis son menu. Le catalogue s'ouvre dans le navigateur de la liseuse. L'écran principal indique le prêt qui se termine.",
+    "es": "Vuelva a pedir un libro caducado desde su menú. El catálogo se abre en el navegador del lector. La pantalla principal muestra el préstamo que termina.",
+    "it": "Riprenda un libro scaduto dal suo menu. Il catalogo si apre nel browser del lettore. La schermata principale indica il prestito in scadenza."
    },
    "icon": "eNrtWs1rVFcUP+8z0xrFWLCYLBTcCUqGlm5CQ96MoXFc1LY6SWk3IlkIdpFu6qKLaPf+A10EqYUUC60RhEASbXcutCDVWBDGRYILN9EEM879OD3vYzJvJjPMvW8+Fu2c5M3cd8/l/t49n/fdM4g96lEXSTAukhCXygii44vgiH/98FlGn7LZr9akVIN48rkJCWnSf0IFiN/2gtWXCMG1R1GoQPwOQAjvfeh5epLyMgMmZBUwhPznXcOB4fmXCRQ5DpBRwOD4KbjwxRtEqWu3THhKGAIfGbZxvIglqe9TmFHCYHiFlPErlpL4rSIGxzNg7N+QsoMYAscAPkKJHcXIApxE0VkMtXE9jHrjpOCci3pGUMtJisF5baMxJxmG/5BvHq8srzwOYktVWNvNSYRBD3jvwhGDYrZx5MI9jGWGupwkGAxXczSL7dIffedWqacccepxEmAwXBgA24myj2PDwEIE0oCjj8FxPshV6ZnrS9dn0kF7PhBKI442Bsf7julCejG0TbmYBtd07lN/Q44uhhSvDlOumiqiZIwzJrE4RfeHXzHGGnAE18QI88gpmqesZomnqOcqNa/W5VzBt3oYXG4NGuaBF1Xm+uKAaQ6e984PmnU4xuCWpqxKeIfWfzmyI8rUgTVdBjuwJDvihP0hx4U7qIdRxBnanDyQkW8FF5cPwDBtsE0j5ET9IccxZlB3HacBDm0H+VDi05+e0qfE7UNgwF66Ak65H0MOnNbEYEjbmJFgAo4LKUgt0LfEEYBjhWMhp9KPIcdLjEG7h2F4B4aDB6eZsn4yHgnuon6ZEKMiKxmby5fIhJgIObH+ZLKK6XxHJqFmL+GlkBOTVVKdV2y3rNvQQm/j7YhT0Xky263ywdBGI0/blJtlTtl2E/pgdSzxfW0nYmxXOJFvJowljWMi7c/bFRO7Edu7kqO6kmu7smfoyt6nK3u4ruxFu7On/q+941Asr+4jOckOrIM3aLcHQ8r1yXwBmdg5pcNCfnK95i2+NQyOZwEO3iIHJzsSnJz61kGAszWraR1jD8B0IbovXAS6by+GkOsnwLFg3/TNJy//vjm9DywHTqxL0U6dS9z4MojhYO73Yy218hu1Jx6t2hV13DhKkbbPooti7dEbuGtQy7ZLcnl9LR2ljPS117g7vLTBP3wFP5ybnZ2de1jfQdrhgzKWP2Tn4pVgPoneuU8P43+NUWIJ6kTq5+2E4SUtFY2rY3yCS99O6FeKgvqHIoZx/EzSSpGlimGBn+aaz2ftbqtj0MsxDH3sNZELwEDGi7d1ZGWZ8MHipoJ+x2vb6jp3jeEtvw7Z1E49weJtHdt1YBnfSnV/K7e1fHCo2LSO0zLGaPM6TmsY4x1fB8NvDLfD+uB4V92u4hgadkUjToKr6B/+s9O7T4Ch4R+0/VvdQyAKfm4G51xEJcIwy36uUhOmIXf7wXGU4h/H5/n8M+RBjNOobZNKHuXUYuwY/jEE8P4SjoGlV6P3By03yx+BXHK/OJDqA+vnXCArnd8aoJBKOc/s94/F/f9+sxIflYkzhdxtgWHD1Ndgm9SM4iOX2Dby67oWJYHvEL8Hg1JUFtv+exGBo1YK7B/9E5k5F1LWaPsxOE6SRa34Z2MM/xxSticdknItf+5ZeDDH8Pm5/JqU2BESVV/tp/gpTZ0Dmgr9CzVyp7o="
   },
