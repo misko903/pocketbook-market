@@ -73,11 +73,8 @@ jobs:
         run: |
           [ -n "$VERSION" ] || VERSION="dev-${GITHUB_SHA::7}"
           VERSION="${VERSION#v}"
-          sudo apt-get update -q && sudo apt-get install -qy g++-arm-linux-gnueabihf
-          cmake -B build-rk3566 -DMK_DEVICE=ON -DMK_VERSION="$VERSION" -DCMAKE_BUILD_TYPE=Release \
-            -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/rk3566.cmake" -DPB_SDK="$SDK/SDK-B288"
-          cmake --build build-rk3566 -j
-          file build-rk3566/market
+          docker run --rm -v "$PWD:$PWD" -v "$SDK:$SDK:ro" -w "$PWD" ubuntu:22.04 \
+            tools/build_rk3566.sh "$VERSION" "$SDK/SDK-B288"
           tools/package.sh build-arm build-rk3566 dist
       - uses: actions/upload-artifact@v4
         with:

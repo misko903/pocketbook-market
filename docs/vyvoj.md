@@ -26,5 +26,6 @@ aktualizáciu.
 - Testy: `cmake -B build && cmake --build build && ./build/tests`
 - Obrazovky na počítači: `tools/simulator/build.sh`
 - Zostavenie pre čítačku: `.github/workflows/build.yml`. Pre RK3566 PocketBook SDK nevydal: zostavuje sa bežným
-  prekladačom `g++-arm-linux-gnueabihf` podľa `cmake/rk3566.cmake`, hlavičky sú z SDK-B288.
+  prekladačom `g++-arm-linux-gnueabihf` podľa `cmake/rk3566.cmake`, hlavičky sú z SDK-B288. Skript
+  `tools/build_rk3566.sh` beží v kontajneri s Ubuntu 22.04, aby program nežiadal novší glibc než 2.34.
 - Plán: [docs/superpowers/plans/2026-12-24-prva-verzia.md](superpowers/plans/2026-12-24-prva-verzia.md)
