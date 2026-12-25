@@ -79,7 +79,9 @@ Notes for developers are in [docs/vyvoj.md](docs/vyvoj.md) (in Slovak), translat
 
 ---
 
-# Po slovensky
+<a id="po-slovensky"></a>
+
+# <img src="docs/images/flags/sk.png" width="32" alt="">&nbsp;Po slovensky
 
 **Neoficiálny market appiek pre čítačky PocketBook. Nie je spojený so spoločnosťou PocketBook.**
 
