@@ -90,10 +90,10 @@ def is_program(content):
 
 
 def platforms(files):
-    """Programs for ARM only; bit 0x400 of e_flags marks hard-float ones."""
+    """Programs for ARM only; e_flags have 0x400 for hard-float, 0x200 for soft-float."""
     found = set()
     for content in files.values():
-        if is_program(content) and content[4] == 1 and content[18] == 40:
+        if is_program(content) and content[4] == 1 and content[18] == 40 and content[37] & 6:  # some libraries say neither
             found.add("rk3566" if content[37] & 4 else "allwinner")
     return found
 
