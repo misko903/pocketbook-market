@@ -1,5 +1,5 @@
 Icons in the catalogue belong to the authors of the apps or were drawn for this market, except:
 
 brogue.png: "Brogue CE" from Arcticons, https://github.com/Arcticons-Team/Arcticons, licence CC BY-SA 4.0
-(https://creativecommons.org/licenses/by-sa/4.0/). Changed: margin cropped, thicker lines. The changed icon is under the
+(https://creativecommons.org/licenses/by-sa/4.0/). Changed: margin cropped. The changed icon is under the
 same licence.

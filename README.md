@@ -80,7 +80,7 @@ Something does not work? [Open an issue](https://github.com/misko903/pocketbook-
 `applications/market/data/log.txt` from the reader.
 
 Not made, endorsed or supported by PocketBook. Licence GPL-3.0, parts by others have theirs in `third_party/`.
-The Brogue icon is "Brogue CE" from [Arcticons](https://github.com/Arcticons-Team/Arcticons), CC BY-SA 4.0, with the margin cropped and thicker lines.
+The Brogue icon is "Brogue CE" from [Arcticons](https://github.com/Arcticons-Team/Arcticons), CC BY-SA 4.0, with the margin cropped.
 Notes for developers are in [docs/vyvoj.md](docs/vyvoj.md) (in Slovak), translations in `src/core/lang/`.
 
 ---
@@ -168,4 +168,4 @@ Niečo nefunguje? [Napíšte hlásenie](https://github.com/misko903/pocketbook-m
 
 Market nevytvoril, neschválil ani nepodporuje PocketBook. Licencia GPL-3.0, časti od iných autorov majú licencie
 v `third_party/`. Poznámky pre vývojárov sú v [docs/vyvoj.md](docs/vyvoj.md).
-Ikona Brogue je „Brogue CE“ zo sady [Arcticons](https://github.com/Arcticons-Team/Arcticons), CC BY-SA 4.0, s orezaným okrajom a hrubšími čiarami.
+Ikona Brogue je „Brogue CE“ zo sady [Arcticons](https://github.com/Arcticons-Team/Arcticons), CC BY-SA 4.0, s orezaným okrajom.
