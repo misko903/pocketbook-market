@@ -21,15 +21,15 @@ def package(url):
     path = os.path.join(cache, hashlib.sha256(url.encode()).hexdigest()[:16])
     if not os.path.exists(path):
         print("downloading", url)
-        for attempt in range(4):
+        for attempt in range(8):
             try:
                 with urllib.request.urlopen(url, timeout=120) as r:
                     data = r.read()
                 break
             except OSError as e:  # a busy server gets another chance, a missing file does not
-                if attempt == 3 or getattr(e, "code", 503) < 500:
+                if attempt == 7 or getattr(e, "code", 503) < 500:
                     raise
-                time.sleep(5 * (attempt + 1))
+                time.sleep(min(60, 5 * 2 ** attempt))  # up to four minutes together
         with open(path, "wb") as f:
             f.write(data)
     with open(path, "rb") as f:
