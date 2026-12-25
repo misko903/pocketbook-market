@@ -39,7 +39,7 @@ Tap About the application, Feedback and scan the code with your phone, or [write
 
 ## Add your application
 
-Fill in [a short form](https://github.com/misko903/pocketbook-market/issues/new?template=appka.yml): the address on GitHub and one sentence about it. The repository needs a licence that allows
+Fill in [a short form](https://github.com/misko903/pocketbook-market/issues/new?template=appka.yml): the address on GitHub and one sentence about it, a link to its icon if you like. The repository needs a licence that allows
 distribution and a release with a zip, a tar.gz or an .app file. The package is checked within a few minutes and the
 result appears under the form. After approval the application comes to the readers with the next signed catalogue, and
 its new versions are then found automatically.
@@ -134,7 +134,7 @@ O aplikácii, Spätná väzba a kód naskenujte mobilom, alebo [napíšte sem](h
 
 ## Pridajte svoju appku
 
-Vyplňte [krátky formulár](https://github.com/misko903/pocketbook-market/issues/new?template=appka.yml): stačí adresa na GitHube a jedna veta o appke. Repozitár potrebuje licenciu, ktorá
+Vyplňte [krátky formulár](https://github.com/misko903/pocketbook-market/issues/new?template=appka.yml): stačí adresa na GitHube a jedna veta o appke, môžete pridať odkaz na ikonu. Repozitár potrebuje licenciu, ktorá
 dovoľuje šírenie, a vydanie (Release) s balíkom zip, tar.gz alebo súborom .app. Balík sa do niekoľkých minút skontroluje
 a výsledok sa ukáže pod formulárom. Po schválení príde appka do čítačiek s ďalším podpísaným katalógom a jej nové verzie
 sa už hľadajú samy.

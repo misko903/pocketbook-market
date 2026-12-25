@@ -3,8 +3,9 @@
 ## Appka od niekoho iného
 Autor vyplní formulár „Pridať appku“. `.github/workflows/appka.yml` balík skontroluje (`tools/propose_app.py`) a výsledok
 napíše pod formulár. Štítok `schválené` od vlastníka repozitára appku zapíše do vetvy `novy-katalog`, kam denná kontrola
-dáva aj nové verzie. Potom ostáva katalóg podpísať a posunúť `main` na túto vetvu, formulár sa tým sám zatvorí. Opis je len
-po anglicky, preklady a lepšiu ikonu možno doplniť pred podpisom.
+dáva aj nové verzie. Potom ostáva katalóg podpísať a posunúť `main` na túto vetvu, formulár sa tým sám zatvorí. Ikona je
+z odkazu vo formulári, inak z balíka, inak sa nakreslí podľa kategórie. Opis je len po anglicky, preklady a výstižnejšiu
+ikonu možno doplniť pred podpisom.
 
 ## Pridanie alebo zmena appky
 1. Upravte `catalog/apps/<id>.json` a pridajte ikonu `catalog/icons/<id>.png` (100 × 100 bodov, šedá). Appke, ktorá má

@@ -31,6 +31,12 @@ body:
     attributes:
       label: Na ktorých modeloch ste ju skúšali? / Models you tried it on
       placeholder: PB634, PB700
+  - type: input
+    id: icon
+    attributes:
+      label: Odkaz na ikonu / Link to the icon
+      description: Nepovinné. PNG, SVG, BMP alebo JPG, štvorec aspoň 100 × 100 bodov, čierna kresba na bielom. Bez odkazu sa použije ikona z balíka, a ak v ňom nie je, nakreslí sa. / Optional. PNG, SVG, BMP or JPG, a square of at least 100 × 100 points, black on white. Without a link the icon of the package is used, or one is drawn.
+      placeholder: https://…/icon.png
   - type: textarea
     id: description
     attributes:
