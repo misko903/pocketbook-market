@@ -60,13 +60,14 @@ def drawing(body, stroke=3):
 def own(path, height):
     with open(path, "rb") as f:
         data = f.read()
-    if path.endswith(".svg"):
-        icon = render(data, "-h", "400")
-    else:
-        icon = Image.open(io.BytesIO(data)).convert("RGBA")
-        white = Image.new("RGBA", icon.size, "white")
-        white.alpha_composite(icon)
-        icon = white.convert("L")
+    return framed(render(data, "-h", "400") if path.endswith(".svg") else Image.open(io.BytesIO(data)), height)
+
+
+def framed(picture, height):
+    """The picture on a white square of 100 points."""
+    icon = Image.new("RGBA", picture.size, "white")
+    icon.alpha_composite(picture.convert("RGBA"))
+    icon = icon.convert("L")
     icon = icon.crop(ImageOps.invert(icon).point(lambda p: 255 if p > 16 else 0).getbbox())  # without its margin
     scale = min(height / icon.height, 90 / icon.width)
     icon = icon.resize((round(icon.width * scale), round(icon.height * scale)), Image.LANCZOS)

@@ -1,8 +1,9 @@
-.superpowers/
-build/
-build-*/
 *.o
-/ktests*
-/sonda/
-/na-citacku/
+.superpowers/
 /adr.xml.gz
+/ktests*
+/na-citacku/
+/sonda/
+__pycache__/
+build-*/
+build/

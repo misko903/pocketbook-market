@@ -1,0 +1,38 @@
+name: Pridať appku / Add an application
+description: Vaša appka alebo taká, ktorá tu chýba. Stačí odkaz na GitHub, zvyšok sa pripraví sám. / Your application, or one missing here. A link to GitHub is enough, the rest is prepared automatically.
+title: "Appka: "
+labels: [nova-appka]
+body:
+  - type: input
+    id: address
+    attributes:
+      label: Adresa na GitHube / Address on GitHub
+      description: Repozitár, ktorý má licenciu a vydanie (Release) s balíkom zip, tar.gz alebo súborom .app. / A repository with a licence and a release holding a zip, a tar.gz or an .app file.
+      placeholder: https://github.com/…/…
+    validations:
+      required: true
+  - type: input
+    id: summary
+    attributes:
+      label: Čo robí, jednou vetou po anglicky / What it does, in one English sentence
+      description: Najviac 45 znakov, ukáže sa v zozname. / At most 45 characters, shown in the list.
+      placeholder: Weather for the next days
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Kategória / Category
+      options: [tools, library, reading, audio, games]
+    validations:
+      required: true
+  - type: input
+    id: models
+    attributes:
+      label: Na ktorých modeloch ste ju skúšali? / Models you tried it on
+      placeholder: PB634, PB700
+  - type: textarea
+    id: description
+    attributes:
+      label: Dlhší opis po anglicky / Longer description in English
+      description: Nepovinné. Napíšte aj to, čo appka potrebuje (účet, server) a čo kam posiela. / Optional. Also say what the application needs (an account, a server) and what it sends where.
