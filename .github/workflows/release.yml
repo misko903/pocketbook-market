@@ -28,5 +28,5 @@ jobs:
           TAG: ${{ github.ref_name }}
         run: |
           (cd dist && zip -X -r ../market-pocketbook.zip applications)
-          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "App Market ${TAG#v}" --notes ""
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "PB Community Market ${TAG#v}" --notes ""
           gh release upload "$TAG" market-pocketbook.zip

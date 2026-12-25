@@ -1,11 +1,12 @@
 <img src="docs/images/icon.png" width="100" align="right" alt="">
 
-# App Market for PocketBook
+# PB Community Market
 
-An unofficial store of apps for PocketBook readers with firmware 6.x. Browse, install, update and remove apps right on
-the reader, without a computer.
+**An unofficial market of apps for PocketBook readers. Not affiliated with PocketBook.**
 
-[**Download**](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) · [All versions](https://github.com/misko903/pocketbook-market/releases) · [Po slovensky](#app-market-po-slovensky)
+For firmware 6.x. Browse, install, update and remove apps right on the reader, without a computer.
+
+[**Download**](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) · [All versions](https://github.com/misko903/pocketbook-market/releases) · [Po slovensky](#po-slovensky)
 
 <p>
   <img src="docs/images/home-en.png" width="24%" alt="The main menu with categories">
@@ -26,9 +27,9 @@ the reader, without a computer.
 
 1. Download [market-pocketbook.zip](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) and unpack it.
 2. Connect the reader over USB and copy the folder `applications` to its storage.
-3. Disconnect the reader and open App Market among the applications. Its name and icon may appear only after a restart.
+3. Disconnect the reader and open PB Community Market among the applications. Its name and icon may appear only after a restart.
 
-App Market itself has so far been tried only on the PB634 (Verse Pro). Readers with the RK3566 chip (InkPad One, Verta,
+The market itself has so far been tried only on the PB634 (Verse Pro). Readers with the RK3566 chip (InkPad One, Verta,
 PocketBook Q) are not supported yet.
 
 ## Apps
@@ -56,7 +57,7 @@ PocketBook Q) are not supported yet.
 
 ## Is it safe?
 
-App Market stores no apps. Its signed catalogue holds the address of the author's file, its size and SHA-256, and a file
+The market stores no apps. Its signed catalogue holds the address of the author's file, its size and SHA-256, and a file
 that differs is not installed. The apps come from their own authors, each under its own licence, so their behaviour is
 up to them.
 
@@ -68,9 +69,11 @@ Notes for developers are in [docs/vyvoj.md](docs/vyvoj.md) (in Slovak), translat
 
 ---
 
-# App Market po slovensky
+# Po slovensky
 
-Neoficiálny obchod s appkami pre čítačky PocketBook s firmvérom 6.x. Appky nájdete, nainštalujete, aktualizujete aj
+**Neoficiálny market appiek pre čítačky PocketBook. Nie je spojený so spoločnosťou PocketBook.**
+
+Pre firmvér 6.x. Appky nájdete, nainštalujete, aktualizujete aj
 odstránite priamo v čítačke, bez počítača.
 
 [**Stiahnuť**](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) · [Všetky verzie](https://github.com/misko903/pocketbook-market/releases)
@@ -94,9 +97,9 @@ odstránite priamo v čítačke, bez počítača.
 
 1. Stiahnite [market-pocketbook.zip](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) a rozbaľte ho.
 2. Pripojte čítačku cez USB a priečinok `applications` skopírujte do jej pamäte.
-3. Čítačku odpojte a App Market otvorte medzi aplikáciami. Názov a ikona sa môžu ukázať až po reštarte.
+3. Čítačku odpojte a PB Community Market otvorte medzi aplikáciami. Názov a ikona sa môžu ukázať až po reštarte.
 
-App Market bol zatiaľ vyskúšaný len na PB634 (Verse Pro). Čítačky s čipom RK3566 (InkPad One, Verta, PocketBook Q) ešte
+Market bol zatiaľ vyskúšaný len na PB634 (Verse Pro). Čítačky s čipom RK3566 (InkPad One, Verta, PocketBook Q) ešte
 nepodporuje.
 
 ## Appky
@@ -124,11 +127,11 @@ nepodporuje.
 
 ## Je to bezpečné?
 
-App Market sám appky neukladá. V podpísanom katalógu je adresa súboru u autora, jeho veľkosť a SHA-256, a čo sa líši,
+Market sám appky neukladá. V podpísanom katalógu je adresa súboru u autora, jeho veľkosť a SHA-256, a čo sa líši,
 nenainštaluje sa. Appky sú od svojich autorov, každá s vlastnou licenciou, a za ich správanie zodpovedajú oni.
 
 Niečo nefunguje? [Napíšte hlásenie](https://github.com/misko903/pocketbook-market/issues) a priložte
 `applications/market/data/log.txt` z čítačky.
 
-App Market nevytvoril, neschválil ani nepodporuje PocketBook. Licencia GPL-3.0, časti od iných autorov majú licencie
+Market nevytvoril, neschválil ani nepodporuje PocketBook. Licencia GPL-3.0, časti od iných autorov majú licencie
 v `third_party/`. Poznámky pre vývojárov sú v [docs/vyvoj.md](docs/vyvoj.md).
