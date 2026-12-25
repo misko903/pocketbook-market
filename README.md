@@ -6,7 +6,7 @@
 
 For firmware 6.x. Browse, install, update and remove apps right on the reader, without a computer.
 
-[**Download**](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) · [All versions](https://github.com/misko903/pocketbook-market/releases) · [Po slovensky](#po-slovensky)
+[**Download**](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) · [All versions](https://github.com/misko903/pocketbook-market/releases) · <img src="docs/images/flags/sk.png" width="20" alt="">&nbsp;[Po slovensky](#po-slovensky)
 
 <p>
   <img src="docs/images/home-en.png" width="24%" alt="The main menu with categories">
@@ -21,7 +21,9 @@ For firmware 6.x. Browse, install, update and remove apps right on the reader, w
 - Installs an app with one tap and puts its icon into the menu of the reader.
 - Looks for new versions when you open it and updates the apps and itself. This can be switched off in the settings.
 - Removes an app and asks whether to keep its settings.
-- Speaks English, Czech, French, German, Italian, Polish, Slovak and Spanish.
+- Lets you say whether an app works for you: scan a QR code and a form opens on your phone.
+- Speaks eight languages:<br>
+  <img src="docs/images/flags/gb.png" width="20" alt="">&nbsp;English · <img src="docs/images/flags/cz.png" width="20" alt="">&nbsp;Czech · <img src="docs/images/flags/fr.png" width="20" alt="">&nbsp;French · <img src="docs/images/flags/de.png" width="20" alt="">&nbsp;German · <img src="docs/images/flags/it.png" width="20" alt="">&nbsp;Italian · <img src="docs/images/flags/pl.png" width="20" alt="">&nbsp;Polish · <img src="docs/images/flags/sk.png" width="20" alt="">&nbsp;Slovak · <img src="docs/images/flags/es.png" width="20" alt="">&nbsp;Spanish
 
 ## Install
 
@@ -38,30 +40,30 @@ Tap About the application, Feedback and scan the code with your phone, or [write
 
 ## Apps
 
-| App | What it is | Category |
-|---|---|---|
-| [Inkshelf](https://github.com/N-Combinator/inkshelf) | Books from OPDS catalogues and over Wi-Fi | Libraries and books |
-| [InkToday](https://github.com/0rb1ta/InkToday) | Russian books from author.today | Libraries and books |
-| [Knihovníček](https://github.com/misko903/knihovnicek) | E-books from Slovak and Czech libraries | Libraries and books |
-| [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Books from OPDS catalogues | Libraries and books |
-| [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Brings new books from your server | Libraries and books |
-| [InkRSS](https://github.com/0rb1ta/InkRSS) | RSS reader, also with Miniflux | Reading and articles |
-| [KOReader](https://github.com/koreader/koreader) | A book reader with countless settings | Reading and articles |
-| [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Reading time, a calendar of books and streaks | Reading and articles |
-| [Pocketdeck](https://github.com/AndreasUfert/pocketdeck) | Saved articles from a Readeck server | Reading and articles |
-| [Reading Stats](https://github.com/Aluriak/pb-stats) | Finished books, pace and a yearly goal | Reading and articles |
-| [StoryBack](https://github.com/sualci/storyback) | A recap of what you have read so far | Reading and articles |
-| [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audiobooks from your own server | Audiobooks |
-| [24 everyday apps](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Notes, tasks, calendar, recipes, games and more | Tools |
-| [hassframe](https://github.com/gtedriver81/pocketbook-hass) | A display for Home Assistant | Tools |
-| [InkStation](https://github.com/N-Combinator/inkstation) | Train departures in the UK | Tools |
-| [Songbook](https://github.com/MichaelMraka/songbook) | An offline songbook with chords | Tools |
-| [Taranis](https://github.com/orontee/taranis) | The weather where you are | Tools |
-| [Teleink](https://github.com/logo-ua/teleink) | An unofficial client for Telegram | Tools |
-| [Tutti](https://github.com/kastl0525/tutti) | Sheet music for brass bands | Tools |
-| [2048](https://github.com/esix/2048-pocketbook) | Join equal numbers up to 2048 | Games |
-| [Brogue](https://github.com/misko903/brogue-pocketbook) | A dungeon that is different every time | Games |
-| [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | A collection of logic puzzles | Games |
+| | App | What it is | Category |
+|---|---|---|---|
+| <img src="catalog/icons/inkshelf.png" width="32" alt=""> | [Inkshelf](https://github.com/N-Combinator/inkshelf) | Books from OPDS catalogues and over Wi-Fi | Libraries and books |
+| <img src="catalog/icons/inktoday.png" width="32" alt=""> | [InkToday](https://github.com/0rb1ta/InkToday) | Russian books from author.today | Libraries and books |
+| <img src="catalog/icons/knihovnicek.png" width="32" alt=""> | [Knihovníček](https://github.com/misko903/knihovnicek) | E-books from Slovak and Czech libraries | Libraries and books |
+| <img src="catalog/icons/opds-client.png" width="32" alt=""> | [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Books from OPDS catalogues | Libraries and books |
+| <img src="catalog/icons/pocketbeam.png" width="32" alt=""> | [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Brings new books from your server | Libraries and books |
+| <img src="catalog/icons/inkrss.png" width="32" alt=""> | [InkRSS](https://github.com/0rb1ta/InkRSS) | RSS reader, also with Miniflux | Reading and articles |
+| <img src="catalog/icons/koreader.png" width="32" alt=""> | [KOReader](https://github.com/koreader/koreader) | A book reader with countless settings | Reading and articles |
+| <img src="catalog/icons/pocketbook-statistics.png" width="32" alt=""> | [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Reading time, a calendar of books and streaks | Reading and articles |
+| <img src="catalog/icons/pocketdeck.png" width="32" alt=""> | [Pocketdeck](https://github.com/AndreasUfert/pocketdeck) | Saved articles from a Readeck server | Reading and articles |
+| <img src="catalog/icons/reading-stats.png" width="32" alt=""> | [Reading Stats](https://github.com/Aluriak/pb-stats) | Finished books, pace and a yearly goal | Reading and articles |
+| <img src="catalog/icons/storyback.png" width="32" alt=""> | [StoryBack](https://github.com/sualci/storyback) | A recap of what you have read so far | Reading and articles |
+| <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audiobooks from your own server | Audiobooks |
+| <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 everyday apps](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Notes, tasks, calendar, recipes, games and more | Tools |
+| <img src="catalog/icons/hassframe.png" width="32" alt=""> | [hassframe](https://github.com/gtedriver81/pocketbook-hass) | A display for Home Assistant | Tools |
+| <img src="catalog/icons/inkstation.png" width="32" alt=""> | [InkStation](https://github.com/N-Combinator/inkstation) | Train departures in the UK | Tools |
+| <img src="catalog/icons/songbook.png" width="32" alt=""> | [Songbook](https://github.com/MichaelMraka/songbook) | An offline songbook with chords | Tools |
+| <img src="catalog/icons/taranis.png" width="32" alt=""> | [Taranis](https://github.com/orontee/taranis) | The weather where you are | Tools |
+| <img src="catalog/icons/teleink.png" width="32" alt=""> | [Teleink](https://github.com/logo-ua/teleink) | An unofficial client for Telegram | Tools |
+| <img src="catalog/icons/tutti.png" width="32" alt=""> | [Tutti](https://github.com/kastl0525/tutti) | Sheet music for brass bands | Tools |
+| <img src="catalog/icons/game2048.png" width="32" alt=""> | [2048](https://github.com/esix/2048-pocketbook) | Join equal numbers up to 2048 | Games |
+| <img src="catalog/icons/brogue.png" width="32" alt=""> | [Brogue](https://github.com/misko903/brogue-pocketbook) | A dungeon that is different every time | Games |
+| <img src="catalog/icons/pocketpuzzles.png" width="32" alt=""> | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | A collection of logic puzzles | Games |
 
 ## Is it safe?
 
@@ -99,7 +101,9 @@ odstránite priamo v čítačke, bez počítača.
 - Appku nainštaluje jedným ťuknutím a jej ikonu pridá do ponuky čítačky.
 - Pri otvorení hľadá nové verzie, aktualizuje appky aj sám seba. V nastaveniach sa to dá vypnúť.
 - Appku odstráni a opýta sa, či si má nechať jej nastavenia.
-- Je v slovenčine, češtine, angličtine, nemčine, poľštine, francúzštine, španielčine a taliančine.
+- Napíšete cezeň, či vám appka funguje: naskenujete QR kód a v mobile sa otvorí formulár.
+- Je v ôsmich jazykoch:<br>
+  <img src="docs/images/flags/sk.png" width="20" alt="">&nbsp;slovenčina · <img src="docs/images/flags/cz.png" width="20" alt="">&nbsp;čeština · <img src="docs/images/flags/gb.png" width="20" alt="">&nbsp;angličtina · <img src="docs/images/flags/de.png" width="20" alt="">&nbsp;nemčina · <img src="docs/images/flags/pl.png" width="20" alt="">&nbsp;poľština · <img src="docs/images/flags/fr.png" width="20" alt="">&nbsp;francúzština · <img src="docs/images/flags/es.png" width="20" alt="">&nbsp;španielčina · <img src="docs/images/flags/it.png" width="20" alt="">&nbsp;taliančina
 
 ## Inštalácia
 
@@ -116,30 +120,30 @@ O aplikácii, Spätná väzba a kód naskenujte mobilom, alebo [napíšte sem](h
 
 ## Appky
 
-| Appka | Čo to je | Kategória |
-|---|---|---|
-| [Inkshelf](https://github.com/N-Combinator/inkshelf) | Knihy z OPDS katalógov a prenos cez Wi-Fi | Knižnice a knihy |
-| [InkToday](https://github.com/0rb1ta/InkToday) | Ruské knihy z portálu author.today | Knižnice a knihy |
-| [Knihovníček](https://github.com/misko903/knihovnicek) | E-knihy zo slovenských a českých knižníc | Knižnice a knihy |
-| [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Knihy z katalógov OPDS | Knižnice a knihy |
-| [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Sťahuje nové knihy z vášho servera | Knižnice a knihy |
-| [InkRSS](https://github.com/0rb1ta/InkRSS) | Čítačka RSS, aj s Minifluxom | Čítanie a články |
-| [KOReader](https://github.com/koreader/koreader) | Čítačka kníh s množstvom nastavení | Čítanie a články |
-| [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Čas čítania, kalendár kníh a séria dní | Čítanie a články |
-| [Pocketdeck](https://github.com/AndreasUfert/pocketdeck) | Uložené články zo servera Readeck | Čítanie a články |
-| [StoryBack](https://github.com/sualci/storyback) | Zhrnie, čo ste v knihe už prečítali | Čítanie a články |
-| [Štatistiky čítania](https://github.com/Aluriak/pb-stats) | Prečítané knihy, tempo a ročný cieľ | Čítanie a články |
-| [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audioknihy z vlastného servera | Audioknihy |
-| [24 appiek na každý deň](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Poznámky, úlohy, kalendár, recepty, hry a ďalšie | Nástroje |
-| [hassframe](https://github.com/gtedriver81/pocketbook-hass) | Displej pre Home Assistant | Nástroje |
-| [InkStation](https://github.com/N-Combinator/inkstation) | Odchody vlakov v Británii | Nástroje |
-| [Songbook](https://github.com/MichaelMraka/songbook) | Spevník s akordmi, aj bez internetu | Nástroje |
-| [Taranis](https://github.com/orontee/taranis) | Počasie pre vaše miesto | Nástroje |
-| [Teleink](https://github.com/logo-ua/teleink) | Neoficiálny klient pre Telegram | Nástroje |
-| [Tutti](https://github.com/kastl0525/tutti) | Noty pre dychovú hudbu | Nástroje |
-| [2048](https://github.com/esix/2048-pocketbook) | Spájajte rovnaké čísla až po 2048 | Hry |
-| [Brogue](https://github.com/misko903/brogue-pocketbook) | Podzemie, ktoré je zakaždým iné | Hry |
-| [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | Zbierka logických hier | Hry |
+| | Appka | Čo to je | Kategória |
+|---|---|---|---|
+| <img src="catalog/icons/inkshelf.png" width="32" alt=""> | [Inkshelf](https://github.com/N-Combinator/inkshelf) | Knihy z OPDS katalógov a prenos cez Wi-Fi | Knižnice a knihy |
+| <img src="catalog/icons/inktoday.png" width="32" alt=""> | [InkToday](https://github.com/0rb1ta/InkToday) | Ruské knihy z portálu author.today | Knižnice a knihy |
+| <img src="catalog/icons/knihovnicek.png" width="32" alt=""> | [Knihovníček](https://github.com/misko903/knihovnicek) | E-knihy zo slovenských a českých knižníc | Knižnice a knihy |
+| <img src="catalog/icons/opds-client.png" width="32" alt=""> | [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Knihy z katalógov OPDS | Knižnice a knihy |
+| <img src="catalog/icons/pocketbeam.png" width="32" alt=""> | [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Sťahuje nové knihy z vášho servera | Knižnice a knihy |
+| <img src="catalog/icons/inkrss.png" width="32" alt=""> | [InkRSS](https://github.com/0rb1ta/InkRSS) | Čítačka RSS, aj s Minifluxom | Čítanie a články |
+| <img src="catalog/icons/koreader.png" width="32" alt=""> | [KOReader](https://github.com/koreader/koreader) | Čítačka kníh s množstvom nastavení | Čítanie a články |
+| <img src="catalog/icons/pocketbook-statistics.png" width="32" alt=""> | [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Čas čítania, kalendár kníh a séria dní | Čítanie a články |
+| <img src="catalog/icons/pocketdeck.png" width="32" alt=""> | [Pocketdeck](https://github.com/AndreasUfert/pocketdeck) | Uložené články zo servera Readeck | Čítanie a články |
+| <img src="catalog/icons/storyback.png" width="32" alt=""> | [StoryBack](https://github.com/sualci/storyback) | Zhrnie, čo ste v knihe už prečítali | Čítanie a články |
+| <img src="catalog/icons/reading-stats.png" width="32" alt=""> | [Štatistiky čítania](https://github.com/Aluriak/pb-stats) | Prečítané knihy, tempo a ročný cieľ | Čítanie a články |
+| <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audioknihy z vlastného servera | Audioknihy |
+| <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 appiek na každý deň](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Poznámky, úlohy, kalendár, recepty, hry a ďalšie | Nástroje |
+| <img src="catalog/icons/hassframe.png" width="32" alt=""> | [hassframe](https://github.com/gtedriver81/pocketbook-hass) | Displej pre Home Assistant | Nástroje |
+| <img src="catalog/icons/inkstation.png" width="32" alt=""> | [InkStation](https://github.com/N-Combinator/inkstation) | Odchody vlakov v Británii | Nástroje |
+| <img src="catalog/icons/songbook.png" width="32" alt=""> | [Songbook](https://github.com/MichaelMraka/songbook) | Spevník s akordmi, aj bez internetu | Nástroje |
+| <img src="catalog/icons/taranis.png" width="32" alt=""> | [Taranis](https://github.com/orontee/taranis) | Počasie pre vaše miesto | Nástroje |
+| <img src="catalog/icons/teleink.png" width="32" alt=""> | [Teleink](https://github.com/logo-ua/teleink) | Neoficiálny klient pre Telegram | Nástroje |
+| <img src="catalog/icons/tutti.png" width="32" alt=""> | [Tutti](https://github.com/kastl0525/tutti) | Noty pre dychovú hudbu | Nástroje |
+| <img src="catalog/icons/game2048.png" width="32" alt=""> | [2048](https://github.com/esix/2048-pocketbook) | Spájajte rovnaké čísla až po 2048 | Hry |
+| <img src="catalog/icons/brogue.png" width="32" alt=""> | [Brogue](https://github.com/misko903/brogue-pocketbook) | Podzemie, ktoré je zakaždým iné | Hry |
+| <img src="catalog/icons/pocketpuzzles.png" width="32" alt=""> | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | Zbierka logických hier | Hry |
 
 ## Je to bezpečné?
 
