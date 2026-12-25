@@ -24,17 +24,20 @@ def corner(a, c, b):
 
 im = Image.new("L", (S, S), 255)
 d = ImageDraw.Draw(im)
-# the bag, a little wider at the bottom
-line(d, corner((239, 456), (244, 396), (304, 396)) + corner((896, 396), (956, 396), (961, 456)) +
-     corner((1010, 960), (1020, 1072), (908, 1072)) + corner((292, 1072), (180, 1072), (190, 960)) + [(239, 456)])
-# its handle
-d.arc((408 - W // 2, 130 - W // 2, 792 + W // 2, 514 + W // 2), 180, 360, fill=0, width=W)
-line(d, [(408, 322), (408, 500)])
-line(d, [(792, 322), (792, 500)])
+# the awning: a slanted roof whose stripes end in scallops
+TOP, EDGE, N = 160, 440, 4
+top = [round(250 + 700 * i / N) for i in range(N + 1)]
+edge = [round(120 + 960 * i / N) for i in range(N + 1)]
+line(d, [(top[0], TOP), (top[N], TOP)])
+for i in range(N + 1):
+    line(d, [(top[i], TOP), (edge[i], EDGE)])
+for i in range(N):
+    d.arc((edge[i] - W // 2, EDGE - 120 - W // 2, edge[i + 1] + W // 2, EDGE + 120 + W // 2), 0, 180, fill=0, width=W)
+# the stall under it
+line(d, [(200, 580), (200, 1060), (1000, 1060), (1000, 580)])
 # an application coming down
-line(d, [(600, 590), (600, 890)])
-line(d, [(470, 770), (600, 900), (730, 770)])
-
+line(d, [(600, 660), (600, 930)])
+line(d, [(485, 820), (600, 935), (715, 820)])
 icon = im.resize((100, 100), Image.LANCZOS)
 icon.save(os.path.join(root, "assets/icon.bmp"))
 icon.save(os.path.join(root, "catalog/icons/market.png"), optimize=True)
