@@ -1,0 +1,53 @@
+{
+  "id": "opds-client",
+  "version": "2026.4.12",
+  "category": "library",
+  "license": "MIT",
+  "author": "j2robin",
+  "source": "https://github.com/j2robin/Pocketbook-OPDSClient",
+  "name": {
+    "en": "OPDS Client"
+  },
+  "summary": {
+    "sk": "Knihy z katalógov OPDS",
+    "cs": "Knihy z katalogů OPDS",
+    "en": "Books from OPDS catalogues",
+    "de": "Bücher aus OPDS-Katalogen",
+    "pl": "Książki z katalogów OPDS",
+    "fr": "Des livres depuis les catalogues OPDS",
+    "es": "Libros de catálogos OPDS",
+    "it": "Libri dai cataloghi OPDS"
+  },
+  "description": {
+    "sk": "Prehľadáva katalógy OPDS, napríklad Calibre-Web, COPS alebo Project Gutenberg, a sťahuje z nich knihy s obálkami a popismi. Stiahnutá kniha sa v knižnici nemusí ukázať hneď. Po anglicky.",
+    "cs": "Prohledává katalogy OPDS, například Calibre-Web, COPS nebo Project Gutenberg, a stahuje z nich knihy s obálkami a popisy. Stažená kniha se v knihovně nemusí objevit hned. Anglicky.",
+    "en": "Browses OPDS catalogues such as Calibre-Web, COPS or Project Gutenberg, with covers and descriptions, and downloads books. A downloaded book may not appear in the library at once.",
+    "de": "Durchsucht OPDS-Kataloge wie Calibre-Web, COPS oder Project Gutenberg mit Covern und Beschreibungen und lädt Bücher herunter. Ein geladenes Buch erscheint eventuell nicht sofort in der Bibliothek. Auf Englisch.",
+    "pl": "Przegląda katalogi OPDS, na przykład Calibre-Web, COPS lub Project Gutenberg, z okładkami i opisami, i pobiera książki. Pobrana książka może nie pojawić się w bibliotece od razu. Po angielsku.",
+    "fr": "Parcourt les catalogues OPDS comme Calibre-Web, COPS ou Project Gutenberg, avec couvertures et résumés, et télécharge les livres. Un livre téléchargé peut ne pas apparaître tout de suite dans la bibliothèque. En anglais.",
+    "es": "Explora catálogos OPDS como Calibre-Web, COPS o Project Gutenberg, con portadas y descripciones, y descarga libros. Un libro descargado puede no aparecer enseguida en la biblioteca. En inglés.",
+    "it": "Sfoglia cataloghi OPDS come Calibre-Web, COPS o Project Gutenberg, con copertine e descrizioni, e scarica i libri. Un libro scaricato può non comparire subito nella biblioteca. In inglese."
+  },
+  "main": "applications/opds-client.app",
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_opds_client",
+      "path": "applications/opds-client.app",
+      "title": {
+        "en": "OPDS Client"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://raw.githubusercontent.com/j2robin/Pocketbook-OPDSClient/2c83113dc24337bc78d04bef7e10c5309dca535f/OPDSClient.app",
+      "kind": "file",
+      "launcher": true
+    }
+  ],
+  "data": [
+    "applications/OPDSClient"
+  ]
+}

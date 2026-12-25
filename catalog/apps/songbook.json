@@ -1,0 +1,54 @@
+{
+  "id": "songbook",
+  "version": "1.0",
+  "category": "tools",
+  "license": "GPL-3.0",
+  "author": "MichaelMraka",
+  "source": "https://github.com/MichaelMraka/songbook",
+  "name": {
+    "en": "Songbook"
+  },
+  "summary": {
+    "sk": "Spevník s akordmi, aj bez internetu",
+    "cs": "Zpěvník s akordy, i bez internetu",
+    "en": "An offline songbook with chords",
+    "de": "Liederbuch mit Akkorden, auch offline",
+    "pl": "Śpiewnik z akordami, także offline",
+    "fr": "Un recueil de chansons avec accords, hors ligne",
+    "es": "Un cancionero con acordes, sin conexión",
+    "it": "Un canzoniere con accordi, anche offline"
+  },
+  "description": {
+    "sk": "Zobrazí texty s akordmi, transponuje ich a hľadá podľa názvu, autora aj textu. Piesne treba najprv vyviezť z aplikácie Songbook pre Android a súbor uložiť do priečinka songbook ako library.xml. Po anglicky.",
+    "cs": "Zobrazí texty s akordy, transponuje je a hledá podle názvu, autora i textu. Písně je třeba nejprve vyvézt z aplikace Songbook pro Android a soubor uložit do složky songbook jako library.xml. Anglicky.",
+    "en": "Shows lyrics with chords, transposes them and searches by title, author or text. First export your songs from the Android app Songbook and save the file as library.xml in the folder songbook.",
+    "de": "Zeigt Texte mit Akkorden, transponiert sie und sucht nach Titel, Autor oder Text. Exportieren Sie die Lieder zuerst aus der Android-App Songbook und speichern Sie die Datei als library.xml im Ordner songbook. Auf Englisch.",
+    "pl": "Pokazuje teksty z akordami, transponuje je i szuka według tytułu, autora lub tekstu. Najpierw wyeksportuj piosenki z aplikacji Songbook na Androida i zapisz plik jako library.xml w folderze songbook. Po angielsku.",
+    "fr": "Affiche les paroles avec accords, les transpose et cherche par titre, auteur ou texte. Exportez d'abord vos chansons depuis l'application Android Songbook et placez le fichier library.xml dans le dossier songbook. En anglais.",
+    "es": "Muestra letras con acordes, los transporta y busca por título, autor o texto. Primero exporte las canciones desde la aplicación Songbook para Android y guarde el archivo como library.xml en la carpeta songbook. En inglés.",
+    "it": "Mostra i testi con gli accordi, li traspone e cerca per titolo, autore o testo. Prima esporti le canzoni dall'app Songbook per Android e salvi il file come library.xml nella cartella songbook. In inglese."
+  },
+  "main": "applications/songbook.app",
+  "tested": [
+    "740"
+  ],
+  "menu": [
+    {
+      "id": "U_songbook",
+      "path": "applications/songbook.app",
+      "title": {
+        "en": "Songbook"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/MichaelMraka/songbook/releases/download/v1.0/songbook.zip",
+      "kind": "zip",
+      "to": "applications/songbook/",
+      "launcher": true,
+      "program": "songbook.app"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "id": "brogue",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "category": "games",
   "license": "AGPL-3.0",
   "author": "Brian Walker, Brogue CE, misko903",
@@ -44,7 +44,7 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.2/brogue-pocketbook.zip",
+      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.3/brogue-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }

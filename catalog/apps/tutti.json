@@ -1,0 +1,54 @@
+{
+  "id": "tutti",
+  "version": "2.8.9",
+  "category": "tools",
+  "license": "MIT",
+  "author": "kastl0525",
+  "source": "https://github.com/kastl0525/tutti",
+  "name": {
+    "en": "Tutti"
+  },
+  "summary": {
+    "sk": "Noty pre dychovú hudbu",
+    "cs": "Noty pro dechovou hudbu",
+    "en": "Sheet music for brass bands",
+    "de": "Noten für die Blasmusik",
+    "pl": "Nuty dla orkiestry dętej",
+    "fr": "Partitions pour fanfares",
+    "es": "Partituras para bandas de música",
+    "it": "Spartiti per bande musicali"
+  },
+  "description": {
+    "sk": "Stiahne do čítačky noty vášho hlasu zo servera Tutti a listuje v nich pri hraní. Server si kapela spustí na vlastnom počítači s Windows, bez neho appka nemá čo ukázať. Po nemecky.",
+    "cs": "Stáhne do čtečky noty vašeho hlasu ze serveru Tutti a listuje v nich při hraní. Server si kapela spustí na vlastním počítači s Windows, bez něj aplikace nemá co ukázat. Německy.",
+    "en": "Downloads the sheet music of your part from a Tutti server and turns its pages while you play. The band runs the server on its own Windows computer; without it the app has nothing to show. In German.",
+    "de": "Lädt die Noten Ihrer Stimme von einem Tutti-Server und blättert beim Spielen darin. Den Server betreibt die Kapelle auf dem eigenen Windows-PC, ohne ihn hat die App nichts anzuzeigen.",
+    "pl": "Pobiera nuty Twojego głosu z serwera Tutti i przewraca strony podczas gry. Serwer działa na komputerze orkiestry z Windows; bez niego aplikacja nie ma czego pokazać. Po niemiecku.",
+    "fr": "Télécharge les partitions de votre voix depuis un serveur Tutti et tourne les pages pendant que vous jouez. L'orchestre fait tourner le serveur sur son propre PC Windows ; sans lui, l'application n'a rien à montrer. En allemand.",
+    "es": "Descarga las partituras de su voz de un servidor Tutti y pasa las páginas mientras toca. La banda ejecuta el servidor en su propio ordenador con Windows; sin él, la aplicación no tiene nada que mostrar. En alemán.",
+    "it": "Scarica gli spartiti della sua voce da un server Tutti e volta le pagine mentre suona. La banda esegue il server sul proprio computer Windows; senza di esso l'app non ha nulla da mostrare. In tedesco."
+  },
+  "main": "applications/tutti.app",
+  "tested": [
+    "700"
+  ],
+  "menu": [
+    {
+      "id": "U_tutti",
+      "path": "applications/tutti.app",
+      "title": {
+        "en": "Tutti"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/kastl0525/tutti/releases/download/v2.8.9/tutti-2.8.9-pocketbook.zip",
+      "kind": "zip",
+      "to": "applications/tutti/",
+      "launcher": true,
+      "program": "tutti.app"
+    }
+  ]
+}

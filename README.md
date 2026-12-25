@@ -37,7 +37,9 @@ PocketBook Q) are not supported yet.
 | App | What it is | Category |
 |---|---|---|
 | [Inkshelf](https://github.com/N-Combinator/inkshelf) | Books from OPDS catalogues and over Wi-Fi | Libraries and books |
+| [InkToday](https://github.com/0rb1ta/InkToday) | Russian books from author.today | Libraries and books |
 | [Knihovníček](https://github.com/misko903/knihovnicek) | E-books from Slovak and Czech libraries | Libraries and books |
+| [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Books from OPDS catalogues | Libraries and books |
 | [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Brings new books from your server | Libraries and books |
 | [InkRSS](https://github.com/0rb1ta/InkRSS) | RSS reader, also with Miniflux | Reading and articles |
 | [KOReader](https://github.com/koreader/koreader) | A book reader with countless settings | Reading and articles |
@@ -49,8 +51,10 @@ PocketBook Q) are not supported yet.
 | [24 everyday apps](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Notes, tasks, calendar, recipes, games and more | Tools |
 | [hassframe](https://github.com/gtedriver81/pocketbook-hass) | A display for Home Assistant | Tools |
 | [InkStation](https://github.com/N-Combinator/inkstation) | Train departures in the UK | Tools |
+| [Songbook](https://github.com/MichaelMraka/songbook) | An offline songbook with chords | Tools |
 | [Taranis](https://github.com/orontee/taranis) | The weather where you are | Tools |
 | [Teleink](https://github.com/logo-ua/teleink) | An unofficial client for Telegram | Tools |
+| [Tutti](https://github.com/kastl0525/tutti) | Sheet music for brass bands | Tools |
 | [2048](https://github.com/esix/2048-pocketbook) | Join equal numbers up to 2048 | Games |
 | [Brogue](https://github.com/misko903/brogue-pocketbook) | A dungeon that is different every time | Games |
 | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | A collection of logic puzzles | Games |
@@ -107,7 +111,9 @@ nepodporuje.
 | Appka | Čo to je | Kategória |
 |---|---|---|
 | [Inkshelf](https://github.com/N-Combinator/inkshelf) | Knihy z OPDS katalógov a prenos cez Wi-Fi | Knižnice a knihy |
+| [InkToday](https://github.com/0rb1ta/InkToday) | Ruské knihy z portálu author.today | Knižnice a knihy |
 | [Knihovníček](https://github.com/misko903/knihovnicek) | E-knihy zo slovenských a českých knižníc | Knižnice a knihy |
+| [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Knihy z katalógov OPDS | Knižnice a knihy |
 | [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Sťahuje nové knihy z vášho servera | Knižnice a knihy |
 | [InkRSS](https://github.com/0rb1ta/InkRSS) | Čítačka RSS, aj s Minifluxom | Čítanie a články |
 | [KOReader](https://github.com/koreader/koreader) | Čítačka kníh s množstvom nastavení | Čítanie a články |
@@ -119,8 +125,10 @@ nepodporuje.
 | [24 appiek na každý deň](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Poznámky, úlohy, kalendár, recepty, hry a ďalšie | Nástroje |
 | [hassframe](https://github.com/gtedriver81/pocketbook-hass) | Displej pre Home Assistant | Nástroje |
 | [InkStation](https://github.com/N-Combinator/inkstation) | Odchody vlakov v Británii | Nástroje |
+| [Songbook](https://github.com/MichaelMraka/songbook) | Spevník s akordmi, aj bez internetu | Nástroje |
 | [Taranis](https://github.com/orontee/taranis) | Počasie pre vaše miesto | Nástroje |
 | [Teleink](https://github.com/logo-ua/teleink) | Neoficiálny klient pre Telegram | Nástroje |
+| [Tutti](https://github.com/kastl0525/tutti) | Noty pre dychovú hudbu | Nástroje |
 | [2048](https://github.com/esix/2048-pocketbook) | Spájajte rovnaké čísla až po 2048 | Hry |
 | [Brogue](https://github.com/misko903/brogue-pocketbook) | Podzemie, ktoré je zakaždým iné | Hry |
 | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | Zbierka logických hier | Hry |

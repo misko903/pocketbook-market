@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612251025,
+ "serial": 202612251206,
  "apps": [
   {
    "id": "abs-client",
@@ -63,7 +63,7 @@
   },
   {
    "id": "brogue",
-   "version": "0.3.2",
+   "version": "0.3.3",
    "category": "games",
    "license": "AGPL-3.0",
    "author": "Brian Walker, Brogue CE, misko903",
@@ -107,11 +107,11 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.2/brogue-pocketbook.zip",
+     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.3/brogue-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1449101,
-     "sha256": "11e0f58e51f3345524dc4acc6cc375d469eff06a959f925927f069f8aad38c8f"
+     "size": 1449646,
+     "sha256": "950217cceea2775cc063f3ed806d67b3501ef2c0d21131c143066da443a11c37"
     }
    ],
    "data": [
@@ -781,6 +781,68 @@
    "icon": "eNr7/38UjIJRMApGAWng7dkdy6Y05qelpYWHhoYCqYzK7rnrDlz9QRXTfx3tSbEVZcABmJW9iubepsiCjwt9uRgIA9n8o+TacD+Hl4FYYLjsHxk2fKvgYCAFWF0m2Ypb+gwkAu5VpFohyUAyYCLNkndyDGQAjkuk2BHLQBawIiHirzKSZwfDHuLtyCTTCoYI4u1QINcOMaKteMxANnhArB1HybeD6EJlE/l2bCbWjlVQDZgyoRCJUEwZqJZVo3aM2jFqx6gdo3aQb8cqDGABkbDAlCHXDjLAqB2jdozaMWrHqB2U2eHav7TPBZ+haApIt0NsP5i/TwxnvwldAcl2cJ6HCpzFMeSAqYBkO0rhIkXY7cBUQLIdF+Ai57DbgamAaDtWQzV8QwzQYLcDU8FqYu3YDdXwHjEOh90OTAVEDwJcgWrYDhfZgt0OTAXXiLXjEwtEgwdcxBW7HRgKWD8TPQjgBDWjD8rvwZU/0BW4ED+WMQlmRtpLIO9FKu5sjqZgCvF2fILnW2Zzf3NmfGUJigIJ4oPq///J5JWIM0gZI/vjRY4Vbn9IGux7r066FRofSBy0fG1P8kDfC5IHX38UsZFiA1vJT3LGqe/E8xFrA3/CPXJHw3/u6MiThxtkEYoMtGDC8nkdO3/+pwSsYoGZFfIbdbzfApZDFlM4NYHTiv//v9hRxxI8VlDLErxWUMcSAlZQxRJ4WRf2G9dEjyXMEnLtIOALFJ+MzguOglEwCkbBKBiKAADjTcQ4"
   },
   {
+   "id": "inktoday",
+   "version": "0.1.1",
+   "category": "library",
+   "license": "GPL-3.0",
+   "author": "0rb1ta",
+   "source": "https://github.com/0rb1ta/InkToday",
+   "name": {
+    "en": "InkToday"
+   },
+   "summary": {
+    "sk": "Ruské knihy z portálu author.today",
+    "cs": "Ruské knihy z portálu author.today",
+    "en": "Russian books from author.today",
+    "de": "Russische Bücher von author.today",
+    "pl": "Rosyjskie książki z author.today",
+    "fr": "Des livres russes depuis author.today",
+    "es": "Libros rusos de author.today",
+    "it": "Libri russi da author.today"
+   },
+   "description": {
+    "sk": "Neoficiálny klient portálu author.today: katalóg, hľadanie a sťahovanie kníh, ktoré autor dovolil stiahnuť. Na sťahovanie treba účet. Po rusky. Používa Qt 5, preto je len pre firmvér do 6.9.",
+    "cs": "Neoficiální klient portálu author.today: katalog, hledání a stahování knih, které autor dovolil stáhnout. Ke stahování je potřeba účet. Rusky. Používá Qt 5, proto je jen pro firmware do 6.9.",
+    "en": "An unofficial client for author.today: catalogue, search and downloads of books whose authors allow it. Downloading needs an account. In Russian. It uses Qt 5 and is therefore offered only up to firmware 6.9.",
+    "de": "Inoffizieller Client für author.today: Katalog, Suche und Download von Büchern, deren Autoren es erlauben. Zum Laden braucht man ein Konto. Auf Russisch. Die App benutzt Qt 5 und wird deshalb nur bis Firmware 6.9 angeboten.",
+    "pl": "Nieoficjalny klient author.today: katalog, wyszukiwanie i pobieranie książek, na które zezwolił autor. Do pobierania potrzebne jest konto. Po rosyjsku. Używa Qt 5, dlatego jest oferowana tylko do oprogramowania 6.9.",
+    "fr": "Client non officiel d'author.today : catalogue, recherche et téléchargement des livres dont l'auteur l'autorise. Un compte est nécessaire pour télécharger. En russe. Elle utilise Qt 5 et n'est donc proposée que jusqu'au micrologiciel 6.9.",
+    "es": "Cliente no oficial de author.today: catálogo, búsqueda y descarga de los libros cuyo autor lo permite. Para descargar hace falta una cuenta. En ruso. Usa Qt 5 y por eso solo se ofrece hasta el firmware 6.9.",
+    "it": "Client non ufficiale di author.today: catalogo, ricerca e download dei libri il cui autore lo consente. Per scaricare serve un account. In russo. Usa Qt 5 ed è quindi offerta solo fino al firmware 6.9."
+   },
+   "main": "system/inktoday/bin/inktoday",
+   "tested": [
+    "970"
+   ],
+   "menu": [
+    {
+     "id": "U_InkToday",
+     "path": "applications/InkToday.app",
+     "title": {
+      "en": "InkToday"
+     },
+     "icon": "applications/icons/inktoday.bmp",
+     "icon_focused": "applications/icons/inktoday_f.bmp"
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/0rb1ta/InkToday/releases/download/v0.1.1/InkToday-0.1.1.zip",
+     "kind": "zip",
+     "to": "",
+     "min_firmware": "6.8",
+     "max_firmware": "6.9",
+     "size": 467235,
+     "sha256": "e0e2529d0517fbdc8b3257c329c3a7b2fc5473e374fa70f8bcea463f87b5e9dd"
+    }
+   ],
+   "data": [
+    "system/inktoday"
+   ],
+   "icon": "eNrtmMtOwkAUhidN0xDtBhOiGMLaJzDGhPAAXnbuxEeAp1AeA6K4qRBciVE3unAtrFQiRhKje9xCjWFamM4FZjhdeb4d4c/50k7nzGl9H0EQBEEQBEEQES8nuYxDGK5hDf2CRTi6oIq7Fd5ANkAVl7ZAQaqQio4rUuwPARWjLaFiAHkZddFaVIegq7FD6y4VK96YVhd4YwwSY8VqN77N90Qv4zTGDX5FHV+LlTmYLKaTyR0/M3967GrzAW3HH9bhh9zBB4wchCRvlQ42YOggdlPtmA6YOojbUTumAsYOsjlSOyYBcwdpzHCEgfl49EIqpaDJ7kUc0oABvfS4ROKHdUgDJtRo0Y7EEQ2Y8E1LtGSOSGCRscOTOXw2sMjYAet4SImeTVCHeOwAdYjHDlDHaJvE7qiT+B3B2OGWqrRdgDuCsWP9XVICwBGMHed+fA7B2AHuaM1y8IFP3Xec4F7VZA4+cKbbd4M1T/ckDi7wtqZ9foTPbjgyR243G6gUl+nv3flbycWMPSgN1H2wXiILaM0lbXVPlATcttYJ1bTVDlHAbmgetPcptYMPJG/0X/GPLKUjErAKfZNh5LWczzpyxyTgZPPlF/y0gyAIgiAIgvxTfgHtCqWm"
+  },
+  {
    "id": "knihovnicek",
    "version": "0.7.0",
    "category": "library",
@@ -966,6 +1028,62 @@
     }
    ],
    "icon": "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"
+  },
+  {
+   "id": "opds-client",
+   "version": "2026.4.12",
+   "category": "library",
+   "license": "MIT",
+   "author": "j2robin",
+   "source": "https://github.com/j2robin/Pocketbook-OPDSClient",
+   "name": {
+    "en": "OPDS Client"
+   },
+   "summary": {
+    "sk": "Knihy z katalógov OPDS",
+    "cs": "Knihy z katalogů OPDS",
+    "en": "Books from OPDS catalogues",
+    "de": "Bücher aus OPDS-Katalogen",
+    "pl": "Książki z katalogów OPDS",
+    "fr": "Des livres depuis les catalogues OPDS",
+    "es": "Libros de catálogos OPDS",
+    "it": "Libri dai cataloghi OPDS"
+   },
+   "description": {
+    "sk": "Prehľadáva katalógy OPDS, napríklad Calibre-Web, COPS alebo Project Gutenberg, a sťahuje z nich knihy s obálkami a popismi. Stiahnutá kniha sa v knižnici nemusí ukázať hneď. Po anglicky.",
+    "cs": "Prohledává katalogy OPDS, například Calibre-Web, COPS nebo Project Gutenberg, a stahuje z nich knihy s obálkami a popisy. Stažená kniha se v knihovně nemusí objevit hned. Anglicky.",
+    "en": "Browses OPDS catalogues such as Calibre-Web, COPS or Project Gutenberg, with covers and descriptions, and downloads books. A downloaded book may not appear in the library at once.",
+    "de": "Durchsucht OPDS-Kataloge wie Calibre-Web, COPS oder Project Gutenberg mit Covern und Beschreibungen und lädt Bücher herunter. Ein geladenes Buch erscheint eventuell nicht sofort in der Bibliothek. Auf Englisch.",
+    "pl": "Przegląda katalogi OPDS, na przykład Calibre-Web, COPS lub Project Gutenberg, z okładkami i opisami, i pobiera książki. Pobrana książka może nie pojawić się w bibliotece od razu. Po angielsku.",
+    "fr": "Parcourt les catalogues OPDS comme Calibre-Web, COPS ou Project Gutenberg, avec couvertures et résumés, et télécharge les livres. Un livre téléchargé peut ne pas apparaître tout de suite dans la bibliothèque. En anglais.",
+    "es": "Explora catálogos OPDS como Calibre-Web, COPS o Project Gutenberg, con portadas y descripciones, y descarga libros. Un libro descargado puede no aparecer enseguida en la biblioteca. En inglés.",
+    "it": "Sfoglia cataloghi OPDS come Calibre-Web, COPS o Project Gutenberg, con copertine e descrizioni, e scarica i libri. Un libro scaricato può non comparire subito nella biblioteca. In inglese."
+   },
+   "main": "applications/opds-client.app",
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_opds_client",
+     "path": "applications/opds-client.app",
+     "title": {
+      "en": "OPDS Client"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://raw.githubusercontent.com/j2robin/Pocketbook-OPDSClient/2c83113dc24337bc78d04bef7e10c5309dca535f/OPDSClient.app",
+     "kind": "file",
+     "launcher": true,
+     "size": 151492,
+     "sha256": "ca4157d42df52e194b7a6411b3a671cee5d2c40a2af257e2181757e11cbe8619"
+    }
+   ],
+   "data": [
+    "applications/OPDSClient"
+   ],
+   "icon": "eNr7/38UjIJRMApGAUFwuikhlASQ0HyGVBuuOzCQDJxukmTFUQEGMoDAMRKseC7GQBYQf0G8HZkMZIJsoq34wUeuHbw/iLXjBAPZ4BSxdmyAaoAmSxkMk2Qw0y5UZgOxdqyCaoByQzHsCMXUA5VZNWrHqB2jdozaMWrHqB2jdgxuO4Rob0f0tyRa25H39/+/eprawdgDZvcw4rDDhXI72JZCOUvZsNvx/7QzhXbw7oJL7uLFbsf//6vFKbFDHLmPdEYchx3/n7uSb4fiLRTpe2o47Pj/J5dcOzrQey4vOnBq/USmHdjB/clheoJMHOJWWau/kNGlJWzHvy0OjIiihSf1NvXtuGKLVoCxFH2hsh2zOTE7UJpXqGpHDfaO82Eq2tGIq795lmp2bGbE1d+UeU0lO14IIhwe1rloZq0VE1wghEp2JMDDv+sbNNtHwX22iyp23GWByqndQAiu5IIKWlDFjmKolBJK2G+GhddpKtjxTwoiw3weVbwaqqOQCnZchsokoYl/FoeI61DBjjm4hkVKIOKMVCh3yyASEv/QJfZDtZyl3I5EiIQNhsRTqJYdlNsRAZHwwxzygmpZRzV/WGNIPIFq2UeH+LhAw3QFzZssXyi34wpUJhG9qQDNHwbUyOfS0HyOlkYroTpKqFFeQfMagwJKebUJVl5domq5q4XUFFkCq9+tqVN/wLogDPwdXyEid8LhldQh6tjxUgjRrAppXzSzxgJRD/Ldp1J9voUR9wiy3D0qtUtaGahhCYH2VT0eS5QekTcWDgUZv2HyC7hwW6JMpCUnsWuvQMzyOKJJcQbAmSqPKZmbYNqEULLdCZGcGITzn/6fAE8KKk+IsiQbu0e4jiKpeTgtwkCImUfermTTTxB/CtwS1afE2PFCHLslQvjaNjPglqgRZclxQeyW8GzDo2k2PPjUnxFjyS1n7JawtP/FrWk+M0yZxnOi4uRsC/Y5yCn/cOtZDLfE4O9/WoGV0GKZbeN/2oHVrDS3Ati8Zqe5Ff//b+Vg2/Sf1mDL1v+jYBSMAqIBAFSEsZI="
   },
   {
    "id": "pocketbeam",
@@ -1323,6 +1441,73 @@
    "icon": "eNr7/38UjIJRMApGwSgYAiCUAQxCR+0YtYN48KPjC83taGOQmvmXtna84ANqNzlKUzviwPoZQx/Szo4zTBADGHbSzI5/1lArgmgXVguhVrDdopkdn6WgdlTRLs6roFaIf6SZHfc4oHYspF3+CIJaYUy7PLgPagXjYZqVJX/0oHbEkV9eHd6BX+s0qBU8T8i2448ug8tVPDrfiUDtaCW/bJ8MFGbNw50oc6FWKH4n2w6oMyVxldvXWKF2rCW/joI5k8EYe7ntDpV2JL8ehDsTVG4/wtS3ASrJfJF8OzwYkAB3PXqY/1SDSmWRX59vZEAFKqtQ5Tug4oKvybYD7kwEcL6MXMHyQ0Unkt8u6WLABCxpCDcnQsU0f5Ftx0uYMwNEkG0RmwVNx6dhFewO8ttXKVAjlH+8L2dHtsXwELiCtYVy/chvw51nhpqxEci56YMSYj4P/v9fAqtgb5Jvhz0smiHc3drIlnDVv5WDMkvJb4uugkXyFajArz4BlNxCVAWL145vClAz8hBib/OYMRPaHPLb1I1QI4TeoJQtHuhWGP4l244nsKCYiqZykxKqHQfJ7xtEQ43Q+o2u9OcEPiQrIsnvfxxnxNN+fZYGy3wMnA/ItuOfGf726xkbqHwD+f2o+VAj2HG1X/+tkgfJy3wh2w54+7Uat46vHTwMDCvI7w9WQq2QwJu9Hsda/yPbDiLbr///f/9Pth1Etl8p6TvD268naNY//6MPtSOedmMA02Ht16c0s+O9KNSONtqNZRRArVD6TjM7rsMahutoNybjCbXCiXbjPltJaL+SaYe/OtSObNqNX8FaUYJvaGcHDEz6T3M7iGu/UmbHjv80t8P/P+3taFtFPjhGdJyTD0JH7Ri1g752jIJRMApGwSgYBYMIAAAFGD4j"
   },
   {
+   "id": "songbook",
+   "version": "1.0",
+   "category": "tools",
+   "license": "GPL-3.0",
+   "author": "MichaelMraka",
+   "source": "https://github.com/MichaelMraka/songbook",
+   "name": {
+    "en": "Songbook"
+   },
+   "summary": {
+    "sk": "Spevník s akordmi, aj bez internetu",
+    "cs": "Zpěvník s akordy, i bez internetu",
+    "en": "An offline songbook with chords",
+    "de": "Liederbuch mit Akkorden, auch offline",
+    "pl": "Śpiewnik z akordami, także offline",
+    "fr": "Un recueil de chansons avec accords, hors ligne",
+    "es": "Un cancionero con acordes, sin conexión",
+    "it": "Un canzoniere con accordi, anche offline"
+   },
+   "description": {
+    "sk": "Zobrazí texty s akordmi, transponuje ich a hľadá podľa názvu, autora aj textu. Piesne treba najprv vyviezť z aplikácie Songbook pre Android a súbor uložiť do priečinka songbook ako library.xml. Po anglicky.",
+    "cs": "Zobrazí texty s akordy, transponuje je a hledá podle názvu, autora i textu. Písně je třeba nejprve vyvézt z aplikace Songbook pro Android a soubor uložit do složky songbook jako library.xml. Anglicky.",
+    "en": "Shows lyrics with chords, transposes them and searches by title, author or text. First export your songs from the Android app Songbook and save the file as library.xml in the folder songbook.",
+    "de": "Zeigt Texte mit Akkorden, transponiert sie und sucht nach Titel, Autor oder Text. Exportieren Sie die Lieder zuerst aus der Android-App Songbook und speichern Sie die Datei als library.xml im Ordner songbook. Auf Englisch.",
+    "pl": "Pokazuje teksty z akordami, transponuje je i szuka według tytułu, autora lub tekstu. Najpierw wyeksportuj piosenki z aplikacji Songbook na Androida i zapisz plik jako library.xml w folderze songbook. Po angielsku.",
+    "fr": "Affiche les paroles avec accords, les transpose et cherche par titre, auteur ou texte. Exportez d'abord vos chansons depuis l'application Android Songbook et placez le fichier library.xml dans le dossier songbook. En anglais.",
+    "es": "Muestra letras con acordes, los transporta y busca por título, autor o texto. Primero exporte las canciones desde la aplicación Songbook para Android y guarde el archivo como library.xml en la carpeta songbook. En inglés.",
+    "it": "Mostra i testi con gli accordi, li traspone e cerca per titolo, autore o testo. Prima esporti le canzoni dall'app Songbook per Android e salvi il file come library.xml nella cartella songbook. In inglese."
+   },
+   "main": "applications/songbook.app",
+   "tested": [
+    "740"
+   ],
+   "menu": [
+    {
+     "id": "U_songbook",
+     "path": "applications/songbook.app",
+     "title": {
+      "en": "Songbook"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/MichaelMraka/songbook/releases/download/v1.0/songbook.zip",
+     "kind": "zip",
+     "to": "applications/songbook/",
+     "launcher": true,
+     "program": "songbook.app",
+     "size": 1768232,
+     "sha256": "5f42066e1a29ed733b5494434eaba35bf65138db1800d3f99bbc524c26bf27b3"
+    }
+   ],
+   "icon": "eNr7/38UjIJRMApGwSgY/uBPNAMUhNLeCprZgWQFrexAtoJGdqBYQRs7UK2giR1oVtDCjt8RCNNXgcAxmiba3zRKUTGjVoxaMWoFBsiDWxHxh2qG/j0zsTg+oWby6X9g7ks3qltxr0AI5m6Z3IfgciqZulZ8yWVGLlk5Sj4ABf8lU9OK84oMaEDtBsgnbtSz4gA/AwYQ2A+KkzxqWXGJmwEL4LtCxUT6XoUBK1D7QIuMgAZKqWbFPXZcdnA8pJYdBQhDWV2LilxZEPw8auVuKbiRtrdBArds4AKy/yg2/uveiTnxXggrfkCEf1jDhc5QZsGvFZ6oEcF6GyZ1Ex5c/RSF0Ew59Bh2Rcg6w8RyKLDiuilmKipGSBfDxKLJt2IlDwNeO4pgYglkWzGVCVtuwBZWZeRasZARa45juQVTcAMe55PItOIEK45sbQNLu1ZwofNk1kYKuIoOBuubYF8grBD5S54dpQy4AYtLYaEzUllSQp4VzzkYiAYsZJaJZcRbwVBEZp9IAskM/g52fFYofSXPjn1IZgie+r8FjyUCF8lMuDUIM9hAhepWnJbwHCI3/3kgmVIAqh124EgDqpfJLkaUkc0pAIlsx2YJezEF7QU+BiIskSm+T0m9wcyAaQl6cHn9/U8R4EJzMjhOdnGiiCVQZsV/SfRwAftkJyeGEAXAGiN6wT45gNwanUyhHRmYaQjs7ElIAvsptGMFloQK9Ml5YaTW4TcK7XiHLV8XnBVC4vlR3G4LwZap2ZA5qym24zihAl2JCv1kNwJ2LKBCG/oG3jqDweofFez4PwGfFTw3qNIZ+BeF2wrm9VTqcfz0xGUF00yq9c5+4vAJ+zIq9mT/TcAW8Spn/lMV3MQIL66ab/+pDY6HIldN0pUvaTJA9X51lr0ED6Oginf94T//R8EoGAWjYBSMgmEHAAMZvX8=",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/songbook-748a181c9bc7.mkp",
+     "sha256": "748a181c9bc7ec10ac8a0a5f0f70fa406941ce34d31b9ff27a30e446e78783a4"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/songbook-014d04f60218.mkp",
+     "sha256": "014d04f60218abf0cb1f3df5afb30726024dac8d7c9736af1f85ab3324a2eaf7"
+    }
+   ]
+  },
+  {
    "id": "storyback",
    "version": "1.2.0",
    "category": "reading",
@@ -1523,6 +1708,63 @@
      "sha256": "1c9f0cb921f2bbbf23be5a3a4569b079d4c65801f8b03d79af27a9c2042c21c8"
     }
    ]
+  },
+  {
+   "id": "tutti",
+   "version": "2.8.9",
+   "category": "tools",
+   "license": "MIT",
+   "author": "kastl0525",
+   "source": "https://github.com/kastl0525/tutti",
+   "name": {
+    "en": "Tutti"
+   },
+   "summary": {
+    "sk": "Noty pre dychovú hudbu",
+    "cs": "Noty pro dechovou hudbu",
+    "en": "Sheet music for brass bands",
+    "de": "Noten für die Blasmusik",
+    "pl": "Nuty dla orkiestry dętej",
+    "fr": "Partitions pour fanfares",
+    "es": "Partituras para bandas de música",
+    "it": "Spartiti per bande musicali"
+   },
+   "description": {
+    "sk": "Stiahne do čítačky noty vášho hlasu zo servera Tutti a listuje v nich pri hraní. Server si kapela spustí na vlastnom počítači s Windows, bez neho appka nemá čo ukázať. Po nemecky.",
+    "cs": "Stáhne do čtečky noty vašeho hlasu ze serveru Tutti a listuje v nich při hraní. Server si kapela spustí na vlastním počítači s Windows, bez něj aplikace nemá co ukázat. Německy.",
+    "en": "Downloads the sheet music of your part from a Tutti server and turns its pages while you play. The band runs the server on its own Windows computer; without it the app has nothing to show. In German.",
+    "de": "Lädt die Noten Ihrer Stimme von einem Tutti-Server und blättert beim Spielen darin. Den Server betreibt die Kapelle auf dem eigenen Windows-PC, ohne ihn hat die App nichts anzuzeigen.",
+    "pl": "Pobiera nuty Twojego głosu z serwera Tutti i przewraca strony podczas gry. Serwer działa na komputerze orkiestry z Windows; bez niego aplikacja nie ma czego pokazać. Po niemiecku.",
+    "fr": "Télécharge les partitions de votre voix depuis un serveur Tutti et tourne les pages pendant que vous jouez. L'orchestre fait tourner le serveur sur son propre PC Windows ; sans lui, l'application n'a rien à montrer. En allemand.",
+    "es": "Descarga las partituras de su voz de un servidor Tutti y pasa las páginas mientras toca. La banda ejecuta el servidor en su propio ordenador con Windows; sin él, la aplicación no tiene nada que mostrar. En alemán.",
+    "it": "Scarica gli spartiti della sua voce da un server Tutti e volta le pagine mentre suona. La banda esegue il server sul proprio computer Windows; senza di esso l'app non ha nulla da mostrare. In tedesco."
+   },
+   "main": "applications/tutti.app",
+   "tested": [
+    "700"
+   ],
+   "menu": [
+    {
+     "id": "U_tutti",
+     "path": "applications/tutti.app",
+     "title": {
+      "en": "Tutti"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/kastl0525/tutti/releases/download/v2.8.9/tutti-2.8.9-pocketbook.zip",
+     "kind": "zip",
+     "to": "applications/tutti/",
+     "launcher": true,
+     "program": "tutti.app",
+     "size": 39885,
+     "sha256": "faaed3d73a486a13168ae5bb36c50a61785c37a1af4f9158de391256e1a8660d"
+    }
+   ],
+   "icon": "eNrtlz1IQlEUx49aoilCizqUNBSOfUBQETSkjUmDU7XZx9QWUhBBQYlDtESBBUFE8GpsqCkIQlrNIRxaykAb+qRIqFvvKfJSn94rnYY4v+nP4573e5+XcxgjCIIgCIIgCEKMJQCQkB19+I4nI75jB/AdnfiOE0B3fHTjO1YB3XFpRXfctQC247ELRB1SrkAzFpBsB2zHaQMgO96m9VDWcS1J0kXR0ag/i2ZU/RbbLoDyDvnaLLtVv+uXNTcAjwNg7L4awevhqA2A1wH25ZTYxpGQZvtNUAJtB4C+bdDPyVBvsxm0KOf4LchBDrXD0OHrwXU4w2nGRlAdEw/fMVUjR/N4MBj05Qo0Y3BASbXcDsueEo+VNZuce7tXTq7zgLmyQ97b49m4r6yJcTrm5KRj7HbKVMlR9NjinI75fLzy4jvY57oR3cHYmQPfwRJOfAeL1eM72JGOx3FQ1bebZ5LHkZ0fIiL/oF1V/tzE4Ugb5DWmQCgUGs6dTTMueJTkUddv8fSJHuENMKIuf2/kcET1ggp35kf9Ck+/GxZT2Aqa2KSOp6feqBO5i1ipwbZy334z02rlEjg8kUxR9SLmjFMN/8UhMOMQBEEQBEEQf8UX3yyekg=="
   }
  ]
 }

@@ -1,0 +1,59 @@
+{
+  "id": "inktoday",
+  "version": "0.1.1",
+  "category": "library",
+  "license": "GPL-3.0",
+  "author": "0rb1ta",
+  "source": "https://github.com/0rb1ta/InkToday",
+  "name": {
+    "en": "InkToday"
+  },
+  "summary": {
+    "sk": "Ruské knihy z portálu author.today",
+    "cs": "Ruské knihy z portálu author.today",
+    "en": "Russian books from author.today",
+    "de": "Russische Bücher von author.today",
+    "pl": "Rosyjskie książki z author.today",
+    "fr": "Des livres russes depuis author.today",
+    "es": "Libros rusos de author.today",
+    "it": "Libri russi da author.today"
+  },
+  "description": {
+    "sk": "Neoficiálny klient portálu author.today: katalóg, hľadanie a sťahovanie kníh, ktoré autor dovolil stiahnuť. Na sťahovanie treba účet. Po rusky. Používa Qt 5, preto je len pre firmvér do 6.9.",
+    "cs": "Neoficiální klient portálu author.today: katalog, hledání a stahování knih, které autor dovolil stáhnout. Ke stahování je potřeba účet. Rusky. Používá Qt 5, proto je jen pro firmware do 6.9.",
+    "en": "An unofficial client for author.today: catalogue, search and downloads of books whose authors allow it. Downloading needs an account. In Russian. It uses Qt 5 and is therefore offered only up to firmware 6.9.",
+    "de": "Inoffizieller Client für author.today: Katalog, Suche und Download von Büchern, deren Autoren es erlauben. Zum Laden braucht man ein Konto. Auf Russisch. Die App benutzt Qt 5 und wird deshalb nur bis Firmware 6.9 angeboten.",
+    "pl": "Nieoficjalny klient author.today: katalog, wyszukiwanie i pobieranie książek, na które zezwolił autor. Do pobierania potrzebne jest konto. Po rosyjsku. Używa Qt 5, dlatego jest oferowana tylko do oprogramowania 6.9.",
+    "fr": "Client non officiel d'author.today : catalogue, recherche et téléchargement des livres dont l'auteur l'autorise. Un compte est nécessaire pour télécharger. En russe. Elle utilise Qt 5 et n'est donc proposée que jusqu'au micrologiciel 6.9.",
+    "es": "Cliente no oficial de author.today: catálogo, búsqueda y descarga de los libros cuyo autor lo permite. Para descargar hace falta una cuenta. En ruso. Usa Qt 5 y por eso solo se ofrece hasta el firmware 6.9.",
+    "it": "Client non ufficiale di author.today: catalogo, ricerca e download dei libri il cui autore lo consente. Per scaricare serve un account. In russo. Usa Qt 5 ed è quindi offerta solo fino al firmware 6.9."
+  },
+  "main": "system/inktoday/bin/inktoday",
+  "tested": [
+    "970"
+  ],
+  "menu": [
+    {
+      "id": "U_InkToday",
+      "path": "applications/InkToday.app",
+      "title": {
+        "en": "InkToday"
+      },
+      "icon": "applications/icons/inktoday.bmp",
+      "icon_focused": "applications/icons/inktoday_f.bmp"
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/0rb1ta/InkToday/releases/download/v0.1.1/InkToday-0.1.1.zip",
+      "kind": "zip",
+      "to": "",
+      "min_firmware": "6.8",
+      "max_firmware": "6.9"
+    }
+  ],
+  "data": [
+    "system/inktoday"
+  ]
+}
