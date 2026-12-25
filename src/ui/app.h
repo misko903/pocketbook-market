@@ -47,12 +47,19 @@ private:
         std::function<void()> action;
         std::string appIcon;  // drawn on the left; icon then tells the state on the right
         int toggle = -1;      // 0, 1: a switch on the right, off or on
+        std::string id;       // of the application
     };
     struct Button {
         int x, y, w, h;
         std::string text;
         bool strong;
         std::function<void()> action;
+    };
+
+    struct Spot {  // what can be tapped or chosen with the keys, from the top to the bottom
+        int x, y, w, h;
+        std::function<void()> action;
+        bool button;
     };
 
     void loadCatalog();  // the newer of the built-in and the downloaded one
@@ -78,6 +85,10 @@ private:
     void drawButtons();
     void tap(int x, int y);
     void turn(int step);
+    void key(int code);
+    void moveFocus(int step);  // readers with arrow keys: the frame around the chosen row or button
+    void drawFocus(int color, bool update);
+    void press(int spot);
 
     void install(const App& app);  // also update and reinstall
     void updateAll(std::vector<std::string> ids, int done);  // one after another, stops at the first error
@@ -98,7 +109,7 @@ private:
     void writeIcons(const App& app);
     void refreshMenu();   // icons and titles of what is installed
     void prepareFiles();  // certificates and icons of the market, its own entry in the menu
-    void changeMenu(const std::function<bool(const std::string&, std::string&)>& change);
+    bool changeMenu(const std::function<bool(const std::string&, std::string&)>& change);
 
     Catalog catalog_;
     Installer installer_;
@@ -115,6 +126,11 @@ private:
     int listPage_ = 0, startPage_ = 0;
     std::vector<Row> rows_;
     std::vector<Button> buttons_;
+    std::vector<Spot> spots_;
+    std::vector<std::string> listIds_;  // the applications of the last list, for turning between their details
+    std::string showId_;                // the list opens on the page with this application
+    bool keys_ = false;                 // controlled with the arrow keys now
+    int focus_ = -1;                    // in spots_, -1: no frame
     std::unique_ptr<Pager> pager_;
     std::unique_ptr<Task> task_;
     struct Quiet {

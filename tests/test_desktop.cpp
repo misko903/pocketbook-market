@@ -44,3 +44,35 @@ TEST(menu_of_an_unexpected_shape_stays) {
     }
     CHECK_EQ(out, "untouched");
 }
+
+TEST(menu_groups) {
+    CHECK_EQ(mk::menuGroup("", "games"), "@Games");
+    CHECK_EQ(mk::menuGroup("", "library"), "@Services");
+    CHECK_EQ(mk::menuGroup("", "tools"), "@General");
+    CHECK_EQ(mk::menuGroup("services", "tools"), "@Services");
+    CHECK_EQ(mk::menuGroup("general", "games"), "@General");
+    CHECK_EQ(mk::menuGroup("something new", "games"), "@General");
+
+    mk::MenuItem m = notes();
+    m.group = "@Games";
+    std::string out, again;
+    CHECK(mk::addMenuEntries(VIEW, {m}, "en", out));  // new: at once in its group
+    CHECK(out.find("\"U_notes\"", out.find("@Games")) < out.find("@General"));
+
+    m.group = "@General";
+    CHECK(mk::addMenuEntries(VIEW, {m}, "en", out));
+    m.group = "@Games";
+    CHECK(!mk::refreshMenuEntries(out, {m}, "en", again));  // the user's place
+    m.moveFrom = "@General";
+    CHECK(mk::refreshMenuEntries(out, {m}, "en", again));
+    CHECK(again.find("\"U_notes\"", again.find("@Games")) < again.find("@General"));
+    CHECK(again.find("\"U_notes\"", again.find("@General")) == std::string::npos);
+    CHECK(has(again, "PB_Calc") && has(again, "PB_Chess"));
+    CHECK(!mk::refreshMenuEntries(again, {m}, "en", out));  // already there
+
+    m.group = "@Services";  // this menu has no such group: it stays, a new one goes to the general group
+    m.moveFrom = "@Games";
+    CHECK(!mk::refreshMenuEntries(again, {m}, "en", out));
+    CHECK(mk::addMenuEntries(VIEW, {m}, "en", out));
+    CHECK(out.find("\"U_notes\"", out.find("@General")) != std::string::npos);
+}

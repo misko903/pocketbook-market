@@ -18,7 +18,8 @@ For firmware 6.x. Browse, install, update and remove apps right on the reader, w
 ## What it does
 
 - Shows only apps that suit your model and firmware, and says which ones somebody has really tried.
-- Installs an app with one tap and puts its icon into the menu of the reader.
+- Installs an app with one tap and puts its icon into the right group in the menu of the reader: General, Services or Games.
+- Works with the keys too: Forward and Back turn pages, pictures and apps. On readers with arrows a frame shows the choice and OK confirms it.
 - Looks for new versions when you open it and updates the apps and itself. This can be switched off in the settings.
 - Removes an app and asks whether to keep its settings.
 - Lets you say whether an app works for you: scan a QR code and a form opens on your phone.
@@ -113,7 +114,8 @@ odstránite priamo v čítačke, bez počítača.
 ## Čo vie
 
 - Ukáže len appky vhodné pre váš model a firmvér a označí tie, ktoré už niekto naozaj vyskúšal.
-- Appku nainštaluje jedným ťuknutím a jej ikonu pridá do ponuky čítačky.
+- Appku nainštaluje jedným ťuknutím a jej ikonu zaradí do správnej skupiny v ponuke čítačky: Všeobecné, Služby alebo Hry.
+- Dá sa ovládať aj tlačidlami: Dopredu a Dozadu listujú stránky, obrázky aj appky. Na čítačkách so šípkami ukazuje výber rámik a potvrdí ho OK.
 - Pri otvorení hľadá nové verzie, aktualizuje appky aj sám seba. V nastaveniach sa to dá vypnúť.
 - Appku odstráni a opýta sa, či si má nechať jej nastavenia.
 - Napíšete cezeň, či vám appka funguje: naskenujete QR kód a v mobile sa otvorí formulár.

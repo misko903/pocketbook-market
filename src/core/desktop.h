@@ -9,7 +9,8 @@ namespace mk {
 
 extern const char* const VIEW_JSON;  // relative to the storage
 
-// Adds (or corrects) the entries with titles in lang and lists them in the group "@General", or in the first one.
+// Adds (or corrects) the entries with titles in lang and lists them in their group, else in "@General", or in the first one.
+// An entry that is listed stays where it is, only one still in moveFrom goes to its group when the menu has it.
 // The firmware's own entry of the same program ("UR_<file name>") is dropped, or it would be shown twice.
 // True and the new text in out when something changed; false when all is in place or the file does not have the
 // expected shape - it must then stay as it is.

@@ -9,6 +9,8 @@
 #include <cstdarg>
 #include <cstdio>
 #include <ctime>
+#include <map>
+#include <sstream>
 
 #include "appicon.h"
 #include "brand.h"
@@ -141,14 +143,8 @@ int Ui::onEvent(int type, int par1, int par2) {
         case EVT_KEYPRESS:
             if (task_) {
                 if (par1 == IV_KEY_BACK) cancelTask();
-            } else if (par1 == IV_KEY_BACK) {
-                back();
-            } else if (par1 == IV_KEY_HOME) {
-                CloseApp();
-            } else if (par1 == IV_KEY_PREV || par1 == IV_KEY_LEFT) {
-                turn(-1);
-            } else if (par1 == IV_KEY_NEXT || par1 == IV_KEY_RIGHT) {
-                turn(1);
+            } else {
+                key(par1);
             }
             break;
         case EVT_EXIT:
@@ -310,6 +306,7 @@ std::vector<const App*> Ui::filtered(Filter f, const std::string& category) cons
 void Ui::open(Screen s) {
     screen_ = s;
     pager_.reset();
+    focus_ = keys_ ? 0 : -1;
     draw();
 }
 
@@ -320,6 +317,7 @@ void Ui::back() {
         open(Screen::Detail);
     } else if (screen_ == Screen::Detail) {
         startPage_ = listPage_;
+        showId_ = appId_;
         open(Screen::List);
     } else if (screen_ == Screen::Address) {
         open(Screen::Feedback);
@@ -394,8 +392,10 @@ void Ui::buildRows() {
                 listPage_ = pager_ ? pager_->page() : 0;
                 appId_ = id;
                 open(Screen::Detail);
-            }, a->icon});
+            }, a->icon, -1, id});
         }
+        listIds_.clear();
+        for (const App* a : apps) listIds_.push_back(a->id);
         if (rows_.empty()) rows_.push_back({T("empty"), "", Icon::None, nullptr, ""});
     }
 }
@@ -422,6 +422,13 @@ void Ui::draw() {
     startPage_ = 0;
     pager_.reset(new Pager(headerH_, pagerBottom(headerH_, height_, footerH_, rowH_, count), rowH_, count));
     for (int i = 0; i < page; ++i) pager_->next();
+    if (!showId_.empty())
+        for (int i = 0; i < count; ++i)
+            if (rows_[i].id == showId_) {
+                pager_->show(i);
+                if (keys_) focus_ = i - pager_->first();  // every row can be chosen when there are applications
+            }
+    showId_.clear();
 
     ClearScreen();
     drawHeader();
@@ -429,7 +436,16 @@ void Ui::draw() {
     if (screen_ == Screen::About) drawAbout();
     if (screen_ == Screen::Shots) drawShot();
     if (screen_ == Screen::Address) drawAddress();
-    for (int i = pager_->first(); i < std::min(count, pager_->first() + pager_->perPage()); ++i) drawRow(i);
+    spots_.clear();
+    for (int i = pager_->first(); i < std::min(count, pager_->first() + pager_->perPage()); ++i) {
+        drawRow(i);
+        if (rows_[i].action) spots_.push_back({0, headerH_ + (i - pager_->first()) * rowH_, width_, rowH_, rows_[i].action, false});
+    }
+    for (const Button& b : buttons_) spots_.push_back({b.x, b.y, b.w, b.h, b.action, true});
+    std::stable_sort(spots_.begin(), spots_.end(),
+                     [](const Spot& a, const Spot& b) { return a.y != b.y ? a.y < b.y : a.x < b.x; });
+    focus_ = std::min(focus_, static_cast<int>(spots_.size()) - 1);
+    drawFocus(BLACK, false);
     if (pager_->pageCount() > 1) drawFooter(pager_->page(), pager_->pageCount());
     DrawPanel(nullptr, "", nullptr, -1);
     FullUpdate();
@@ -726,15 +742,89 @@ void Ui::turn(int step) {
         shot_ = next;
         return draw();
     }
+    if (screen_ == Screen::Detail) {  // the application before or after this one in the list
+        const std::string id = neighbour(listIds_, appId_, step);
+        if (!catalog_.find(id)) return;
+        appId_ = id;
+        return open(Screen::Detail);
+    }
     if (!pager_ || pager_->pageCount() < 2) return;
     const int before = pager_->page();
     if (step < 0) pager_->prev();
     else pager_->next();
-    if (pager_->page() != before) draw();
+    if (pager_->page() == before) return;
+    if (keys_) focus_ = 0;
+    draw();
+}
+
+void Ui::key(int code) {
+    switch (code) {
+        case IV_KEY_BACK: return back();
+        case IV_KEY_HOME: return CloseApp();
+        case IV_KEY_MENU:
+            if (screen_ != Screen::Main) open(Screen::Main);
+            return;
+        case IV_KEY_PREV:
+        case IV_KEY_PREV2:
+        case IV_KEY_LEFT: return turn(-1);
+        case IV_KEY_NEXT:
+        case IV_KEY_NEXT2:
+        case IV_KEY_RIGHT: return turn(1);
+        case IV_KEY_UP: return moveFocus(-1);
+        case IV_KEY_DOWN: return moveFocus(1);
+        case IV_KEY_OK:
+            if (focus_ >= 0) press(focus_);
+            else moveFocus(1);  // shows what the next press would do
+            return;
+        default: return;
+    }
+}
+
+void Ui::moveFocus(int step) {
+    keys_ = true;
+    const int count = static_cast<int>(spots_.size());
+    if (!count) return turn(step);  // a picture
+    const int next = focus_ < 0 ? (step > 0 ? 0 : count - 1) : focus_ + step;
+    if (next < 0 || next >= count) {  // over the edge: the next page of the list, not the next application
+        if (!pager_ || pager_->pageCount() < 2) return;
+        if (step < 0 && pager_->page() == 0) return;
+        turn(step);
+        if (step > 0) return;
+        drawFocus(WHITE, true);
+        focus_ = static_cast<int>(spots_.size()) - 1;
+        return drawFocus(BLACK, true);
+    }
+    drawFocus(WHITE, true);
+    focus_ = next;
+    drawFocus(BLACK, true);
+}
+
+void Ui::drawFocus(int color, bool update) {
+    if (focus_ < 0 || focus_ >= static_cast<int>(spots_.size())) return;
+    const Spot& s = spots_[focus_];
+    const int line = std::max(3, width_ / 250);
+    // inside a row above its line, around a button
+    const int out = s.button ? 2 * line : 0, side = s.button ? -out : margin_ / 3, top = s.button ? -out : line;
+    const int x = s.x + side, y = s.y + top, w = s.w - 2 * side, h = s.h - (s.button ? -2 * out : 2 * line + 2);
+    FillArea(x, y, w, line, color);
+    FillArea(x, y + h - line, w, line, color);
+    FillArea(x, y, line, h, color);
+    FillArea(x + w - line, y, line, h, color);
+    if (update) PartialUpdate(x, y, w, h);
+}
+
+void Ui::press(int spot) {
+    const Spot s = spots_[spot];  // a copy: the action may redraw and so rebuild spots_
+    InvertAreaBW(s.x, s.y, s.w, s.h);
+    PartialUpdate(s.x, s.y, s.w, s.h);
+    s.action();
 }
 
 void Ui::tap(int x, int y) {
     if (task_ || !pager_) return;
+    drawFocus(WHITE, true);
+    focus_ = -1;
+    keys_ = false;
     if (y < headerH_) {
         if (screen_ != Screen::Main && x < width_ / 3) back();
         return;
@@ -744,22 +834,10 @@ void Ui::tap(int x, int y) {
         else if (x > width_ * 2 / 3) turn(1);
         return;
     }
-    auto pressed = [](int bx, int by, int bw, int bh) {
-        InvertAreaBW(bx, by, bw, bh);
-        PartialUpdate(bx, by, bw, bh);
-    };
-    for (const Button& b : buttons_)
-        if (x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h) {
-            auto action = b.action;  // a copy: the action may redraw and so rebuild buttons_
-            pressed(b.x, b.y, b.w, b.h);
-            action();
-            return;
-        }
-    const int i = pager_->itemAt(y);
-    if (i < 0 || !rows_[i].action) return;
-    auto action = rows_[i].action;
-    pressed(0, headerH_ + (i - pager_->first()) * rowH_, width_, rowH_);
-    action();
+    for (size_t i = 0; i < spots_.size(); ++i) {
+        const Spot& s = spots_[i];
+        if (x >= s.x && x < s.x + s.w && y >= s.y && y < s.y + s.h) return press(static_cast<int>(i));
+    }
 }
 
 // --- installing -----------------------------------------------------------------------------
@@ -977,7 +1055,21 @@ void Ui::refreshMenu() {
         if (needed) writeIcons(*app);
         for (const MenuItem& m : menuWithIcons(*app)) items.push_back(m);
     }
-    changeMenu([&](const std::string& in, std::string& out) { return refreshMenuEntries(in, items, lang_, out); });
+    // Every entry is moved once: versions before 0.5.2 put all of them in "@General". The file has a line "id group"
+    // for each, so that one the user moves back stays there.
+    const std::string file = CONFIG + "/groups.txt";
+    std::string saved, now;
+    readFile(file, saved);
+    std::map<std::string, std::string> before;
+    std::istringstream lines(saved);
+    for (std::string id, group; lines >> id >> group;) before[id] = group;
+    for (MenuItem& m : items) {
+        const auto was = before.find(m.id);
+        m.moveFrom = was == before.end() ? "@General" : was->second;
+        now += m.id + " " + m.group + "\n";
+    }
+    const bool ok = changeMenu([&](const std::string& in, std::string& out) { return refreshMenuEntries(in, items, lang_, out); });
+    if (ok && now != saved && !(makeDirs(CONFIG), writeFileAtomic(file, now))) appLog("cannot write %s", file.c_str());
 }
 
 void Ui::prepareFiles() {
@@ -1000,19 +1092,21 @@ void Ui::prepareFiles() {
 }
 
 // view.json as it was before the first change stays as view.json.market.bak.
-void Ui::changeMenu(const std::function<bool(const std::string&, std::string&)>& change) {
+bool Ui::changeMenu(const std::function<bool(const std::string&, std::string&)>& change) {
     const std::string path = ROOT + "/" + VIEW_JSON, backup = path + "." + MARKET_ID + ".bak";
     std::string text, out;
     if (!readFile(path, text)) {
         appLog("menu: cannot read %s", path.c_str());
-        return;
+        return false;
     }
-    if (!change(text, out)) return;
+    if (!change(text, out)) return true;
     if (!fileExistsOnDisk(backup) && !writeFileAtomic(backup, text)) {
         appLog("menu: no backup, not changed");
-        return;
+        return false;
     }
-    appLog("menu: %s", writeFileAtomic(path, out) ? "changed" : "write failed");
+    const bool ok = writeFileAtomic(path, out);
+    appLog("menu: %s", ok ? "changed" : "write failed");
+    return ok;
 }
 
 }  // namespace mk
