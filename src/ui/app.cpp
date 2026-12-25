@@ -33,6 +33,8 @@ namespace {
 const std::string ROOT = MK_STORAGE;
 const std::string PROGRAM_DIR = ROOT + "/applications/" + MARKET_ID;
 const std::string CONFIG = PROGRAM_DIR + "/data";
+const std::string WAITING = CONFIG + "/restart.txt";  // the boot and the applications installed since then
+const char* const BOOT_ID = "/proc/sys/kernel/random/boot_id";
 const std::string LOG_PATH = CONFIG + "/log.txt";
 const std::string CATALOG_PATH = CONFIG + "/catalog.json";
 const std::string CHECKED_PATH = CONFIG + "/checked";  // time of the last quiet check
@@ -75,7 +77,7 @@ void dialog(int icon, const std::string& text, const char* b1, const char* b2, c
     if (b3) Dialog3(icon, T("title"), text.c_str(), b1, b2, b3, dialogTrampoline);
     else Dialog(icon, T("title"), text.c_str(), b1, b2, dialogTrampoline);
 }
-void info(int icon, const std::string& text) { dialog(icon, text, T("close"), nullptr, nullptr, nullptr); }
+void info(int icon, const std::string& text) { dialog(icon, text, T("close"), nullptr, nullptr, [](int) {}); }
 
 std::string orUnknown(const char* s) { return s && *s ? s : "?"; }
 
@@ -125,6 +127,7 @@ int Ui::onEvent(int type, int par1, int par2) {
                    orUnknown(GetDeviceModel()).c_str(), orUnknown(GetSoftwareVersion()).c_str(), device_.model.c_str(),
                    device_.firmware.c_str());
             installer_.load();
+            loadWaiting();
             loadCatalog();
             break;
         }
@@ -133,7 +136,7 @@ int Ui::onEvent(int type, int par1, int par2) {
             if (!started_) {
                 started_ = true;
                 prepareFiles();
-                refreshMenu();
+                if (refreshMenu()) info(ICON_INFORMATION, T("menu_changed"));
                 checkQuietly();
             }
             break;
@@ -271,8 +274,9 @@ void Ui::pollQuiet() {
     if (newer) catalog_ = quiet_->catalog;
     quiet_.reset();
     if (!newer) return;
-    refreshMenu();
+    const bool moved = refreshMenu();
     draw();
+    if (moved) info(ICON_INFORMATION, T("menu_changed"));
 }
 
 State Ui::stateOf(const App& a) const {
@@ -558,6 +562,7 @@ void Ui::drawDetail() {
     y += margin_ / 2;
     if (state == State::Changed) text(subFont, BLACK, Tf("changed_note", app->version.c_str()), margin_ / 2);
     if (state == State::Manual) text(subFont, BLACK, Tf("manual_note", app->version.c_str()), margin_ / 2);
+    if (present && waiting_.count(app->id)) text(subFont, BLACK, T("restart_hint"), margin_ / 2);
     const auto record = installer_.installed().find(app->id);
     const std::string oldVersion = app->id == MARKET_ID                     ? MK_VERSION
                                         : record != installer_.installed().end() ? record->second.version
@@ -848,7 +853,8 @@ void Ui::install(const App& chosen) {
         draw();
         if (!ok) error(err);
         else info(ICON_INFORMATION, app.id == MARKET_ID ? std::string(T("market_updated"))
-                                                        : Tf("installed_ok", pick(app.name, lang_).c_str()));
+                                                        : Tf("installed_ok", pick(app.name, lang_).c_str()) +
+                                                              (waiting_.count(app.id) ? "\n\n" + std::string(T("restart_hint")) : ""));
     });
 }
 
@@ -911,9 +917,11 @@ void Ui::startInstall(const App& chosen, std::function<void(bool, const std::str
         if (ok && app.id == MARKET_ID) updatedTo_ = app.version;
         if (ok && app.id != MARKET_ID) {
             writeIcons(app);
+            bool changed = false;
             changeMenu([&](const std::string& in, std::string& out) {
-                return addMenuEntries(in, menuWithIcons(app), lang_, out);
+                return changed = addMenuEntries(in, menuWithIcons(app), lang_, out);
             });
+            if (changed) setWaiting(app.id, true);
         }
         finish(ok, err);
     });
@@ -945,9 +953,11 @@ void Ui::remove(const App& app, bool withData) {
     if (ok) {
         changeMenu([&](const std::string& in, std::string& out) { return removeMenuEntries(in, menu, out); });
         for (bool focused : {false, true}) removeFile(ROOT + "/" + iconFileOf(app.id, focused));
+        setWaiting(app.id, false);
     }
     draw();
     if (!ok) error(err);
+    else info(ICON_INFORMATION, Tf("removed_ok", pick(app.name, lang_).c_str()));
 }
 
 // --- background task ------------------------------------------------------------------------
@@ -1045,7 +1055,28 @@ void Ui::writeIcons(const App& app) {
     }
 }
 
-void Ui::refreshMenu() {
+void Ui::loadWaiting() {
+    std::string boot, saved, id;
+    if (!readFile(BOOT_ID, boot) || !readFile(WAITING, saved)) return;
+    if (!startsWith(saved, boot)) {  // restarted since then
+        removeFile(WAITING);
+        return;
+    }
+    std::istringstream lines(saved.substr(boot.size()));
+    while (lines >> id) waiting_.insert(id);
+}
+
+void Ui::setWaiting(const std::string& id, bool waiting) {
+    if (waiting) waiting_.insert(id);
+    else waiting_.erase(id);
+    std::string text;
+    if (!readFile(BOOT_ID, text)) return;
+    for (const std::string& w : waiting_) text += w + "\n";
+    makeDirs(CONFIG);
+    if (!writeFileAtomic(WAITING, text)) appLog("cannot write %s", WAITING.c_str());
+}
+
+bool Ui::refreshMenu() {
     std::vector<MenuItem> items;
     for (const auto& r : installer_.installed()) {
         const App* app = catalog_.find(r.first);
@@ -1059,6 +1090,7 @@ void Ui::refreshMenu() {
     // for each, so that one the user moves back stays there.
     const std::string file = CONFIG + "/groups.txt";
     std::string saved, now;
+    bool moved = false;
     readFile(file, saved);
     std::map<std::string, std::string> before;
     std::istringstream lines(saved);
@@ -1068,8 +1100,13 @@ void Ui::refreshMenu() {
         m.moveFrom = was == before.end() ? "@General" : was->second;
         now += m.id + " " + m.group + "\n";
     }
-    const bool ok = changeMenu([&](const std::string& in, std::string& out) { return refreshMenuEntries(in, items, lang_, out); });
+    const bool ok = changeMenu([&](const std::string& in, std::string& out) {
+        if (!refreshMenuEntries(in, items, lang_, out)) return false;
+        for (const MenuItem& m : items) moved = moved || groupOf(in, m.id) != groupOf(out, m.id);
+        return true;
+    });
     if (ok && now != saved && !(makeDirs(CONFIG), writeFileAtomic(file, now))) appLog("cannot write %s", file.c_str());
+    return ok && moved;
 }
 
 void Ui::prepareFiles() {

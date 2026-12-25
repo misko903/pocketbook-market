@@ -129,6 +129,16 @@ bool refreshMenuEntries(const std::string& viewJson, const std::vector<MenuItem>
     return !present.empty() && addMenuEntries(viewJson, present, lang, out);
 }
 
+std::string groupOf(const std::string& viewJson, const std::string& id) {
+    View v(viewJson);
+    cJSON* g = nullptr;
+    cJSON_ArrayForEach(g, v.groups) {
+        cJSON* title = item(g, "title");
+        if (cJSON_IsString(title) && indexOf(item(g, "apps"), id) >= 0) return title->valuestring;
+    }
+    return "";
+}
+
 bool removeMenuEntries(const std::string& viewJson, const std::vector<std::string>& ids, std::string& out) {
     View v(viewJson);
     if (!v.valid()) return false;
