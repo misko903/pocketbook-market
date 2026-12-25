@@ -1,0 +1,83 @@
+name: Proposed application
+
+# The form "Add an application" is checked by itself and the result is written under it. When the owner gives it the
+# label "schválené", the application goes into the next catalogue, the branch "novy-katalog". It reaches the readers only
+# after a person signs that catalogue.
+on:
+  issues:
+    types: [opened, edited, reopened, labeled]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'nova-appka') && github.event.issue.state == 'open' &&
+      !contains(github.event.issue.labels.*.name, 'schválené') && github.event.action != 'labeled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency: appka-${{ github.event.issue.number }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: ./.github/actions/propose
+        with:
+          token: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: report
+          path: report.md
+
+  # what comes from strangers is read above, without the right to write anything
+  answer:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: report
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: gh issue comment "$NUMBER" --edit-last --create-if-none --body-file report.md
+
+  accept:
+    if: >-
+      github.event.action == 'labeled' && github.event.label.name == 'schválené' && github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'nova-appka') && github.event.sender.login == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency: updates
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+      - run: tools/next_catalog.sh
+      - uses: ./.github/actions/propose
+        id: propose
+        with:
+          token: ${{ github.token }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.issue.number }}
+          APP: ${{ steps.propose.outputs.app }}
+        run: |
+          if [ -n "$APP" ]; then
+            git add catalog
+            git commit -qm "New application: $APP" -m "Closes #$NUMBER"
+            git push -q origin novy-katalog
+            { echo; echo "**Schválené.** Appka je v ďalšom katalógu a v čítačkách sa ukáže po jeho podpise. / **Accepted.** The application is in the next catalogue and readers get it once that is signed."; } >> report.md
+          else
+            gh issue edit "$NUMBER" --remove-label schválené
+          fi
+          gh issue comment "$NUMBER" --body-file report.md

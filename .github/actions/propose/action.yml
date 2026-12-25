@@ -1,0 +1,36 @@
+name: Prepare the proposed application
+description: Makes the entry in catalog/ from the text of the issue and the report about it in report.md
+inputs:
+  token:
+    description: Token for reading public repositories
+    required: true
+outputs:
+  app:
+    description: Id of the application; empty when it cannot be added
+    value: ${{ steps.run.outputs.app }}
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      run: |
+        sudo apt-get update -q && sudo apt-get install -qy librsvg2-bin
+        pip install -q pillow
+        cmake -B build > /dev/null && cmake --build build -j --target check_catalog | tail -n 1
+    - id: run
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        BODY: ${{ github.event.issue.body }}
+      run: |
+        printf '%s' "$BODY" > "$RUNNER_TEMP/issue.md"
+        app=$(python3 tools/propose_app.py "$RUNNER_TEMP/issue.md" report.md) || app=
+        [ -n "$app" ] || { [ -s report.md ] || echo "Kontrola zlyhala, pozriem sa na to. / The check failed, I will look into it." > report.md; exit 0; }
+        python3 tools/build_catalog.py > check.txt 2>&1 || app=
+        { echo; echo '```'; grep -E "(ok|REFUSED) +$(basename "$(git status --porcelain -uall catalog/apps | grep '?? ' | cut -c4-)" .json) " check.txt | tr -d '`' | cut -c1-300; echo '```'; } >> report.md
+        if [ -n "$app" ]; then
+          echo "Balík prešiel kontrolou marketu, čaká na schválenie. / The package passed the check of the market and waits for approval." >> report.md
+        else
+          tail -n 20 check.txt
+          echo "Market by tento balík odmietol. / The market would refuse this package." >> report.md
+        fi
+        echo "app=$app" >> "$GITHUB_OUTPUT"
