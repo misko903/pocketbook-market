@@ -13,6 +13,14 @@ from PIL import Image
 import make_app_icons
 
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# when an application has no icon: a drawing by its category
+DRAWN = {
+    "tools": '<rect x="13" y="13" width="74" height="74" rx="12"/><path d="M29 36H71M29 64H71"/><circle cx="58" cy="36" r="8"/><circle cx="42" cy="64" r="8"/>',
+    "library": '<path d="M9 87H91"/><rect x="17" y="22" width="18" height="65"/><rect x="35" y="35" width="15" height="52"/><rect x="58" y="24" width="16" height="63" transform="rotate(-13 66 87)"/>',
+    "reading": '<path d="M50 26C41 17 26 14 10 16V76C26 74 41 77 50 86C59 77 74 74 90 76V16C74 14 59 17 50 26V86"/>',
+    "audio": '<path d="M39 75V22L81 13V66"/><circle cx="28" cy="75" r="11"/><circle cx="70" cy="66" r="11"/>',
+    "games": '<rect x="13" y="13" width="74" height="74" rx="12"/><circle cx="33" cy="33" r="5"/><circle cx="67" cy="33" r="5"/><circle cx="50" cy="50" r="5"/><circle cx="33" cy="67" r="5"/><circle cx="67" cy="67" r="5"/>',
+}
 MAX_PACKAGE, MAX_FILE, MAX_TOTAL, MAX_FILES = 64 << 20, 64 << 20, 192 << 20, 3000  # as in the market
 CATEGORIES = "tools library reading audio games".split()
 FREE = re.compile(r"(L?GPL|AGPL|MIT|Apache|BSD|MPL|ISC|Zlib|Unlicense|CC0|EUPL|WTFPL|0BSD|BSL|Artistic)", re.I)
@@ -90,10 +98,10 @@ def is_program(content):
 
 
 def platforms(files):
-    """Programs for ARM only; bit 0x400 of e_flags marks hard-float ones."""
+    """Programs for ARM only; e_flags have 0x400 for hard-float, 0x200 for soft-float."""
     found = set()
     for content in files.values():
-        if is_program(content) and content[4] == 1 and content[18] == 40:
+        if is_program(content) and content[4] == 1 and content[18] == 40 and content[37] & 6:  # some libraries say neither
             found.add("rk3566" if content[37] & 4 else "allwinner")
     return found
 
@@ -134,9 +142,35 @@ def pick_app(files, repo):
     return min(apps, key=lambda f: (name(f) != wanted, wanted not in name(f) and name(f) not in wanted, f.count("/"), f))
 
 
-def icon(files, app_id):
-    """The icon of the application itself, when its package has one; otherwise a plain drawing."""
+def linked(text):
+    """The picture behind the link of the author, or None. A link to a page of a file on GitHub is good too."""
+    link = re.search(r"https://[^\s)\"'<>]+", text)
+    if not link:
+        return None
+    url = re.sub(r"^https://github\.com/([^/]+/[^/]+)/blob/", r"https://raw.githubusercontent.com/\1/", link[0].split("#")[0])
+    data = get(url, 4 << 20)
+    if re.search(rb"<svg[\s>]", data[:2000]):
+        return make_app_icons.render(data, "-h", "400")
+    picture = Image.open(io.BytesIO(data), formats=["PNG", "BMP", "JPEG"])
+    if min(picture.size) < 48 or max(picture.size) > 4096 or max(picture.size) > 2 * min(picture.size):
+        raise ValueError("size")
+    return picture
+
+
+def icon(files, app_id, link, category, notes):
+    """The icon the author gives in the form, or the one of the package, or a drawing."""
     target = os.path.join(root, "catalog", "icons", app_id + ".png")
+    try:
+        picture = linked(link)
+        if picture:
+            make_app_icons.framed(picture, 86).save(target, optimize=True)
+            notes.append("- Ikona z odkazu. / Icon from the link.")
+            return
+    except Exception as e:  # the application can be added with another icon
+        print("icon:", type(e).__name__, e, file=sys.stderr)
+    if link:
+        notes.append("- Z odkazu na ikonu sa nepodarilo načítať obrázok (PNG, SVG, BMP, JPG od 48 bodov). / "
+                     "No picture could be read from the link to the icon (PNG, SVG, BMP, JPG from 48 points).")
     pictures = [f for f in files if re.search(r"\.(bmp|png)$", f, re.I) and not re.search(r"_f\.\w+$", f)
                 and re.search(r"icon[^/]*/[^/]*$|(icon|" + re.escape(app_id.replace("-", "")) + r")[^/]*$",
                               re.sub(r"[-_]", "", f), re.I)]
@@ -146,12 +180,12 @@ def icon(files, app_id):
                 w, h = picture.size
                 if 48 <= w <= 1024 and 48 <= h <= 1024 and max(w, h) < 1.5 * min(w, h):
                     make_app_icons.framed(picture, 86).save(target, optimize=True)
-                    return True
+                    notes.append("- Ikona z balíka. / Icon from the package.")
+                    return
         except Exception:  # a damaged picture is no reason to refuse the application
             continue
-    make_app_icons.render(make_app_icons.drawing(
-        '<rect x="13" y="13" width="74" height="74" rx="12"/><path d="M33 40H67M33 60H54"/>'), "-w", "100", "-h", "100").save(target)
-    return False
+    make_app_icons.render(make_app_icons.drawing(DRAWN[category]), "-w", "100", "-h", "100").save(target, optimize=True)
+    notes.append("- Ikona chýba, nakreslila sa podľa kategórie. / There is no icon, one was drawn by the category.")
 
 
 def known(repo):
@@ -186,7 +220,9 @@ def prepare(form, notes):
     assets = [a for a in release["assets"] if re.search(r"\.(zip|tar\.gz|tgz|app)$", a["name"], re.I) and a["size"] <= MAX_PACKAGE]
     # packages for other systems are common; those that name PocketBook go first
     assets.sort(key=lambda a: (not re.search(r"pocketbook|pb\d|b288|rk3566|inkpad|\.app$", a["name"], re.I), a["name"]))
-    builds, seen, app_id, main, own_icon = [], set(), "", "", False
+    category = form.get("Category", "")
+    category = category if category in CATEGORIES else "tools"
+    builds, seen, app_id, main, icon_notes = [], set(), "", "", []
     for asset in assets[:8]:
         url = f"https://github.com/{repo}/releases/download/{urllib.parse.quote(release['tag_name'])}/{urllib.parse.quote(asset['name'])}"
         try:
@@ -212,7 +248,7 @@ def prepare(form, notes):
                 app_id = slug(repo.split("/")[1])
             if len(app_id) < 2 or app_id in ids:
                 refuse("Appka s týmto názvom už v markete je.", "There already is an application with this name.")
-            own_icon = icon(files, app_id)
+            icon(files, app_id, form.get("Link to the icon", ""), category, icon_notes)
         single = not asset["name"].lower().endswith((".zip", ".gz", ".tgz")) and is_program(files[app_file])
         for platform in sorted(fits):
             build = {"platform": platform, "url": url, "kind": "file" if single else "zip"}
@@ -235,10 +271,9 @@ def prepare(form, notes):
     summary = re.sub(r"\s+", " ", form.get("What it does, in one English sentence", "")).strip().rstrip(".")
     if not summary or len(summary) > 60:
         refuse("Krátky opis chýba alebo je dlhší ako 60 znakov.", "The short description is missing or over 60 characters.")
-    category = form.get("Category", "")
     title = re.sub(r"[_-]+", " ", main.rsplit("/", 1)[-1][:-4]).strip()
     app = {
-        "id": app_id, "version": version[0], "category": category if category in CATEGORIES else "tools", "license": licence,
+        "id": app_id, "version": version[0], "category": category, "license": licence,
         "author": about["owner"]["login"], "source": "https://github.com/" + repo, "name": {"en": title}, "summary": {"en": summary},
         "description": {"en": re.sub(r"\s+", " ", form.get("Longer description in English", "") or summary + ".").strip()[:400]},
         "main": main, "tested": sorted(set(re.findall(r"(?<!\d)\d{3,4}(?:K3|-\d)?(?!\d)", form.get("Models you tried it on", ""), re.I)))[:20],
@@ -247,8 +282,7 @@ def prepare(form, notes):
     with open(os.path.join(root, "catalog", "apps", app_id + ".json"), "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(app, ensure_ascii=False, indent=2) + "\n")
     notes[:0] = [f"- {plain(title)} {plain(app['version'])}, {plain(licence)}, id `{app_id}`"]
-    notes.append("- Ikona z balíka. / Icon from the package." if own_icon else
-                 "- Balík nemá ikonu, dostane jednoduchú kresbu. / The package has no icon, it gets a plain drawing.")
+    notes += icon_notes
     if any("max_firmware" in b for b in builds):
         notes.append("- Len do firmvéru 6.10: na novšom sa program spustí iba skriptom s `glibc.rtld.execstack=2`. / "
                      "Only up to firmware 6.10: newer ones start the program only from a script with `glibc.rtld.execstack=2`.")

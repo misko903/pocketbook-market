@@ -45,7 +45,8 @@ int main(int argc, char** argv) {
                       files.insert(path);
                       // soft-float and hard-float programs do not run on each other's readers
                       if (content.compare(0, 4, "\x7f" "ELF") == 0 && content.size() > 40) {
-                          const bool hard = content[37] & 4;
+                          const bool hard = content[37] & 4, soft = content[37] & 2;
+                          if (!hard && !soft) return err.empty();  // some libraries do not say
                           if (hard == (build.platform == "rk3566")) fits = true;
                           else if (!common) err = path + " is for another platform";
                       }
