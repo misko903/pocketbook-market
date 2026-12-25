@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612251413,
+ "serial": 202612251418,
  "version": "2026.12.7",
  "apps": [
   {
@@ -1113,7 +1113,7 @@
   },
   {
    "id": "market",
-   "version": "0.5.0",
+   "version": "0.5.1",
    "category": "system",
    "license": "GPL-3.0",
    "author": "misko903",
@@ -1142,14 +1142,14 @@
     "it": "Il negozio non ufficiale di app per lettori PocketBook che sta usando ora."
    },
    "news": {
-    "sk": "Spätná väzba cez QR kód: napíšte, či vám appka funguje, alebo nahláste chybu. Tenšie ikony.",
-    "cs": "Zpětná vazba přes QR kód: napište, zda vám aplikace funguje, nebo nahlaste chybu. Tenčí ikony.",
-    "en": "Feedback by QR code: say whether an app works for you or report a problem. Thinner icons.",
-    "de": "Feedback per QR-Code: Schreiben Sie, ob eine App bei Ihnen läuft, oder melden Sie einen Fehler. Dünnere Symbole.",
-    "pl": "Opinie przez kod QR: napisz, czy aplikacja u Ciebie działa, albo zgłoś błąd. Cieńsze ikony.",
-    "fr": "Votre avis par code QR : dites si une appli fonctionne chez vous ou signalez un problème. Icônes plus fines.",
-    "es": "Comentarios por código QR: diga si una aplicación le funciona o informe de un error. Iconos más finos.",
-    "it": "Commenti con codice QR: scriva se un'app le funziona o segnali un problema. Icone più sottili."
+    "sk": "Jeden balík pre všetky čítačky, katalóg má číslo a pribudlo šesť appiek, napríklad Easy Connect na prenos súborov.",
+    "cs": "Jeden balík pro všechny čtečky, katalog má číslo a přibylo šest aplikací, například Easy Connect pro přenos souborů.",
+    "en": "One package for all readers, a numbered catalogue and six more apps, such as Easy Connect for moving files.",
+    "de": "Ein Paket für alle Reader, ein nummerierter Katalog und sechs weitere Apps, etwa Easy Connect zum Übertragen von Dateien.",
+    "pl": "Jeden pakiet dla wszystkich czytników, numerowany katalog i sześć nowych aplikacji, np. Easy Connect do przesyłania plików.",
+    "fr": "Un seul paquet pour toutes les liseuses, un catalogue numéroté et six applis de plus, dont Easy Connect pour transférer des fichiers.",
+    "es": "Un solo paquete para todos los lectores, un catálogo numerado y seis aplicaciones más, como Easy Connect para pasar archivos.",
+    "it": "Un solo pacchetto per tutti i lettori, un catalogo numerato e altre sei app, come Easy Connect per trasferire file."
    },
    "main": "applications/market/market",
    "tested": [
@@ -1158,19 +1158,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.0/market-pocketbook.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.1/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 433199,
-     "sha256": "fce8cd9b344c0510cc2f76acbc44108bdf6425f6aba51dfd32babb4bceddd658"
+     "size": 1179572,
+     "sha256": "dcb7e1b79ea4d998e23d1676be85e3c435b5c58126167448ae65ad48d73e32ce"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.0/market-pocketbook-rk3566.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.1/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 784194,
-     "sha256": "7f6f3522ff4c2370632c5d35c3ec814ef64e0525298a72575c6023bfb13a28d7"
+     "size": 1179572,
+     "sha256": "dcb7e1b79ea4d998e23d1676be85e3c435b5c58126167448ae65ad48d73e32ce"
     }
    ],
    "icon": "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"

@@ -1,6 +1,6 @@
 {
   "id": "market",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "category": "system",
   "license": "GPL-3.0",
   "author": "misko903",
@@ -29,14 +29,14 @@
     "it": "Il negozio non ufficiale di app per lettori PocketBook che sta usando ora."
   },
   "news": {
-    "sk": "Spätná väzba cez QR kód: napíšte, či vám appka funguje, alebo nahláste chybu. Tenšie ikony.",
-    "cs": "Zpětná vazba přes QR kód: napište, zda vám aplikace funguje, nebo nahlaste chybu. Tenčí ikony.",
-    "en": "Feedback by QR code: say whether an app works for you or report a problem. Thinner icons.",
-    "de": "Feedback per QR-Code: Schreiben Sie, ob eine App bei Ihnen läuft, oder melden Sie einen Fehler. Dünnere Symbole.",
-    "pl": "Opinie przez kod QR: napisz, czy aplikacja u Ciebie działa, albo zgłoś błąd. Cieńsze ikony.",
-    "fr": "Votre avis par code QR : dites si une appli fonctionne chez vous ou signalez un problème. Icônes plus fines.",
-    "es": "Comentarios por código QR: diga si una aplicación le funciona o informe de un error. Iconos más finos.",
-    "it": "Commenti con codice QR: scriva se un'app le funziona o segnali un problema. Icone più sottili."
+    "sk": "Jeden balík pre všetky čítačky, katalóg má číslo a pribudlo šesť appiek, napríklad Easy Connect na prenos súborov.",
+    "cs": "Jeden balík pro všechny čtečky, katalog má číslo a přibylo šest aplikací, například Easy Connect pro přenos souborů.",
+    "en": "One package for all readers, a numbered catalogue and six more apps, such as Easy Connect for moving files.",
+    "de": "Ein Paket für alle Reader, ein nummerierter Katalog und sechs weitere Apps, etwa Easy Connect zum Übertragen von Dateien.",
+    "pl": "Jeden pakiet dla wszystkich czytników, numerowany katalog i sześć nowych aplikacji, np. Easy Connect do przesyłania plików.",
+    "fr": "Un seul paquet pour toutes les liseuses, un catalogue numéroté et six applis de plus, dont Easy Connect pour transférer des fichiers.",
+    "es": "Un solo paquete para todos los lectores, un catálogo numerado y seis aplicaciones más, como Easy Connect para pasar archivos.",
+    "it": "Un solo pacchetto per tutti i lettori, un catalogo numerato e altre sei app, come Easy Connect per trasferire file."
   },
   "main": "applications/market/market",
   "tested": [
@@ -45,13 +45,13 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.0/market-pocketbook.zip",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.1/market-pocketbook.zip",
       "kind": "zip",
       "to": ""
     },
     {
       "platform": "rk3566",
-      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.0/market-pocketbook-rk3566.zip",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.1/market-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
