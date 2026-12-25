@@ -36,16 +36,25 @@ int main(int argc, char** argv) {
         const mk::Build& build = app->builds[n];
         std::string data;
         std::set<std::string> files;
+        // one package for all readers has programs for both platforms; at least one must be for this one
+        const bool common = std::count_if(app->builds.begin(), app->builds.end(),
+                                          [&](const mk::Build& b) { return b.sha256 == build.sha256; }) > 1;
+        bool fits = !common;
         bool ok = mk::readFile(argv[i + 2], data) &&
                   mk::unpack(data, *app, build, [&](const std::string& path, const std::string& content) {
                       files.insert(path);
                       // soft-float and hard-float programs do not run on each other's readers
                       if (content.compare(0, 4, "\x7f" "ELF") == 0 && content.size() > 40) {
                           const bool hard = content[37] & 4;
-                          if (hard != (build.platform == "rk3566")) err = path + " is for another platform";
+                          if (hard == (build.platform == "rk3566")) fits = true;
+                          else if (!common) err = path + " is for another platform";
                       }
                       return err.empty();
                   }, err);
+        if (ok && !fits) {
+            ok = false;
+            err = "no program for " + build.platform;
+        }
         for (const mk::MenuItem& m : app->menu)
             for (const std::string& f : {m.path, m.icon, m.iconFocused})
                 if (ok && !f.empty() && !files.count(f)) {
