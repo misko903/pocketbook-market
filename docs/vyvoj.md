@@ -8,14 +8,18 @@
    modely, na ktorých appku niekto naozaj spustil.
 2. `cmake -B build && cmake --build build && python tools/build_catalog.py` stiahne balíky, doplní veľkosti a SHA-256
    a skontroluje ich tým istým kódom, aký je v čítačke.
+   Polia zostavenia: `to` je priečinok, do ktorého balík patrí, `from` vyberie z balíka len jeden priečinok (s `/` na
+   konci) alebo jeden súbor. Balík môže byť zip alebo tar.gz, `kind` je v oboch prípadoch `zip`. Nový druh `kind`
+   nepridávajte, staré verzie marketu by odmietli celý katalóg.
+   Katalóg dostane číslo rok.mesiac.poradie, napríklad 2026.12.7. Poradie sa zvýši po každom podpísanom katalógu.
 3. `pwsh tools/sign_catalog.ps1` katalóg podpíše. Súkromný kľúč nepatrí do repozitára ani na GitHub.
 4. `catalog.json` a `catalog.json.minisig` patria do vetvy `main` vždy naraz. Čítačky ich berú odtiaľ, katalóg bez
    svojho podpisu odmietnu.
 
 ## Vydanie marketu
-Značka `vX.Y.Z` spustí `.github/workflows/release.yml`, ktorý k vydaniu priloží `market-pocketbook.zip` a
-`market-pocketbook-rk3566.zip`. Potom zmeňte
-verziu a adresu v `catalog/apps/market.json`, zostavte katalóg a podpíšte ho. Až vtedy sa market v čítačkách ponúkne na
+Značka `vX.Y.Z` spustí `.github/workflows/release.yml`, ktorý k vydaniu priloží `market-pocketbook.zip`. Je to
+jeden balík pre všetky čítačky: sú v ňom programy pre oba druhy procesorov a `assets/market.sh` pri štarte vyberie ten
+správny. Potom zmeňte verziu a adresu (tú istú v oboch zostaveniach) v `catalog/apps/market.json`, zostavte katalóg a podpíšte ho. Až vtedy sa market v čítačkách ponúkne na
 aktualizáciu.
 
 ## Vývoj

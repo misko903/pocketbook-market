@@ -14,6 +14,7 @@ if(MK_PLATFORM STREQUAL "rk3566")
 else()
     set(PB_SYSROOT ${CMAKE_FIND_ROOT_PATH})
 endif()
+set(CMAKE_SKIP_RPATH ON)  # no paths of this computer in the program
 add_executable(market src/ui/main.cpp src/ui/app.cpp src/ui/icons.cpp src/ui/embedded.cpp src/net/http.cpp)
 target_include_directories(market PRIVATE src/net src/ui
     ${PB_SYSROOT}/usr/local/include ${PB_SYSROOT}/usr/include ${FREETYPE_INCLUDE_DIRS})

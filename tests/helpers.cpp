@@ -1,5 +1,6 @@
 #include "helpers.h"
 
+#include <cstdio>
 #include <cstdlib>
 #include <cstring>
 
@@ -22,6 +23,28 @@ std::string makeZip(const std::vector<std::pair<std::string, std::string>>& file
     std::string out(static_cast<char*>(data), size);
     mz_free(data);
     mz_zip_writer_end(&z);
+    return out;
+}
+
+std::string makeTarGz(const std::vector<std::pair<std::string, std::string>>& files, char type) {
+    std::string tar;
+    for (const auto& f : files) {
+        char head[512] = {}, size[12];
+        std::snprintf(size, sizeof size, "%011o", static_cast<unsigned>(f.second.size()));
+        std::memcpy(head, f.first.data(), f.first.size());
+        std::memcpy(head + 124, size, 11);
+        head[156] = type;
+        std::memcpy(head + 257, "ustar", 6);
+        tar.append(head, sizeof head).append(f.second);
+        tar.resize((tar.size() + 511) / 512 * 512);
+    }
+    tar.resize(tar.size() + 1024);
+    size_t length = 0;
+    void* data = tdefl_compress_mem_to_heap(tar.data(), tar.size(), &length, TDEFL_DEFAULT_MAX_PROBES);
+    std::string out("\x1f\x8b\x08\0\0\0\0\0\0\x03", 10);
+    out.append(static_cast<char*>(data), length).append(4, '\0');  // the checksum is not read
+    mz_free(data);
+    for (int i = 0; i < 4; ++i) out += static_cast<char>(tar.size() >> 8 * i & 255);
     return out;
 }
 

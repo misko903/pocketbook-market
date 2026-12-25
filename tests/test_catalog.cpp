@@ -73,6 +73,13 @@ TEST(paths_an_app_may_use) {
     CHECK(mk::installablePath("system/bin/koreader.app", "koreader"));  // part of its package
     CHECK(!mk::installablePath("system/bin/koreader.app", "a"));
     CHECK(!mk::installablePath("system/bin/other.app", "koreader"));
+    // a hidden folder and a folder in system/share only with the id of the application
+    CHECK(mk::installablePath("applications/.notes/bin/notes", "notes"));
+    CHECK(mk::installablePath("system/share/notes/bin/notes", "notes"));
+    for (const char* p : {"applications/.other/a", "applications/.notes", "applications/.notes/", "applications/.notes/../a",
+                          "applications/.notes/.a", "system/share/notes", "system/share/other/a", "system/share/a.txt"})
+        CHECK(!mk::installablePath(p, "notes"));
+    CHECK(!mk::installablePath("applications/.market/a", "market"));
     CHECK(mk::removableData("system/inkrss"));
     CHECK(mk::removableData("system/config/pocketdeck"));
     CHECK(mk::removableData("applications/ABSClient"));
@@ -161,6 +168,11 @@ TEST(catalogue_is_called_by_its_date) {
     mk::setLang("en");
     CHECK_EQ(mk::catalogDate(202701050907LL), std::string("2027-01-05 09:07"));
     CHECK_EQ(mk::catalogDate(8), std::string("#8"));
+    mk::Catalog c;
+    c.serial = 202612251410LL;
+    CHECK_EQ(mk::catalogName(c), std::string("2026-12-25 14:10"));
+    c.version = "2026.12.7";
+    CHECK_EQ(mk::catalogName(c), std::string("2026.12.7 (2026-12-25 14:10)"));
 }
 
 TEST(catalogue_is_refreshed_by_itself) {

@@ -2,7 +2,7 @@
 SHA-256 and checks it with the code of the market itself (build/check_catalog).
 
 The serial is the time in Slovakia when the catalogue was made, YYYYMMDDhhmm; readers take only a higher one. It stays
-the same when nothing has changed.
+the same when nothing has changed. The version is for people: year.month.number of the signed catalogue in that month.
 Then sign it: pwsh tools/sign_catalog.ps1
 """
 import base64, datetime, glob, hashlib, json, os, struct, subprocess, sys, time
@@ -75,8 +75,17 @@ if old["apps"] != apps:
     serial = int(datetime.datetime.now(zoneinfo.ZoneInfo("Europe/Bratislava")).strftime("%Y%m%d%H%M"))
     if serial <= old["serial"]:
         sys.exit("this minute already has its catalogue, try again in the next one")
+version = old.get("version", "")
+if serial != old["serial"]:
+    # an unsigned catalogue is only replaced and keeps its number
+    with open(target + ".minisig", encoding="utf-8") as f:
+        signed = f.read().split("\ntrusted comment:")[1].split()[2] == str(old["serial"])
+    month = f"{str(serial)[:4]}.{int(str(serial)[4:6])}."
+    number = int(version[len(month):]) + signed if version.startswith(month) else 1
+    version = month + str(number)
 with open(target, "w", encoding="utf-8", newline="\n") as f:
-    json.dump({"format": 1, "serial": serial, "apps": apps}, f, ensure_ascii=False, indent=1)
+    named = {"version": version} if version else {}
+    json.dump({"format": 1, "serial": serial, **named, "apps": apps}, f, ensure_ascii=False, indent=1)
     f.write("\n")
-print(f"catalog {serial}, {len(apps)} apps")
+print(f"catalog {version} ({serial}), {len(apps)} apps")
 sys.exit(subprocess.call([os.path.join(root, "build", "check_catalog"), target] + checks + ["--shots"] + checks_shots))

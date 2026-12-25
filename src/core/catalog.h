@@ -23,6 +23,9 @@ struct Build {
     std::string url, sha256;
     long long size = 0;
     bool zip = true;       // false: the download is the program itself
+    // Only this part of the package, a folder with "/" at its end or one file; empty = all of it. The folder itself is
+    // left out of the paths, of a file just the name stays.
+    std::string from;
     std::string to;        // where the content goes: "applications/..." or "" (root of the storage)
     // Firmware 6.11 does not start a bare program: it goes to applications/<id>/<id>, and
     // applications/<id>.app becomes a script that starts it.
@@ -49,6 +52,7 @@ struct App {
 
 struct Catalog {
     long long serial = 0;
+    std::string version;  // for people, "2026.12.7": the seventh of the month; empty in the older ones
     std::vector<App> apps;
     const App* find(const std::string& id) const;
 };

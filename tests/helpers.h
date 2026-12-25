@@ -7,6 +7,7 @@
 #include "catalog.h"
 
 std::string makeZip(const std::vector<std::pair<std::string, std::string>>& files);
+std::string makeTarGz(const std::vector<std::pair<std::string, std::string>>& files, char type = '0');
 // An application "notes" whose only build is the given package.
 mk::App makeApp(const std::string& version, const std::string& package, const std::string& to = "applications/");
 struct Signer {

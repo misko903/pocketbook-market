@@ -1,11 +1,15 @@
 #!/bin/sh
-# Folder with the finished application, to be copied to the storage of the reader: tools/package.sh <build folder> <target>
+# Folder with the finished application, to be copied to the storage of the reader:
+# tools/package.sh <build for allwinner> <build for rk3566> <target>
 set -eu
 cd "$(dirname "$0")/.."
-own="$2/applications/market"
+own="$3/applications/market"
 mkdir -p "$own"
-cp assets/market.app "$2/applications/market.app"
-cp "$1/market" LICENSE "$own/"
+cp assets/market.app "$3/applications/market.app"
+cp assets/market.sh "$own/market"
+cp "$1/market" "$own/market-allwinner"
+cp "$2/market" "$own/market-rk3566"
+cp LICENSE "$own/"
 {
     for part in cjson/LICENSE miniz/LICENSE monocypher/LICENCE.md; do
         printf '===== %s =====\n\n' "$part"
@@ -13,4 +17,4 @@ cp "$1/market" LICENSE "$own/"
         printf '\n'
     done
 } > "$own/THIRD-PARTY-LICENSES.txt"
-chmod 755 "$2/applications/market.app" "$own/market"
+chmod 755 "$3/applications/market.app" "$own/market" "$own/market-allwinner" "$own/market-rk3566"

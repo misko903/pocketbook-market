@@ -58,6 +58,40 @@ TEST(package_refuses_bad_files) {
     CHECK_EQ(err, "package: not the approved file");
 }
 
+TEST(package_as_tar_gz) {
+    std::string err;
+    const std::string tar = makeTarGz({{"./notes.app", "program 1"}, {"notes/old.dat", "old"}, {"notes/same.dat", "a"}});
+    Reader r;
+    CHECK(r.install(makeApp("1.0", tar), tar));
+    CHECK(r.hasV1());
+    CHECK(!unpacks(makeTarGz({{"notes.app", "x"}, {"../../etc/passwd", "y"}}), "applications/", err));
+    CHECK(!unpacks(makeTarGz({{"notes.app", "x"}}, '2'), "applications/", err));  // a link
+    CHECK(!unpacks(tar.substr(0, tar.size() - 1), "applications/", err));
+    CHECK(!unpacks(tar.substr(0, 30), "applications/", err));
+    CHECK(!unpacks(tar.substr(0, 5), "applications/", err));
+}
+
+TEST(part_of_a_package) {
+    const std::string zip = makeZip({{"README.md", "text"}, {"notes-1.0/apps/notes.app", "program"},
+                                     {"notes-1.0/apps/notes/a", "a"}, {"notes-1.0/install.sh", "x"}});
+    mk::App a = makeApp("1.0", zip);
+    a.builds[0].from = "notes-1.0/apps/";
+    Reader r;
+    CHECK(r.install(a, zip));
+    CHECK_EQ(r.at("applications/notes.app"), "program");
+    CHECK_EQ(r.at("applications/notes/a"), "a");
+    CHECK_EQ(r.at("applications/install.sh"), "<none>");
+    CHECK_EQ(r.at("applications/README.md"), "<none>");
+    a.builds[0].from = "notes-1.0/apps/notes.app";  // one file
+    Reader one;
+    CHECK(one.install(a, zip));
+    CHECK_EQ(one.at("applications/notes.app"), "program");
+    CHECK_EQ(one.at("applications/notes/a"), "<none>");
+    a.builds[0].from = "elsewhere/";
+    CHECK(!one.install(a, zip));
+    CHECK_EQ(one.at("applications/notes.app"), "program");
+}
+
 TEST(package_with_launcher) {
     const std::string program = "\x7f" "ELF program";
     mk::App a = makeApp("1.0", program, "");

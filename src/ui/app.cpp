@@ -354,7 +354,7 @@ void Ui::buildRows() {
         rows_.push_back({T("about"), "", Icon::Info, [this] { open(Screen::About); }, ""});
         rows_.push_back({T("exit_app"), "", Icon::Exit, [] { CloseApp(); }, ""});
     } else if (screen_ == Screen::Settings) {
-        rows_.push_back({T("refresh"), Tf("refresh_sub", catalogDate(catalog_.serial).c_str()), Icon::Download, [this] { refreshCatalog(); }, ""});
+        rows_.push_back({T("refresh"), Tf("refresh_sub", catalogName(catalog_).c_str()), Icon::Download, [this] { refreshCatalog(); }, ""});
         const bool on = autoRefresh();
         rows_.push_back({T("auto_refresh"), T("auto_refresh_sub"), Icon::Update, [this, on] { setAutoRefresh(!on); }, "", on});
     } else if (screen_ == Screen::Feedback) {
@@ -636,7 +636,7 @@ void Ui::drawShot() {
 
 void Ui::drawAbout() {
     const std::string text = Tf("about_text", MK_VERSION, orUnknown(GetDeviceModel()).c_str(),
-                                orUnknown(GetSoftwareVersion()).c_str(), catalogDate(catalog_.serial).c_str(),
+                                orUnknown(GetSoftwareVersion()).c_str(), catalogName(catalog_).c_str(),
                                 std::max(0LL, freeSpace()) / (1024 * 1024));
     SetFont(rowFont, BLACK);
     DrawTextRect(margin_, headerH_ + margin_, width_ - 2 * margin_, height_ - headerH_ - 2 * margin_, text.c_str(),

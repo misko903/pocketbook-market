@@ -1,5 +1,7 @@
 #include <inkview.h>
 
+#include <cstring>
+
 #include "app.h"
 
 namespace {
@@ -13,7 +15,8 @@ int handler(int type, int par1, int par2) {
 
 }  // namespace
 
-int main() {
+int main(int argc, char** argv) {
+    if (argc == 2 && !std::strcmp(argv[1], "--check")) return 0;  // assets/market.sh asks if the libraries load
     mk::appLog("main %s", MK_VERSION);  // a missing log line means the program never started
     InkViewMain(handler);
     return 0;

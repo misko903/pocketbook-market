@@ -59,6 +59,7 @@ bool readBuild(const cJSON* j, const std::string& id, Build& b, std::string& err
     b.to = str(j, "to");
     b.launcher = cJSON_IsTrue(item(j, "launcher"));
     b.program = str(j, "program");
+    b.from = str(j, "from");
     if (b.platform.empty()) err = "platform";
     else if (!isFirmware(b.minFirmware) || !isFirmware(b.maxFirmware)) err = "firmware";
     else if (!startsWith(b.url, "https://")) err = "url";
@@ -168,6 +169,7 @@ bool parseCatalog(const std::string& json, Catalog& out, std::string& err) {
     }
     Catalog c;
     c.serial = static_cast<long long>(serial->valuedouble);
+    c.version = str(root.get(), "version");
     std::set<std::string> ids, menuIds;
     cJSON* j = nullptr;
     cJSON_ArrayForEach(j, apps) {

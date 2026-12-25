@@ -56,6 +56,8 @@ bool cleanPath(const std::string& path) {
 }
 
 bool installablePath(const std::string& path, const std::string& appId) {
+    const std::string hidden = "applications/." + appId + "/";  // a hidden folder only with the id of the application
+    if (startsWith(path, hidden)) return validId(appId) && appId != MARKET_ID && cleanPath(path.substr(hidden.size()));
     if (!cleanPath(path)) return false;
     std::vector<std::string> p = parts(path);
     if (p.size() < 2) return false;
@@ -65,6 +67,7 @@ bool installablePath(const std::string& path, const std::string& appId) {
         return !own || appId == MARKET_ID;
     }
     if (appId == "koreader" && path == "system/bin/koreader.app") return true;  // starts applications/koreader.app
+    if (p[0] == "system" && p[1] == "share" && p.size() >= 4 && p[2] == appId) return true;
     return p[0] == "system" && p.size() >= 3 && !firmwareFolder(p[1]);
 }
 

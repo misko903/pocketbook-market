@@ -36,7 +36,7 @@ function Format-Serial([long]$n) {  # YYYYMMDDhhmm; the first eight were only co
     if ($n -lt 200000000000) { return "č. $n" }
     'z ' + [datetime]::ParseExact("$n", 'yyyyMMddHHmm', [cultureinfo]::InvariantCulture).ToString("d'. 'M'. 'yyyy' 'HH':'mm")
 }
-$name = Format-Serial $serial
+$name = "$($catalog.version) $(Format-Serial $serial)".Trim()
 Write-Host "Katalóg $name (zverejnený: $(Format-Serial $published))" -ForegroundColor Cyan
 foreach ($app in $catalog.apps) {
     Write-Host "  $($app.id) $($app.version)"

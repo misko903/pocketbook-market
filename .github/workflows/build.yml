@@ -69,11 +69,6 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="$SDK/SDK-B288/share/cmake/arm_conf.cmake"
           cmake --build build-arm -j
           file build-arm/market
-          tools/package.sh build-arm dist
-      - uses: actions/upload-artifact@v4
-        with:
-          name: market-pocketbook
-          path: dist/
       - name: Build for RK3566
         run: |
           [ -n "$VERSION" ] || VERSION="dev-${GITHUB_SHA::7}"
@@ -83,8 +78,8 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/rk3566.cmake" -DPB_SDK="$SDK/SDK-B288"
           cmake --build build-rk3566 -j
           file build-rk3566/market
-          tools/package.sh build-rk3566 dist-rk3566
+          tools/package.sh build-arm build-rk3566 dist
       - uses: actions/upload-artifact@v4
         with:
-          name: market-pocketbook-rk3566
-          path: dist-rk3566/
+          name: market-pocketbook
+          path: dist/

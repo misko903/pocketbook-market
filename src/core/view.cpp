@@ -53,6 +53,11 @@ std::string catalogDate(long long serial) {
     return std::string(text, std::strftime(text, sizeof text, T("date_format"), &t));
 }
 
+std::string catalogName(const Catalog& c) {
+    const std::string date = catalogDate(c.serial);
+    return c.version.empty() ? date : c.version + " (" + date + ")";
+}
+
 std::string sizeText(long long bytes) {
     if (bytes <= 0) return "";
     const long long kb = (bytes + 1023) / 1024;
