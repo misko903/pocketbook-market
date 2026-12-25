@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202612242234,
+ "serial": 202612251025,
  "apps": [
   {
    "id": "abs-client",
@@ -63,7 +63,7 @@
   },
   {
    "id": "brogue",
-   "version": "0.3.1",
+   "version": "0.3.2",
    "category": "games",
    "license": "AGPL-3.0",
    "author": "Brian Walker, Brogue CE, misko903",
@@ -107,11 +107,11 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.1/brogue-pocketbook.zip",
+     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.2/brogue-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1453852,
-     "sha256": "993b1bc0c7c46cf27010aecc343975c439352876739cfd286c2faa8f52ac4202"
+     "size": 1449101,
+     "sha256": "11e0f58e51f3345524dc4acc6cc375d469eff06a959f925927f069f8aad38c8f"
     }
    ],
    "data": [
@@ -120,14 +120,14 @@
     "system/brogue.log"
    ],
    "news": {
-    "en": "The second app, Brogue test, is gone. Long names in the pack stay inside their frames. Saved games stay.",
-    "sk": "Druhá appka Brogue test zmizla. Dlhé názvy v batohu už nevychádzajú z rámčeka. Uložené hry ostanú.",
-    "cs": "Druhá aplikace Brogue test zmizela. Dlouhé názvy v batohu už nevycházejí z rámečku. Uložené hry zůstanou.",
-    "de": "Die zweite App Brogue test ist weg. Lange Namen im Rucksack bleiben im Rahmen. Spielstände bleiben erhalten.",
-    "pl": "Druga aplikacja Brogue test zniknęła. Długie nazwy w plecaku mieszczą się w ramce. Zapisane gry pozostają.",
-    "fr": "La seconde application, Brogue test, a disparu. Les longs noms du sac restent dans leur cadre. Les parties sauvegardées sont conservées.",
-    "es": "La segunda aplicación, Brogue test, ha desaparecido. Los nombres largos de la mochila caben en su marco. Las partidas guardadas se conservan.",
-    "it": "La seconda app, Brogue test, non c'è più. I nomi lunghi nello zaino restano nella cornice. Le partite salvate restano."
+    "en": "Saved games open faster and long moves take less time.",
+    "sk": "Uložená hra sa otvorí rýchlejšie a dlhé kroky trvajú kratšie.",
+    "cs": "Uložená hra se otevře rychleji a dlouhé kroky trvají kratší dobu.",
+    "de": "Spielstände öffnen sich schneller und lange Züge dauern kürzer.",
+    "pl": "Zapisane gry otwierają się szybciej, a długie ruchy trwają krócej.",
+    "fr": "Les parties sauvegardées s'ouvrent plus vite et les longs déplacements durent moins longtemps.",
+    "es": "Las partidas guardadas se abren más rápido y los movimientos largos tardan menos.",
+    "it": "Le partite salvate si aprono più in fretta e le mosse lunghe durano meno."
    },
    "icon": "eNrt2M1PE0EUAPDhAFw1xKOoUULkK004qAcPaFOjCCiERILBeNB4LHiwTTzWeOFCiCc9eTaBmBjjUf8EjwYaI6ih1QYQLNQt43bb2c7Mzs68nZ2kl3mn7vZNf3m7szNvi7ENGzZs2Ght7JVI7MIH7fqD9iDps4hE+wqUeNfpD5qNZoARiohsABGaiG6AEIbQMAAIS+gYSoQjtAwFwhN6hhQJEJqGBAkSukYoIiBgxovgONSxKspc7Qhmtr0EPbWLCFaJqIq2JeDqA0NiETAkJgFBYhNqxAChQowQGD+XTGFnyAghr2Sr3wgRDdEkFMiAEQKOxCCgSCxCgQwaIeRIYdAIoUYMECrECCF/4guvDXXZ0E3LIhZpMfKXO/5UVj8noYPFsXNxnmtyUmVwJdnhEohAaJ5rcq5BkSxCAKRG0Ei9A7l+AEKytWMlUieaCGlybkCQbP1YgRACoTTXR01WlEiGHMuR/auIRuhWbeqfAvEJdPkPBiNsNzgtR8CEi4z4uRPcK8xdR/KcTPgfR/aVE4uqhI971fBK4FV4yJXQ8ffVCIiQIQ+qWIEAiXDkYVW6QEYhwpBHR4pVOAohRh4rl/pIBD4cD/xARt0SjR9GICq3AuOfQDYtsnQaI2IhAuIZtIMEXi4B0ViFA5FBepVUbotmZRpIuEhZkxAiGXGmEqlMcuup/2mBT10QJHkxJr8nzh02vfvLTFglzSqm1s5GqMSZYZNP5Wk1LSbcXfjbOTDCE6fz7DRLiwivm9joASLVaTaxZ6O+roz5Z3IkNcdf/M1e7p44YmOJTev93jh/MEruzjpJXe9unBolj8OP8+zoRbHRJybcSm56Z06uNXO/nvFOpZrXhLytN6JfbBync/p+Ut+UU0wVfiUp+rIXmD+cusQGvWcMbLHdeJIjPCTJNunFBH3XxcbHdj9jqMBvWnN5Pj0/xzc5v4f9H+j8HDKx3hAkUdR7c9m+IP3PmUYSv3TftbYvqQiMV465GckS1o6d2hQ88V6as7n89O1RrNfGD7lXRWzDhg0bNloZ/wHnhyes",
    "shots": [
@@ -913,13 +913,13 @@
   },
   {
    "id": "market",
-   "version": "0.4.0",
+   "version": "0.4.1",
    "category": "system",
    "license": "GPL-3.0",
    "author": "misko903",
    "source": "https://github.com/misko903/pocketbook-market",
    "name": {
-    "en": "Market"
+    "en": "PB Community Market"
    },
    "summary": {
     "sk": "Tento obchod s appkami",
@@ -942,14 +942,14 @@
     "it": "Il negozio non ufficiale di app per lettori PocketBook che sta usando ora."
    },
    "news": {
-    "sk": "Sedem nových appiek vrátane KOReadera, obrázky z appiek, katalóg označený dátumom a nová ikona.",
-    "cs": "Sedm nových aplikací včetně KOReaderu, obrázky z aplikací, katalog označený datem a nová ikona.",
-    "en": "Seven new apps including KOReader, pictures from the apps, a dated catalogue and a new icon.",
-    "de": "Sieben neue Apps, darunter KOReader, Bilder aus den Apps, ein Katalog mit Datum und ein neues Symbol.",
-    "pl": "Siedem nowych aplikacji, w tym KOReader, obrazy z aplikacji, katalog z datą i nowa ikona.",
-    "fr": "Sept nouvelles applications dont KOReader, des images des applications, un catalogue daté et une nouvelle icône.",
-    "es": "Siete aplicaciones nuevas, entre ellas KOReader, imágenes de las aplicaciones, catálogo con fecha y un icono nuevo.",
-    "it": "Sette nuove app tra cui KOReader, immagini delle app, catalogo con data e una nuova icona."
+    "sk": "Nový názov PB Community Market a kontrola novej verzie v časti O aplikácii.",
+    "cs": "Nový název PB Community Market a kontrola nové verze v části O aplikaci.",
+    "en": "The new name PB Community Market and a check for a new version in About the application.",
+    "de": "Der neue Name PB Community Market und die Suche nach Updates unter „Über die App“.",
+    "pl": "Nowa nazwa PB Community Market i sprawdzanie nowej wersji w części O aplikacji.",
+    "fr": "Le nouveau nom PB Community Market et la recherche de mise à jour dans « À propos de l'application ».",
+    "es": "El nuevo nombre PB Community Market y la búsqueda de actualizaciones en Acerca de la aplicación.",
+    "it": "Il nuovo nome PB Community Market e la ricerca di aggiornamenti in Informazioni sull'app."
    },
    "main": "applications/market/market",
    "tested": [
@@ -958,11 +958,11 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.4.0/market-pocketbook.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.4.1/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 418104,
-     "sha256": "fe3c14808cca539b2731c8863bf70345e8afe621aab42de9e9221ba937ac9cc9"
+     "size": 420600,
+     "sha256": "7df998f3b9daa6e3c0ad21229e4c70de6e190276cbb8ff217c6944f2de39beea"
     }
    ],
    "icon": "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"

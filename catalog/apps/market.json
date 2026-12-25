@@ -1,12 +1,12 @@
 {
   "id": "market",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "category": "system",
   "license": "GPL-3.0",
   "author": "misko903",
   "source": "https://github.com/misko903/pocketbook-market",
   "name": {
-    "en": "Market"
+    "en": "PB Community Market"
   },
   "summary": {
     "sk": "Tento obchod s appkami",
@@ -29,14 +29,14 @@
     "it": "Il negozio non ufficiale di app per lettori PocketBook che sta usando ora."
   },
   "news": {
-    "sk": "Sedem nových appiek vrátane KOReadera, obrázky z appiek, katalóg označený dátumom a nová ikona.",
-    "cs": "Sedm nových aplikací včetně KOReaderu, obrázky z aplikací, katalog označený datem a nová ikona.",
-    "en": "Seven new apps including KOReader, pictures from the apps, a dated catalogue and a new icon.",
-    "de": "Sieben neue Apps, darunter KOReader, Bilder aus den Apps, ein Katalog mit Datum und ein neues Symbol.",
-    "pl": "Siedem nowych aplikacji, w tym KOReader, obrazy z aplikacji, katalog z datą i nowa ikona.",
-    "fr": "Sept nouvelles applications dont KOReader, des images des applications, un catalogue daté et une nouvelle icône.",
-    "es": "Siete aplicaciones nuevas, entre ellas KOReader, imágenes de las aplicaciones, catálogo con fecha y un icono nuevo.",
-    "it": "Sette nuove app tra cui KOReader, immagini delle app, catalogo con data e una nuova icona."
+    "sk": "Nový názov PB Community Market a kontrola novej verzie v časti O aplikácii.",
+    "cs": "Nový název PB Community Market a kontrola nové verze v části O aplikaci.",
+    "en": "The new name PB Community Market and a check for a new version in About the application.",
+    "de": "Der neue Name PB Community Market und die Suche nach Updates unter „Über die App“.",
+    "pl": "Nowa nazwa PB Community Market i sprawdzanie nowej wersji w części O aplikacji.",
+    "fr": "Le nouveau nom PB Community Market et la recherche de mise à jour dans « À propos de l'application ».",
+    "es": "El nuevo nombre PB Community Market y la búsqueda de actualizaciones en Acerca de la aplicación.",
+    "it": "Il nuovo nome PB Community Market e la ricerca di aggiornamenti in Informazioni sull'app."
   },
   "main": "applications/market/market",
   "tested": [
@@ -45,7 +45,7 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.4.0/market-pocketbook.zip",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.4.1/market-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
