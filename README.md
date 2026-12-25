@@ -29,8 +29,12 @@ For firmware 6.x. Browse, install, update and remove apps right on the reader, w
 2. Connect the reader over USB and copy the folder `applications` to its storage.
 3. Disconnect the reader and open PB Community Market among the applications. Its name and icon may appear only after a restart.
 
-The market itself has so far been tried only on the PB634 (Verse Pro). Readers with the RK3566 chip (InkPad One, Verta,
-PocketBook Q) are not supported yet.
+**InkPad One, Verta and PocketBook Q** (the RK3566 chip) need another package:
+[market-pocketbook-rk3566.zip](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook-rk3566.zip).
+Nobody has tried it on a reader yet and only a few apps exist for these models.
+
+The market itself has so far been tried only on the PB634 (Verse Pro). Does it work on yours, or does something fail?
+Tap About the application, Feedback and scan the code with your phone, or [write here](https://github.com/misko903/pocketbook-market/issues/new/choose).
 
 ## Apps
 
@@ -103,8 +107,12 @@ odstránite priamo v čítačke, bez počítača.
 2. Pripojte čítačku cez USB a priečinok `applications` skopírujte do jej pamäte.
 3. Čítačku odpojte a PB Community Market otvorte medzi aplikáciami. Názov a ikona sa môžu ukázať až po reštarte.
 
-Market bol zatiaľ vyskúšaný len na PB634 (Verse Pro). Čítačky s čipom RK3566 (InkPad One, Verta, PocketBook Q) ešte
-nepodporuje.
+**InkPad One, Verta a PocketBook Q** (čip RK3566) potrebujú iný balík:
+[market-pocketbook-rk3566.zip](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook-rk3566.zip).
+Na čítačke ho ešte nikto neskúšal a appiek pre tieto modely je zatiaľ málo.
+
+Market bol zatiaľ vyskúšaný len na PB634 (Verse Pro). Funguje vám na inej čítačke, alebo niečo nejde? Ťuknite na
+O aplikácii, Spätná väzba a kód naskenujte mobilom, alebo [napíšte sem](https://github.com/misko903/pocketbook-market/issues/new/choose).
 
 ## Appky
 
