@@ -45,7 +45,8 @@
       "url": "https://github.com/T3XMK2/PocketChat/releases/download/v1.0.0/PocketChat-1.0.0.zip",
       "kind": "zip",
       "to": "applications/",
-      "from": "PocketChat.app"
+      "from": "PocketChat.app",
+      "max_firmware": "6.10"
     }
   ],
   "data": [

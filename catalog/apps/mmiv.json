@@ -47,7 +47,8 @@
       "url": "https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen/releases/download/v1.0.0/mmiv-1.0.0-pocketbook.zip",
       "kind": "zip",
       "to": "applications/",
-      "from": "mmiv-1.0.0/applications/"
+      "from": "mmiv-1.0.0/applications/",
+      "max_firmware": "6.10"
     }
   ],
   "data": [
