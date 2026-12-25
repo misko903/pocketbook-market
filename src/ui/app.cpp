@@ -341,18 +341,18 @@ void Ui::buildRows() {
     };
     if (screen_ == Screen::Main) {
         add(T("updates"), Icon::Update, Filter::Updates, "", false);
-        add(T("all_apps"), Icon::App, Filter::All, "", true);
+        add(T("all_apps"), Icon::Folder, Filter::All, "", true);
         for (const char* c : CATEGORIES)
             if (std::string(c) != "system") add(categoryName(c), Icon::Folder, Filter::Category, c, false);
         add(T("installed_apps"), Icon::Check, Filter::Installed, "", true);
         add(T("unsuitable"), Icon::Info, Filter::Unsuitable, "", false);
-        rows_.push_back({T("refresh"), Tf("refresh_sub", catalogDate(catalog_.serial).c_str()), Icon::Download, [this] { refreshCatalog(); }, ""});
         rows_.push_back({T("settings"), "", Icon::Gear, [this] { open(Screen::Settings); }, ""});
         rows_.push_back({T("about"), "", Icon::Info, [this] { open(Screen::About); }, ""});
         rows_.push_back({T("exit_app"), "", Icon::Exit, [] { CloseApp(); }, ""});
     } else if (screen_ == Screen::Settings) {
+        rows_.push_back({T("refresh"), Tf("refresh_sub", catalogDate(catalog_.serial).c_str()), Icon::Download, [this] { refreshCatalog(); }, ""});
         const bool on = autoRefresh();
-        rows_.push_back({T("auto_refresh"), T("auto_refresh_sub"), Icon::None, [this, on] { setAutoRefresh(!on); }, "", on});
+        rows_.push_back({T("auto_refresh"), T("auto_refresh_sub"), Icon::Update, [this, on] { setAutoRefresh(!on); }, "", on});
     } else if (screen_ == Screen::List) {
         const std::vector<const App*> apps = filtered(filter_, category_);
         if (filter_ == Filter::Updates && apps.size() > 1) {
@@ -435,11 +435,18 @@ void Ui::drawHeader() {
                               : filter_ == Filter::Installed ? T("installed_apps")
                               : filter_ == Filter::Unsuitable ? T("unsuitable")
                                                              : categoryName(category_);
-    const int s = headerH_ / 2;
-    drawIcon(screen_ == Screen::Main ? Icon::App : Icon::Back, margin_, (headerH_ - s) / 2, s, BLACK);
-    const int x = margin_ * 2 + s;
+    const int s = headerH_ / 2, iy = (headerH_ - s) / 2;
     SetFont(titleFont, BLACK);
-    DrawTextRect(x, 0, width_ - x - margin_, headerH_, title.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
+    if (screen_ == Screen::Main) {  // the icon and the name together in the middle
+        const int gap = margin_ / 2, room = width_ - 2 * margin_ - s - gap;
+        const int w = std::min(StringWidth(title.c_str()) + 2, room), x = (width_ - s - gap - w) / 2;
+        drawIcon(Icon::App, x, iy, s, BLACK);
+        DrawTextRect(x + s + gap, 0, w, headerH_, title.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
+    } else {
+        const int x = margin_ * 2 + s;
+        drawIcon(Icon::Back, margin_, iy, s, BLACK);
+        DrawTextRect(x, 0, width_ - x - margin_, headerH_, title.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
+    }
     FillArea(0, headerH_ - 3, width_, 3, BLACK);
 }
 
