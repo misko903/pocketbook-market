@@ -1,0 +1,54 @@
+{
+  "id": "pocketchat",
+  "version": "1.0.0",
+  "category": "tools",
+  "license": "MIT",
+  "author": "T3XMK2",
+  "source": "https://github.com/T3XMK2/PocketChat",
+  "name": {
+    "en": "PocketChat"
+  },
+  "summary": {
+    "sk": "Rozhovory s AI postavami cez váš server",
+    "cs": "Rozhovory s AI postavami přes váš server",
+    "en": "Chat with AI characters on your server",
+    "de": "Chat mit KI-Figuren über Ihren Server",
+    "pl": "Rozmowy z postaciami AI przez Twój serwer",
+    "fr": "Discutez avec des personnages IA via votre serveur",
+    "es": "Charle con personajes de IA en su servidor",
+    "it": "Chatta con personaggi IA sul suo server"
+  },
+  "description": {
+    "sk": "Posiela správy jazykovému modelu a ukazuje odpovede postáv, ktoré si vytvoríte. Potrebuje vlastný server Ollama alebo službu kompatibilnú s OpenAI. Čo napíšete, ide na tento server. Rozhovory ostávajú v čítačke. Po anglicky.",
+    "cs": "Posílá zprávy jazykovému modelu a ukazuje odpovědi postav, které si vytvoříte. Potřebuje vlastní server Ollama nebo službu kompatibilní s OpenAI. Co napíšete, jde na tento server. Rozhovory zůstávají ve čtečce. Anglicky.",
+    "en": "Sends messages to a language model and shows the replies of characters you create. Needs your own Ollama server or a service compatible with OpenAI. What you write goes to that server. The chats stay on the reader. In English.",
+    "de": "Schickt Nachrichten an ein Sprachmodell und zeigt die Antworten der Figuren, die Sie anlegen. Braucht einen eigenen Ollama-Server oder einen OpenAI-kompatiblen Dienst, der alles Geschriebene erhält. Die Chats bleiben auf dem Reader. Auf Englisch.",
+    "pl": "Wysyła wiadomości do modelu językowego i pokazuje odpowiedzi postaci, które stworzysz. Wymaga własnego serwera Ollama lub usługi zgodnej z OpenAI. To, co napiszesz, trafia na ten serwer. Rozmowy zostają na czytniku. Po angielsku.",
+    "fr": "Envoie des messages à un modèle de langage et affiche les réponses des personnages que vous créez. Il faut votre serveur Ollama ou un service compatible OpenAI, qui reçoit ce que vous écrivez. Les discussions restent sur la liseuse. En anglais.",
+    "es": "Envía mensajes a un modelo de lenguaje y muestra las respuestas de los personajes que cree. Necesita su propio servidor Ollama o un servicio compatible con OpenAI, que recibe lo que escriba. Las charlas se quedan en el lector. En inglés.",
+    "it": "Invia messaggi a un modello linguistico e mostra le risposte dei personaggi che crea. Serve un suo server Ollama o un servizio compatibile con OpenAI, che riceve ciò che scrive. Le chat restano sul lettore. In inglese."
+  },
+  "main": "applications/PocketChat.app",
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_PocketChat",
+      "path": "applications/PocketChat.app",
+      "title": {
+        "en": "PocketChat"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/T3XMK2/PocketChat/releases/download/v1.0.0/PocketChat-1.0.0.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "from": "PocketChat.app"
+    }
+  ],
+  "data": [
+    "applications/PocketChatData"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "id": "pbnotes",
+  "version": "1.10.1",
+  "category": "tools",
+  "license": "MIT",
+  "author": "voneinem",
+  "source": "https://github.com/voneinem/notes-pocketbook",
+  "name": {
+    "en": "PB Notes"
+  },
+  "summary": {
+    "sk": "Poznámky z vášho Nextcloudu",
+    "cs": "Poznámky z vašeho Nextcloudu",
+    "en": "Notes from your Nextcloud",
+    "de": "Notizen aus Ihrer Nextcloud",
+    "pl": "Notatki z Twojego Nextclouda",
+    "fr": "Les notes de votre Nextcloud",
+    "es": "Las notas de su Nextcloud",
+    "it": "Le note del suo Nextcloud"
+  },
+  "description": {
+    "sk": "Číta, píše a synchronizuje poznámky zo servera Nextcloud, aj bez internetu. Vie odkazy, tabuľky a zoznamy úloh. Potrebuje účet Nextcloud, použite preň heslo pre aplikácie. Len pre InkPad One.",
+    "cs": "Čte, píše a synchronizuje poznámky ze serveru Nextcloud, i bez internetu. Umí odkazy, tabulky a seznamy úkolů. Potřebuje účet Nextcloud, použijte pro něj heslo aplikace. Jen pro InkPad One.",
+    "en": "Reads, writes and syncs notes with a Nextcloud server, also offline. With links, tables and task lists. Needs a Nextcloud account; use an app password for it. Only for the InkPad One.",
+    "de": "Liest, schreibt und synchronisiert Notizen mit einem Nextcloud-Server, auch offline. Mit Links, Tabellen und Aufgabenlisten. Braucht ein Nextcloud-Konto, am besten mit App-Passwort. Nur für den InkPad One.",
+    "pl": "Czyta, zapisuje i synchronizuje notatki z serwerem Nextcloud, także offline. Obsługuje linki, tabele i listy zadań. Wymaga konta Nextcloud; użyj hasła aplikacji. Tylko dla InkPad One.",
+    "fr": "Lit, écrit et synchronise les notes d'un serveur Nextcloud, même hors ligne. Avec liens, tableaux et listes de tâches. Il faut un compte Nextcloud, de préférence avec un mot de passe d'application. Seulement pour l'InkPad One.",
+    "es": "Lee, escribe y sincroniza notas con un servidor Nextcloud, también sin conexión. Con enlaces, tablas y listas de tareas. Necesita una cuenta de Nextcloud; use una contraseña de aplicación. Solo para el InkPad One.",
+    "it": "Legge, scrive e sincronizza le note con un server Nextcloud, anche offline. Con link, tabelle ed elenchi di attività. Serve un account Nextcloud; usi una password per le app. Solo per InkPad One."
+  },
+  "main": "applications/pbnotes.app",
+  "tested": [
+    "1030"
+  ],
+  "menu": [
+    {
+      "id": "U_pbnotes",
+      "path": "applications/pbnotes.app",
+      "title": {
+        "en": "PB Notes"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "rk3566",
+      "url": "https://github.com/voneinem/notes-pocketbook/releases/download/v1.10.1/pbnotes-inkpad-one-1.10.1.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "from": "applications/"
+    }
+  ],
+  "data": [
+    "system/pbnotes"
+  ]
+}

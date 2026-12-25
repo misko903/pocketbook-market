@@ -1,0 +1,51 @@
+{
+  "id": "easy-connect",
+  "version": "0.4.1",
+  "category": "tools",
+  "license": "GPL-2.0",
+  "author": "dderugin",
+  "source": "https://github.com/dderugin/pocketbook-easy-connect",
+  "name": {
+    "en": "Easy Connect"
+  },
+  "summary": {
+    "sk": "Súbory v čítačke cez prehliadač a Wi-Fi",
+    "cs": "Soubory ve čtečce přes prohlížeč a Wi-Fi",
+    "en": "Files on the reader from a browser over Wi-Fi",
+    "de": "Dateien auf dem Reader per Browser über WLAN",
+    "pl": "Pliki na czytniku przez przeglądarkę i Wi-Fi",
+    "fr": "Les fichiers de la liseuse depuis un navigateur",
+    "es": "Archivos del lector desde el navegador por Wi-Fi",
+    "it": "I file del lettore dal browser via Wi-Fi"
+  },
+  "description": {
+    "sk": "Z mobilu alebo počítača v tej istej sieti nahráte, stiahnete, premenujete aj zmažete súbory v čítačke. Vie aj SSH a FTP, FTP však nie je šifrované. Služby bežia aj po zatvorení appky, kým ich nezastavíte. Aktualizuje sa aj sama. Autor túto verziu ešte neskúšal na skutočných čítačkách. Po anglicky.",
+    "cs": "Z mobilu nebo počítače ve stejné síti nahrajete, stáhnete, přejmenujete i smažete soubory ve čtečce. Umí i SSH a FTP, FTP ale není šifrované. Služby běží i po zavření aplikace, dokud je nezastavíte. Aktualizuje se i sama. Autor tuto verzi ještě nezkoušel na skutečných čtečkách. Anglicky.",
+    "en": "From a phone or computer on the same network you upload, download, rename and delete files on the reader. Also SSH and FTP, but FTP is not encrypted. The services keep running after you close the app until you stop them. It can also update itself. The author has not yet tried this version on real readers. In English.",
+    "de": "Vom Handy oder Computer im selben Netz laden Sie Dateien hoch und herunter, benennen sie um oder löschen sie. Auch SSH und FTP, FTP ist aber unverschlüsselt. Die Dienste laufen nach dem Schließen weiter, bis Sie sie stoppen. Aktualisiert sich auch selbst. Der Autor hat diese Version noch nicht auf echten Readern erprobt. Auf Englisch.",
+    "pl": "Z telefonu lub komputera w tej samej sieci wyślesz, pobierzesz, zmienisz nazwę i usuniesz pliki na czytniku. Obsługuje też SSH i FTP, ale FTP nie jest szyfrowane. Usługi działają po zamknięciu aplikacji, dopóki ich nie zatrzymasz. Aktualizuje się też sama. Autor nie sprawdził jeszcze tej wersji na prawdziwych czytnikach. Po angielsku.",
+    "fr": "Depuis un téléphone ou un ordinateur du même réseau, envoyez, téléchargez, renommez et supprimez des fichiers. SSH et FTP aussi, mais FTP n'est pas chiffré. Les services continuent après la fermeture jusqu'à leur arrêt. L'appli se met aussi à jour seule. L'auteur n'a pas encore essayé cette version sur de vraies liseuses. En anglais.",
+    "es": "Desde un móvil u ordenador de la misma red puede subir, descargar, renombrar y borrar archivos del lector. También SSH y FTP, pero FTP no está cifrado. Los servicios siguen activos al cerrar la aplicación hasta que los detenga. También se actualiza sola. El autor aún no ha probado esta versión en lectores reales. En inglés.",
+    "it": "Da un telefono o computer della stessa rete può caricare, scaricare, rinominare ed eliminare i file del lettore. Anche SSH e FTP, ma FTP non è cifrato. I servizi restano attivi dopo la chiusura finché non li ferma. Si aggiorna anche da sola. L'autore non ha ancora provato questa versione su lettori reali. In inglese."
+  },
+  "main": "applications/EasyConnect.app",
+  "tested": [],
+  "menu": [
+    {
+      "id": "U_EasyConnect",
+      "path": "applications/EasyConnect.app",
+      "title": {
+        "en": "Easy Connect"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/dderugin/pocketbook-easy-connect/releases/download/0.4.1/easy-connect-pocketbook-armv7-softfp.zip",
+      "kind": "zip",
+      "min_firmware": "6.10",
+      "to": ""
+    }
+  ]
+}

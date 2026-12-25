@@ -31,9 +31,8 @@ For firmware 6.x. Browse, install, update and remove apps right on the reader, w
 2. Connect the reader over USB and copy the folder `applications` to its storage.
 3. Disconnect the reader and open PB Community Market among the applications. Its name and icon may appear only after a restart.
 
-**InkPad One, Verta and PocketBook Q** (the RK3566 chip) need another package:
-[market-pocketbook-rk3566.zip](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook-rk3566.zip).
-Nobody has tried it on a reader yet and only a few apps exist for these models.
+There is one package for all readers; the market finds out by itself which processor yours has. On **InkPad One, Verta
+and PocketBook Q** (the RK3566 chip) nobody has tried it yet and only a few apps exist for these models.
 
 The market itself has so far been tried only on the PB634 (Verse Pro). Does it work on yours, or does something fail?
 Tap About the application, Feedback and scan the code with your phone, or [write here](https://github.com/misko903/pocketbook-market/issues/new/choose).
@@ -47,6 +46,7 @@ Tap About the application, Feedback and scan the code with your phone, or [write
 | <img src="catalog/icons/knihovnicek.png" width="32" alt=""> | [Knihovníček](https://github.com/misko903/knihovnicek) | E-books from Slovak and Czech libraries | Libraries and books |
 | <img src="catalog/icons/opds-client.png" width="32" alt=""> | [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Books from OPDS catalogues | Libraries and books |
 | <img src="catalog/icons/pocketbeam.png" width="32" alt=""> | [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Brings new books from your server | Libraries and books |
+| <img src="catalog/icons/pokopds.png" width="32" alt=""> | [PokOPDS](https://github.com/realcnbs/PokOPDS) | Books from OPDS catalogues, several at once | Libraries and books |
 | <img src="catalog/icons/inkrss.png" width="32" alt=""> | [InkRSS](https://github.com/0rb1ta/InkRSS) | RSS reader, also with Miniflux | Reading and articles |
 | <img src="catalog/icons/koreader.png" width="32" alt=""> | [KOReader](https://github.com/koreader/koreader) | A book reader with countless settings | Reading and articles |
 | <img src="catalog/icons/pocketbook-statistics.png" width="32" alt=""> | [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Reading time, a calendar of books and streaks | Reading and articles |
@@ -55,8 +55,12 @@ Tap About the application, Feedback and scan the code with your phone, or [write
 | <img src="catalog/icons/storyback.png" width="32" alt=""> | [StoryBack](https://github.com/sualci/storyback) | A recap of what you have read so far | Reading and articles |
 | <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audiobooks from your own server | Audiobooks |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 everyday apps](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Notes, tasks, calendar, recipes, games and more | Tools |
+| <img src="catalog/icons/easy-connect.png" width="32" alt=""> | [Easy Connect](https://github.com/dderugin/pocketbook-easy-connect) | Files on the reader from a browser over Wi-Fi | Tools |
 | <img src="catalog/icons/hassframe.png" width="32" alt=""> | [hassframe](https://github.com/gtedriver81/pocketbook-hass) | A display for Home Assistant | Tools |
+| <img src="catalog/icons/inkcanvas.png" width="32" alt=""> | [InkCanvas](https://github.com/alhussein-jamil/InkCanvas) | Writing and drawing with the pen, for InkPad One | Tools |
 | <img src="catalog/icons/inkstation.png" width="32" alt=""> | [InkStation](https://github.com/N-Combinator/inkstation) | Train departures in the UK | Tools |
+| <img src="catalog/icons/pbnotes.png" width="32" alt=""> | [PB Notes](https://github.com/voneinem/notes-pocketbook) | Notes from your Nextcloud, for InkPad One | Tools |
+| <img src="catalog/icons/pocketchat.png" width="32" alt=""> | [PocketChat](https://github.com/T3XMK2/PocketChat) | Chat with AI characters on your own server | Tools |
 | <img src="catalog/icons/songbook.png" width="32" alt=""> | [Songbook](https://github.com/MichaelMraka/songbook) | An offline songbook with chords | Tools |
 | <img src="catalog/icons/taranis.png" width="32" alt=""> | [Taranis](https://github.com/orontee/taranis) | The weather where you are | Tools |
 | <img src="catalog/icons/teleink.png" width="32" alt=""> | [Teleink](https://github.com/logo-ua/teleink) | An unofficial client for Telegram | Tools |
@@ -64,6 +68,7 @@ Tap About the application, Feedback and scan the code with your phone, or [write
 | <img src="catalog/icons/game2048.png" width="32" alt=""> | [2048](https://github.com/esix/2048-pocketbook) | Join equal numbers up to 2048 | Games |
 | <img src="catalog/icons/brogue.png" width="32" alt=""> | [Brogue](https://github.com/misko903/brogue-pocketbook) | A dungeon that is different every time | Games |
 | <img src="catalog/icons/pocketpuzzles.png" width="32" alt=""> | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | A collection of logic puzzles | Games |
+| <img src="catalog/icons/mmiv.png" width="32" alt=""> | [World of Xeen](https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen) | Might and Magic IV and V, needs your copy of the game | Games |
 
 ## Is it safe?
 
@@ -113,9 +118,8 @@ odstránite priamo v čítačke, bez počítača.
 2. Pripojte čítačku cez USB a priečinok `applications` skopírujte do jej pamäte.
 3. Čítačku odpojte a PB Community Market otvorte medzi aplikáciami. Názov a ikona sa môžu ukázať až po reštarte.
 
-**InkPad One, Verta a PocketBook Q** (čip RK3566) potrebujú iný balík:
-[market-pocketbook-rk3566.zip](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook-rk3566.zip).
-Na čítačke ho ešte nikto neskúšal a appiek pre tieto modely je zatiaľ málo.
+Balík je jeden pre všetky čítačky, market si sám zistí, aký procesor máte. Na **InkPad One, Verte a PocketBook Q**
+(čip RK3566) ho zatiaľ nikto neskúšal a pre tieto modely je len málo appiek.
 
 Market bol zatiaľ vyskúšaný len na PB634 (Verse Pro). Funguje vám na inej čítačke, alebo niečo nejde? Ťuknite na
 O aplikácii, Spätná väzba a kód naskenujte mobilom, alebo [napíšte sem](https://github.com/misko903/pocketbook-market/issues/new/choose).
@@ -129,6 +133,7 @@ O aplikácii, Spätná väzba a kód naskenujte mobilom, alebo [napíšte sem](h
 | <img src="catalog/icons/knihovnicek.png" width="32" alt=""> | [Knihovníček](https://github.com/misko903/knihovnicek) | E-knihy zo slovenských a českých knižníc | Knižnice a knihy |
 | <img src="catalog/icons/opds-client.png" width="32" alt=""> | [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Knihy z katalógov OPDS | Knižnice a knihy |
 | <img src="catalog/icons/pocketbeam.png" width="32" alt=""> | [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Sťahuje nové knihy z vášho servera | Knižnice a knihy |
+| <img src="catalog/icons/pokopds.png" width="32" alt=""> | [PokOPDS](https://github.com/realcnbs/PokOPDS) | Knihy z OPDS katalógov, aj viac naraz | Knižnice a knihy |
 | <img src="catalog/icons/inkrss.png" width="32" alt=""> | [InkRSS](https://github.com/0rb1ta/InkRSS) | Čítačka RSS, aj s Minifluxom | Čítanie a články |
 | <img src="catalog/icons/koreader.png" width="32" alt=""> | [KOReader](https://github.com/koreader/koreader) | Čítačka kníh s množstvom nastavení | Čítanie a články |
 | <img src="catalog/icons/pocketbook-statistics.png" width="32" alt=""> | [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Čas čítania, kalendár kníh a séria dní | Čítanie a články |
@@ -137,8 +142,12 @@ O aplikácii, Spätná väzba a kód naskenujte mobilom, alebo [napíšte sem](h
 | <img src="catalog/icons/reading-stats.png" width="32" alt=""> | [Štatistiky čítania](https://github.com/Aluriak/pb-stats) | Prečítané knihy, tempo a ročný cieľ | Čítanie a články |
 | <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audioknihy z vlastného servera | Audioknihy |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 appiek na každý deň](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Poznámky, úlohy, kalendár, recepty, hry a ďalšie | Nástroje |
+| <img src="catalog/icons/easy-connect.png" width="32" alt=""> | [Easy Connect](https://github.com/dderugin/pocketbook-easy-connect) | Súbory v čítačke cez prehliadač a Wi-Fi | Nástroje |
 | <img src="catalog/icons/hassframe.png" width="32" alt=""> | [hassframe](https://github.com/gtedriver81/pocketbook-hass) | Displej pre Home Assistant | Nástroje |
+| <img src="catalog/icons/inkcanvas.png" width="32" alt=""> | [InkCanvas](https://github.com/alhussein-jamil/InkCanvas) | Písanie a kreslenie perom, pre InkPad One | Nástroje |
 | <img src="catalog/icons/inkstation.png" width="32" alt=""> | [InkStation](https://github.com/N-Combinator/inkstation) | Odchody vlakov v Británii | Nástroje |
+| <img src="catalog/icons/pbnotes.png" width="32" alt=""> | [PB Notes](https://github.com/voneinem/notes-pocketbook) | Poznámky z vášho Nextcloudu, pre InkPad One | Nástroje |
+| <img src="catalog/icons/pocketchat.png" width="32" alt=""> | [PocketChat](https://github.com/T3XMK2/PocketChat) | Rozhovory s AI postavami cez vlastný server | Nástroje |
 | <img src="catalog/icons/songbook.png" width="32" alt=""> | [Songbook](https://github.com/MichaelMraka/songbook) | Spevník s akordmi, aj bez internetu | Nástroje |
 | <img src="catalog/icons/taranis.png" width="32" alt=""> | [Taranis](https://github.com/orontee/taranis) | Počasie pre vaše miesto | Nástroje |
 | <img src="catalog/icons/teleink.png" width="32" alt=""> | [Teleink](https://github.com/logo-ua/teleink) | Neoficiálny klient pre Telegram | Nástroje |
@@ -146,6 +155,7 @@ O aplikácii, Spätná väzba a kód naskenujte mobilom, alebo [napíšte sem](h
 | <img src="catalog/icons/game2048.png" width="32" alt=""> | [2048](https://github.com/esix/2048-pocketbook) | Spájajte rovnaké čísla až po 2048 | Hry |
 | <img src="catalog/icons/brogue.png" width="32" alt=""> | [Brogue](https://github.com/misko903/brogue-pocketbook) | Podzemie, ktoré je zakaždým iné | Hry |
 | <img src="catalog/icons/pocketpuzzles.png" width="32" alt=""> | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | Zbierka logických hier | Hry |
+| <img src="catalog/icons/mmiv.png" width="32" alt=""> | [World of Xeen](https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen) | Might and Magic IV a V, treba vlastnú kópiu hry | Hry |
 
 ## Je to bezpečné?
 

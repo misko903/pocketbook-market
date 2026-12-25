@@ -1,6 +1,7 @@
 {
  "format": 1,
- "serial": 202612251330,
+ "serial": 202612251344,
+ "version": "2026.12.7",
  "apps": [
   {
    "id": "abs-client",
@@ -142,6 +143,66 @@
     {
      "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/brogue-183bd6fbd899.mkp",
      "sha256": "183bd6fbd8996c9631ee4715181a888a5984a6e32116abbc99c90debc61e3f4a"
+    }
+   ]
+  },
+  {
+   "id": "easy-connect",
+   "version": "0.4.1",
+   "category": "tools",
+   "license": "GPL-2.0",
+   "author": "dderugin",
+   "source": "https://github.com/dderugin/pocketbook-easy-connect",
+   "name": {
+    "en": "Easy Connect"
+   },
+   "summary": {
+    "sk": "Súbory v čítačke cez prehliadač a Wi-Fi",
+    "cs": "Soubory ve čtečce přes prohlížeč a Wi-Fi",
+    "en": "Files on the reader from a browser over Wi-Fi",
+    "de": "Dateien auf dem Reader per Browser über WLAN",
+    "pl": "Pliki na czytniku przez przeglądarkę i Wi-Fi",
+    "fr": "Les fichiers de la liseuse depuis un navigateur",
+    "es": "Archivos del lector desde el navegador por Wi-Fi",
+    "it": "I file del lettore dal browser via Wi-Fi"
+   },
+   "description": {
+    "sk": "Z mobilu alebo počítača v tej istej sieti nahráte, stiahnete, premenujete aj zmažete súbory v čítačke. Vie aj SSH a FTP, FTP však nie je šifrované. Služby bežia aj po zatvorení appky, kým ich nezastavíte. Aktualizuje sa aj sama. Autor túto verziu ešte neskúšal na skutočných čítačkách. Po anglicky.",
+    "cs": "Z mobilu nebo počítače ve stejné síti nahrajete, stáhnete, přejmenujete i smažete soubory ve čtečce. Umí i SSH a FTP, FTP ale není šifrované. Služby běží i po zavření aplikace, dokud je nezastavíte. Aktualizuje se i sama. Autor tuto verzi ještě nezkoušel na skutečných čtečkách. Anglicky.",
+    "en": "From a phone or computer on the same network you upload, download, rename and delete files on the reader. Also SSH and FTP, but FTP is not encrypted. The services keep running after you close the app until you stop them. It can also update itself. The author has not yet tried this version on real readers. In English.",
+    "de": "Vom Handy oder Computer im selben Netz laden Sie Dateien hoch und herunter, benennen sie um oder löschen sie. Auch SSH und FTP, FTP ist aber unverschlüsselt. Die Dienste laufen nach dem Schließen weiter, bis Sie sie stoppen. Aktualisiert sich auch selbst. Der Autor hat diese Version noch nicht auf echten Readern erprobt. Auf Englisch.",
+    "pl": "Z telefonu lub komputera w tej samej sieci wyślesz, pobierzesz, zmienisz nazwę i usuniesz pliki na czytniku. Obsługuje też SSH i FTP, ale FTP nie jest szyfrowane. Usługi działają po zamknięciu aplikacji, dopóki ich nie zatrzymasz. Aktualizuje się też sama. Autor nie sprawdził jeszcze tej wersji na prawdziwych czytnikach. Po angielsku.",
+    "fr": "Depuis un téléphone ou un ordinateur du même réseau, envoyez, téléchargez, renommez et supprimez des fichiers. SSH et FTP aussi, mais FTP n'est pas chiffré. Les services continuent après la fermeture jusqu'à leur arrêt. L'appli se met aussi à jour seule. L'auteur n'a pas encore essayé cette version sur de vraies liseuses. En anglais.",
+    "es": "Desde un móvil u ordenador de la misma red puede subir, descargar, renombrar y borrar archivos del lector. También SSH y FTP, pero FTP no está cifrado. Los servicios siguen activos al cerrar la aplicación hasta que los detenga. También se actualiza sola. El autor aún no ha probado esta versión en lectores reales. En inglés.",
+    "it": "Da un telefono o computer della stessa rete può caricare, scaricare, rinominare ed eliminare i file del lettore. Anche SSH e FTP, ma FTP non è cifrato. I servizi restano attivi dopo la chiusura finché non li ferma. Si aggiorna anche da sola. L'autore non ha ancora provato questa versione su lettori reali. In inglese."
+   },
+   "main": "applications/EasyConnect.app",
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_EasyConnect",
+     "path": "applications/EasyConnect.app",
+     "title": {
+      "en": "Easy Connect"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/dderugin/pocketbook-easy-connect/releases/download/0.4.1/easy-connect-pocketbook-armv7-softfp.zip",
+     "kind": "zip",
+     "min_firmware": "6.10",
+     "to": "",
+     "size": 5457045,
+     "sha256": "8a8aec57f72305bd0d3dcfbe403d647bd8e808c970131d107581c46dab797ee5"
+    }
+   ],
+   "icon": "eNr7/38UjIJRMApGwSgYBSMIvDi1e92SmZ1dM5eu333qJbVNf7S0OtyIlwEF8BmH1yx7Qh3zn65K02LACSRDZ16h0II7zUjmCxq7BEanlZWlRQe6GAsgxLVb7pIf/hPMoabwuNUsPP4aVfb1sQXVrtwQeUaLiS/IseFGCjtYP69P94nfuBT9Pt7lwwNWxp56k1QbzsYyg3X6LPxMSOn3TaFsILVMPsdIssEB7DarOe+IU/9utiVYg9N5Ym14lwfyA6PPEVKcdTgUpIkp9hUxiv8uFAUqZoslOUnezuMAJb4JfwiqvGYE8rTPbXKSyS0vkF7j6wSULQSlRpXN5Cb33ZpA7ZwT8Cn5GAFUwtX2g/xM+72FE2hE9CecCk4rA+V1rlJWNFzWBoXEWRyya0BOiP1KaQH3PQ+UsZZhlWtjZGDgX0WNYnQlPzAVd2KK/ysC2q5xhzpl9W11oGEl/9BzRQZQ1PHdfyqBt/ZA4zL+ogouAooF/6RerfYjEGjgIgw7Yv/8pyL4HYthx7/Fi//h1/Tp4JyKEEt9JRERJX3LkIq5hwgUyIRNRAXfNhSasKBXsyymRRu/UcnXf3bH8uGqzjl9VlEhEt80i0OMYzaIblx27OLd16/vXji2tCHagBkiLt7yljIbnuRCamzNiq0f0eU+bCnXgNT2eU8pKBVawTbIll/ApeJ8mQzYFrKL0U1KIP2GS3/jU/RriQFIlTJZ1cHXVJBeg12EVe7QA6lMI70wvaIL1Cc0gah8CameNc6TaMVyUOMqkujy6204UDnHSpKsmMAEbLzNJEXHQmBTjrGeePV/C0D1IYnNhpuglnHhX2KVgwph+/ekxuA7O8yiFq8dYWQk+B+hJNhBapFJqb5RMIjBn/u7V82avWrP/T80suBaszMPrP7jcWm5TnULvs81RK9njeb/oKYNf+dJQcyVsAtNTQ21hVa/0vP/Us2K62YgE7lCEcMKj5eFcIHEzG9QyYo5oPa8TM8HVNH33SC/cc2jSjiVgqqGRiy13Jc6UCVTSoXwAhXCBjg6oJf0SClq8doRiLOq/hJAFTvwF6ajRe0ooAb4urG3b+NXWtrwrxs8jCjQS7v0+i8KVq7H0MySHlDLubAQ1MHvo5EVX4ABlQ2sZf9kMDAI0ihONjIwqIMr8j9qDAxbaBZUhRAWsM3dO3Tt2AQLq9+qNAurr8A4zwB2QH+nAeP8G40SVi8w0arl5wN9wTCBZnkwGpYHY2mY0fsEwZMUE2ha933b3Ne3+dv/UTAKRsEoGJ4AAICuTa8=",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/easy-connect-106bfd5f0e55.mkp",
+     "sha256": "106bfd5f0e55679614469b1652ea3438befaaac6f1ec025b4c77ba8839a00a53"
     }
    ]
   },
@@ -575,6 +636,75 @@
     {
      "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/hassframe-f2d2aea0d992.mkp",
      "sha256": "f2d2aea0d99298daebd5c04146a34ceb7a44dcd533119031d0c202ca6587d752"
+    }
+   ]
+  },
+  {
+   "id": "inkcanvas",
+   "version": "1.1.0",
+   "category": "tools",
+   "license": "MIT",
+   "author": "alhussein-jamil",
+   "source": "https://github.com/alhussein-jamil/InkCanvas",
+   "name": {
+    "en": "InkCanvas"
+   },
+   "summary": {
+    "sk": "Písanie a kreslenie perom",
+    "cs": "Psaní a kreslení perem",
+    "en": "Writing and drawing with the pen",
+    "de": "Schreiben und Zeichnen mit dem Stift",
+    "pl": "Pisanie i rysowanie piórem",
+    "fr": "Écrire et dessiner au stylet",
+    "es": "Escribir y dibujar con el lápiz",
+    "it": "Scrivere e disegnare con la penna"
+   },
+   "description": {
+    "sk": "Zápisníky so stranami a vrstvami, rôzne perá, tvary a text. Hotové strany uloží ako PDF, PNG alebo SVG. Zápisníky sú v priečinku InkCanvas a po odstránení appky v čítačke ostanú. Len pre InkPad One. Po anglicky.",
+    "cs": "Zápisníky se stránkami a vrstvami, různá pera, tvary a text. Hotové stránky uloží jako PDF, PNG nebo SVG. Zápisníky jsou ve složce InkCanvas a po odstranění aplikace ve čtečce zůstanou. Jen pro InkPad One. Anglicky.",
+    "en": "Notebooks with pages and layers, several pens, shapes and text. Saves pages as PDF, PNG or SVG. The notebooks are in the folder InkCanvas and stay on the reader when the app is removed. Only for the InkPad One. In English.",
+    "de": "Notizbücher mit Seiten und Ebenen, mehrere Stifte, Formen und Text. Speichert Seiten als PDF, PNG oder SVG. Die Notizbücher liegen im Ordner InkCanvas und bleiben nach dem Entfernen erhalten. Nur für den InkPad One. Auf Englisch.",
+    "pl": "Notatniki ze stronami i warstwami, różne pióra, kształty i tekst. Zapisuje strony jako PDF, PNG lub SVG. Notatniki są w folderze InkCanvas i zostają na czytniku po usunięciu aplikacji. Tylko dla InkPad One. Po angielsku.",
+    "fr": "Des carnets avec pages et calques, plusieurs stylos, des formes et du texte. Enregistre en PDF, PNG ou SVG. Les carnets sont dans le dossier InkCanvas et restent après la suppression de l'appli. Seulement pour l'InkPad One. En anglais.",
+    "es": "Cuadernos con páginas y capas, varios lápices, formas y texto. Guarda páginas en PDF, PNG o SVG. Los cuadernos están en la carpeta InkCanvas y se conservan al quitar la aplicación. Solo para el InkPad One. En inglés.",
+    "it": "Quaderni con pagine e livelli, varie penne, forme e testo. Salva le pagine in PDF, PNG o SVG. I quaderni sono nella cartella InkCanvas e restano dopo la rimozione dell'app. Solo per InkPad One. In inglese."
+   },
+   "main": "applications/InkCanvas.app",
+   "tested": [
+    "1030"
+   ],
+   "menu": [
+    {
+     "id": "U_InkCanvas",
+     "path": "applications/InkCanvas.app",
+     "title": {
+      "en": "InkCanvas"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/alhussein-jamil/InkCanvas/releases/download/v1.1.0/InkCanvas-v1.1.0-pb1030.tar.gz",
+     "kind": "zip",
+     "to": "",
+     "size": 458654,
+     "sha256": "408bca9759b8af77b5d6717e69269853b7e394911c1849cb5bf8a20c2b6c36d5"
+    }
+   ],
+   "icon": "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",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkcanvas-75ef2e5fcbf6.mkp",
+     "sha256": "75ef2e5fcbf624d672976d99be01cfe989c26a5ebb0edb97477458dfaf5558ef"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkcanvas-f2ffd9791327.mkp",
+     "sha256": "f2ffd97913271ae0801cded3b18c10be048098ab355afb81f065f35b77f8ccc2"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkcanvas-493f0cc68f63.mkp",
+     "sha256": "493f0cc68f63c92bf25770aa8355de71e8c497d67df3ae13cb2628c54227c07f"
     }
    ]
   },
@@ -1038,6 +1168,65 @@
    "icon": "eNrtmmtMFFcUx/+7PAQNUBHQokHWalrFplaFVDS1CtoU+FCp1bTamFQTtTXhmWy1ifZTtRpQpFbRBA3Qio1pE4OoTYvVgmk1NGl8tVLBt4DV4ooisDg9dx67M3eGXYZd+mnPB7j3nzP5zdw599xzBgQhYAEL2IDtWeUWn6zymXdGCXy0Eq+IB9G+MqIfeGPkAYl2lSUDM9Xz2cBs9XwmkKyeJwJ5XhBXhwHfq4XXgSr1fBOwST2vBOaq598BoVc8M7KBVPVLc4TA2uaJ0W5FcAd3U+94RJyxwHKWu60ZgieGMJ178N+twGlPcZsKLNcoq4FPPTM2AGs0wjIgxUP8fg2EXdMoE/ib0jFOUZBohJvDgW/6RXSNBzZolMtAZI9nRm8U8KdGWQ+Me9wfYzMQ91Cj7AAWCZ4Zwtv8tnOMAbb0g2inO9qjld7SKXrGbiBDp0S0GjPWApN7tYtHS9vsjdEChD/RKM6pwEeGiMshQK1WOgG8JHhjCC8CP2iVo0DQBSNGJjCfk/KBXO+MHKCAkxYCWQaIOsDayGlJwDHvjFpgKif9EaR7NrK+GcBKTrtJ2+Wxd8aTcOAGp30IvNLHM8opK+dwx81yCnT+CEoH0nltHGUHTqL1QznPSITfLZFnRPqfEcUzpgBL7VorsACzOM0+FhjLa68BlgJOWwK8zDM+ANZz0jG6l1mc9m8YxUEHJxIDJzjtE2CFoA/AyNvaSGOXokbrVsg0u/5ekKyNoruUl47zjF7a//O7uDshG9ui1mqCmRZyVK01x4uOmoTd9QYtVa9ug5ym1U9zZ7JuKh5QGAfYzrl9KmgnLKToHV7h1s7agNEF5Jzf7dJa0+gN1Rts9CLyi90mrXVPNW1xZDt/oaQYuk5Oi/UZpE1qa51EvzIb5If4OJSQ9c5FpE09JB01HV/E0Gy78fFBCQDBc1bZ12VEsKfPfkpZcSQbJa0ozF0iLkkSHZMtU9gofmlu4Qp2JxhJ7/spgyAiY5191Ry2nkH9HSAnbarojtwlatfmqrSgtWISf7w6SCXOuy6WAqURKm3Cz/0etj3lKVbJaeJnrmrvp8xwSYtd5Sqc/loZI2nhmXWKdn/TREmzpuzv8Vj9bKR8VHr4qvaoqjuwdXtVoyY6+xqrtm89UNelrQAPl1JEbPRWixrkVVM2kOsDjAAjwAgw/gdGW3VxcXXbUDLOZ4mp35p1fsgY+0OVM2hY+RAxDlJVEZSWn59Gp6Dl4JAwWL86/RIbXaKefPitoWCsoYrBIXeVSXxT7h+GcxRw0lVdAKOc/mdcBBLcswTggn8YT44UFR2Re9YfqYx0u6W7ejG1zyAYX4kFTsxucdIApLrdUoF6vY95Rq6yG3LY7A4VU52KVyeVXLf1PqYZ39KVL+TmssLsEJtPAzYrXp8D04x8zDJYZ0WlePdSYDKb76PyWm4pjtOG32fkY5LRRA2duB0c1K40seBNpoo7j8rRKzlUNSc7jXxMMtxxpMTQrfFs4UeMYD8Tbhr7mGNQHE2XpBlKDLHWRbL01v58TDE6QmH5jQ1+tSBU6TJrFj9H/cZipUk08DH3zuk9jqnp66sZQ+9V5dDZqZrofcwxWqKV1Y929Z33T1YVFVedcvUmeh+Te7AhVlr8uDPS/GHJvGBJCU7b6TD2MZ1L2gvYV4WCdqnRLYlVf6iIK+3R+wwu77pW//o0sSFMWZaXtyxFbAdfvWH0hnzI7Q2jWZO4V77d9rIJNB19xq/nxwVqWsN2qDrJ7uJh1Ppe9CPjPiW9mFPcp3mKV9s9XxmOkoznw2xN0jaIumT0bO+zpGULi8/c+WhQjKOjxADaJghnLbDU6l2PWMSvnNtEt5jaQTBqpK8B7DkWAO8Z+b4LvMmeQ+r8a00zHLSDbWXNrMe/Y0XIVSPfpmBYWXLsai6jlBzzyCxjJyH+kaQyYKGxc7p8VAnCPYJ8aZaRAeyVpWxgl7FzKbBYHu6Rv0ybYcS7v+bT2dBo7HwOmCkP/wbGmWWEAU9liTbCXWPn20C88t2GNqlZBkWKIlF2Mq47BSdlMGUsXzBIhmrIm94rwPA7Q/zbA12i/J1BNeRN75U+MIav5pVR4TujwhvjWaXdRxvIPxsELGABU+w/aUzu9A=="
   },
   {
+   "id": "mmiv",
+   "version": "1.0.0",
+   "category": "games",
+   "license": "GPL-3.0",
+   "author": "jvanheerikhuize",
+   "source": "https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen",
+   "name": {
+    "en": "World of Xeen"
+   },
+   "summary": {
+    "sk": "Might and Magic IV a V, treba dáta hry",
+    "cs": "Might and Magic IV a V, chce data hry",
+    "en": "Might and Magic IV and V, needs the game",
+    "de": "Might and Magic IV und V, Spieldaten nötig",
+    "pl": "Might and Magic IV i V, wymaga plików gry",
+    "fr": "Might and Magic IV et V, avec vos fichiers",
+    "es": "Might and Magic IV y V, requiere el juego",
+    "it": "Might and Magic IV e V, serve il gioco"
+   },
+   "description": {
+    "sk": "Spustí klasické RPG cez ScummVM. Samotná hra v balíku nie je: súbory xeen.cc, dark.cc a intro.cc z vlastnej kúpenej kópie nahrajte cez USB do applications/mmiv/game. Uloží sa sama, keď čítačka zaspí. Autor ju skúšal na Touch Lux 5. Po anglicky.",
+    "cs": "Spustí klasické RPG přes ScummVM. Samotná hra v balíku není: soubory xeen.cc, dark.cc a intro.cc z vlastní koupené kopie nahrajte přes USB do applications/mmiv/game. Uloží se sama, když čtečka usne. Autor ji zkoušel na Touch Lux 5. Anglicky.",
+    "en": "Runs the classic RPG with ScummVM. The game itself is not included: copy xeen.cc, dark.cc and intro.cc from your own bought copy to applications/mmiv/game over USB. It saves by itself when the reader goes to sleep. The author tried it on a Touch Lux 5. In English.",
+    "de": "Startet das klassische Rollenspiel mit ScummVM. Das Spiel selbst ist nicht dabei: Kopieren Sie xeen.cc, dark.cc und intro.cc aus Ihrer gekauften Kopie per USB nach applications/mmiv/game. Speichert selbst, wenn der Reader schläft. Erprobt auf Touch Lux 5. Auf Englisch.",
+    "pl": "Uruchamia klasyczne RPG przez ScummVM. Samej gry nie ma w pakiecie: pliki xeen.cc, dark.cc i intro.cc z własnej kupionej kopii skopiuj przez USB do applications/mmiv/game. Zapisuje się sama, gdy czytnik zasypia. Autor sprawdził ją na Touch Lux 5. Po angielsku.",
+    "fr": "Lance le RPG classique avec ScummVM. Le jeu n'est pas fourni : copiez xeen.cc, dark.cc et intro.cc de votre copie achetée dans applications/mmiv/game par USB. Sauvegarde seule à la mise en veille. L'auteur l'a essayé sur une Touch Lux 5. En anglais.",
+    "es": "Ejecuta el RPG clásico con ScummVM. El juego no se incluye: copie xeen.cc, dark.cc e intro.cc de su copia comprada a applications/mmiv/game por USB. Se guarda solo cuando el lector se suspende. El autor lo probó en un Touch Lux 5. En inglés.",
+    "it": "Avvia il classico GDR con ScummVM. Il gioco non è incluso: copi xeen.cc, dark.cc e intro.cc dalla sua copia acquistata in applications/mmiv/game via USB. Si salva da solo quando il lettore va in pausa. L'autore l'ha provato su Touch Lux 5. In inglese."
+   },
+   "main": "applications/mmiv.app",
+   "tested": [
+    "628"
+   ],
+   "menu": [
+    {
+     "id": "U_mmiv",
+     "path": "applications/mmiv.app",
+     "title": {
+      "en": "World of Xeen"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen/releases/download/v1.0.0/mmiv-1.0.0-pocketbook.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "from": "mmiv-1.0.0/applications/",
+     "size": 6946941,
+     "sha256": "d37153969c025d5a325621f3e9c324e8e8c5a18368304be975773ab786957faf"
+    }
+   ],
+   "data": [
+    "applications/mmiv"
+   ],
+   "icon": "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"
+  },
+  {
    "id": "opds-client",
    "version": "2026.4.12",
    "category": "library",
@@ -1092,6 +1281,65 @@
     "applications/OPDSClient"
    ],
    "icon": "eNrtmFtIFFEYx7/1gqukUSB4oYcgX1QQzCQKZRMJLfUhDVPUKGHxUgYSSUmtUuSg1oMipE+2IlReekl9sMALgig+KIIWFeq6EARaKq3u6p7OmRl1150Zx/GMEM3/ac583/l+u3Muc+aPkCZNmjRp+g+0srSstOvy0opE1Gkuz0+JCfMFVj4h0YYbZS2ja/JKr402l2UbokN8uN6+YTEp+eVm5940MwjJKyLr5ZRTsv63hqwIL8HO5r2ppt1Y4Ikgt9yQ4k+bwvU3Bx9EuqUGnQjcbZgEGJk94xYb19qwTva3MzlR/J+H8CfznoS5x+F82Ccqh2nvn7RucAHbwnhPpjDD5FlmfaIlO5grkzftHprO435AQPqriXXPnibZDKKt4Xuh7NgUWHZvWgrYMQgt6bUJ9zoYA8velcz+ZIYfFwcTQNrJ3Q7RLgdmYI1lkKrxs+R6Np5cZ4xJ5SthIDQQS+ZcJ0KdZO7EDkhnK2MgR40fgK6qSgegZzaRKgyEJs9wczVict9UxQy0nEIQqb+QigxkT8UIO1KVcag8jaExNIbG0Bga4wgZlg+NDNPYs6gaY6Y6lj/w6mKrZ9VgWIzebp8R179TZ9TqSWV9UklFRXESe+1fT5dhy2OPo138h9ZaZxppF9goMmwJuOL5EdfAMDkEJ9roMQpxPeOeY5ajDN/Mp8aoxdVeeMbI7XpKjEV/gFKhYDGeBPN0GDfxWAh+3djxmNymwijF62JEODoE4P2ZBsOAJ61YGE/hpzQYIQDdYuEOgDgaDLyiRT2OVT3orFQYSeJx/CB7qTCKxONGgCYqjEfi8YcAz/8ZxlE8q6MYc/2qqE/oR2fuhgJ0ioXfApyjsQYvAaSLha9Q2kvu4D1xWMS3obUnmm4BxAt6DfY4gEJZe7ukv8u+owJ2XhPuKsJb2YIkI9Ld380uaxbwd9m+9TilVvhdu+3vRgozZPm7EmeGu3s6ezDMMv1d/uyTSIy/IdcCg3HkTOrq73p4yM62ulY5/u72Ga6A3E7r4BfjyrurXGIlaRF/t7WuzYlkydPf3RnL++xpV28wVlQYDX6sbRovPEwy5O7v8gze33U7U89tXsNPqwUpk4u/yzIcNay/ezHnrI7/Noh79gXn/cE7ovcbpFTb/i5huPi71r4mhmnqs/JZv/HA+/YqhvD+Lp5QCRL+7k+8LgKGlENYf5eTuL+7eBrg+IRyiCx/9yueIMEzh4Bw/m6KpL87dRLg1NwhIPYcgNx9/N3RY/if/jgExNm2//r9iMctZhmpq/d4D7qwpjLkNV6blzdUhjTgqZG7pTKkUmhzp62SI2DImYCaNGlCfwE7MPTm"
+  },
+  {
+   "id": "pbnotes",
+   "version": "1.10.1",
+   "category": "tools",
+   "license": "MIT",
+   "author": "voneinem",
+   "source": "https://github.com/voneinem/notes-pocketbook",
+   "name": {
+    "en": "PB Notes"
+   },
+   "summary": {
+    "sk": "Poznámky z vášho Nextcloudu",
+    "cs": "Poznámky z vašeho Nextcloudu",
+    "en": "Notes from your Nextcloud",
+    "de": "Notizen aus Ihrer Nextcloud",
+    "pl": "Notatki z Twojego Nextclouda",
+    "fr": "Les notes de votre Nextcloud",
+    "es": "Las notas de su Nextcloud",
+    "it": "Le note del suo Nextcloud"
+   },
+   "description": {
+    "sk": "Číta, píše a synchronizuje poznámky zo servera Nextcloud, aj bez internetu. Vie odkazy, tabuľky a zoznamy úloh. Potrebuje účet Nextcloud, použite preň heslo pre aplikácie. Len pre InkPad One.",
+    "cs": "Čte, píše a synchronizuje poznámky ze serveru Nextcloud, i bez internetu. Umí odkazy, tabulky a seznamy úkolů. Potřebuje účet Nextcloud, použijte pro něj heslo aplikace. Jen pro InkPad One.",
+    "en": "Reads, writes and syncs notes with a Nextcloud server, also offline. With links, tables and task lists. Needs a Nextcloud account; use an app password for it. Only for the InkPad One.",
+    "de": "Liest, schreibt und synchronisiert Notizen mit einem Nextcloud-Server, auch offline. Mit Links, Tabellen und Aufgabenlisten. Braucht ein Nextcloud-Konto, am besten mit App-Passwort. Nur für den InkPad One.",
+    "pl": "Czyta, zapisuje i synchronizuje notatki z serwerem Nextcloud, także offline. Obsługuje linki, tabele i listy zadań. Wymaga konta Nextcloud; użyj hasła aplikacji. Tylko dla InkPad One.",
+    "fr": "Lit, écrit et synchronise les notes d'un serveur Nextcloud, même hors ligne. Avec liens, tableaux et listes de tâches. Il faut un compte Nextcloud, de préférence avec un mot de passe d'application. Seulement pour l'InkPad One.",
+    "es": "Lee, escribe y sincroniza notas con un servidor Nextcloud, también sin conexión. Con enlaces, tablas y listas de tareas. Necesita una cuenta de Nextcloud; use una contraseña de aplicación. Solo para el InkPad One.",
+    "it": "Legge, scrive e sincronizza le note con un server Nextcloud, anche offline. Con link, tabelle ed elenchi di attività. Serve un account Nextcloud; usi una password per le app. Solo per InkPad One."
+   },
+   "main": "applications/pbnotes.app",
+   "tested": [
+    "1030"
+   ],
+   "menu": [
+    {
+     "id": "U_pbnotes",
+     "path": "applications/pbnotes.app",
+     "title": {
+      "en": "PB Notes"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/voneinem/notes-pocketbook/releases/download/v1.10.1/pbnotes-inkpad-one-1.10.1.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "from": "applications/",
+     "size": 2638866,
+     "sha256": "610c52f8fc51ad8dc0454faddc08edc9b21d20fe495cabaa0ca35e27d9a7eb1f"
+    }
+   ],
+   "data": [
+    "system/pbnotes"
+   ],
+   "icon": "eNrtmc1rE0EUwN/sZlMMUuxBD9pKKyImKiRVCyYliQevfsWDIJgonjQR2z9ABEEU9aSCf4GoVFEv1p604KlK/KBa60XwICSpVqhlk92Zceu58e2blbDS+Z3f8ts3M+/tzoyUGo3GP0LKn08r2SFgQGHrcPFu/c/TfhSLdzaCGrGr3/1IhGwcBzAYoxsYMyH7QXJcUT8MUaaYB0Qh9Q7PhB/zAtWxYOccpnDvBVIsSUZdxGH3m1Y0CJYV/YQ4ngGDoFxAHOfY6ivVqaoqr6uP+tgQ4tgL8VqwEs5BFIlIw44ad7gyi95bGojDgLy0A2RhyzyYSIypHdqhHSvIIVyHgitCmof9cuzBmH8m5hUcN7ppX78Tguzgm6013QRi0CI7RIX4Fc9y+ljNT4yT+Bra+qDBdb/6/3tiy6bQDOucN26Vz5b9Uilf/KzgGCVuEjIu2eFuYqu6CERUeuJ1Yk8sCYV1Ndcg0dJ1rh2h6YlNCq2w9sTZU8nBpF9Syf3P6Q5RIPaS9Q69J26jHsXQe6J8ONBLoK/3UljXrkND/8NpR2gcf9+A/BPHZNq0zPbsm1r28J62r02DabTHggPLjinNkUNaYDG4Q746WmjPkUJpOvhYdWRducimhusa7ICjE2f62yH1y989YnsHdjeRg8Q3/IavPU3PEUFiTrK148JRVghRS0AcCboPcCbAhDTl7RgrI0H1nsjAWy9UDYc30gwmkSj3GsCeL9JWmRJh84Uig0PoswvDAPlpL2ubjJQ/SoxtmEXfRc4MAotffq+QR+1mBljPE4Hm4co3uwGM/gydRBfAuseS4+XFZWPEUL1GPTjjLV8/Uyfdj+d3mXS2nH4RpA1pNCuT38O7MKk="
   },
   {
    "id": "pocketbeam",
@@ -1234,6 +1482,63 @@
    ]
   },
   {
+   "id": "pocketchat",
+   "version": "1.0.0",
+   "category": "tools",
+   "license": "MIT",
+   "author": "T3XMK2",
+   "source": "https://github.com/T3XMK2/PocketChat",
+   "name": {
+    "en": "PocketChat"
+   },
+   "summary": {
+    "sk": "Rozhovory s AI postavami cez váš server",
+    "cs": "Rozhovory s AI postavami přes váš server",
+    "en": "Chat with AI characters on your server",
+    "de": "Chat mit KI-Figuren über Ihren Server",
+    "pl": "Rozmowy z postaciami AI przez Twój serwer",
+    "fr": "Discutez avec des personnages IA via votre serveur",
+    "es": "Charle con personajes de IA en su servidor",
+    "it": "Chatta con personaggi IA sul suo server"
+   },
+   "description": {
+    "sk": "Posiela správy jazykovému modelu a ukazuje odpovede postáv, ktoré si vytvoríte. Potrebuje vlastný server Ollama alebo službu kompatibilnú s OpenAI. Čo napíšete, ide na tento server. Rozhovory ostávajú v čítačke. Po anglicky.",
+    "cs": "Posílá zprávy jazykovému modelu a ukazuje odpovědi postav, které si vytvoříte. Potřebuje vlastní server Ollama nebo službu kompatibilní s OpenAI. Co napíšete, jde na tento server. Rozhovory zůstávají ve čtečce. Anglicky.",
+    "en": "Sends messages to a language model and shows the replies of characters you create. Needs your own Ollama server or a service compatible with OpenAI. What you write goes to that server. The chats stay on the reader. In English.",
+    "de": "Schickt Nachrichten an ein Sprachmodell und zeigt die Antworten der Figuren, die Sie anlegen. Braucht einen eigenen Ollama-Server oder einen OpenAI-kompatiblen Dienst, der alles Geschriebene erhält. Die Chats bleiben auf dem Reader. Auf Englisch.",
+    "pl": "Wysyła wiadomości do modelu językowego i pokazuje odpowiedzi postaci, które stworzysz. Wymaga własnego serwera Ollama lub usługi zgodnej z OpenAI. To, co napiszesz, trafia na ten serwer. Rozmowy zostają na czytniku. Po angielsku.",
+    "fr": "Envoie des messages à un modèle de langage et affiche les réponses des personnages que vous créez. Il faut votre serveur Ollama ou un service compatible OpenAI, qui reçoit ce que vous écrivez. Les discussions restent sur la liseuse. En anglais.",
+    "es": "Envía mensajes a un modelo de lenguaje y muestra las respuestas de los personajes que cree. Necesita su propio servidor Ollama o un servicio compatible con OpenAI, que recibe lo que escriba. Las charlas se quedan en el lector. En inglés.",
+    "it": "Invia messaggi a un modello linguistico e mostra le risposte dei personaggi che crea. Serve un suo server Ollama o un servizio compatibile con OpenAI, che riceve ciò che scrive. Le chat restano sul lettore. In inglese."
+   },
+   "main": "applications/PocketChat.app",
+   "tested": [],
+   "menu": [
+    {
+     "id": "U_PocketChat",
+     "path": "applications/PocketChat.app",
+     "title": {
+      "en": "PocketChat"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/T3XMK2/PocketChat/releases/download/v1.0.0/PocketChat-1.0.0.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "from": "PocketChat.app",
+     "size": 1087161,
+     "sha256": "c634341b9ac556c328f055d888713d8bbc116e39d4cf2f3d47d707c0cab93d7a"
+    }
+   ],
+   "data": [
+    "applications/PocketChatData"
+   ],
+   "icon": "eNrtmT1vE0EQhl8QVNgUSJAQuUhBiYSJ6KigoaaxnfyGGNsXEGVaFJwTPd05mJqCfIiaAhK7pqFDMUkFQsJBzu0yhyiwvXe++GaQi3nL29M+3p2vm7G1KpVKJSDT2fKfTS1/q2MmEXr1BWTUQv1r4hk2cmBQrhl/lp/l6I3rFe/p1PIq89Eey/24U0SIpb0wmz3D3dsRJOYkG7RWO83uNYMabbTpXDrKA3Ue33xENum5Fup0Uac8jEER8FzWIKfd4wqyHaDgsMg+eVTIxQjngM7441dAhS9blIDX40+fA4/5GGtAc/zpOrDOx3DvpgxlKONMDNNK+6nQMtMygvQlPJhlhmml/VSY/q7Ud5WhDGVI5/aW4WEEZ8m0M8xIyu1cd6W+qwxl/FUTWONjeM5pRvs/9M4HwDzrDKDrnmXscjG23bMM2wCWBkwzmVsxxj2+DNR4GKtAzj1UJM9CleEkgypt5LvXTIXWijtZZ33bdFFYiSsv/eWowM2VG7E1O3wzoWlrlK5Fe6z0Y3+D2cwn1tOTcqqmKu8nFskjr/DPyyPp4Pv9NISCdzzpPk237f+p2HdHGYdF2qGU3LT57a7JkNY+3wDOMaZNB+MjGfPCSyvJeEfecOmtlWQEF4Er760k48V5YPGTFWSYJ+RQN79YQcavKMfc+2YFGT8eEOJh3woyetHfGdXQCjIkIm+EIRJ5wwyZyBti3KHIu/rBijIgE3kjjOKhlWbIRN5QV1s+kUVQVxuEVqVSqWZGvwEqUOQP"
+  },
+  {
    "id": "pocketdeck",
    "version": "0.1.5",
    "category": "reading",
@@ -1370,6 +1675,86 @@
     {
      "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pocketpuzzles-bef6416da5ec.mkp",
      "sha256": "bef6416da5ec101161eb073bca370a2ad14fb9f95fb32b13fba549e263ea4651"
+    }
+   ]
+  },
+  {
+   "id": "pokopds",
+   "version": "0.1.0",
+   "category": "library",
+   "license": "AGPL-3.0",
+   "author": "realcnbs",
+   "source": "https://github.com/realcnbs/PokOPDS",
+   "name": {
+    "en": "PokOPDS"
+   },
+   "summary": {
+    "sk": "Knihy z OPDS katalógov, aj viac naraz",
+    "cs": "Knihy z OPDS katalogů, i více najednou",
+    "en": "Books from OPDS catalogues, several at once",
+    "de": "Bücher aus OPDS-Katalogen, auch mehrere",
+    "pl": "Książki z katalogów OPDS, także kilka naraz",
+    "fr": "Livres des catalogues OPDS, même par lots",
+    "es": "Libros de catálogos OPDS, varios a la vez",
+    "it": "Libri dai cataloghi OPDS, anche più insieme"
+   },
+   "description": {
+    "sk": "Prechádza OPDS katalógy, hľadá v nich, ukladá si záložky a stiahne aj viac kníh naraz do priečinka Books/PokOPDS. V knižnici sa ukážu po ukončení appky. Heslá ku katalógom sú v čítačke uložené bez šifrovania. Zaberie asi 110 MB a inštalácia trvá niekoľko minút. Po anglicky.",
+    "cs": "Prochází OPDS katalogy, hledá v nich, ukládá si záložky a stáhne i více knih najednou do složky Books/PokOPDS. V knihovně se ukážou po ukončení aplikace. Hesla ke katalogům jsou ve čtečce uložena bez šifrování. Zabere asi 110 MB a instalace trvá několik minut. Anglicky.",
+    "en": "Browses and searches OPDS catalogues, keeps bookmarks and downloads several books at once to Books/PokOPDS. They show up in the library after you exit the app. Catalogue passwords are stored on the reader unencrypted. It takes about 110 MB and a few minutes to install. In English.",
+    "de": "Durchsucht OPDS-Kataloge, merkt sich Lesezeichen und lädt mehrere Bücher auf einmal nach Books/PokOPDS. In der Bibliothek erscheinen sie nach dem Beenden der App. Passwörter liegen unverschlüsselt auf dem Reader. Belegt etwa 110 MB, die Installation dauert einige Minuten. Auf Englisch.",
+    "pl": "Przegląda i przeszukuje katalogi OPDS, zapisuje zakładki i pobiera kilka książek naraz do Books/PokOPDS. W bibliotece pojawią się po zamknięciu aplikacji. Hasła do katalogów są na czytniku zapisane bez szyfrowania. Zajmuje około 110 MB, a instalacja trwa kilka minut. Po angielsku.",
+    "fr": "Parcourt les catalogues OPDS, y cherche, garde des signets et télécharge plusieurs livres à la fois dans Books/PokOPDS. Ils apparaissent dans la bibliothèque après avoir quitté l'appli. Les mots de passe sont enregistrés sans chiffrement. Occupe environ 110 Mo, l'installation prend quelques minutes. En anglais.",
+    "es": "Explora catálogos OPDS, busca en ellos, guarda marcadores y descarga varios libros a la vez en Books/PokOPDS. Aparecen en la biblioteca al salir de la aplicación. Las contraseñas se guardan en el lector sin cifrar. Ocupa unos 110 MB y tarda unos minutos en instalarse. En inglés.",
+    "it": "Sfoglia i cataloghi OPDS, cerca, salva segnalibri e scarica più libri insieme in Books/PokOPDS. Compaiono nella biblioteca dopo l'uscita dall'app. Le password sono salvate sul lettore senza cifratura. Occupa circa 110 MB e l'installazione richiede alcuni minuti. In inglese."
+   },
+   "main": "applications/PokOPDS.app",
+   "tested": [
+    "700"
+   ],
+   "menu": [
+    {
+     "id": "U_PokOPDS",
+     "path": "applications/PokOPDS.app",
+     "title": {
+      "en": "PokOPDS"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/realcnbs/PokOPDS/releases/download/v0.1.0/PokOPDS-0.1.0.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 65378672,
+     "sha256": "e390d20d7e19bac4df55996242910e5109bdbe3fd09d9beb04ac2733c0297f5b"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/realcnbs/PokOPDS/releases/download/v0.1.0/PokOPDS-0.1.0.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 65378672,
+     "sha256": "e390d20d7e19bac4df55996242910e5109bdbe3fd09d9beb04ac2733c0297f5b"
+    }
+   ],
+   "data": [
+    "system/config/pokopds"
+   ],
+   "icon": "eNrtmktIVFEYx8/jzsPCjTiOOj6KEhUC3Sg5ZSBmRIuIWhVBtbONghAFQg9aBkFW0EJqE4W9XNgiAlfSIigsRaxkHClyMeKznNHuPed07mMsqDn3zn1A4f3P5ly49/zOdx7fOef7hjFfvnxtLg3tQsCGwtGms4/nGVOoOWI4BCCwq6ruSU4xZewFkr36IcK8ceGeZXNIJbRvBoC8fXWvmGzG0LsK6sp+a0VZSuiRGaTS9nBgrH2JAXxi0l06A5aUl/FfqT7FcCkvi1VWjLX6uRAKvRZDVAYEBZOZ1Uw6MxvhZQTKU7wsVnpx4v5RSYdgULNCqDljRntYKtEYse/WltbbAzpEAj1CQwxGgiqU0HmDsczLZiIKr/aCNvMhCk5ZsGOaEUbZgsFYYdSKHZxyXrNEAl3MIwajMmtTIRDElrxi8FEYD6orBYGnnjE45Ig6JBh2eseQ6QO1sxBo9o5B2IeAVkOpdwzKFiOapyjwkpEpB6oHgl4y1nQG+IcZipxbxj7ukEGpmQmOGbyKkVt9uXTjWUaDOGJQsn5SuA02TlPikCGza0ASKAg6HDMo242x8OgT/Kx944jRhMSMQNIpQ2ZXQFDYV3uI476iq4eEY759nBEX5u7g5d5cuti/4HzuMlN3QtzwJVTkS2T6//hEn2GZQRTBUVRRXNk/vJ+7lCU6W+Pxlr8qHj/2UoM4YhA6FRXfox6q9wGHPvE0COGcQkFQnabU6Xg0IlFwAEL0yalvJ6wDBgQXXIwL55hDOxQ2ZHKv7XY8Hvy5f1sgV4AAoqKudUJdWB/pife5NJZyZ52LL/YKdcVfUZJb1Pe7PsNn/I8MoqQ8ZqgHDRr1kpHghB8jvQVanMgbRjjJZq/W63uDV4ytMzcjfOfB3jCqdUYDABLyyo5aI06NYfa8gWGFy4wW/Q0jQK3nEEpcZpwCGzdkpJpSWBSJNHxzl3EbZE9qnLWv783X1Nz8klWCRcZkIHucAQ0v8s80WWLQ/Ub0Hx9fYUTWY+AuM9glPWQOo2ssQ72xg2QnFmz7wpiskPykkLQ54x3eGI/Y3TU7yb+YKeP67/Oq9tzQWCKZj6aTH6OmjBO/1ofursIFecpwEAJGs94KHYQkZDuPZ8FfQZRH2u7PHJ7Y72ovFXZs5OJsZiNFsfCDIAAlsIMN1GsLEUFbkkCNgDFarDZjgLHMvfYt9u0IPxdN79HDO1sH+ZlE9V13zrTUVcUq8lZ1+7D/JwFfvjadfgJmChsd",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pokopds-5e5651f89200.mkp",
+     "sha256": "5e5651f8920068e8c1ae1e1ce84f3d2fb0f074ef628900196619b291db8a8bc4"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pokopds-d707e3f19eb6.mkp",
+     "sha256": "d707e3f19eb640daebd7f880542ba3acfdcb3775f53f8fdbcd6b408e451354db"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pokopds-e1eefed966c6.mkp",
+     "sha256": "e1eefed966c6711af11d714c30cfba1488cabb1f579afc6f0a65ed0107c8682f"
     }
    ]
   },

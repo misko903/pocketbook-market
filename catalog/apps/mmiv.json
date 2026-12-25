@@ -1,0 +1,56 @@
+{
+  "id": "mmiv",
+  "version": "1.0.0",
+  "category": "games",
+  "license": "GPL-3.0",
+  "author": "jvanheerikhuize",
+  "source": "https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen",
+  "name": {
+    "en": "World of Xeen"
+  },
+  "summary": {
+    "sk": "Might and Magic IV a V, treba dáta hry",
+    "cs": "Might and Magic IV a V, chce data hry",
+    "en": "Might and Magic IV and V, needs the game",
+    "de": "Might and Magic IV und V, Spieldaten nötig",
+    "pl": "Might and Magic IV i V, wymaga plików gry",
+    "fr": "Might and Magic IV et V, avec vos fichiers",
+    "es": "Might and Magic IV y V, requiere el juego",
+    "it": "Might and Magic IV e V, serve il gioco"
+  },
+  "description": {
+    "sk": "Spustí klasické RPG cez ScummVM. Samotná hra v balíku nie je: súbory xeen.cc, dark.cc a intro.cc z vlastnej kúpenej kópie nahrajte cez USB do applications/mmiv/game. Uloží sa sama, keď čítačka zaspí. Autor ju skúšal na Touch Lux 5. Po anglicky.",
+    "cs": "Spustí klasické RPG přes ScummVM. Samotná hra v balíku není: soubory xeen.cc, dark.cc a intro.cc z vlastní koupené kopie nahrajte přes USB do applications/mmiv/game. Uloží se sama, když čtečka usne. Autor ji zkoušel na Touch Lux 5. Anglicky.",
+    "en": "Runs the classic RPG with ScummVM. The game itself is not included: copy xeen.cc, dark.cc and intro.cc from your own bought copy to applications/mmiv/game over USB. It saves by itself when the reader goes to sleep. The author tried it on a Touch Lux 5. In English.",
+    "de": "Startet das klassische Rollenspiel mit ScummVM. Das Spiel selbst ist nicht dabei: Kopieren Sie xeen.cc, dark.cc und intro.cc aus Ihrer gekauften Kopie per USB nach applications/mmiv/game. Speichert selbst, wenn der Reader schläft. Erprobt auf Touch Lux 5. Auf Englisch.",
+    "pl": "Uruchamia klasyczne RPG przez ScummVM. Samej gry nie ma w pakiecie: pliki xeen.cc, dark.cc i intro.cc z własnej kupionej kopii skopiuj przez USB do applications/mmiv/game. Zapisuje się sama, gdy czytnik zasypia. Autor sprawdził ją na Touch Lux 5. Po angielsku.",
+    "fr": "Lance le RPG classique avec ScummVM. Le jeu n'est pas fourni : copiez xeen.cc, dark.cc et intro.cc de votre copie achetée dans applications/mmiv/game par USB. Sauvegarde seule à la mise en veille. L'auteur l'a essayé sur une Touch Lux 5. En anglais.",
+    "es": "Ejecuta el RPG clásico con ScummVM. El juego no se incluye: copie xeen.cc, dark.cc e intro.cc de su copia comprada a applications/mmiv/game por USB. Se guarda solo cuando el lector se suspende. El autor lo probó en un Touch Lux 5. En inglés.",
+    "it": "Avvia il classico GDR con ScummVM. Il gioco non è incluso: copi xeen.cc, dark.cc e intro.cc dalla sua copia acquistata in applications/mmiv/game via USB. Si salva da solo quando il lettore va in pausa. L'autore l'ha provato su Touch Lux 5. In inglese."
+  },
+  "main": "applications/mmiv.app",
+  "tested": [
+    "628"
+  ],
+  "menu": [
+    {
+      "id": "U_mmiv",
+      "path": "applications/mmiv.app",
+      "title": {
+        "en": "World of Xeen"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen/releases/download/v1.0.0/mmiv-1.0.0-pocketbook.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "from": "mmiv-1.0.0/applications/"
+    }
+  ],
+  "data": [
+    "applications/mmiv"
+  ]
+}

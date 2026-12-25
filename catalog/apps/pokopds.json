@@ -1,0 +1,61 @@
+{
+  "id": "pokopds",
+  "version": "0.1.0",
+  "category": "library",
+  "license": "AGPL-3.0",
+  "author": "realcnbs",
+  "source": "https://github.com/realcnbs/PokOPDS",
+  "name": {
+    "en": "PokOPDS"
+  },
+  "summary": {
+    "sk": "Knihy z OPDS katalógov, aj viac naraz",
+    "cs": "Knihy z OPDS katalogů, i více najednou",
+    "en": "Books from OPDS catalogues, several at once",
+    "de": "Bücher aus OPDS-Katalogen, auch mehrere",
+    "pl": "Książki z katalogów OPDS, także kilka naraz",
+    "fr": "Livres des catalogues OPDS, même par lots",
+    "es": "Libros de catálogos OPDS, varios a la vez",
+    "it": "Libri dai cataloghi OPDS, anche più insieme"
+  },
+  "description": {
+    "sk": "Prechádza OPDS katalógy, hľadá v nich, ukladá si záložky a stiahne aj viac kníh naraz do priečinka Books/PokOPDS. V knižnici sa ukážu po ukončení appky. Heslá ku katalógom sú v čítačke uložené bez šifrovania. Zaberie asi 110 MB a inštalácia trvá niekoľko minút. Po anglicky.",
+    "cs": "Prochází OPDS katalogy, hledá v nich, ukládá si záložky a stáhne i více knih najednou do složky Books/PokOPDS. V knihovně se ukážou po ukončení aplikace. Hesla ke katalogům jsou ve čtečce uložena bez šifrování. Zabere asi 110 MB a instalace trvá několik minut. Anglicky.",
+    "en": "Browses and searches OPDS catalogues, keeps bookmarks and downloads several books at once to Books/PokOPDS. They show up in the library after you exit the app. Catalogue passwords are stored on the reader unencrypted. It takes about 110 MB and a few minutes to install. In English.",
+    "de": "Durchsucht OPDS-Kataloge, merkt sich Lesezeichen und lädt mehrere Bücher auf einmal nach Books/PokOPDS. In der Bibliothek erscheinen sie nach dem Beenden der App. Passwörter liegen unverschlüsselt auf dem Reader. Belegt etwa 110 MB, die Installation dauert einige Minuten. Auf Englisch.",
+    "pl": "Przegląda i przeszukuje katalogi OPDS, zapisuje zakładki i pobiera kilka książek naraz do Books/PokOPDS. W bibliotece pojawią się po zamknięciu aplikacji. Hasła do katalogów są na czytniku zapisane bez szyfrowania. Zajmuje około 110 MB, a instalacja trwa kilka minut. Po angielsku.",
+    "fr": "Parcourt les catalogues OPDS, y cherche, garde des signets et télécharge plusieurs livres à la fois dans Books/PokOPDS. Ils apparaissent dans la bibliothèque après avoir quitté l'appli. Les mots de passe sont enregistrés sans chiffrement. Occupe environ 110 Mo, l'installation prend quelques minutes. En anglais.",
+    "es": "Explora catálogos OPDS, busca en ellos, guarda marcadores y descarga varios libros a la vez en Books/PokOPDS. Aparecen en la biblioteca al salir de la aplicación. Las contraseñas se guardan en el lector sin cifrar. Ocupa unos 110 MB y tarda unos minutos en instalarse. En inglés.",
+    "it": "Sfoglia i cataloghi OPDS, cerca, salva segnalibri e scarica più libri insieme in Books/PokOPDS. Compaiono nella biblioteca dopo l'uscita dall'app. Le password sono salvate sul lettore senza cifratura. Occupa circa 110 MB e l'installazione richiede alcuni minuti. In inglese."
+  },
+  "main": "applications/PokOPDS.app",
+  "tested": [
+    "700"
+  ],
+  "menu": [
+    {
+      "id": "U_PokOPDS",
+      "path": "applications/PokOPDS.app",
+      "title": {
+        "en": "PokOPDS"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/realcnbs/PokOPDS/releases/download/v0.1.0/PokOPDS-0.1.0.zip",
+      "kind": "zip",
+      "to": ""
+    },
+    {
+      "platform": "rk3566",
+      "url": "https://github.com/realcnbs/PokOPDS/releases/download/v0.1.0/PokOPDS-0.1.0.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ],
+  "data": [
+    "system/config/pokopds"
+  ]
+}

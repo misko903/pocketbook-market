@@ -1,0 +1,52 @@
+{
+  "id": "inkcanvas",
+  "version": "1.1.0",
+  "category": "tools",
+  "license": "MIT",
+  "author": "alhussein-jamil",
+  "source": "https://github.com/alhussein-jamil/InkCanvas",
+  "name": {
+    "en": "InkCanvas"
+  },
+  "summary": {
+    "sk": "Písanie a kreslenie perom",
+    "cs": "Psaní a kreslení perem",
+    "en": "Writing and drawing with the pen",
+    "de": "Schreiben und Zeichnen mit dem Stift",
+    "pl": "Pisanie i rysowanie piórem",
+    "fr": "Écrire et dessiner au stylet",
+    "es": "Escribir y dibujar con el lápiz",
+    "it": "Scrivere e disegnare con la penna"
+  },
+  "description": {
+    "sk": "Zápisníky so stranami a vrstvami, rôzne perá, tvary a text. Hotové strany uloží ako PDF, PNG alebo SVG. Zápisníky sú v priečinku InkCanvas a po odstránení appky v čítačke ostanú. Len pre InkPad One. Po anglicky.",
+    "cs": "Zápisníky se stránkami a vrstvami, různá pera, tvary a text. Hotové stránky uloží jako PDF, PNG nebo SVG. Zápisníky jsou ve složce InkCanvas a po odstranění aplikace ve čtečce zůstanou. Jen pro InkPad One. Anglicky.",
+    "en": "Notebooks with pages and layers, several pens, shapes and text. Saves pages as PDF, PNG or SVG. The notebooks are in the folder InkCanvas and stay on the reader when the app is removed. Only for the InkPad One. In English.",
+    "de": "Notizbücher mit Seiten und Ebenen, mehrere Stifte, Formen und Text. Speichert Seiten als PDF, PNG oder SVG. Die Notizbücher liegen im Ordner InkCanvas und bleiben nach dem Entfernen erhalten. Nur für den InkPad One. Auf Englisch.",
+    "pl": "Notatniki ze stronami i warstwami, różne pióra, kształty i tekst. Zapisuje strony jako PDF, PNG lub SVG. Notatniki są w folderze InkCanvas i zostają na czytniku po usunięciu aplikacji. Tylko dla InkPad One. Po angielsku.",
+    "fr": "Des carnets avec pages et calques, plusieurs stylos, des formes et du texte. Enregistre en PDF, PNG ou SVG. Les carnets sont dans le dossier InkCanvas et restent après la suppression de l'appli. Seulement pour l'InkPad One. En anglais.",
+    "es": "Cuadernos con páginas y capas, varios lápices, formas y texto. Guarda páginas en PDF, PNG o SVG. Los cuadernos están en la carpeta InkCanvas y se conservan al quitar la aplicación. Solo para el InkPad One. En inglés.",
+    "it": "Quaderni con pagine e livelli, varie penne, forme e testo. Salva le pagine in PDF, PNG o SVG. I quaderni sono nella cartella InkCanvas e restano dopo la rimozione dell'app. Solo per InkPad One. In inglese."
+  },
+  "main": "applications/InkCanvas.app",
+  "tested": [
+    "1030"
+  ],
+  "menu": [
+    {
+      "id": "U_InkCanvas",
+      "path": "applications/InkCanvas.app",
+      "title": {
+        "en": "InkCanvas"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "rk3566",
+      "url": "https://github.com/alhussein-jamil/InkCanvas/releases/download/v1.1.0/InkCanvas-v1.1.0-pb1030.tar.gz",
+      "kind": "zip",
+      "to": ""
+    }
+  ]
+}
