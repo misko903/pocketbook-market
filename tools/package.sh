@@ -16,5 +16,7 @@ cp LICENSE "$own/"
         cat "third_party/$part"
         printf '\n'
     done
+    printf '===== Icons in the catalogue =====\n\n'
+    cat catalog/icons/CREDITS.txt
 } > "$own/THIRD-PARTY-LICENSES.txt"
 chmod 755 "$3/applications/market.app" "$own/market" "$own/market-allwinner" "$own/market-rk3566"

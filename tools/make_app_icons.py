@@ -1,7 +1,7 @@
 """Draws the icons of the applications into catalog/icons/<id>.png (100x100, gray).
 An application that has an icon of its own keeps it: the file is taken from its source (OWN below, the package or
 the repository unpacked into <folder>/<id>). The others get a drawing from here, with lines as thin as in the menu of
-PocketBook (see make_icon.py). Those of brogue and knihovnicek are drawn in their repositories.
+PocketBook (see make_icon.py). Those of brogue and knihovnicek come from their repositories.
 Usage: python tools/make_app_icons.py [<folder>]     (needs Pillow and rsvg-convert; without the folder only the drawings)"""
 import io
 import os
