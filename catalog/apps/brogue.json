@@ -1,6 +1,6 @@
 {
   "id": "brogue",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "category": "games",
   "license": "AGPL-3.0",
   "author": "Brian Walker, Brogue CE, misko903",
@@ -44,7 +44,7 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.3/brogue-pocketbook.zip",
+      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.4/brogue-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
@@ -55,13 +55,13 @@
     "system/brogue.log"
   ],
   "news": {
-    "en": "Saved games open faster and long moves take less time.",
-    "sk": "Uložená hra sa otvorí rýchlejšie a dlhé kroky trvajú kratšie.",
-    "cs": "Uložená hra se otevře rychleji a dlouhé kroky trvají kratší dobu.",
-    "de": "Spielstände öffnen sich schneller und lange Züge dauern kürzer.",
-    "pl": "Zapisane gry otwierają się szybciej, a długie ruchy trwają krócej.",
-    "fr": "Les parties sauvegardées s'ouvrent plus vite et les longs déplacements durent moins longtemps.",
-    "es": "Las partidas guardadas se abren más rápido y los movimientos largos tardan menos.",
-    "it": "Le partite salvate si aprono più in fretta e le mosse lunghe durano meno."
+    "en": "Buttons of equal width, translated descriptions of the game modes, and saved games open faster.",
+    "sk": "Rovnako široké tlačidlá, preložené opisy režimov hry a rýchlejšie otváranie uloženej hry.",
+    "cs": "Stejně široká tlačítka, přeložené popisy režimů hry a rychlejší otevírání uložené hry.",
+    "de": "Gleich breite Tasten, übersetzte Beschreibungen der Spielmodi, und Spielstände öffnen sich schneller.",
+    "pl": "Przyciski równej szerokości, przetłumaczone opisy trybów gry i szybsze otwieranie zapisanej gry.",
+    "fr": "Des boutons de même largeur, des descriptions traduites des modes de jeu et des parties qui s'ouvrent plus vite.",
+    "es": "Botones de igual anchura, descripciones traducidas de los modos de juego y partidas que se abren más rápido.",
+    "it": "Pulsanti della stessa larghezza, descrizioni tradotte delle modalità di gioco e partite che si aprono più in fretta."
   }
 }

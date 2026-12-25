@@ -1,6 +1,6 @@
 {
   "id": "market",
-  "version": "0.4.1",
+  "version": "0.4.3",
   "category": "system",
   "license": "GPL-3.0",
   "author": "misko903",
@@ -29,14 +29,14 @@
     "it": "Il negozio non ufficiale di app per lettori PocketBook che sta usando ora."
   },
   "news": {
-    "sk": "Nový názov PB Community Market a kontrola novej verzie v časti O aplikácii.",
-    "cs": "Nový název PB Community Market a kontrola nové verze v části O aplikaci.",
-    "en": "The new name PB Community Market and a check for a new version in About the application.",
-    "de": "Der neue Name PB Community Market und die Suche nach Updates unter „Über die App“.",
-    "pl": "Nowa nazwa PB Community Market i sprawdzanie nowej wersji w części O aplikacji.",
-    "fr": "Le nouveau nom PB Community Market et la recherche de mise à jour dans « À propos de l'application ».",
-    "es": "El nuevo nombre PB Community Market y la búsqueda de actualizaciones en Acerca de la aplicación.",
-    "it": "Il nuovo nome PB Community Market e la ricerca di aggiornamenti in Informazioni sull'app."
+    "sk": "Nová ikona, viac appiek a katalóg, ktorý sa obnovuje sám. Vypnúť sa to dá v nastaveniach.",
+    "cs": "Nová ikona, více aplikací a katalog, který se obnovuje sám. Vypnout to lze v nastavení.",
+    "en": "A new icon, more apps and a catalogue that refreshes by itself. You can switch that off in the settings.",
+    "de": "Ein neues Symbol, mehr Apps und ein Katalog, der sich selbst aktualisiert. Das lässt sich in den Einstellungen abschalten.",
+    "pl": "Nowa ikona, więcej aplikacji i katalog, który odświeża się sam. Można to wyłączyć w ustawieniach.",
+    "fr": "Une nouvelle icône, plus d'applis et un catalogue qui s'actualise tout seul. Cela se désactive dans les réglages.",
+    "es": "Un nuevo icono, más aplicaciones y un catálogo que se actualiza solo. Se puede desactivar en los ajustes.",
+    "it": "Una nuova icona, più app e un catalogo che si aggiorna da solo. Si può disattivare nelle impostazioni."
   },
   "main": "applications/market/market",
   "tested": [
@@ -45,7 +45,7 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.4.1/market-pocketbook.zip",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.4.3/market-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
