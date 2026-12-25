@@ -75,3 +75,6 @@
 {"check_updates", "Nach Updates suchen"},
 {"update_to", "Auf Version %s aktualisieren"},
 {"market_newest", "Sie haben die neueste Version des Markets."},
+{"settings", "Einstellungen"},
+{"auto_refresh", "Katalog automatisch aktualisieren"},
+{"auto_refresh_sub", "Beim Öffnen des Markets. WLAN wird höchstens einmal täglich eingeschaltet."},

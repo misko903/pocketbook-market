@@ -38,13 +38,14 @@ public:
     };
 
 private:
-    enum class Screen { Main, List, Detail, About, Shots };
+    enum class Screen { Main, List, Detail, About, Shots, Settings };
     enum class Filter { All, Updates, Installed, Category, Unsuitable };
     struct Row {
         std::string title, subtitle;
         Icon icon;
         std::function<void()> action;
         std::string appIcon;  // drawn on the left; icon then tells the state on the right
+        int toggle = -1;      // 0, 1: a switch on the right, off or on
     };
     struct Button {
         int x, y, w, h;
@@ -79,12 +80,15 @@ private:
     void startInstall(const App& app, std::function<void(bool, const std::string&)> finish);
     void launch(const App& app);
     void showShots(const App& app);  // downloads the missing ones first
-    void checkQuietly();  // once a day, only when the reader is online anyway
+    void checkQuietly();  // see autoCheck in view.h
+    bool autoRefresh() const;
+    void setAutoRefresh(bool on);
     void askRemove(const App& app);
     void remove(const App& app, bool withData);
     void run(const std::string& text, std::function<bool(Task&, std::string&)> work,
              std::function<void(bool, const std::string&)> finish);
     bool online();
+    void drawConnecting();
     void error(const std::string& err);
 
     void writeIcons(const App& app);

@@ -35,6 +35,11 @@ int busyPercent(long long now, long long total, int elapsedSeconds) {
     return static_cast<int>(95.0 * (1.0 - std::exp(-elapsedSeconds / 40.0)));  // never looks finished
 }
 
+AutoCheck autoCheck(bool enabled, bool online, long long age) {
+    if (!enabled || (age >= 0 && age < (online ? 1 : 24) * 60 * 60)) return AutoCheck::No;
+    return online ? AutoCheck::Check : AutoCheck::ConnectFirst;
+}
+
 std::string catalogDate(long long serial) {
     if (serial < 200000000000LL) return "#" + std::to_string(serial);
     std::tm t = {};

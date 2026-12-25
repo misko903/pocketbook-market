@@ -34,6 +34,7 @@ const std::string CONFIG = PROGRAM_DIR + "/data";
 const std::string LOG_PATH = CONFIG + "/log.txt";
 const std::string CATALOG_PATH = CONFIG + "/catalog.json";
 const std::string CHECKED_PATH = CONFIG + "/checked";  // time of the last quiet check
+const std::string AUTO_PATH = CONFIG + "/auto_refresh";  // "0": the catalogue is refreshed only by hand
 const std::string SHOTS = CONFIG + "/shots";           // screenshots seen so far, named by their SHA-256
 const long MAX_LOG = 256 * 1024;
 const char* const CATEGORIES[] = {"library", "reading", "audio", "tools", "games", "system"};
@@ -223,15 +224,34 @@ void Ui::refreshCatalog(std::function<void()> finish) {
     });
 }
 
+bool Ui::autoRefresh() const {
+    std::string text;
+    return !readFile(AUTO_PATH, text) || text != "0";
+}
+
+void Ui::setAutoRefresh(bool on) {
+    const bool written = writeFileAtomic(AUTO_PATH, on ? "1" : "0");
+    draw();
+    if (!written) error("write: auto_refresh");
+}
+
 void Ui::checkQuietly() {
-    if ((QueryNetwork() & NET_CONNECTED) == 0) return;  // never switches Wi-Fi on by itself
     std::string last;
     const long long now = std::time(nullptr);
-    if (readFile(CHECKED_PATH, last)) {
-        const long long age = now - std::atoll(last.c_str());
-        if (age >= 0 && age < 24 * 60 * 60) return;
-    }
+    if (!readFile(CHECKED_PATH, last)) last = "0";
+    const AutoCheck check = autoCheck(autoRefresh(), (QueryNetwork() & NET_CONNECTED) != 0, now - std::atoll(last.c_str()));
+    if (check == AutoCheck::No) return;
     writeFileAtomic(CHECKED_PATH, std::to_string(now));
+    if (check == AutoCheck::ConnectFirst) {
+        // without a message when there is no Wi-Fi; looked up at run time, older firmware may lack it
+        auto connect = reinterpret_cast<int (*)(const char*)>(dlsym(RTLD_DEFAULT, "NetConnectSilent"));
+        if (!connect) return;
+        drawConnecting();
+        const int rc = connect(nullptr);
+        appLog("NetConnectSilent rc=%d", rc);
+        draw();
+        if (rc != NET_OK) return;
+    }
     quiet_.reset(new Quiet());
     Quiet* q = quiet_.get();
     const long long current = catalog_.serial;
@@ -327,8 +347,12 @@ void Ui::buildRows() {
         add(T("installed_apps"), Icon::Check, Filter::Installed, "", true);
         add(T("unsuitable"), Icon::Info, Filter::Unsuitable, "", false);
         rows_.push_back({T("refresh"), Tf("refresh_sub", catalogDate(catalog_.serial).c_str()), Icon::Download, [this] { refreshCatalog(); }, ""});
+        rows_.push_back({T("settings"), "", Icon::Gear, [this] { open(Screen::Settings); }, ""});
         rows_.push_back({T("about"), "", Icon::Info, [this] { open(Screen::About); }, ""});
         rows_.push_back({T("exit_app"), "", Icon::Exit, [] { CloseApp(); }, ""});
+    } else if (screen_ == Screen::Settings) {
+        const bool on = autoRefresh();
+        rows_.push_back({T("auto_refresh"), T("auto_refresh_sub"), Icon::None, [this, on] { setAutoRefresh(!on); }, "", on});
     } else if (screen_ == Screen::List) {
         const std::vector<const App*> apps = filtered(filter_, category_);
         if (filter_ == Filter::Updates && apps.size() > 1) {
@@ -403,6 +427,7 @@ void Ui::drawHeader() {
     const App* app = screen_ == Screen::Shots ? catalog_.find(appId_) : nullptr;
     const std::string title = screen_ == Screen::Main     ? T("title")
                               : screen_ == Screen::About  ? T("about")
+                              : screen_ == Screen::Settings ? T("settings")
                               : screen_ == Screen::Detail ? T("detail")
                               : app                       ? pick(app->name, lang_)
                               : filter_ == Filter::All    ? T("all_apps")
@@ -426,7 +451,14 @@ void Ui::drawRow(int index) {
     if (own) drawIcon(row.icon, width_ - margin_ - small, y + (rowH_ - small) / 2, small, BLACK);
     else drawIcon(row.icon, margin_, y + (rowH_ - s) / 2, s, BLACK);
     const int x = own ? margin_ * 3 / 2 + big : row.icon == Icon::None ? margin_ : margin_ * 2 + s;
-    const int w = width_ - x - margin_ - (own ? small + margin_ / 2 : 0);
+    const int w = width_ - x - margin_ - (own ? small + margin_ / 2 : row.toggle >= 0 ? rowH_ * 3 / 5 + margin_ : 0);
+    if (row.toggle >= 0) {  // a frame with the knob on the right when it is on
+        const int th = rowH_ * 3 / 10, tw = th * 2, tx = width_ - margin_ - tw, ty = y + (rowH_ - th) / 2;
+        const int gap = th / 6;
+        if (row.toggle) FillArea(tx, ty, tw, th, BLACK);
+        else for (int i = 0; i < 3; ++i) DrawRect(tx + i, ty + i, tw - 2 * i, th - 2 * i, BLACK);
+        FillArea(row.toggle ? tx + tw - th + gap : tx + gap, ty + gap, th - 2 * gap, th - 2 * gap, row.toggle ? WHITE : BLACK);
+    }
     SetFont(rowFont, row.action ? BLACK : DGRAY);
     if (row.subtitle.empty()) {
         DrawTextRect(x, y, w, rowH_, row.title.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
@@ -826,11 +858,15 @@ void Ui::pollTask() {
     if (finish) finish(ok, err);
 }
 
-bool Ui::online() {
+void Ui::drawConnecting() {
     ClearScreen();
     SetFont(rowFont, BLACK);
     DrawTextRect(margin_, 0, width_ - 2 * margin_, height_, T("connecting"), ALIGN_CENTER | VALIGN_MIDDLE);
     FullUpdate();
+}
+
+bool Ui::online() {
+    drawConnecting();
     const int rc = NetConnect(nullptr);
     appLog("NetConnect rc=%d", rc);
     draw();

@@ -26,6 +26,11 @@ private:
 // Bottom of the list area: the whole screen when all rows fit on it, else without the paging footer.
 int pagerBottom(int top, int screenBottom, int footerHeight, int rowHeight, int count);
 
+// Whether the market looks for a new catalogue by itself when it is opened: age are the seconds since the last time
+// (negative: the clock was moved). Online once an hour; it switches Wi-Fi on for that at most once a day.
+enum class AutoCheck { No, Check, ConnectFirst };
+AutoCheck autoCheck(bool enabled, bool online, long long age);
+
 int busyPercent(long long now, long long total, int elapsedSeconds);
 // The serial of a catalogue is the time it was made, YYYYMMDDhhmm (the first eight were only counted).
 std::string catalogDate(long long serial);

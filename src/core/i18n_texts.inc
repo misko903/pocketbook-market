@@ -92,3 +92,6 @@
 {"check_updates", "Check for updates", "Zkontrolovat aktualizace", "Skontrolovať aktualizáciu"},
 {"update_to", "Update to version %s", "Aktualizovat na verzi %s", "Aktualizovať na verziu %s"},
 {"market_newest", "You have the newest version of the market.", "Máte nejnovější verzi marketu.", "Máte najnovšiu verziu marketu."},
+{"settings", "Settings", "Nastavení", "Nastavenia"},
+{"auto_refresh", "Refresh the catalogue by itself", "Aktualizovat katalog automaticky", "Aktualizovať katalóg automaticky"},
+{"auto_refresh_sub", "When the market opens. Switches Wi-Fi on once a day at most.", "Při otevření marketu. Wi-Fi zapne nejvýš jednou denně.", "Pri otvorení marketu. Wi-Fi zapne najviac raz denne."},

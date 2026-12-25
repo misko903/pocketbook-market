@@ -162,6 +162,17 @@ TEST(catalogue_is_called_by_its_date) {
     CHECK_EQ(mk::catalogDate(8), std::string("#8"));
 }
 
+TEST(catalogue_is_refreshed_by_itself) {
+    using mk::AutoCheck;
+    const long long hour = 60 * 60;
+    for (bool online : {true, false}) CHECK(mk::autoCheck(false, online, 1000 * hour) == AutoCheck::No);
+    CHECK(mk::autoCheck(true, true, hour - 1) == AutoCheck::No);
+    CHECK(mk::autoCheck(true, true, hour) == AutoCheck::Check);
+    CHECK(mk::autoCheck(true, false, 24 * hour - 1) == AutoCheck::No);
+    CHECK(mk::autoCheck(true, false, 24 * hour) == AutoCheck::ConnectFirst);
+    CHECK(mk::autoCheck(true, true, -5) == AutoCheck::Check);  // the clock was moved back
+}
+
 TEST(translations_are_complete) {
     auto formats = [](const std::string& s) {
         std::string out;

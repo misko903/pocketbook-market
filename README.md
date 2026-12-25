@@ -19,7 +19,7 @@ For firmware 6.x. Browse, install, update and remove apps right on the reader, w
 
 - Shows only apps that suit your model and firmware, and says which ones somebody has really tried.
 - Installs an app with one tap and puts its icon into the menu of the reader.
-- Looks for new versions once a day and updates the apps and itself.
+- Looks for new versions when you open it and updates the apps and itself. This can be switched off in the settings.
 - Removes an app and asks whether to keep its settings.
 - Speaks English, Czech, French, German, Italian, Polish, Slovak and Spanish.
 
@@ -89,7 +89,7 @@ odstránite priamo v čítačke, bez počítača.
 
 - Ukáže len appky vhodné pre váš model a firmvér a označí tie, ktoré už niekto naozaj vyskúšal.
 - Appku nainštaluje jedným ťuknutím a jej ikonu pridá do ponuky čítačky.
-- Raz denne hľadá nové verzie, aktualizuje appky aj sám seba.
+- Pri otvorení hľadá nové verzie, aktualizuje appky aj sám seba. V nastaveniach sa to dá vypnúť.
 - Appku odstráni a opýta sa, či si má nechať jej nastavenia.
 - Je v slovenčine, češtine, angličtine, nemčine, poľštine, francúzštine, španielčine a taliančine.
 

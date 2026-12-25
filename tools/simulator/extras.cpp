@@ -15,6 +15,7 @@ extern "C" {
 char* GetDeviceModel() { return const_cast<char*>(env("SIM_MODEL", "PB634")); }
 char* GetSoftwareVersion() { return const_cast<char*>(env("SIM_FIRMWARE", "U634.6.10.3425")); }
 int NetConnect(const char*) { return NET_OK; }
+int NetConnectSilent(const char*) { return std::getenv("SIM_NO_WIFI") ? NET_FAIL : NET_OK; }
 int DrawPanel(const ibitmap*, const char*, const char*, int) { return 0; }
 void OpenProgressbar(int, const char* title, const char* text, int, iv_dialoghandler) {
     std::printf("PROGRESS %s: %s\n", title, text);
@@ -42,7 +43,7 @@ void DrawBitmap(int x, int y, const ibitmap* b) {
 }
 
 extern "C" {
-int QueryNetwork() { return NET_CONNECTED; }
+int QueryNetwork() { return std::getenv("SIM_OFFLINE") ? 0 : NET_CONNECTED; }
 int NewTask(const char* path, const char* const*, const char*, const char*, const ibitmap*, unsigned int) {
     std::printf("LAUNCH %s\n", path);
     return 1;

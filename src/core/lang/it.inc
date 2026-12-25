@@ -75,3 +75,6 @@
 {"check_updates", "Cerca aggiornamenti"},
 {"update_to", "Aggiorna alla versione %s"},
 {"market_newest", "Ha l'ultima versione di Market."},
+{"settings", "Impostazioni"},
+{"auto_refresh", "Aggiorna il catalogo automaticamente"},
+{"auto_refresh_sub", "All'apertura di Market. Attiva il Wi-Fi al massimo una volta al giorno."},
