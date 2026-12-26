@@ -1,11 +1,11 @@
 {
-  "version": "0.5.7",
-  "sk": "Market zisťuje skutočnú verziu appky na čítačke, aj keď sa aktualizovala sama alebo ste ju nahrali cez USB.",
-  "cs": "Market zjišťuje skutečnou verzi aplikace ve čtečce, i když se aktualizovala sama nebo jste ji nahráli přes USB.",
-  "en": "The market finds the real version of an app on the reader, even when it updated itself or was copied over USB.",
-  "de": "Der Market erkennt die tatsächliche Version einer App auf dem Reader, auch nach deren eigenem Update oder dem Kopieren per USB.",
-  "pl": "Market rozpoznaje rzeczywistą wersję aplikacji na czytniku, także gdy zaktualizowała się sama lub została skopiowana przez USB.",
-  "fr": "Le Market trouve la version réelle d’une appli sur la liseuse, même si elle s’est mise à jour seule ou a été copiée par USB.",
-  "es": "Market detecta la versión real de una aplicación en el lector, aunque se haya actualizado sola o se haya copiado por USB.",
-  "it": "Market rileva la versione reale di un’app sul lettore, anche se si è aggiornata da sola o è stata copiata via USB."
+  "version": "0.5.8",
+  "sk": "V kategórii Hry sú odkazy na webové hry pre e-ink, otvoria sa v prehliadači čítačky.",
+  "cs": "V kategorii Hry jsou odkazy na webové hry pro e-ink, otevřou se v prohlížeči čtečky.",
+  "en": "The category Games has links to web games made for e-ink, they open in the browser of the reader.",
+  "de": "Die Kategorie Spiele hat Links zu Webspielen für E-Ink, sie öffnen sich im Browser des Readers.",
+  "pl": "W kategorii Gry są odnośniki do gier internetowych dla e-ink, otwierają się w przeglądarce czytnika.",
+  "fr": "La catégorie Jeux propose des liens vers des jeux Web pour l’encre électronique, ouverts dans le navigateur de la liseuse.",
+  "es": "La categoría Juegos tiene enlaces a juegos web para tinta electrónica, se abren en el navegador del lector.",
+  "it": "La categoria Giochi ha link a giochi web per e-ink, che si aprono nel browser del lettore."
 }

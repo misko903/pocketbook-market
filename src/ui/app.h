@@ -40,7 +40,7 @@ public:
     };
 
 private:
-    enum class Screen { Main, More, List, Detail, About, Shots, Settings, Feedback, Address };
+    enum class Screen { Main, More, List, Detail, About, Shots, Settings, Feedback, Address, Web };
     enum class Filter { All, Updates, Installed, Category, Unsuitable };
     struct Row {
         std::string title, subtitle;
@@ -83,6 +83,7 @@ private:
     void drawDetail();
     void drawAbout();
     void drawShot();
+    void openWeb(const std::string& url);  // in the browser of the reader, else as a QR code
     void openFeedback(const std::string& appId);  // about an application, or MARKET_ID
     void showAddress(const std::string& text, const std::string& url);  // as a QR code for a phone
     void drawAddress();

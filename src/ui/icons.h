@@ -26,6 +26,7 @@ enum class Icon {
     Audio,
     Tools,
     Games,
+    Web,
     App,     // the application icon (app_icon_data.inc)
 };
 

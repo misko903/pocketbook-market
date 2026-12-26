@@ -1,7 +1,7 @@
 # Empty libinkview.so and libcurl.so.4 to link against, see rk3566.cmake. A function missing here fails the linking.
 set(STUBS ${CMAKE_BINARY_DIR}/stubs)
 set(INKVIEW_CALLS ClearScreen CloseApp CloseProgressbar Dialog Dialog3 DrawBitmap DrawLine DrawPanel DrawRect DrawTextRect
-    FillArea FullUpdate GetDeviceModel GetSoftwareVersion InkViewMain InvertAreaBW NetConnect currentLang OpenFont OpenProgressbar
+    FillArea FullUpdate GetDeviceModel GetSoftwareVersion InkViewMain InvertAreaBW NetConnect currentLang OpenBook OpenFont OpenProgressbar
     PanelHeight PartialUpdate QueryNetwork ScreenHeight ScreenWidth SetFont SetHardTimer SetPanelType StringWidth
     TextRectHeight UpdateProgressbar iv_get_default_font)
 set(CURL_CALLS curl_easy_cleanup curl_easy_getinfo curl_easy_init curl_easy_perform curl_easy_setopt curl_easy_strerror

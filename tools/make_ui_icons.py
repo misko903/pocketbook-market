@@ -33,6 +33,7 @@ ICONS = {
     "Apps": "".join(f'<rect x="{x}" y="{y}" width="31" height="31" rx="4"/>' for y in (13, 56) for x in (13, 56)),
     "More": '<path d="M14 27H86M14 50H86M14 73H86"/>',
     **{name.capitalize(): DRAWN[name] for name in ("library", "reading", "audio", "tools", "games")},
+    "Web": '<circle cx="50" cy="50" r="40"/><ellipse cx="50" cy="50" rx="17" ry="40"/><path d="M10 50H90M16 30H84M16 70H84"/>',
 }
 
 if __name__ == "__main__":

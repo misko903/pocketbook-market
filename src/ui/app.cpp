@@ -45,6 +45,16 @@ const std::string SHOTS = CONFIG + "/shots";           // screenshots seen so fa
 const long MAX_LOG = 256 * 1024;
 const char* const CATEGORIES[] = {"library", "reading", "audio", "tools", "games", "system"};
 
+// Pages with games made for electronic ink, opened in the browser of the reader.
+const struct {
+    const char *name, *url, *text;
+} WEB_GAMES[] = {
+    {"PaperGames", "https://yourchaoschris.github.io/PaperGames/", "web_papergames"},
+    {"Games for e-ink", "https://games.e-ink.me/en/", "web_eink_games"},
+    {"ReKindle", "https://rekindle.ink/", "web_rekindle"},
+    {"e-ink CLUB", "https://e-ink.club/", "web_eink_club"},
+};
+
 Icon categoryIcon(const std::string& category) {
     return category == "library"   ? Icon::Library
            : category == "reading" ? Icon::Reading
@@ -364,6 +374,8 @@ void Ui::back() {
         open(Screen::List);
     } else if (screen_ == Screen::Address) {
         open(addressFrom_);
+    } else if (screen_ == Screen::Web) {
+        open(Screen::List);
     } else if (screen_ == Screen::Settings || screen_ == Screen::About ||
                (screen_ == Screen::List && filter_ == Filter::Unsuitable)) {
         open(Screen::More);
@@ -399,6 +411,9 @@ void Ui::buildRows() {
         const int n = static_cast<int>(filtered(Filter::Unsuitable, "").size());
         if (n) rows_.push_back({T("unsuitable"), Tf("count", n), Icon::Folder, list(Filter::Unsuitable, ""), ""});
         rows_.push_back({T("about"), T("about_sub"), Icon::Info, [this] { open(Screen::About); }, ""});
+    } else if (screen_ == Screen::Web) {
+        for (const auto& g : WEB_GAMES)
+            rows_.push_back({g.name, T(g.text), Icon::Web, [this, g] { openWeb(g.url); }, ""});
     } else if (screen_ == Screen::Settings) {
         rows_.push_back({T("refresh"), Tf("refresh_sub", catalogName(catalog_).c_str()), Icon::Download, [this] { refreshCatalog(); }, ""});
         const bool on = autoRefresh();
@@ -429,6 +444,8 @@ void Ui::buildRows() {
             rows_.push_back({T("update_all"), Tf("count", static_cast<int>(ids.size())), Icon::Update,
                              [this, ids] { updateAll(ids, 0); }, ""});
         }
+        if (filter_ == Filter::Category && category_ == "games")
+            rows_.push_back({T("web_games"), T("web_games_sub"), Icon::Web, [this] { open(Screen::Web); }, ""});
         for (const App* a : apps) {
             const State s = stateOf(*a);
             const Compatibility c = compatibility(*a, device_);
@@ -526,6 +543,7 @@ void Ui::drawBar() {
 
 void Ui::drawHeader() {
     const bool adding = screen_ == Screen::Address && addressFrom_ == Screen::More;
+    const bool web = screen_ == Screen::Web || (screen_ == Screen::Address && addressFrom_ == Screen::Web);
     const bool feedback = screen_ == Screen::Feedback || screen_ == Screen::Address;
     const App* app = screen_ == Screen::Shots ? catalog_.find(appId_) : nullptr;
     const std::string title = screen_ == Screen::Main     ? T("title")
@@ -533,6 +551,7 @@ void Ui::drawHeader() {
                               : screen_ == Screen::About  ? T("about")
                               : screen_ == Screen::Settings ? T("settings")
                               : screen_ == Screen::Detail ? T("detail")
+                              : web                       ? T("web_games")
                               : adding                    ? T("add_app")
                               : feedback                  ? T("feedback")
                               : app                       ? pick(app->name, lang_)
@@ -754,6 +773,17 @@ void Ui::drawAbout() {
     const int fh = h * 3 / 4;
     buttons_.push_back({margin_, b.y - margin_ / 2 - fh, b.w, fh, T("feedback"), false, [this] { openFeedback(MARKET_ID); }});
     drawButtons();
+}
+
+// The browser is another task: the market goes on below it and is there again when it is closed.
+void Ui::openWeb(const std::string& url) {
+    if (!online()) return;
+    draw();  // instead of the message about connecting
+    int rc = -1;
+    for (const char* browser : {"/usr/bin/browser.app", "/ebrmain/bin/browser.app"})
+        if (rc != 0 && fileExistsOnDisk(browser)) rc = OpenBook(browser, url.c_str(), 0);
+    appLog("browser rc=%d: %s", rc, url.c_str());
+    if (rc != 0) showAddress(T("web_failed"), url);
 }
 
 void Ui::openFeedback(const std::string& appId) {

@@ -80,6 +80,15 @@ its new versions are then found automatically.
 | <img src="catalog/icons/pocketpuzzles.png" width="32" alt=""> | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | A collection of logic puzzles | Games |
 | <img src="catalog/icons/mmiv.png" width="32" alt=""> | [World of Xeen](https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen) | Might and Magic IV and V, needs your copy of the game | Games |
 
+## Games on the web
+
+They open in the browser of the reader; in the market you find them in the category Games. They belong to their authors and may not work on every reader; PaperGames reports a trial on the PocketBook Era.
+
+- [PaperGames](https://yourchaoschris.github.io/PaperGames/): over 100 board, card and puzzle games
+- [Games for e-ink](https://games.e-ink.me/en/): Sudoku, 2048, solitaire, minesweeper, nonograms
+- [ReKindle](https://rekindle.ink/): many games and small tools, works without an account
+- [e-ink CLUB](https://e-ink.club/): Klondike, Othello, sudoku and other brain games
+
 ## Is it safe?
 
 The market stores no apps. Its signed catalogue holds the address of the author's file, its size and SHA-256, and a file
@@ -177,6 +186,15 @@ sa už hľadajú samy.
 | <img src="catalog/icons/brogue.png" width="32" alt=""> | [Brogue](https://github.com/misko903/brogue-pocketbook) | Podzemie, ktoré je zakaždým iné | Hry |
 | <img src="catalog/icons/pocketpuzzles.png" width="32" alt=""> | [PocketPuzzles](https://github.com/SteffenBauer/PocketPuzzles) | Zbierka logických hier | Hry |
 | <img src="catalog/icons/mmiv.png" width="32" alt=""> | [World of Xeen](https://github.com/jvanheerikhuize/might-and-magic-world-of-xeen) | Might and Magic IV a V, treba vlastnú kópiu hry | Hry |
+
+## Hry na webe
+
+Otvoria sa v prehliadači čítačky, v markete sú v kategórii Hry. Patria svojim autorom a na každej čítačke nemusia fungovať; PaperGames uvádza, že ich niekto vyskúšal na PocketBook Era.
+
+- [PaperGames](https://yourchaoschris.github.io/PaperGames/): vyše 100 stolových, kartových a logických hier
+- [Games for e-ink](https://games.e-ink.me/en/): Sudoku, 2048, solitaire, míny, nonogramy
+- [ReKindle](https://rekindle.ink/): veľa hier a malých nástrojov, funguje bez účtu
+- [e-ink CLUB](https://e-ink.club/): Klondike, Othello, sudoku a ďalšie hry na premýšľanie
 
 ## Je to bezpečné?
 
