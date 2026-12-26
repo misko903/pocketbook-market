@@ -46,6 +46,26 @@ bool isHash(const std::string& s) {
 
 bool isFirmware(const std::string& s) { return s.empty() || s.find_first_not_of("0123456789.") == std::string::npos; }
 
+// What the robot may update, and where its releases must be.
+const struct {
+    const char *id, *releases;
+} OWN[] = {
+    {"market", "https://github.com/misko903/pocketbook-market/releases/download/"},
+    {"brogue", "https://github.com/misko903/brogue-pocketbook/releases/download/"},
+    {"knihovnicek", "https://github.com/misko903/knihovnicek/releases/download/"},
+};
+
+bool ownRelease(const std::string& id, const std::string& url) {
+    static const char* const PLAIN = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-/";
+    for (const auto& o : OWN) {
+        const std::string start = o.releases;
+        if (id != o.id || !startsWith(url, start)) continue;
+        const std::string rest = url.substr(start.size());  // no way out of the folder
+        return !rest.empty() && rest.find_first_not_of(PLAIN) == std::string::npos && rest.find("..") == std::string::npos;
+    }
+    return false;
+}
+
 bool readBuild(const cJSON* j, const std::string& id, Build& b, std::string& err) {
     b.platform = str(j, "platform");
     b.minFirmware = str(j, "min_firmware");
@@ -241,6 +261,53 @@ int compareVersions(const std::string& a, const std::string& b) {
         y = *ey == '.' ? ey + 1 : ey;
     }
     return 0;
+}
+
+bool addOwnUpdates(const std::string& json, const std::string& minisig, const std::vector<std::string>& keys,
+                   long long minSerial, Catalog& catalog, std::string& err) {
+    std::unique_ptr<cJSON, void (*)(cJSON*)> root(cJSON_Parse(json.c_str()), cJSON_Delete);
+    const cJSON *format = item(root.get(), "format"), *number = item(root.get(), "serial");
+    const cJSON* list = item(root.get(), "apps");
+    const long long serial = cJSON_IsNumber(number) ? static_cast<long long>(number->valuedouble) : 0;
+    err = "own updates: ";
+    if (!cJSON_IsNumber(format) || format->valueint != 1 || serial <= 0 || !cJSON_IsArray(list)) {
+        err += "format";
+        return false;
+    }
+    if (!verifyMinisign(json, minisig, keys, OWN_COMMENT_PREFIX + std::to_string(serial))) {
+        err += "signature";
+        return false;
+    }
+    if (serial < minSerial) {
+        err += "older than the last ones";
+        return false;
+    }
+    std::vector<App> apps = catalog.apps;
+    const cJSON* j = nullptr;
+    cJSON_ArrayForEach(j, list) {
+        const std::string id = str(j, "id"), version = str(j, "version");
+        for (App& a : apps) {
+            if (a.id != id || compareVersions(version, a.version) <= 0) continue;
+            a.version = version;
+            a.news = texts(j, "news");
+            for (Build& b : a.builds) {
+                const cJSON *found = nullptr, *n = nullptr;
+                cJSON_ArrayForEach(n, item(j, "builds")) if (str(n, "platform") == b.platform) found = n;
+                const cJSON* size = item(found, "size");
+                b.url = str(found, "url");
+                b.sha256 = str(found, "sha256");
+                b.size = cJSON_IsNumber(size) ? static_cast<long long>(size->valuedouble) : 0;
+                if (!ownRelease(id, b.url) || !isHash(b.sha256) || b.size <= 0 || b.size > MAX_PACKAGE) {
+                    err += id;
+                    return false;
+                }
+            }
+        }
+    }
+    catalog.apps = apps;
+    catalog.ownSerial = serial;
+    err.clear();
+    return true;
 }
 
 std::string mainFile(const App& app, const Build& build) {

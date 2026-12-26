@@ -162,6 +162,49 @@ TEST(catalog_signature_and_serial) {
     CHECK(!mk::openCatalog(json, s.sign(json, "something else"), {s.key}, 0, c, err));
 }
 
+TEST(own_updates) {
+    Signer s;
+    const std::string base = "https://github.com/misko903/brogue-pocketbook/releases/download/", hash(64, 'a');
+    auto own = [&](const std::string& id, const std::string& version, const std::string& url, const std::string& extra = "") {
+        return R"({"format":1,"serial":7,"apps":[{"id":")" + id + R"(","version":")" + version + R"(",)" + extra +
+               R"("news":{"en":"New"},"builds":[{"platform":"allwinner","url":")" + url + R"(","size":9,"sha256":")" + hash + R"("}]}]})";
+    };
+    mk::Catalog c;
+    std::string err;
+    CHECK(mk::parseCatalog(catalog(app("brogue") + "," + app("notes")), c, err));
+    const std::string before = c.find("brogue")->version, main = c.find("brogue")->main, old = c.find("brogue")->builds[0].url;
+    auto add = [&](const std::string& json, long long min = 0, const char* comment = "market own 7") {
+        return mk::addOwnUpdates(json, s.sign(json, comment), {s.key}, min, c, err);
+    };
+    // what a stolen key of the robot could try
+    CHECK(!add(own("brogue", "99", "https://example.com/x.zip")));
+    CHECK(!add(own("brogue", "99", "https://github.com/misko903/brogue-pocketbook.evil/releases/download/x.zip")));
+    CHECK(!add(own("brogue", "99", base + "../../../../other/repo/releases/download/v1/x.zip")));
+    CHECK(!add(own("brogue", "99", base + "%2e%2e/x.zip")));
+    CHECK(!add(own("notes", "99", base + "v99/x.zip")));      // not an application of the owner
+    CHECK(!add(own("brogue", "99", base + "v99/x.zip"), 8));  // older than the last ones
+    CHECK(!add(own("brogue", "99", base + "v99/x.zip"), 0, "market catalog 7"));
+    CHECK(!add(own("brogue", "99", base + "v99/x.zip"), 0, "market own 8"));
+    CHECK(!mk::addOwnUpdates(own("brogue", "99", base + "v99/x.zip"), "", {""}, 0, c, err));  // no key yet
+    CHECK(!add("{}") && !add("") && !add(R"({"format":2,"serial":7,"apps":[]})"));
+    CHECK_EQ(c.find("brogue")->version, before);
+    CHECK_EQ(c.find("brogue")->builds[0].url, old);
+    CHECK_EQ(c.ownSerial, 0);
+
+    CHECK(add(own("brogue", "0.0.1", base + "v0.0.1/x.zip")));  // never an older version
+    CHECK_EQ(c.find("brogue")->version, before);
+    CHECK(add(own("unknown", "99", base + "v99/x.zip")));       // not in this catalogue
+    CHECK(add(own("brogue", "99", base + "v99/x.zip", R"("main":"applications/notes.app","menu":[],"data":["system"],)")));
+    const mk::App* a = c.find("brogue");
+    CHECK_EQ(a->version, "99");
+    CHECK_EQ(a->builds[0].url, base + "v99/x.zip");
+    CHECK_EQ(a->builds[0].sha256, hash);
+    CHECK_EQ(a->builds[0].size, 9);
+    CHECK_EQ(a->news.at("en"), "New");
+    CHECK_EQ(a->main, main);  // the rest is the signed catalogue's
+    CHECK_EQ(c.ownSerial, 7);
+}
+
 TEST(catalogue_is_called_by_its_date) {
     mk::setLang("sk");
     CHECK_EQ(mk::catalogDate(202612242219LL), std::string("24. 12. 2026 22:19"));

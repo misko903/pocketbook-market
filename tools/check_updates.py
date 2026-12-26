@@ -60,7 +60,9 @@ def check(path):
 
 
 def main(target):
-    report = []
+    """The owner's own applications alone are no reason for a catalogue, a robot brings them: tools/own_updates.py."""
+    own = ("market.json", "brogue.json", "knihovnicek.json")
+    report, foreign = [], False
     for path in sorted(glob.glob(os.path.join(root, "catalog", "apps", "*.json"))):
         try:
             line = check(path)
@@ -69,7 +71,10 @@ def main(target):
             continue
         if line:
             report.append(line)
+            foreign = foreign or os.path.basename(path) not in own
             print(line)
+    if not foreign:
+        report = []
     with open(target, "w", encoding="utf-8") as f:
         f.write("\n".join(report) + ("\n" if report else ""))
 

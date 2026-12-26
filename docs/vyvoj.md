@@ -32,6 +32,21 @@ jeden balík pre všetky čítačky: sú v ňom programy pre oba druhy procesoro
 správny. Potom zmeňte verziu a adresu (tú istú v oboch zostaveniach) v `catalog/apps/market.json`, zostavte katalóg a podpíšte ho. Až vtedy sa market v čítačkách ponúkne na
 aktualizáciu.
 
+## Vlastné appky bez podpisu
+Nové verzie marketu, Brogue a Knihovníčka zverejní robot sám, schválením je vydanie na GitHube.
+`.github/workflows/own-updates.yml` beží každú polhodinu a po vydaní marketu, skontroluje balík a podpíše
+`own.json` vlastným kľúčom do vetvy `own-updates`. Market od 0.5.5 z neho berie len verziu, novinky, adresu, veľkosť a
+SHA-256, a to iba pre tieto tri appky a ich repozitáre (`OWN` v `src/core/catalog.cpp`). Všetko ostatné vrátane nových a
+cudzích appiek ide ďalej cez podpísaný katalóg.
+- Novinky sú nepovinné: pred vydaním dajte do `main` súbor `catalog/news/<id>.json` s poľom `version` a textami
+  podľa jazyka.
+- Keď sa v balíku zmenia súbory alebo položky ponuky, treba aj nový podpísaný katalóg.
+- Kľúč robota je 32 náhodných bajtov v tajomstve repozitára `ROBOT_KEY`. Vyrobí ho v PowerShelli 7
+  `[Convert]::ToBase64String([Security.Cryptography.RandomNumberGenerator]::GetBytes(32)) | gh secret set ROBOT_KEY --repo misko903/pocketbook-market`.
+  Verejnú časť vypíše ručné spustenie „Own updates“ s voľbou `public`, patrí do `src/core/robot_key.inc`. Pri podozrení
+  na únik urobte to isté znova a vydajte market s novým verejným kľúčom.
+- Staršie verzie marketu robota nepoznajú, dostanú nové verzie s ďalším podpísaným katalógom.
+
 ## Vývoj
 - Testy: `cmake -B build && cmake --build build && ./build/tests`
 - Obrazovky na počítači: `tools/simulator/build.sh`

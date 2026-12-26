@@ -37,6 +37,7 @@ const std::string WAITING = CONFIG + "/restart.txt";  // the boot and the applic
 const char* const BOOT_ID = "/proc/sys/kernel/random/boot_id";
 const std::string LOG_PATH = CONFIG + "/log.txt";
 const std::string CATALOG_PATH = CONFIG + "/catalog.json";
+const std::string OWN_PATH = CONFIG + "/own.json";
 const std::string CHECKED_PATH = CONFIG + "/checked";  // time of the last quiet check
 const std::string AUTO_PATH = CONFIG + "/auto_refresh";  // "0": the catalogue is refreshed only by hand
 const std::string SHOTS = CONFIG + "/shots";           // screenshots seen so far, named by their SHA-256
@@ -45,6 +46,9 @@ const char* const CATEGORIES[] = {"library", "reading", "audio", "tools", "games
 
 const std::vector<std::string> KEYS = {
 #include "trusted_keys.inc"
+};
+const std::vector<std::string> ROBOT_KEYS = {
+#include "robot_key.inc"
 };
 
 Ui* ui = nullptr;
@@ -175,28 +179,49 @@ void Ui::loadCatalog() {
         if (openCatalog(json, sig, KEYS, catalog_.serial, stored, err)) catalog_ = stored;
         else appLog("stored catalogue: %s", err.c_str());
     }
+    addOwn(catalog_);
     appLog("catalogue %lld, %d apps", catalog_.serial, static_cast<int>(catalog_.apps.size()));
+}
+
+void Ui::addOwn(Catalog& catalog) {
+    std::string json, sig, err;
+    if (!readFile(OWN_PATH, json) || !readFile(OWN_PATH + ".minisig", sig)) return;
+    if (!addOwnUpdates(json, sig, ROBOT_KEYS, 0, catalog, err)) appLog("%s", err.c_str());
 }
 
 bool Ui::fetchCatalog(const std::atomic<bool>* cancel, long long current, Catalog& out, std::string& err) {
     Http http;
     http.setCancel(cancel);
-    std::string body[2];
-    const std::string url[2] = {std::string(CATALOG_URL) + ".minisig", CATALOG_URL};
-    for (int i = 0; i < 2; ++i) {
+    std::string json, sig;
+    auto get = [&](const std::string& url, std::string& body) {
         HttpResponse r;
-        if (!http.request("GET", url[i], {}, "", 60, r, err)) return false;
-        if (r.code != 200) {
-            err = r.code == 404 ? "catalog: not published" : "HTTP " + std::to_string(r.code);
-            return false;
-        }
-        body[i] = r.body;
-    }
-    if (!openCatalog(body[1], body[0], KEYS, current, out, err)) return false;
+        if (!http.request("GET", url, {}, "", 60, r, err)) return false;
+        body = r.body;
+        if (r.code != 200) err = r.code == 404 ? "catalog: not published" : "HTTP " + std::to_string(r.code);
+        return r.code == 200;
+    };
     // the signature last: a pair torn by a power cut is refused at the next start and the built-in one is used
-    if (writeFileAtomic(CATALOG_PATH, body[1]) && writeFileAtomic(CATALOG_PATH + ".minisig", body[0])) return true;
-    err = "write: catalog.json";
-    return false;
+    auto store = [&](const std::string& path) {
+        return writeFileAtomic(path, json) && writeFileAtomic(path + ".minisig", sig);
+    };
+    if (!get(std::string(CATALOG_URL) + ".minisig", sig) || !get(CATALOG_URL, json)) return false;
+    if (!openCatalog(json, sig, KEYS, current, out, err)) return false;
+    if (!store(CATALOG_PATH)) {
+        err = "write: catalog.json";
+        return false;
+    }
+    // the catalogue is good without them, too
+    Catalog stored = out, fresh = out;
+    addOwn(stored);
+    if (get(std::string(OWN_URL) + ".minisig", sig) && get(OWN_URL, json) &&
+        addOwnUpdates(json, sig, ROBOT_KEYS, stored.ownSerial, fresh, err) && store(OWN_PATH)) {
+        out = fresh;
+    } else {
+        appLog("own updates not taken: %s", err.c_str());
+        out = stored;
+    }
+    err.clear();
+    return true;
 }
 
 void Ui::refreshCatalog(std::function<void()> finish) {
@@ -270,7 +295,7 @@ void Ui::pollQuiet() {
     }
     quietThread_.join();
     appLog("quiet check: %s", quiet_->ok ? "ok" : quiet_->err.c_str());
-    const bool newer = quiet_->ok && quiet_->catalog.serial > catalog_.serial;
+    const bool newer = quiet_->ok && (quiet_->catalog.serial > catalog_.serial || quiet_->catalog.ownSerial > catalog_.ownSerial);
     if (newer) catalog_ = quiet_->catalog;
     quiet_.reset();
     if (!newer) return;

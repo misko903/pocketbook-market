@@ -59,6 +59,7 @@ struct Catalog {
     long long serial = 0;
     std::string version;  // for people, "2026.12.7": the seventh of the month; empty in the older ones
     std::vector<App> apps;
+    long long ownSerial = 0;  // of the new versions taken over from the robot, 0 = none
     const App* find(const std::string& id) const;
 };
 
@@ -68,6 +69,13 @@ bool parseCatalog(const std::string& json, Catalog& out, std::string& err);
 // is not lower than minSerial (an old catalogue passed off as a new one), then parses it.
 bool openCatalog(const std::string& json, const std::string& minisig, const std::vector<std::string>& keys,
                  long long minSerial, Catalog& out, std::string& err);
+
+// The new versions of the owner's applications, signed by the robot on GitHub without a person: it may only raise the
+// version of an application of the list in catalog.cpp to another release of the same repository. What the application
+// is, which files are its own and what the menu shows stays as it is in the catalogue. All or nothing; an application
+// that the catalogue has in the same or a higher version is skipped.
+bool addOwnUpdates(const std::string& json, const std::string& minisig, const std::vector<std::string>& keys,
+                   long long minSerial, Catalog& catalog, std::string& err);
 
 struct Device {
     std::string platform;  // what the market itself is built for

@@ -1,5 +1,6 @@
 // Reads catalog.json as the reader does and takes the downloaded packages apart, without installing them.
 // check_catalog catalog.json [<app id> <number of its build> <file>]... [--shots <file>...]
+// check_catalog catalog.json --own own.json   (with own.json.minisig next to it, by the key of the robot in the market)
 #include <algorithm>
 #include <cstdlib>
 #include <iostream>
@@ -18,6 +19,19 @@ int main(int argc, char** argv) {
     if (argc < 2 || !mk::readFile(argv[1], json) || !mk::parseCatalog(json, c, err)) {
         std::cerr << "refused: " << err << "\n";
         return 1;
+    }
+    if (argc == 4 && std::string(argv[2]) == "--own") {
+        const std::vector<std::string> keys = {
+#include "robot_key.inc"
+        };
+        std::string own, sig;
+        if (!mk::readFile(argv[3], own) || !mk::readFile(std::string(argv[3]) + ".minisig", sig) ||
+            !mk::addOwnUpdates(own, sig, keys, 0, c, err)) {
+            std::cerr << "refused: " << err << "\n";
+            return 1;
+        }
+        std::cout << "ok      own updates " << c.ownSerial << "\n";
+        return 0;
     }
     std::set<std::string> owners;
     int bad = 0;

@@ -1,0 +1,72 @@
+name: Own updates
+
+# New versions of the owner's own applications get to the readers without a person: publishing the release is the
+# approval. The robot signs only their versions, addresses and hashes, with its own key. A reader takes nothing else from
+# it, see addOwnUpdates in src/core/catalog.h. The result is in the branch "own-updates", main is not touched.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      public:
+        description: Only print the public key for src/core/robot_key.inc
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency: own-updates
+
+jobs:
+  sign:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Public key
+        if: inputs.public
+        env:
+          ROBOT_KEY: ${{ secrets.ROBOT_KEY }}
+        run: |
+          cmake -B build && cmake --build build -j --target robot_sign
+          build/robot_sign --public
+      - name: Look for new versions
+        id: look
+        if: ${{ !inputs.public }}
+        run: |
+          mkdir "$RUNNER_TEMP/new" "$RUNNER_TEMP/last"
+          if [ -n "$(git ls-remote --heads origin own-updates)" ]; then
+            git fetch -q --depth 1 origin own-updates
+            git show FETCH_HEAD:own.json > "$RUNNER_TEMP/last/own.json"
+          fi
+          python3 tools/own_updates.py "$RUNNER_TEMP/last/own.json" "$RUNNER_TEMP/new"
+          if [ -e "$RUNNER_TEMP/new/own.json" ]; then echo "new=yes" >> "$GITHUB_OUTPUT"; fi
+      - name: Check the packages
+        if: steps.look.outputs.new
+        run: |
+          cmake -B build && cmake --build build -j --target check_catalog robot_sign
+          xargs build/check_catalog "$RUNNER_TEMP/new/catalog.json" < "$RUNNER_TEMP/new/packages.txt"
+      - name: Sign
+        if: steps.look.outputs.new
+        env:
+          ROBOT_KEY: ${{ secrets.ROBOT_KEY }}
+        run: |
+          build/robot_sign "$RUNNER_TEMP/new/own.json"
+          # as the reader does it, with the key that is in the market
+          build/check_catalog catalog/catalog.json --own "$RUNNER_TEMP/new/own.json"
+      - name: Publish
+        if: steps.look.outputs.new
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan own-updates-new
+          git rm -rfq --cached .
+          cp "$RUNNER_TEMP/new/own.json" "$RUNNER_TEMP/new/own.json.minisig" .
+          git add -f own.json own.json.minisig
+          git commit -qm "New versions of the owner's applications"
+          git push -q --force origin HEAD:own-updates

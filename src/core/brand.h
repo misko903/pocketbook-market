@@ -10,4 +10,8 @@ const char* const SIGNED_COMMENT_PREFIX = "market catalog ";  // + serial, see o
 const char* const CATALOG_URL =
     "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/catalog.json";
 
+// New versions of the owner's own applications. A robot on GitHub signs them with a key of its own, see addOwnUpdates.
+const char* const OWN_COMMENT_PREFIX = "market own ";  // + serial
+const char* const OWN_URL = "https://raw.githubusercontent.com/misko903/pocketbook-market/own-updates/own.json";
+
 }  // namespace mk
