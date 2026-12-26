@@ -1,6 +1,6 @@
 {
   "id": "market",
-  "version": "0.5.3",
+  "version": "0.5.5",
   "category": "system",
   "license": "GPL-3.0",
   "author": "misko903",
@@ -29,14 +29,14 @@
     "it": "Il negozio non ufficiale di app per lettori PocketBook che sta usando ora."
   },
   "news": {
-    "sk": "Ovládanie tlačidlami čítačky, appky v skupinách Všeobecné, Služby a Hry a upozornenie, keď treba čítačku reštartovať.",
-    "cs": "Ovládání tlačítky čtečky, aplikace ve skupinách Obecné, Služby a Hry a upozornění, když je třeba čtečku restartovat.",
-    "en": "Control with the keys of the reader, apps sorted into General, Services and Games, and a note when the reader needs a restart.",
-    "de": "Bedienung mit den Tasten des Readers, Apps in den Gruppen Allgemein, Dienste und Spiele und ein Hinweis, wenn ein Neustart nötig ist.",
-    "pl": "Obsługa przyciskami czytnika, aplikacje w grupach Ogólne, Usługi i Gry oraz informacja, gdy czytnik trzeba uruchomić ponownie.",
-    "fr": "Utilisation avec les touches de la liseuse, applis rangées dans Général, Services et Jeux, et un message quand un redémarrage est nécessaire.",
-    "es": "Manejo con los botones del lector, aplicaciones en los grupos General, Servicios y Juegos, y un aviso cuando hay que reiniciar el lector.",
-    "it": "Uso con i tasti del lettore, app nei gruppi Generali, Servizi e Giochi e un avviso quando serve riavviare il lettore."
+    "sk": "Návod, ako pridať do marketu ďalšiu appku. Nové verzie marketu, Brogue a Knihovníčka prídu hneď po vydaní.",
+    "cs": "Návod, jak přidat do marketu další aplikaci. Nové verze marketu, Brogue a Knihovníčku přijdou hned po vydání.",
+    "en": "How to add another app to the market. New versions of the market, Brogue and Knihovníček arrive soon after their release.",
+    "de": "Anleitung, wie eine weitere App in den Market kommt. Neue Versionen von Market, Brogue und Knihovníček kommen bald nach der Veröffentlichung.",
+    "pl": "Instrukcja, jak dodać kolejną aplikację do marketu. Nowe wersje marketu, Brogue i Knihovníčka pojawią się wkrótce po wydaniu.",
+    "fr": "Comment ajouter une appli au market. Les nouvelles versions du market, de Brogue et de Knihovníček arrivent peu après leur publication.",
+    "es": "Cómo añadir otra aplicación al market. Las nuevas versiones del market, Brogue y Knihovníček llegan poco después de publicarse.",
+    "it": "Come aggiungere un’altra app al market. Le nuove versioni del market, di Brogue e di Knihovníček arrivano poco dopo la pubblicazione."
   },
   "main": "applications/market/market",
   "tested": [
@@ -45,13 +45,13 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.3/market-pocketbook.zip",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.5/market-pocketbook.zip",
       "kind": "zip",
       "to": ""
     },
     {
       "platform": "rk3566",
-      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.3/market-pocketbook.zip",
+      "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.5/market-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }

@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202612252133,
- "version": "2026.12.8",
+ "serial": 202612261128,
+ "version": "2026.12.9",
  "apps": [
   {
    "id": "abs-client",
@@ -1126,7 +1126,7 @@
   },
   {
    "id": "market",
-   "version": "0.5.3",
+   "version": "0.5.5",
    "category": "system",
    "license": "GPL-3.0",
    "author": "misko903",
@@ -1155,14 +1155,14 @@
     "it": "Il negozio non ufficiale di app per lettori PocketBook che sta usando ora."
    },
    "news": {
-    "sk": "Ovládanie tlačidlami čítačky, appky v skupinách Všeobecné, Služby a Hry a upozornenie, keď treba čítačku reštartovať.",
-    "cs": "Ovládání tlačítky čtečky, aplikace ve skupinách Obecné, Služby a Hry a upozornění, když je třeba čtečku restartovat.",
-    "en": "Control with the keys of the reader, apps sorted into General, Services and Games, and a note when the reader needs a restart.",
-    "de": "Bedienung mit den Tasten des Readers, Apps in den Gruppen Allgemein, Dienste und Spiele und ein Hinweis, wenn ein Neustart nötig ist.",
-    "pl": "Obsługa przyciskami czytnika, aplikacje w grupach Ogólne, Usługi i Gry oraz informacja, gdy czytnik trzeba uruchomić ponownie.",
-    "fr": "Utilisation avec les touches de la liseuse, applis rangées dans Général, Services et Jeux, et un message quand un redémarrage est nécessaire.",
-    "es": "Manejo con los botones del lector, aplicaciones en los grupos General, Servicios y Juegos, y un aviso cuando hay que reiniciar el lector.",
-    "it": "Uso con i tasti del lettore, app nei gruppi Generali, Servizi e Giochi e un avviso quando serve riavviare il lettore."
+    "sk": "Návod, ako pridať do marketu ďalšiu appku. Nové verzie marketu, Brogue a Knihovníčka prídu hneď po vydaní.",
+    "cs": "Návod, jak přidat do marketu další aplikaci. Nové verze marketu, Brogue a Knihovníčku přijdou hned po vydání.",
+    "en": "How to add another app to the market. New versions of the market, Brogue and Knihovníček arrive soon after their release.",
+    "de": "Anleitung, wie eine weitere App in den Market kommt. Neue Versionen von Market, Brogue und Knihovníček kommen bald nach der Veröffentlichung.",
+    "pl": "Instrukcja, jak dodać kolejną aplikację do marketu. Nowe wersje marketu, Brogue i Knihovníčka pojawią się wkrótce po wydaniu.",
+    "fr": "Comment ajouter une appli au market. Les nouvelles versions du market, de Brogue et de Knihovníček arrivent peu après leur publication.",
+    "es": "Cómo añadir otra aplicación al market. Las nuevas versiones del market, Brogue y Knihovníček llegan poco después de publicarse.",
+    "it": "Come aggiungere un’altra app al market. Le nuove versioni del market, di Brogue e di Knihovníček arrivano poco dopo la pubblicazione."
    },
    "main": "applications/market/market",
    "tested": [
@@ -1171,19 +1171,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.3/market-pocketbook.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.5/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1243360,
-     "sha256": "c0a9dca4da2495beeb19304dbbfce8bd8d26deba2311d2494c64293c970dc432"
+     "size": 1254637,
+     "sha256": "9ecfed3988ee0634e1990b9057d0372ff03cf0f7de912fd55fadb15ec62ad2a6"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.3/market-pocketbook.zip",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.5.5/market-pocketbook.zip",
      "kind": "zip",
      "to": "",
-     "size": 1243360,
-     "sha256": "c0a9dca4da2495beeb19304dbbfce8bd8d26deba2311d2494c64293c970dc432"
+     "size": 1254637,
+     "sha256": "9ecfed3988ee0634e1990b9057d0372ff03cf0f7de912fd55fadb15ec62ad2a6"
     }
    ],
    "icon": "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"
