@@ -1,6 +1,6 @@
 {
   "id": "brogue",
-  "version": "0.3.8",
+  "version": "0.3.9",
   "category": "games",
   "license": "AGPL-3.0",
   "author": "Brian Walker, Brogue CE, misko903",
@@ -44,13 +44,13 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.8/brogue-pocketbook.zip",
+      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.9/brogue-pocketbook.zip",
       "kind": "zip",
       "to": ""
     },
     {
       "platform": "rk3566",
-      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.8/brogue-pocketbook.zip",
+      "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.9/brogue-pocketbook.zip",
       "kind": "zip",
       "to": ""
     }
@@ -61,13 +61,13 @@
     "system/brogue.log"
   ],
   "news": {
-    "sk": "Ovládanie tlačidlami čítačky: Dopredu a Dozadu listujú, na mape Dopredu skúma a Dozadu ukáže celú úroveň.",
-    "cs": "Ovládání tlačítky čtečky: Vpřed a Zpět listují, na mapě Vpřed prozkoumává a Zpět ukáže celou úroveň.",
-    "en": "The keys of the reader work: Forward and Back turn pages; on the map Forward explores and Back shows the whole level.",
-    "de": "Bedienung mit den Tasten des Readers: Vor und Zurück blättern, auf der Karte erkundet Vor und Zurück zeigt die ganze Ebene.",
-    "pl": "Obsługa przyciskami czytnika: Dalej i Wstecz przewracają strony, na mapie Dalej zwiedza, a Wstecz pokazuje cały poziom.",
-    "fr": "Les touches de la liseuse fonctionnent : Avant et Arrière tournent les pages ; sur la carte, Avant explore et Arrière montre tout le niveau.",
-    "es": "Funcionan los botones del lector: Adelante y Atrás pasan páginas; en el mapa, Adelante explora y Atrás muestra todo el nivel.",
-    "it": "Funzionano i tasti del lettore: Avanti e Indietro sfogliano le pagine; sulla mappa Avanti esplora e Indietro mostra tutto il livello."
+    "sk": "Dlhšie kroky, napríklad prieskum a odpočinok, by mali byť rýchlejšie. Čítačka počas nich nezaspáva.",
+    "cs": "Delší kroky, například průzkum a odpočinek, by měly být rychlejší. Čtečka při nich neusíná.",
+    "en": "Longer steps, such as exploring and resting, should be faster. The reader no longer dozes off during them.",
+    "de": "Längere Schritte wie Erkunden und Ausruhen sollten schneller sein. Der Reader schläft dabei nicht mehr ein.",
+    "pl": "Dłuższe kroki, takie jak zwiedzanie i odpoczynek, powinny być szybsze. Czytnik już przy nich nie zasypia.",
+    "fr": "Les étapes longues, comme l’exploration et le repos, devraient être plus rapides. La liseuse ne s’endort plus pendant ce temps.",
+    "es": "Los pasos largos, como explorar y descansar, deberían ser más rápidos. El lector ya no se duerme durante ellos.",
+    "it": "I passi lunghi, come esplorare e riposare, dovrebbero essere più veloci. Il lettore non si addormenta più nel frattempo."
   }
 }
