@@ -1,11 +1,11 @@
 {
   "version": "0.8.1",
-  "sk": "Ikona je v ponuke medzi Službami. Funguje aj druhý pár tlačidiel na listovanie a tlačidlo Menu otvorí nastavenia.",
-  "cs": "Ikona je v nabídce mezi Službami. Funguje i druhý pár tlačítek pro listování a tlačítko Menu otevře nastavení.",
-  "en": "The icon is in the Services group of the menu. The second pair of page buttons works too and the Menu button opens the settings.",
-  "de": "Das Symbol ist im Menü unter Dienste. Auch das zweite Paar Blättertasten funktioniert und die Menütaste öffnet die Einstellungen.",
-  "pl": "Ikona jest w menu w grupie Usługi. Działa też druga para przycisków zmiany stron, a przycisk Menu otwiera ustawienia.",
-  "fr": "L’icône est dans le groupe Services du menu. La seconde paire de touches de page fonctionne aussi et la touche Menu ouvre les réglages.",
-  "es": "El icono está en el grupo Servicios del menú. También funciona el segundo par de botones de página y el botón Menú abre los ajustes.",
-  "it": "L’icona è nel gruppo Servizi del menu. Funziona anche la seconda coppia di tasti pagina e il tasto Menu apre le impostazioni."
+  "sk": "Dva účty v jednej knižnici: prepínate ich cez Moje knižnice, výpožičky oboch sú v jednom zozname. Písmo je rovnaké ako v ponukách čítačky. Ikona je v ponuke medzi Službami. Funguje aj druhý pár tlačidiel na listovanie a tlačidlo Menu otvorí nastavenia.",
+  "cs": "Dva účty v jedné knihovně: přepínáte je přes Moje knihovny, výpůjčky obou jsou v jednom seznamu. Písmo je stejné jako v nabídkách čtečky. Ikona je v nabídce mezi Službami. Funguje i druhý pár tlačítek pro listování a tlačítko Menu otevře nastavení.",
+  "en": "Two accounts in one library: switch between them in My libraries, the loans of both are in one list. The fonts match the reader's own menus. The icon is in the Services group of the menu. The second pair of page buttons works too and the Menu button opens the settings.",
+  "de": "Zwei Konten in einer Bibliothek: Sie wechseln unter Meine Bibliotheken, die Ausleihen beider stehen in einer Liste. Die Schrift ist wie in den Menüs des Readers. Das Symbol ist im Menü unter Dienste. Auch das zweite Paar Blättertasten funktioniert und die Menütaste öffnet die Einstellungen.",
+  "pl": "Dwa konta w jednej bibliotece: przełączysz je w Moich bibliotekach, wypożyczenia obu są na jednej liście. Czcionka jest taka jak w menu czytnika. Ikona jest w menu w grupie Usługi. Działa też druga para przycisków zmiany stron, a przycisk Menu otwiera ustawienia.",
+  "fr": "Deux comptes dans une même bibliothèque : on change de compte dans Mes bibliothèques, les prêts des deux sont dans une seule liste. La police est celle des menus de la liseuse. L’icône est dans le groupe Services du menu. La seconde paire de touches de page fonctionne aussi et la touche Menu ouvre les réglages.",
+  "es": "Dos cuentas en una misma biblioteca: se cambia en Mis bibliotecas y los préstamos de ambas están en una sola lista. La letra es la de los menús del lector. El icono está en el grupo Servicios del menú. También funciona el segundo par de botones de página y el botón Menú abre los ajustes.",
+  "it": "Due account nella stessa biblioteca: si cambia in Le mie biblioteche, i prestiti di entrambi sono in un solo elenco. Il carattere è quello dei menu del lettore. L’icona è nel gruppo Servizi del menu. Funziona anche la seconda coppia di tasti pagina e il tasto Menu apre le impostazioni."
 }
