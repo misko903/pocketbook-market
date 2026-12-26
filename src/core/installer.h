@@ -5,6 +5,7 @@
 //   installed.json   what the market has installed: version, files, hash of the main file
 //   journal.json     exists only while files are being replaced; recover() finishes or takes back that work
 //   stage/, backup/  new files before, and old files after they are moved
+// What is on the storage counts, not only installed.json: applications update themselves and are copied over USB.
 // A power cut at any moment leaves the old or the new version, never a mixture.
 #pragma once
 #include <functional>
@@ -25,10 +26,10 @@ struct Installed {
 
 enum class State {
     None,
-    Installed,  // by the market, this version
-    Update,     // by the market, an older version
-    Changed,    // by the market, but its program is another one now (it updates itself, or was copied by USB)
-    Manual,     // copied to the reader without the market
+    Installed,  // this version
+    Update,     // an older version
+    Changed,    // by the market, but its program is another one now: a newer or an unknown version
+    Manual,     // copied to the reader without the market, not known to be older
 };
 
 class Installer {
@@ -37,7 +38,11 @@ public:
     // Loads installed.json, after recover(). Call once at the start.
     void load();
     const std::map<std::string, Installed>& installed() const { return records_; }
-    State state(const App& app) const;
+    State state(const App& app) const { return look(app).state; }
+    // The version on the reader, "" when there is none or it is not known.
+    std::string version(const App& app) const { return look(app).version; }
+    // Forgets what it found on the storage; for when somebody else may have changed it.
+    void lookAgain() { seen_.clear(); }
     // package: the downloaded file. Replaces an installed version, and files copied by hand.
     bool install(const App& app, const Build& build, const std::string& package, std::string& err);
     // Deletes the application's files, and its settings when withData is true.
@@ -46,6 +51,13 @@ public:
     std::function<bool()> beforeStep;
 
 private:
+    struct Seen {
+        State state;
+        std::string version;
+    };
+    Seen look(const App& app) const;  // reads the programs only once
+    Seen lookAtFiles(const App& app) const;
+    std::string versionInFiles(const App& app, const Installed* record) const;
     struct Move {
         std::string path;    // the file; its new content is stage/<n>, the old one goes to backup/<n>
         bool isNew = false;  // there was no such file before
@@ -64,6 +76,7 @@ private:
 
     std::string root_, dir_;
     std::map<std::string, Installed> records_;
+    mutable std::map<std::string, Seen> seen_;  // by the id and the version in the catalogue
 };
 
 }  // namespace mk

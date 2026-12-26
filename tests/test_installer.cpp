@@ -232,3 +232,54 @@ TEST(damaged_records_touch_nothing) {
     CHECK(r.in.installed().empty());
     CHECK(r.clean());
 }
+
+TEST(version_on_the_reader_counts) {
+    const std::string z(1, '\0'), elf = "\x7f" "ELF";
+    auto program = [&](const std::string& v) { return elf + z + "11.0.2" + z + "text 9.9.9" + z + v + z; };
+    const std::string zip = makeZip({{"brogue.app", "#!/bin/sh"}, {"brogue/brogue", "#!/bin/sh"}, {"brogue/brogue-allwinner", program("0.3.9")},
+                                     {"brogue/brogue-rk3566", program("0.3.9")}});
+    auto at = [&](const std::string& v) {
+        mk::App a = makeApp(v, zip);
+        a.id = "brogue";
+        a.main = "applications/brogue/brogue";
+        return a;
+    };
+    const std::string dir = "/applications/brogue/";
+    Reader r;
+    CHECK(r.install(at("0.3.9"), zip));
+    CHECK(r.in.state(at("0.3.10")) == mk::State::Update);
+    // it has updated itself, and only the program it runs; the script, its main file, is the same
+    put(r.root + dir + "brogue-allwinner", program("v0.3.10"));
+    CHECK(r.in.state(at("0.3.10")) == mk::State::Update);  // still the earlier look
+    r.in.lookAgain();
+    CHECK(r.in.state(at("0.3.10")) == mk::State::Installed);
+    CHECK(r.in.state(at("0.3.11")) == mk::State::Update);
+    CHECK_EQ(r.in.version(at("0.3.11")), "0.3.10");
+    CHECK(r.in.state(at("0.3.9")) == mk::State::Changed);  // newer than in the catalogue: not an update
+    put(r.root + dir + "brogue-allwinner", program("0.3.8"));  // an older one copied over USB
+    put(r.root + dir + "brogue-rk3566", program("0.3.8"));
+    r.in.lookAgain();
+    CHECK(r.in.state(at("0.3.9")) == mk::State::Update);
+    CHECK_EQ(r.in.version(at("0.3.9")), "0.3.8");
+    put(r.root + dir + "brogue-allwinner", "damaged");
+    put(r.root + dir + "brogue-rk3566", "damaged");
+    r.in.lookAgain();
+    CHECK(r.in.state(at("0.3.9")) == mk::State::Installed);  // no version to read: the record
+
+    Reader m;  // without the market
+    put(m.root + dir + "brogue", program("0.3.4"));
+    CHECK(m.in.state(at("0.3.9")) == mk::State::Update);
+    CHECK(m.in.state(at("0.3.4")) == mk::State::Manual);
+
+    // an application of somebody else: only a known version is recognised
+    const std::string other = makeZip({{"notes.app", "#!/bin/sh"}, {"notes/git-rev", "v1.0.0\n"}});
+    mk::App one = makeApp("1.0.0", other), two = makeApp("1.1.0", other), three = makeApp("1.2.0", other);
+    Reader o;
+    CHECK(o.install(one, other));
+    CHECK(o.in.state(two) == mk::State::Update);
+    put(o.root + "/applications/notes/git-rev", "v1.1.0\n");
+    o.in.lookAgain();
+    CHECK(o.in.state(two) == mk::State::Installed);
+    CHECK_EQ(o.in.version(two), "1.1.0");
+    CHECK(o.in.state(three) == mk::State::Update);
+}

@@ -146,6 +146,7 @@ int Ui::onEvent(int type, int par1, int par2) {
             break;
         }
         case EVT_SHOW:
+            if (!task_) installer_.lookAgain();
             draw();
             if (!started_) {
                 started_ = true;
@@ -406,10 +407,8 @@ void Ui::buildRows() {
         auto form = [this](const char* title, Icon icon, Feedback kind, const char* text) {
             rows_.push_back({T(title), T("feedback_tap"), icon, [this, kind, text] {
                 const App* a = catalog_.find(feedbackId_);
-                const auto record = installer_.installed().find(feedbackId_);
                 const std::string version = feedbackId_ == MARKET_ID                 ? MK_VERSION
-                                            : record != installer_.installed().end() ? record->second.version
-                                                                                     : "";
+                                            : a ? installer_.version(*a) : "";
                 const char* model = GetDeviceModel();
                 const char* firmware = GetSoftwareVersion();
                 showAddress(T(text), feedbackUrl(kind, a ? pick(a->name, "en") : feedbackId_, version,
@@ -630,12 +629,9 @@ void Ui::drawDetail() {
     if (state == State::Changed) text(subFont, BLACK, Tf("changed_note", app->version.c_str()), margin_ / 2);
     if (state == State::Manual) text(subFont, BLACK, Tf("manual_note", app->version.c_str()), margin_ / 2);
     if (present && waiting_.count(app->id)) text(subFont, BLACK, T("restart_hint"), margin_ / 2);
-    const auto record = installer_.installed().find(app->id);
-    const std::string oldVersion = app->id == MARKET_ID                     ? MK_VERSION
-                                        : record != installer_.installed().end() ? record->second.version
-                                                                                 : "";
-    if (state == State::Update && !oldVersion.empty())
-        text(subFont, BLACK, Tf("installed_version", oldVersion.c_str()), margin_ / 2);
+    const std::string here = app->id == MARKET_ID ? MK_VERSION : installer_.version(*app);
+    if (!here.empty() && here != app->version)
+        text(subFont, BLACK, Tf("installed_version", here.c_str()), margin_ / 2);
     const std::string description = app->description.empty() ? pick(app->summary, lang_) : pick(app->description, lang_);
     text(rowFont, BLACK, description, margin_);
     if (!app->news.empty()) text(rowFont, BLACK, Tf("news", pick(app->news, lang_).c_str()), margin_);

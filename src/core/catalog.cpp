@@ -161,6 +161,12 @@ bool above(const std::string& firmware, const std::string& max) {
 
 }  // namespace
 
+bool ownApp(const std::string& id) {
+    for (const auto& o : OWN)
+        if (id == o.id) return true;
+    return false;
+}
+
 std::string pick(const Texts& t, const std::string& lang) {
     auto it = t.find(lang);
     if (it == t.end()) it = t.find("en");

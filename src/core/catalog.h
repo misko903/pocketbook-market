@@ -70,6 +70,9 @@ bool parseCatalog(const std::string& json, Catalog& out, std::string& err);
 bool openCatalog(const std::string& json, const std::string& minisig, const std::vector<std::string>& keys,
                  long long minSerial, Catalog& out, std::string& err);
 
+// The market, Brogue and Knihovníček: the robot may update them, and their programs tell their version (installer.cpp).
+bool ownApp(const std::string& id);
+
 // The new versions of the owner's applications, signed by the robot on GitHub without a person: it may only raise the
 // version of an application of the list in catalog.cpp to another release of the same repository. What the application
 // is, which files are its own and what the menu shows stays as it is in the catalogue. All or nothing; an application

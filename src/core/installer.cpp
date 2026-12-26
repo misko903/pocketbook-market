@@ -59,6 +59,42 @@ bool isExecutable(const std::string& path, const std::string& content) {
            (path.size() > 4 && path.compare(path.size() - 4, 4, ".app") == 0);
 }
 
+const char* const ELF = "\x7f" "ELF";
+const char* const DIGITS = "0123456789.";
+
+// The versions in a program ("1.2.3" or "v1.2.3" between zeros), or the only line of a file like VERSION.
+std::set<std::string> versionsIn(const std::string& path) {
+    std::set<std::string> out;
+    struct stat st;
+    if (stat(path.c_str(), &st) != 0 || !S_ISREG(st.st_mode) || st.st_size < 4 || st.st_size > 20 * 1024 * 1024) return out;
+    auto add = [&](const std::string& s) {
+        const std::string v = s.substr(s[0] == 'v' ? 1 : 0);
+        if (v.size() < 5 || v.size() > 16 || v.find_first_not_of(DIGITS) != std::string::npos) return;
+        if (std::count(v.begin(), v.end(), '.') != 2 || v[0] == '.' || v.back() == '.' || v.find("..") != std::string::npos) return;
+        if (v != "11.0.2") out.insert(v);  // the C++ library of the SDK
+    };
+    char head[4] = {};
+    if (FILE* f = std::fopen(path.c_str(), "rb")) {
+        const size_t n = std::fread(head, 1, 4, f);
+        std::fclose(f);
+        if (n != 4) return out;
+    }
+    const bool program = std::equal(head, head + 4, ELF);
+    std::string content;
+    if ((!program && st.st_size > 32) || !readFile(path, content)) return out;
+    if (!program) {
+        add(content.substr(0, content.find_first_of("\r\n")));
+        return out;
+    }
+    for (size_t zero = content.find('\0'); zero != std::string::npos;) {
+        const size_t next = content.find('\0', zero + 1);
+        if (next == std::string::npos) break;
+        if (next - zero > 5 && next - zero < 20) add(content.substr(zero + 1, next - zero - 1));
+        zero = next;
+    }
+    return out;
+}
+
 }  // namespace
 
 Installer::Installer(const std::string& root) : root_(root), dir_(root + "/applications/" + MARKET_ID + "/data") {}
@@ -68,6 +104,7 @@ std::string Installer::backup(size_t n) const { return dir_ + "/backup/" + std::
 
 void Installer::load() {
     recover();
+    seen_.clear();
     records_.clear();
     std::string text;
     if (!readFile(dir_ + "/installed.json", text)) return;
@@ -105,16 +142,70 @@ bool Installer::save(std::string& err) const {
     return false;
 }
 
-State Installer::state(const App& app) const {
-    auto it = records_.find(app.id);
-    if (it == records_.end() || !fileExistsOnDisk(abs(it->second.main)))
-        return fileExistsOnDisk(abs(app.main)) ? State::Manual : State::None;
+Installer::Seen Installer::look(const App& app) const {
+    const std::string key = app.id + " " + app.version;
+    auto it = seen_.find(key);
+    if (it == seen_.end()) it = seen_.insert({key, lookAtFiles(app)}).first;
+    return it->second;
+}
+
+Installer::Seen Installer::lookAtFiles(const App& app) const {
+    const auto it = records_.find(app.id);
+    if (it == records_.end() || !fileExistsOnDisk(abs(it->second.main))) {
+        if (!fileExistsOnDisk(abs(app.main))) return {State::None, ""};
+        const std::string found = versionInFiles(app, nullptr);
+        const bool older = ownApp(app.id) && !found.empty() && compareVersions(found, app.version) < 0;
+        return {older ? State::Update : State::Manual, found};
+    }
+    const Installed& record = it->second;
     std::string content;
-    if (!readFile(abs(it->second.main), content) || sha256Hex(content) != it->second.mainHash) return State::Changed;
-    return compareVersions(it->second.version, app.version) < 0 ? State::Update : State::Installed;
+    const bool same = readFile(abs(record.main), content) && sha256Hex(content) == record.mainHash;
+    // A script that starts the program stays the same when the application updates itself.
+    const bool script = content.compare(0, 4, ELF) != 0;
+    std::string found;
+    if (!same || ownApp(app.id) || (script && record.version != app.version)) found = versionInFiles(app, &record);
+    if (found.empty() && same) found = record.version;
+    if (found.empty()) return {State::Changed, ""};
+    const int order = compareVersions(found, app.version);
+    if (order < 0) return {State::Update, found};
+    return {order > 0 && found != record.version ? State::Changed : State::Installed, found};
+}
+
+// The programs hold their version as a string of its own, next to those of libraries. In the owner's applications it is
+// the one that is left; in the others only a known version is recognised. Two programs in one package (Allwinner and
+// RK3566) may differ, because an application may update only the one it runs: the higher version counts.
+std::string Installer::versionInFiles(const App& app, const Installed* record) const {
+    const std::string main = record ? record->main : app.main, dir = parent(main);
+    std::set<std::string> files = {main};
+    if (record) files.insert(record->files.begin(), record->files.end());
+    if (std::count(dir.begin(), dir.end(), '/') > 0)  // its own folder: an update may have added a program
+        if (DIR* d = opendir(abs(dir).c_str())) {
+            while (const dirent* e = readdir(d)) files.insert(dir + "/" + e->d_name);
+            closedir(d);
+        }
+    const bool own = ownApp(app.id);
+    const std::string installed = record ? record->version : "";
+    std::string best;
+    bool wasInstalled = false;
+    for (const std::string& f : files) {
+        const std::string name = f.substr(f.find_last_of('/') + 1);
+        const size_t dot = name.find_last_of('.');
+        if (dot != std::string::npos && name.substr(dot) != ".app" && name.substr(dot) != ".bin") continue;
+        const std::set<std::string> versions = versionsIn(abs(f));
+        if (versions.count(app.version) && !own) return app.version;
+        if (versions.count(installed)) wasInstalled = true;
+        if (!own) continue;
+        const std::string v = versions.size() == 1         ? *versions.begin()
+                              : versions.count(app.version) ? app.version
+                              : versions.count(installed)   ? installed
+                                                            : "";
+        if (!v.empty() && (best.empty() || compareVersions(v, best) > 0)) best = v;
+    }
+    return own ? best : wasInstalled ? installed : "";
 }
 
 bool Installer::install(const App& app, const Build& build, const std::string& package, std::string& err) {
+    seen_.clear();
     recover();
     removeTree(dir_ + "/stage");
     removeTree(dir_ + "/backup");
@@ -296,6 +387,7 @@ void Installer::recover() {
 }
 
 bool Installer::remove(const std::string& id, bool withData, std::string& err) {
+    seen_.clear();
     recover();
     auto it = records_.find(id);
     if (it == records_.end()) {
