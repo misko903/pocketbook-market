@@ -114,9 +114,15 @@ std::string errorText(const std::string& err, const Catalog& catalog, const std:
     return Tf("err_other", err.c_str());
 }
 
+namespace {
+const char* const FORMS = "https://github.com/misko903/pocketbook-market/issues/new?template=";
+}
+
+std::string addAppUrl() { return std::string(FORMS) + "appka.yml"; }
+
 std::string feedbackUrl(Feedback kind, const std::string& app, const std::string& version, const std::string& model,
                         const std::string& firmware) {
-    const std::string form = std::string("https://github.com/misko903/pocketbook-market/issues/new?template=") +
+    const std::string form = std::string(FORMS) +
                              (kind == Feedback::Bug ? "chyba.yml" : kind == Feedback::Works ? "funguje.yml" : "napad.yml");
     if (kind == Feedback::Idea) return form;
     std::string url = form;

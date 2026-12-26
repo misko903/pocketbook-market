@@ -221,6 +221,7 @@ TEST(feedback_url) {
     const std::string issues = "https://github.com/misko903/pocketbook-market/issues/new?template=";
     CHECK_EQ(mk::feedbackUrl(mk::Feedback::Works, "Brogue", "0.3.4", "PB634", "U634.6.10.3425"),
              issues + "funguje.yml&app=Brogue&model=PB634&version=0.3.4&firmware=U634.6.10.3425");
+    CHECK_EQ(mk::addAppUrl(), issues + "appka.yml");
     CHECK_EQ(mk::feedbackUrl(mk::Feedback::Idea, "Brogue", "0.3.4", "PB634", "U634.6.10.3425"), issues + "napad.yml");
     // odd characters are encoded, unknown values left out
     CHECK_EQ(mk::feedbackUrl(mk::Feedback::Bug, "A & \xC4\x8D", "", "PB634", ""), issues + "chyba.yml&app=A%20%26%20%C4%8D&model=PB634");

@@ -324,7 +324,7 @@ void Ui::back() {
         showId_ = appId_;
         open(Screen::List);
     } else if (screen_ == Screen::Address) {
-        open(Screen::Feedback);
+        open(addressFrom_);
     } else if (screen_ == Screen::Feedback) {
         open(feedbackId_ == MARKET_ID ? Screen::About : Screen::Detail);
     } else {
@@ -352,6 +352,7 @@ void Ui::buildRows() {
             if (std::string(c) != "system") add(categoryName(c), Icon::Folder, Filter::Category, c, false);
         add(T("installed_apps"), Icon::Check, Filter::Installed, "", true);
         add(T("unsuitable"), Icon::Info, Filter::Unsuitable, "", false);
+        rows_.push_back({T("add_app"), "", Icon::Plus, [this] { showAddress(T("add_app_text"), addAppUrl()); }, ""});
         rows_.push_back({T("settings"), "", Icon::Gear, [this] { open(Screen::Settings); }, ""});
         rows_.push_back({T("about"), "", Icon::Info, [this] { open(Screen::About); }, ""});
         rows_.push_back({T("exit_app"), "", Icon::Exit, [] { CloseApp(); }, ""});
@@ -466,12 +467,14 @@ void Ui::drawFooter(int page, int count) {
 }
 
 void Ui::drawHeader() {
+    const bool adding = screen_ == Screen::Address && addressFrom_ == Screen::Main;
     const bool feedback = screen_ == Screen::Feedback || screen_ == Screen::Address;
     const App* app = screen_ == Screen::Shots ? catalog_.find(appId_) : nullptr;
     const std::string title = screen_ == Screen::Main     ? T("title")
                               : screen_ == Screen::About  ? T("about")
                               : screen_ == Screen::Settings ? T("settings")
                               : screen_ == Screen::Detail ? T("detail")
+                              : adding                    ? T("add_app")
                               : feedback                  ? T("feedback")
                               : app                       ? pick(app->name, lang_)
                               : filter_ == Filter::All    ? T("all_apps")
@@ -702,6 +705,7 @@ void Ui::showAddress(const std::string& text, const std::string& url) {
     if (!makeQr(url, addressQr_)) return;  // feedbackUrl keeps to what fits
     appLog("feedback: %s", url.c_str());
     addressText_ = text;
+    addressFrom_ = screen_;
     open(Screen::Address);
 }
 

@@ -52,6 +52,7 @@ std::string errorText(const std::string& err, const Catalog& catalog, const std:
 
 // The form on GitHub with what the reader knows filled in, short enough for a QR code (qr.h). app: its name.
 enum class Feedback { Bug, Works, Idea };
+std::string addAppUrl();  // the form for a new application
 std::string feedbackUrl(Feedback kind, const std::string& app, const std::string& version, const std::string& model,
                         const std::string& firmware);
 

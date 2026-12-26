@@ -40,6 +40,8 @@ Tap About the application, Feedback and scan the code with your phone, or [write
 
 ## Add your application
 
+In the market tap **Add an app** and scan the code, or fill in the form right here.
+
 Fill in [a short form](https://github.com/misko903/pocketbook-market/issues/new?template=appka.yml): the address on GitHub and one sentence about it, a link to its icon if you like. The repository needs a licence that allows
 distribution and a release with a zip, a tar.gz or an .app file. The package is checked within a few minutes and the
 result appears under the form. After approval the application comes to the readers with the next signed catalogue, and
@@ -135,6 +137,8 @@ Market bol zatiaľ vyskúšaný len na PB634 (Verse Pro). Funguje vám na inej �
 O aplikácii, Spätná väzba a kód naskenujte mobilom, alebo [napíšte sem](https://github.com/misko903/pocketbook-market/issues/new/choose).
 
 ## Pridajte svoju appku
+
+V markete ťuknite na **Pridať appku** a naskenujte kód, alebo formulár vyplňte rovno tu.
 
 Vyplňte [krátky formulár](https://github.com/misko903/pocketbook-market/issues/new?template=appka.yml): stačí adresa na GitHube a jedna veta o appke, môžete pridať odkaz na ikonu. Repozitár potrebuje licenciu, ktorá
 dovoľuje šírenie, a vydanie (Release) s balíkom zip, tar.gz alebo súborom .app. Balík sa do niekoľkých minút skontroluje

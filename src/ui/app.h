@@ -125,6 +125,7 @@ private:
     Filter filter_ = Filter::All;
     std::string category_, appId_;
     std::string feedbackId_;
+    Screen addressFrom_ = Screen::Feedback;  // the screen with the row that opened the address
     std::string addressText_;
     QrCode addressQr_;
     int shot_ = 0;  // the screenshot shown

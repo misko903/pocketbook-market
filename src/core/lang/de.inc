@@ -84,6 +84,8 @@
 {"feedback", "Feedback"},
 {"works_question", "Funktioniert es bei Ihnen?"},
 {"report_bug", "Fehler melden"},
+{"add_app", "App hinzufügen"},
+{"add_app_text", "Fehlt hier eine App, Ihre eigene oder eine andere?\n\n1. Sie muss auf GitHub liegen, mit einer Lizenz und einem Release, das ein zip, ein tar.gz oder eine .app-Datei enthält.\n2. Scannen Sie den Code und tragen Sie die Adresse und einen Satz über die App ein (GitHub-Konto nötig, das Formular ist öffentlich).\n3. Das Paket wird in wenigen Minuten geprüft, das Ergebnis steht unter dem Formular. Nach der Freigabe kommt die App mit dem nächsten Katalog."},
 {"suggest_idea", "Verbesserung oder App vorschlagen"},
 {"feedback_tap", "Tippen – QR-Code fürs Handy"},
 {"address_hint", "Richten Sie die Handykamera auf den Code."},
