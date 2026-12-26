@@ -41,7 +41,7 @@ std::string catalogDate(long long serial);
 std::string catalogName(const Catalog& c);
 std::string sizeText(long long bytes);  // "850 kB", "12,3 MB"
 std::string categoryName(const std::string& category);
-// "Overené na vašej čítačke", "Malo by fungovať", "Potrebuje firmvér 6.10 …"
+// "Tested on your model", "It should work", "Needs firmware 6.10 …"
 std::string fitText(const Compatibility& c);
 // Whether the lists offer the application: it runs on this reader, or it is already there.
 bool offered(State state, const Compatibility& c);

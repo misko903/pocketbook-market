@@ -44,12 +44,12 @@ def check(path):
     old, new = app["version"], new_tag.lstrip("v")
     if number(new) <= number(old):
         return None
-    line = f"- **{app['id']}** {old} → {new}: [zmeny](https://github.com/{repo}/compare/{tag}...{new_tag}), " \
-           f"[vydanie](https://github.com/{repo}/releases/tag/{new_tag})"
+    line = f"- **{app['id']}** {old} → {new}: [changes](https://github.com/{repo}/compare/{tag}...{new_tag}), " \
+           f"[release](https://github.com/{repo}/releases/tag/{new_tag})"
     urls = [b["url"].replace(tag, new_tag).replace(old, new) for b in app["builds"]]
     missing = [u for u in urls if not exists(u)]
     if missing:
-        return line + "\n  - Balík má iný názov, treba ho doplniť ručne. Nenašiel sa: " + ", ".join(missing)
+        return line + "\n  - The package has another name, add it by hand. Not found: " + ", ".join(missing)
     app["version"] = new
     app.pop("news", None)
     for build, url in zip(app["builds"], urls):

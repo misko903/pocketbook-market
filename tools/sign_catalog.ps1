@@ -11,14 +11,14 @@ $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 $root = Split-Path $PSScriptRoot
 $list = Join-Path $root 'catalog/catalog.json'
-function Stop-Signing([string]$why) { Write-Host "ZASTAVENÉ: $why" -ForegroundColor Red; exit 1 }
+function Stop-Signing([string]$why) { Write-Host "STOPPED: $why" -ForegroundColor Red; exit 1 }
 
 foreach ($tool in 'git', 'minisign') {
-    if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) { Stop-Signing "chýba program $tool" }
+    if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) { Stop-Signing "the program $tool is missing" }
 }
-if (-not (Test-Path $Key)) { Stop-Signing "nenašiel som kľúč $Key" }
+if (-not (Test-Path $Key)) { Stop-Signing "no key $Key" }
 # git would change the line ends and the signature would no longer fit
-if ([IO.File]::ReadAllBytes($list) -contains 13) { Stop-Signing 'catalog.json musí mať konce riadkov LF' }
+if ([IO.File]::ReadAllBytes($list) -contains 13) { Stop-Signing 'catalog.json must have LF line ends' }
 
 $catalog = Get-Content -Raw $list | ConvertFrom-Json
 $serial = [long]$catalog.serial
@@ -29,21 +29,21 @@ if (git -C $root ls-tree --name-only origin/main catalog/catalog.json.minisig) {
 }
 $changed = $published -and [bool](git -C $root diff --name-only origin/main -- catalog/catalog.json)
 if ($serial -lt $published -or ($changed -and $serial -eq $published)) {
-    Stop-Signing "katalóg ($serial) nie je novší ako zverejnený ($published); zostavte ho znova cez tools/build_catalog.py"
+    Stop-Signing "the catalogue ($serial) is not newer than the published one ($published); make it again with tools/build_catalog.py"
 }
 
 function Format-Serial([long]$n) {  # YYYYMMDDhhmm; the first eight were only counted
-    if ($n -lt 200000000000) { return "č. $n" }
-    'z ' + [datetime]::ParseExact("$n", 'yyyyMMddHHmm', [cultureinfo]::InvariantCulture).ToString("d'. 'M'. 'yyyy' 'HH':'mm")
+    if ($n -lt 200000000000) { return "no. $n" }
+    'of ' + [datetime]::ParseExact("$n", 'yyyyMMddHHmm', [cultureinfo]::InvariantCulture).ToString("d' 'MMMM' 'yyyy' 'HH':'mm", [cultureinfo]::InvariantCulture)
 }
 $name = "$($catalog.version) $(Format-Serial $serial)".Trim()
-Write-Host "Katalóg $name (zverejnený: $(Format-Serial $published))" -ForegroundColor Cyan
+Write-Host "Catalogue $name (published: $(Format-Serial $published))" -ForegroundColor Cyan
 foreach ($app in $catalog.apps) {
     Write-Host "  $($app.id) $($app.version)"
     foreach ($b in $app.builds) { Write-Host "      $($b.url)`n      $($b.sha256)" }
 }
 if ($published) { git -C $root --no-pager diff --stat origin/main -- catalog }
-if ((Read-Host "`nPoznáte všetky tieto appky, verzie a adresy? Napíšte ano") -notin 'ano', 'áno') { Stop-Signing 'nepotvrdené' }
+if ((Read-Host "`nDo you know all these applications, versions and addresses? Type yes") -notin 'yes', 'ano', 'áno') { Stop-Signing 'not confirmed' }
 
 $keys = @(Select-String '"(RW[^"]+)"' (Join-Path $root 'src/core/trusted_keys.inc') |
         ForEach-Object { $_.Matches[0].Groups[1].Value })
@@ -51,21 +51,21 @@ $prefix = (Select-String 'SIGNED_COMMENT_PREFIX = "([^"]+)"' (Join-Path $root 's
 $comment = "$prefix$serial"
 $new = "$list.minisig.new"
 try {
-    Write-Host "`nPodpisujem, minisign si vypýta heslo ku kľúču:" -ForegroundColor Cyan
+    Write-Host "`nSigning, minisign asks for the password of the key:" -ForegroundColor Cyan
     minisign -S -s $Key -t $comment -x $new -m $list
     # check it the way the reader does: one of the keys, pre-hashed, the exact comment
     $lines = Get-Content $new
     if ([Text.Encoding]::ASCII.GetString([Convert]::FromBase64String($lines[1]), 0, 2) -cne 'ED') {
-        Stop-Signing 'iný formát podpisu: kľúč treba vytvoriť s voľbou -E'
+        Stop-Signing 'another format of the signature: make the key with the option -E'
     }
-    if ($lines[2] -cne "trusted comment: $comment") { Stop-Signing 'nesedí podpísaná poznámka' }
+    if ($lines[2] -cne "trusted comment: $comment") { Stop-Signing 'the signed comment does not match' }
     $valid = $false
     foreach ($k in $keys) {
         try { minisign -V -H -q -P $k -x $new -m $list; $valid = $true; break } catch { }
     }
-    if (-not $valid) { Stop-Signing 'podpis nesedí so žiadnym kľúčom v aplikácii' }
+    if (-not $valid) { Stop-Signing 'the signature fits none of the keys in the application' }
     [IO.File]::WriteAllText("$list.minisig", ($lines -join "`n") + "`n")
 } finally {
     if (Test-Path $new) { Remove-Item $new }
 }
-Write-Host "Katalóg $name je podpísaný. Zapíšte ho do gitu aj s podpisom a dostaňte do vetvy main." -ForegroundColor Green
+Write-Host "Catalogue $name is signed. Commit it with its signature and bring it to the branch main." -ForegroundColor Green

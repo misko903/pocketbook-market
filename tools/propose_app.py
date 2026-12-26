@@ -4,7 +4,7 @@ Usage: python tools/propose_app.py issue.md report.md
 Finds the latest release on GitHub, picks the packages for both platforms, works out where their files belong and writes
 catalog/apps/<id>.json and catalog/icons/<id>.png. Then tools/build_catalog.py checks them with the code of the market.
 The form and the packages come from strangers: they are only read here, nothing from them is run, and the report quotes
-them as plain text. Exits with 1 when the application cannot be added; the report says why, in Slovak and English.
+them as plain text. Exits with 1 when the application cannot be added; the report says why.
 """
 import glob, io, json, os, re, sys, tarfile, urllib.error, urllib.parse, urllib.request, zipfile
 
@@ -25,13 +25,16 @@ MAX_PACKAGE, MAX_FILE, MAX_TOTAL, MAX_FILES = 64 << 20, 64 << 20, 192 << 20, 300
 CATEGORIES = "tools library reading audio games".split()
 FREE = re.compile(r"(L?GPL|AGPL|MIT|Apache|BSD|MPL|ISC|Zlib|Unlicense|CC0|EUPL|WTFPL|0BSD|BSL|Artistic)", re.I)
 
+FIELDS = ("Address on GitHub", "What it does, in one English sentence", "Category", "Models you tried it on",
+          "Link to the icon", "Longer description in English")
+
 
 class Refused(Exception):
     pass
 
 
-def refuse(sk, en):
-    raise Refused(f"{sk} / {en}")
+def refuse(why):
+    raise Refused(why)
 
 
 def plain(text, limit=200):
@@ -41,7 +44,8 @@ def plain(text, limit=200):
 
 def fields(body):
     out = {}
-    for part in re.split(r"^### (?=[^\n]+ / )", body.replace("\r", ""), flags=re.M)[1:]:
+    # the names of the fields, with a Slovak one before them in the older forms
+    for part in re.split(r"^### (?=(?:[^\n]+ / )?(?:" + "|".join(FIELDS) + r")[ \t]*$)", body.replace("\r", ""), flags=re.M)[1:]:
         label, _, value = part.partition("\n")
         value = value.strip()
         out[label.strip().split(" / ")[-1]] = "" if value == "_No response_" else value
@@ -55,7 +59,7 @@ def get(url, limit=MAX_PACKAGE):
     with urllib.request.urlopen(request, timeout=120) as r:
         data = r.read(limit + 1)
     if len(data) > limit:
-        refuse("Balík je väčší ako 64 MB.", "The package is over 64 MB.")
+        refuse("The package is over 64 MB.")
     return data
 
 
@@ -78,14 +82,14 @@ def unpack(name, data):
                     continue
                 total += i.file_size
                 if i.file_size > MAX_FILE or total > MAX_TOTAL or len(files) >= MAX_FILES:
-                    refuse("Balík je po rozbalení priveľký.", "The unpacked package is too big.")
+                    refuse("The unpacked package is too big.")
                 files[i.filename] = z.read(i)
     elif data[:3] == b"\x1f\x8b\x08":
         with tarfile.open(fileobj=io.BytesIO(data), mode="r|gz") as t:
             for i in t:
                 total += i.size
                 if i.size > MAX_FILE or total > MAX_TOTAL or len(files) >= MAX_FILES:
-                    refuse("Balík je po rozbalení priveľký.", "The unpacked package is too big.")
+                    refuse("The unpacked package is too big.")
                 if i.isfile():
                     files[i.name[2:] if i.name.startswith("./") else i.name] = t.extractfile(i).read()
     elif name.endswith(".app"):
@@ -117,8 +121,7 @@ def layout(files, app_file):
             whole = len(inside) == len(files) and all(f.startswith(folder) for f in inside)
             return ("", "") if whole and not base else (folder, "applications/")
         if any(not f.startswith((base + "applications/", base + "system/")) for f in inside):
-            refuse("Balík má v koreni aj iné súbory než applications a system.",
-                   "Next to the folders applications and system the package has other files.")
+            refuse("Next to the folders applications and system the package has other files.")
         return base, ""
     beside = [f for f in files if f.startswith(folder) and f != app_file]
     documents = re.compile(r"(readme|licen[cs]e|copying|changelog|install|notice)[^/]*$", re.I)
@@ -164,13 +167,12 @@ def icon(files, app_id, link, category, notes):
         picture = linked(link)
         if picture:
             make_app_icons.framed(picture, 86).save(target, optimize=True)
-            notes.append("- Ikona z odkazu. / Icon from the link.")
+            notes.append("- Icon from the link.")
             return
     except Exception as e:  # the application can be added with another icon
         print("icon:", type(e).__name__, e, file=sys.stderr)
     if link:
-        notes.append("- Z odkazu na ikonu sa nepodarilo načítať obrázok (PNG, SVG, BMP, JPG od 48 bodov). / "
-                     "No picture could be read from the link to the icon (PNG, SVG, BMP, JPG from 48 points).")
+        notes.append("- No picture could be read from the link to the icon (PNG, SVG, BMP, JPG from 48 points).")
     pictures = [f for f in files if re.search(r"\.(bmp|png)$", f, re.I) and not re.search(r"_f\.\w+$", f)
                 and re.search(r"icon[^/]*/[^/]*$|(icon|" + re.escape(app_id.replace("-", "")) + r")[^/]*$",
                               re.sub(r"[-_]", "", f), re.I)]
@@ -180,12 +182,12 @@ def icon(files, app_id, link, category, notes):
                 w, h = picture.size
                 if 48 <= w <= 1024 and 48 <= h <= 1024 and max(w, h) < 1.5 * min(w, h):
                     make_app_icons.framed(picture, 86).save(target, optimize=True)
-                    notes.append("- Ikona z balíka. / Icon from the package.")
+                    notes.append("- Icon from the package.")
                     return
         except Exception:  # a damaged picture is no reason to refuse the application
             continue
     make_app_icons.render(make_app_icons.drawing(DRAWN[category]), "-w", "100", "-h", "100").save(target, optimize=True)
-    notes.append("- Ikona chýba, nakreslila sa podľa kategórie. / There is no icon, one was drawn by the category.")
+    notes.append("- There is no icon, one was drawn by the category.")
 
 
 def known(repo):
@@ -198,25 +200,23 @@ def known(repo):
 def prepare(form, notes):
     address = re.fullmatch(r"(?:https?://)?(?:www\.)?github\.com/([\w.-]+)/([\w.-]+?)(?:\.git)?(?:[/?#]\S*)?", form.get("Address on GitHub", ""))
     if not address or address[2] in (".", ".."):
-        refuse("Adresa nie je repozitár na GitHube.", "The address is not a repository on GitHub.")
+        refuse("The address is not a repository on GitHub.")
     about = api(f"{address[1]}/{address[2]}")
     if not about:
-        refuse("Repozitár neexistuje alebo nie je verejný.", "The repository does not exist or is not public.")
+        refuse("The repository does not exist or is not public.")
     repo = about["full_name"]
     ids = dict(known(repo))
     if any(ids.values()):
-        refuse("Táto appka už v markete je. Nové verzie hľadá market sám každý deň.",
-               "This application is already in the market. New versions are looked for every day.")
+        refuse("This application is already in the market. New versions are looked for every day.")
     licence = (about.get("license") or {}).get("spdx_id") or ""
     if not FREE.match(licence):
-        refuse("Repozitár nemá licenciu, ktorú GitHub rozpozná a ktorá dovoľuje šírenie. Pridajte súbor LICENSE.",
-               "GitHub finds no licence there that allows distribution. Add a file LICENSE.")
+        refuse("GitHub finds no licence there that allows distribution. Add a file LICENSE.")
     release = api(repo + "/releases/latest")
     if not release:
-        refuse("Repozitár nemá vydanie (Release) s balíkom.", "The repository has no release with a package.")
+        refuse("The repository has no release with a package.")
     version = re.search(r"\d+(\.\d+)*", release["tag_name"])
     if not version:
-        refuse("Vydanie nemá v značke číslo verzie.", "The tag of the release has no version number.")
+        refuse("The tag of the release has no version number.")
     assets = [a for a in release["assets"] if re.search(r"\.(zip|tar\.gz|tgz|app)$", a["name"], re.I) and a["size"] <= MAX_PACKAGE]
     # packages for other systems are common; those that name PocketBook go first
     assets.sort(key=lambda a: (not re.search(r"pocketbook|pb\d|b288|rk3566|inkpad|\.app$", a["name"], re.I), a["name"]))
@@ -233,8 +233,7 @@ def prepare(form, notes):
         if not app_file or not fits:
             continue
         if any("\\" in f for f in files):
-            notes.append("- Súbory s opačnou lomkou v názve sa vynechajú, balík bol zabalený zle. / "
-                         "Files with a backslash in their name are left out, the package was made wrong.")
+            notes.append("- Files with a backslash in their name are left out, the package was made wrong.")
             files = {f: c for f, c in files.items() if "\\" not in f} | {"\\": b""}
         name = app_file.rsplit("/", 1)[-1]
         if main and main != "applications/" + name:
@@ -247,7 +246,7 @@ def prepare(form, notes):
             if len(app_id) < 2 or app_id in ids:
                 app_id = slug(repo.split("/")[1])
             if len(app_id) < 2 or app_id in ids:
-                refuse("Appka s týmto názvom už v markete je.", "There already is an application with this name.")
+                refuse("There already is an application with this name.")
             icon(files, app_id, form.get("Link to the icon", ""), category, icon_notes)
         single = not asset["name"].lower().endswith((".zip", ".gz", ".tgz")) and is_program(files[app_file])
         for platform in sorted(fits):
@@ -264,13 +263,12 @@ def prepare(form, notes):
                 build["max_firmware"] = "6.10"
             builds.append(build)
         seen |= fits
-        notes.append(f"- {plain(asset['name'])}: {', '.join(sorted(fits))}, {len(files)} súborov / files")
+        notes.append(f"- {plain(asset['name'])}: {', '.join(sorted(fits))}, {len(files)} files")
     if not builds:
-        refuse("Vo vydaní nie je balík (zip, tar.gz alebo .app) s appkou pre PocketBook.",
-               "The release has no package (zip, tar.gz or .app) with an application for PocketBook.")
+        refuse("The release has no package (zip, tar.gz or .app) with an application for PocketBook.")
     summary = re.sub(r"\s+", " ", form.get("What it does, in one English sentence", "")).strip().rstrip(".")
     if not summary or len(summary) > 60:
-        refuse("Krátky opis chýba alebo je dlhší ako 60 znakov.", "The short description is missing or over 60 characters.")
+        refuse("The short description is missing or over 60 characters.")
     title = re.sub(r"[_-]+", " ", main.rsplit("/", 1)[-1][:-4]).strip()
     app = {
         "id": app_id, "version": version[0], "category": category, "license": licence,
@@ -284,10 +282,9 @@ def prepare(form, notes):
     notes[:0] = [f"- {plain(title)} {plain(app['version'])}, {plain(licence)}, id `{app_id}`"]
     notes += icon_notes
     if any("max_firmware" in b for b in builds):
-        notes.append("- Len do firmvéru 6.10: na novšom sa program spustí iba skriptom s `glibc.rtld.execstack=2`. / "
-                     "Only up to firmware 6.10: newer ones start the program only from a script with `glibc.rtld.execstack=2`.")
+        notes.append("- Only up to firmware 6.10: newer ones start the program only from a script with `glibc.rtld.execstack=2`.")
     if not app["tested"]:
-        notes.append("- Bez údaja, na ktorej čítačke bola skúšaná. / No reader it was tried on is given.")
+        notes.append("- No reader it was tried on is given.")
     return app_id
 
 
@@ -298,8 +295,8 @@ def main(issue, report):
     try:
         app_id = prepare(form, notes)
     except Refused as e:
-        notes = ["Zatiaľ sa nedá pridať / It cannot be added yet:", "", f"- {e}", "",
-                 "Po oprave formulár upravte, kontrola sa spustí znova. / Edit the form after fixing it and the check runs again."]
+        notes = ["It cannot be added yet:", "", f"- {e}", "",
+                 "Edit the form after fixing it and the check runs again."]
     with open(report, "w", encoding="utf-8") as f:
         f.write("\n".join(notes) + "\n")
     print(app_id)

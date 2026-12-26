@@ -33,16 +33,16 @@ jobs:
           if ! git diff --quiet -- catalog/apps; then
             pip install -q pillow
             cmake -B build && cmake --build build -j
-            { echo; echo "Kontrola balíkov:"; echo '```'; } >> "$report"
-            python3 tools/build_catalog.py > "$RUNNER_TEMP/check.txt" 2>&1 || echo "Niektorý balík neprešiel." >> "$report"
+            { echo; echo "Check of the packages:"; echo '```'; } >> "$report"
+            python3 tools/build_catalog.py > "$RUNNER_TEMP/check.txt" 2>&1 || echo "Some package did not pass." >> "$report"
             grep -v '^downloading' "$RUNNER_TEMP/check.txt" | tail -n 40 >> "$report"
             echo '```' >> "$report"
             git add catalog
             git commit -qm "New versions of applications"
             git push --force-with-lease origin novy-katalog
           fi
-          title="Nové verzie appiek"
-          { echo "Katalóg s nimi je vo vetve \`novy-katalog\`. Čaká na skúšku, novinky a podpis."; echo; cat "$report"; } > "$RUNNER_TEMP/body.md"
+          title="New versions of apps"
+          { echo "The catalogue with them is in the branch \`novy-katalog\`. It waits for a trial, the news and the signature."; echo; cat "$report"; } > "$RUNNER_TEMP/body.md"
           number=$(gh issue list --state open --search "in:title \"$title\"" --json number,title --jq "map(select(.title == \"$title\"))[0].number // empty")
           if [ -z "$number" ]; then
             gh issue create --title "$title" --body-file "$RUNNER_TEMP/body.md"

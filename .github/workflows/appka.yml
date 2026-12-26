@@ -1,7 +1,7 @@
 name: Proposed application
 
 # The form "Add an application" is checked by itself and the result is written under it. When the owner gives it the
-# label "schválené", the application goes into the next catalogue, the branch "novy-katalog". It reaches the readers only
+# label "approved", the application goes into the next catalogue, the branch "novy-katalog". It reaches the readers only
 # after a person signs that catalogue.
 on:
   issues:
@@ -13,8 +13,8 @@ permissions:
 jobs:
   check:
     if: >-
-      contains(github.event.issue.labels.*.name, 'nova-appka') && github.event.issue.state == 'open' &&
-      !contains(github.event.issue.labels.*.name, 'schválené') && github.event.action != 'labeled'
+      contains(github.event.issue.labels.*.name, 'new-app') && github.event.issue.state == 'open' &&
+      !contains(github.event.issue.labels.*.name, 'approved') && github.event.action != 'labeled'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency: appka-${{ github.event.issue.number }}
@@ -49,8 +49,8 @@ jobs:
 
   accept:
     if: >-
-      github.event.action == 'labeled' && github.event.label.name == 'schválené' && github.event.issue.state == 'open' &&
-      contains(github.event.issue.labels.*.name, 'nova-appka') && github.event.sender.login == github.repository_owner
+      github.event.action == 'labeled' && github.event.label.name == 'approved' && github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'new-app') && github.event.sender.login == github.repository_owner
     runs-on: ubuntu-latest
     timeout-minutes: 20
     concurrency: updates
@@ -76,8 +76,8 @@ jobs:
             git add catalog
             git commit -qm "New application: $APP" -m "Closes #$NUMBER"
             git push -q origin novy-katalog
-            { echo; echo "**Schválené.** Appka je v ďalšom katalógu a v čítačkách sa ukáže po jeho podpise. / **Accepted.** The application is in the next catalogue and readers get it once that is signed."; } >> report.md
+            { echo; echo "**Accepted.** The application is in the next catalogue and readers get it once that is signed."; } >> report.md
           else
-            gh issue edit "$NUMBER" --remove-label schválené
+            gh issue edit "$NUMBER" --remove-label approved
           fi
           gh issue comment "$NUMBER" --body-file report.md

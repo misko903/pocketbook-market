@@ -1,11 +1,11 @@
-name: Návrh na vylepšenie / Suggestion
-description: Čo by market mohol vedieť / Co by market mohl umět / What the market could do
+name: Suggestion
+description: What the market could do
 labels: [enhancement]
 body:
   - type: textarea
     id: what
     attributes:
-      label: Čo by ste chceli? / Co byste chtěli? / What would you like?
-      description: Appku na pridanie nahláste formulárom „Pridať appku“. / To have an application added, use the form "Add an application".
+      label: What would you like?
+      description: To have an application added, use the form "Add an application".
     validations:
       required: true
