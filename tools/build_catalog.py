@@ -27,7 +27,8 @@ def package(url):
                     data = r.read()
                 break
             except OSError as e:  # a busy server gets another chance, a missing file does not
-                if attempt == 7 or getattr(e, "code", 503) < 500:
+                code = getattr(e, "code", 503)
+                if attempt == 7 or (code < 500 and code != 429):
                     raise
                 time.sleep(min(60, 5 * 2 ** attempt))  # up to four minutes together
         with open(path, "wb") as f:
