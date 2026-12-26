@@ -19,6 +19,13 @@ enum class Icon {
     Next,    // pager "›"
     Exit,    // leave the application
     Update,
+    Apps,    // all of them
+    More,
+    Library,  // the categories
+    Reading,
+    Audio,
+    Tools,
+    Games,
     App,     // the application icon (app_icon_data.inc)
 };
 

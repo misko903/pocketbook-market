@@ -37,12 +37,22 @@ const std::string WAITING = CONFIG + "/restart.txt";  // the boot and the applic
 const char* const BOOT_ID = "/proc/sys/kernel/random/boot_id";
 const std::string LOG_PATH = CONFIG + "/log.txt";
 const std::string CATALOG_PATH = CONFIG + "/catalog.json";
+const std::string UPDATED_PATH = CONFIG + "/updated";  // the version the market has just been updated to
 const std::string OWN_PATH = CONFIG + "/own.json";
 const std::string CHECKED_PATH = CONFIG + "/checked";  // time of the last quiet check
 const std::string AUTO_PATH = CONFIG + "/auto_refresh";  // "0": the catalogue is refreshed only by hand
 const std::string SHOTS = CONFIG + "/shots";           // screenshots seen so far, named by their SHA-256
 const long MAX_LOG = 256 * 1024;
 const char* const CATEGORIES[] = {"library", "reading", "audio", "tools", "games", "system"};
+
+Icon categoryIcon(const std::string& category) {
+    return category == "library"   ? Icon::Library
+           : category == "reading" ? Icon::Reading
+           : category == "audio"   ? Icon::Audio
+           : category == "games"   ? Icon::Games
+                                   : Icon::Tools;
+}
+
 
 const std::vector<std::string> KEYS = {
 #include "trusted_keys.inc"
@@ -140,7 +150,12 @@ int Ui::onEvent(int type, int par1, int par2) {
             if (!started_) {
                 started_ = true;
                 prepareFiles();
-                if (refreshMenu()) info(ICON_INFORMATION, T("menu_changed"));
+                const bool moved = refreshMenu();
+                std::string version;
+                const bool updated = readFile(UPDATED_PATH, version);
+                if (updated) removeFile(UPDATED_PATH);
+                if (updated && version == MK_VERSION) info(ICON_INFORMATION, Tf("market_updated", MK_VERSION));
+                else if (moved) info(ICON_INFORMATION, T("menu_changed"));
                 checkQuietly();
             }
             break;
@@ -306,9 +321,7 @@ void Ui::pollQuiet() {
 
 State Ui::stateOf(const App& a) const {
     if (a.id != MARKET_ID) return installer_.state(a);
-    // it is running; the new version is on the storage already, but starts only the next time
-    const std::string version = updatedTo_.empty() ? MK_VERSION : updatedTo_;
-    return compareVersions(version, a.version) < 0 ? State::Update : State::Installed;
+    return compareVersions(MK_VERSION, a.version) < 0 ? State::Update : State::Installed;
 }
 
 std::vector<const App*> Ui::filtered(Filter f, const std::string& category) const {
@@ -350,6 +363,9 @@ void Ui::back() {
         open(Screen::List);
     } else if (screen_ == Screen::Address) {
         open(addressFrom_);
+    } else if (screen_ == Screen::Settings || screen_ == Screen::About ||
+               (screen_ == Screen::List && filter_ == Filter::Unsuitable)) {
+        open(Screen::More);
     } else if (screen_ == Screen::Feedback) {
         open(feedbackId_ == MARKET_ID ? Screen::About : Screen::Detail);
     } else {
@@ -368,19 +384,20 @@ void Ui::buildRows() {
     };
     auto add = [&](const std::string& title, Icon icon, Filter f, const std::string& category, bool always) {
         const int n = static_cast<int>(filtered(f, category).size());
-        if (n || always) rows_.push_back({title, Tf("count", n), icon, list(f, category), ""});
+        if (n || always) rows_.push_back({title, "", icon, list(f, category), "", -1, "", n});
     };
     if (screen_ == Screen::Main) {
         add(T("updates"), Icon::Update, Filter::Updates, "", false);
-        add(T("all_apps"), Icon::Folder, Filter::All, "", true);
+        add(T("all_apps"), Icon::Apps, Filter::All, "", true);
         for (const char* c : CATEGORIES)
-            if (std::string(c) != "system") add(categoryName(c), Icon::Folder, Filter::Category, c, false);
+            if (std::string(c) != "system") add(categoryName(c), categoryIcon(c), Filter::Category, c, false);
         add(T("installed_apps"), Icon::Check, Filter::Installed, "", true);
-        add(T("unsuitable"), Icon::Info, Filter::Unsuitable, "", false);
-        rows_.push_back({T("add_app"), "", Icon::Plus, [this] { showAddress(T("add_app_text"), addAppUrl()); }, ""});
-        rows_.push_back({T("settings"), "", Icon::Gear, [this] { open(Screen::Settings); }, ""});
-        rows_.push_back({T("about"), "", Icon::Info, [this] { open(Screen::About); }, ""});
-        rows_.push_back({T("exit_app"), "", Icon::Exit, [] { CloseApp(); }, ""});
+    } else if (screen_ == Screen::More) {
+        rows_.push_back({T("add_app"), T("add_app_sub"), Icon::Plus, [this] { showAddress(T("add_app_text"), addAppUrl()); }, ""});
+        rows_.push_back({T("settings"), T("settings_sub"), Icon::Gear, [this] { open(Screen::Settings); }, ""});
+        const int n = static_cast<int>(filtered(Filter::Unsuitable, "").size());
+        if (n) rows_.push_back({T("unsuitable"), Tf("count", n), Icon::Folder, list(Filter::Unsuitable, ""), ""});
+        rows_.push_back({T("about"), T("about_sub"), Icon::Info, [this] { open(Screen::About); }, ""});
     } else if (screen_ == Screen::Settings) {
         rows_.push_back({T("refresh"), Tf("refresh_sub", catalogName(catalog_).c_str()), Icon::Download, [this] { refreshCatalog(); }, ""});
         const bool on = autoRefresh();
@@ -447,7 +464,7 @@ void Ui::draw() {
     const int count = static_cast<int>(rows_.size());
     rowH_ = height_ / 9;
     if (screen_ == Screen::Main && count)  // the main menu always fits on one page
-        rowH_ = std::min(rowH_, (height_ - headerH_) / count);
+        rowH_ = std::min(height_ / 11, (height_ - headerH_ - footerH_) / count);
     const int page = pager_ ? pager_->page() : startPage_;
     startPage_ = 0;
     pager_.reset(new Pager(headerH_, pagerBottom(headerH_, height_, footerH_, rowH_, count), rowH_, count));
@@ -471,6 +488,7 @@ void Ui::draw() {
         drawRow(i);
         if (rows_[i].action) spots_.push_back({0, headerH_ + (i - pager_->first()) * rowH_, width_, rowH_, rows_[i].action, false});
     }
+    if (screen_ == Screen::Main) drawBar();
     for (const Button& b : buttons_) spots_.push_back({b.x, b.y, b.w, b.h, b.action, true});
     std::stable_sort(spots_.begin(), spots_.end(),
                      [](const Spot& a, const Spot& b) { return a.y != b.y ? a.y < b.y : a.x < b.x; });
@@ -491,11 +509,28 @@ void Ui::drawFooter(int page, int count) {
     DrawTextRect(0, fy, width_, footerH_, text.c_str(), ALIGN_CENTER | VALIGN_MIDDLE);
 }
 
+void Ui::drawBar() {
+    const int y = height_ - footerH_, half = width_ / 2, s = footerH_ * 9 / 20, gap = margin_ / 2;
+    FillArea(0, y, width_, 2, BLACK);
+    FillArea(half, y + footerH_ / 5, 2, footerH_ * 3 / 5, LGRAY);
+    auto part = [&](int x, Icon icon, const char* key, std::function<void()> action) {
+        SetFont(rowFont, BLACK);
+        const std::string text = T(key);
+        const int w = std::min(StringWidth(text.c_str()) + 2, half - s - gap - margin_), left = x + (half - s - gap - w) / 2;
+        drawIcon(icon, left, y + (footerH_ - s) / 2, s, BLACK);
+        DrawTextRect(left + s + gap, y, w, footerH_, text.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
+        spots_.push_back({x, y + 2, half, footerH_ - 2, std::move(action), false});
+    };
+    part(0, Icon::More, "more", [this] { open(Screen::More); });
+    part(half, Icon::Exit, "exit_app", [] { CloseApp(); });
+}
+
 void Ui::drawHeader() {
-    const bool adding = screen_ == Screen::Address && addressFrom_ == Screen::Main;
+    const bool adding = screen_ == Screen::Address && addressFrom_ == Screen::More;
     const bool feedback = screen_ == Screen::Feedback || screen_ == Screen::Address;
     const App* app = screen_ == Screen::Shots ? catalog_.find(appId_) : nullptr;
     const std::string title = screen_ == Screen::Main     ? T("title")
+                              : screen_ == Screen::More   ? T("more")
                               : screen_ == Screen::About  ? T("about")
                               : screen_ == Screen::Settings ? T("settings")
                               : screen_ == Screen::Detail ? T("detail")
@@ -530,7 +565,11 @@ void Ui::drawRow(int index) {
     if (own) drawIcon(row.icon, width_ - margin_ - small, y + (rowH_ - small) / 2, small, BLACK);
     else drawIcon(row.icon, margin_, y + (rowH_ - s) / 2, s, BLACK);
     const int x = own ? margin_ * 3 / 2 + big : row.icon == Icon::None ? margin_ : margin_ * 2 + s;
-    const int w = width_ - x - margin_ - (own ? small + margin_ / 2 : row.toggle >= 0 ? rowH_ * 3 / 5 + margin_ : 0);
+    const int w = width_ - x - margin_ - (own ? small + margin_ / 2 : row.toggle >= 0 ? rowH_ * 3 / 5 + margin_ : row.count >= 0 ? rowH_ : 0);
+    if (row.count >= 0) {
+        SetFont(rowFont, DGRAY);
+        DrawTextRect(width_ - margin_ - rowH_, y, rowH_, rowH_, std::to_string(row.count).c_str(), ALIGN_RIGHT | VALIGN_MIDDLE);
+    }
     if (row.toggle >= 0) {  // a frame with the knob on the right when it is on
         const int th = rowH_ * 3 / 10, tw = th * 2, tx = width_ - margin_ - tw, ty = y + (rowH_ - th) / 2;
         const int gap = th / 6;
@@ -711,7 +750,7 @@ void Ui::drawAbout() {
             refreshCatalog([this] {  // a new version has its own button on the screen now
                 const App* a = catalog_.find(MARKET_ID);
                 if (a && stateOf(*a) == State::Update) return;
-                info(ICON_INFORMATION, T(updatedTo_.empty() ? "market_newest" : "market_updated"));
+                info(ICON_INFORMATION, T("market_newest"));
             });
         };
     }
@@ -796,8 +835,7 @@ void Ui::key(int code) {
         case IV_KEY_BACK: return back();
         case IV_KEY_HOME: return CloseApp();
         case IV_KEY_MENU:
-            if (screen_ != Screen::Main) open(Screen::Main);
-            return;
+            return open(screen_ == Screen::Main ? Screen::More : Screen::Main);
         case IV_KEY_PREV:
         case IV_KEY_PREV2:
         case IV_KEY_LEFT: return turn(-1);
@@ -879,10 +917,10 @@ void Ui::tap(int x, int y) {
 void Ui::install(const App& chosen) {
     const App app = chosen;
     startInstall(app, [this, app](bool ok, const std::string& err) {
+        if (ok && app.id == MARKET_ID) return restart(app.version);
         draw();
         if (!ok) error(err);
-        else info(ICON_INFORMATION, app.id == MARKET_ID ? std::string(T("market_updated"))
-                                                        : Tf("installed_ok", pick(app.name, lang_).c_str()) +
+        else info(ICON_INFORMATION, Tf("installed_ok", pick(app.name, lang_).c_str()) +
                                                               (waiting_.count(app.id) ? "\n\n" + std::string(T("restart_hint")) : ""));
     });
 }
@@ -891,12 +929,14 @@ void Ui::updateAll(std::vector<std::string> ids, int done) {
     if (ids.empty()) {
         startPage_ = 0;
         open(Screen::Main);
-        return info(ICON_INFORMATION, Tf("updated_all", done) + (updatedTo_.empty() ? "" : "\n\n" + std::string(T("market_updated"))));
+        return info(ICON_INFORMATION, Tf("updated_all", done));
     }
     const App* app = catalog_.find(ids.front());
     ids.erase(ids.begin());
     if (!app) return updateAll(ids, done);
-    startInstall(*app, [this, ids, done](bool ok, const std::string& err) {
+    const std::string market = app->id == MARKET_ID ? app->version : "";
+    startInstall(*app, [this, ids, done, market](bool ok, const std::string& err) {
+        if (ok && !market.empty()) return restart(market);  // it is the last one
         if (ok) return updateAll(ids, done + 1);
         draw();
         error(err);
@@ -904,15 +944,26 @@ void Ui::updateAll(std::vector<std::string> ids, int done) {
 }
 
 // Starts the application and closes the market. NewTask is looked up at run time, as in Knihovníček.
-void Ui::launch(const App& app) {
-    const std::string path = ROOT + "/" + (app.menu.empty() ? app.main : app.menu[0].path);
-    const std::string name = pick(app.name, lang_);
+bool Ui::startTask(const std::string& path, const std::string& id, const std::string& name) {
     using NewTaskFn = int (*)(const char*, const char* const[], const char*, const char*, const ibitmap*, unsigned int);
     auto newTask = reinterpret_cast<NewTaskFn>(dlsym(RTLD_DEFAULT, "NewTask"));
     const char* const args[] = {path.c_str(), nullptr};
-    const int rc = newTask ? newTask(path.c_str(), args, app.id.c_str(), name.c_str(), nullptr, TASK_MAKEACTIVE) : -1;
-    appLog("launch %s: rc=%d", path.c_str(), rc);
-    if (rc >= 0) return CloseApp();
+    const int rc = newTask ? newTask(path.c_str(), args, id.c_str(), name.c_str(), nullptr, TASK_MAKEACTIVE) : -1;
+    appLog("start %s: rc=%d", path.c_str(), rc);
+    return rc >= 0;
+}
+
+// The new version tells about the update when it starts; without NewTask the user opens it again.
+void Ui::restart(const std::string& version) {
+    writeFileAtomic(UPDATED_PATH, version);
+    startTask(ROOT + "/applications/" + MARKET_ID + ".app", MARKET_ID, T("title"));
+    CloseApp();
+}
+
+void Ui::launch(const App& app) {
+    const std::string path = ROOT + "/" + (app.menu.empty() ? app.main : app.menu[0].path);
+    const std::string name = pick(app.name, lang_);
+    if (startTask(path, app.id, name)) return CloseApp();
     draw();
     info(ICON_ERROR, Tf("launch_failed", name.c_str()));
 }
@@ -943,7 +994,6 @@ void Ui::startInstall(const App& chosen, std::function<void(bool, const std::str
         t.setText(Tf("installing", name.c_str()));
         return installer_.install(app, build, data, err);
     }, [this, app, finish](bool ok, const std::string& err) {
-        if (ok && app.id == MARKET_ID) updatedTo_ = app.version;
         if (ok && app.id != MARKET_ID) {
             writeIcons(app);
             bool changed = false;

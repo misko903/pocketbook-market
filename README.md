@@ -36,7 +36,7 @@ There is one package for all readers; the market finds out by itself which proce
 and PocketBook Q** (the RK3566 chip) nobody has tried it yet and only a few apps exist for these models.
 
 The market itself has so far been tried only on the PB634 (Verse Pro). Does it work on yours, or does something fail?
-Tap About the application, Feedback and scan the code with your phone, or [write here](https://github.com/misko903/pocketbook-market/issues/new/choose).
+Tap More, About the application, Feedback and scan the code with your phone, or [write here](https://github.com/misko903/pocketbook-market/issues/new/choose).
 
 ## Add your application
 
@@ -134,7 +134,7 @@ Balík je jeden pre všetky čítačky, market si sám zistí, aký procesor má
 (čip RK3566) ho zatiaľ nikto neskúšal a pre tieto modely je len málo appiek.
 
 Market bol zatiaľ vyskúšaný len na PB634 (Verse Pro). Funguje vám na inej čítačke, alebo niečo nejde? Ťuknite na
-O aplikácii, Spätná väzba a kód naskenujte mobilom, alebo [napíšte sem](https://github.com/misko903/pocketbook-market/issues/new/choose).
+Viac, O aplikácii, Spätná väzba a kód naskenujte mobilom, alebo [napíšte sem](https://github.com/misko903/pocketbook-market/issues/new/choose).
 
 ## Pridajte svoju appku
 

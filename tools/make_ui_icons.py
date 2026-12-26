@@ -5,6 +5,7 @@ import math
 import os
 
 from make_app_icons import drawing, render
+from propose_app import DRAWN
 
 
 def gear(teeth=8, outer=43, inner=32):
@@ -29,6 +30,9 @@ ICONS = {
     "Next": '<path d="M36 12L74 50L36 88"/>',
     "Exit": '<path d="M50 10V48M31 21a36 36 0 1 0 38 0"/>',
     "Update": '<path d="M85 41A37 37 0 1 0 86 58M88 18V42H64M50 28V52L64 61"/>',
+    "Apps": "".join(f'<rect x="{x}" y="{y}" width="31" height="31" rx="4"/>' for y in (13, 56) for x in (13, 56)),
+    "More": '<path d="M14 27H86M14 50H86M14 73H86"/>',
+    **{name.capitalize(): DRAWN[name] for name in ("library", "reading", "audio", "tools", "games")},
 }
 
 if __name__ == "__main__":

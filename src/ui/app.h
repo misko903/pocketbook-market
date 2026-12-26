@@ -40,7 +40,7 @@ public:
     };
 
 private:
-    enum class Screen { Main, List, Detail, About, Shots, Settings, Feedback, Address };
+    enum class Screen { Main, More, List, Detail, About, Shots, Settings, Feedback, Address };
     enum class Filter { All, Updates, Installed, Category, Unsuitable };
     struct Row {
         std::string title, subtitle;
@@ -49,6 +49,7 @@ private:
         std::string appIcon;  // drawn on the left; icon then tells the state on the right
         int toggle = -1;      // 0, 1: a switch on the right, off or on
         std::string id;       // of the application
+        int count = -1;       // of applications, on the right
     };
     struct Button {
         int x, y, w, h;
@@ -78,6 +79,7 @@ private:
     void drawHeader();
     void drawFooter(int page, int count);
     void drawRow(int index);
+    void drawBar();  // More and Exit at the bottom of the main menu
     void drawDetail();
     void drawAbout();
     void drawShot();
@@ -96,6 +98,8 @@ private:
     void updateAll(std::vector<std::string> ids, int done);  // one after another, stops at the first error
     void startInstall(const App& app, std::function<void(bool, const std::string&)> finish);
     void launch(const App& app);
+    bool startTask(const std::string& path, const std::string& id, const std::string& name);
+    void restart(const std::string& version);  // of the market, after its update
     void showShots(const App& app);  // downloads the missing ones first
     void checkQuietly();  // see autoCheck in view.h
     bool autoRefresh() const;
@@ -121,7 +125,6 @@ private:
     Device device_;
     std::string lang_;
     std::set<std::string> waiting_;
-    std::string updatedTo_;  // version of the market installed since the start
     Screen screen_ = Screen::Main;
     Filter filter_ = Filter::All;
     std::string category_, appId_;
