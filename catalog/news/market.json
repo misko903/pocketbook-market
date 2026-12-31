@@ -1,11 +1,11 @@
 {
-  "version": "0.6.9",
-  "sk": "Nové schválené appky prídu do hodiny, nečakajú na nový podpísaný katalóg.",
-  "cs": "Nové schválené aplikace přijdou do hodiny, nečekají na nový podepsaný katalog.",
-  "en": "Newly approved apps arrive within an hour, without waiting for a new signed catalogue.",
-  "de": "Neu freigegebene Apps kommen innerhalb einer Stunde, ohne auf einen neuen signierten Katalog zu warten.",
-  "pl": "Nowo zatwierdzone aplikacje pojawiają się w ciągu godziny, bez czekania na nowy podpisany katalog.",
-  "fr": "Les nouvelles apps approuvées arrivent en moins d’une heure, sans attendre un nouveau catalogue signé.",
-  "es": "Las apps recién aprobadas llegan en menos de una hora, sin esperar un nuevo catálogo firmado.",
-  "it": "Le nuove app approvate arrivano entro un’ora, senza attendere un nuovo catalogo firmato."
+  "version": "0.7.0",
+  "sk": "Tmavý režim spolu s čítačkou, hodnotenie appiek hviezdičkami a počet stiahnutí na stránke appky.",
+  "cs": "Tmavý režim spolu se čtečkou, hodnocení aplikací hvězdičkami a počet stažení na stránce aplikace.",
+  "en": "Dark mode together with the reader, stars for the apps and the number of downloads on the page of an app.",
+  "de": "Dunkler Modus zusammen mit dem Reader, Sterne für die Apps und die Zahl der Downloads auf der Seite der App.",
+  "pl": "Tryb ciemny razem z czytnikiem, oceny aplikacji gwiazdkami i liczba pobrań na stronie aplikacji.",
+  "fr": "Mode sombre en même temps que la liseuse, étoiles pour les apps et nombre de téléchargements sur la page de l’app.",
+  "es": "Modo oscuro junto con el lector, estrellas para las apps y número de descargas en la página de la app.",
+  "it": "Modalità scura insieme al lettore, stelle per le app e numero di download nella pagina dell’app."
 }
