@@ -57,7 +57,7 @@ in the branch `feedback`, with the firmware and the version of the application. 
 an application and model at a time. The reader can take its
 confirmation back; only it knows the key of which the public identifier is a hash. To remove false ones, delete them from `votes.json` once the topic has forgotten them.
 
-The stars (1 to 5) go the same way since the version after 0.6.9, as messages with `format` 2 that an older robot leaves out
+The stars (1 to 5) go the same way since 0.7.0, as messages with `format` 2 that an older robot leaves out
 (`rating` in `src/core/view.h`). The workflow keeps them in `stars.json` in the branch `feedback`, one for each reader and
 application, and writes only their numbers into `feedback.json`. A reader can change its stars or take them back; the same limit
 of five new ones at a time holds. To remove false ones, delete them from `stars.json`. The workflow has to be in `main` before a
