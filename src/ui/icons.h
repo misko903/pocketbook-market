@@ -42,7 +42,13 @@ enum class Icon {
     App,     // the application icon (app_icon_data.inc)
 };
 
-// Dark mode of the market: light on black. The windows and the keyboard of the firmware stay as they are.
+// Since 6.8 the firmware itself inverts the whole screen in its dark mode, for the programs that allow it. This allows it
+// and returns false when the firmware does not know it.
+bool followDarkMode();
+bool inverted();  // now; what is to be seen as it is, a picture or a QR code, has to be drawn as a negative
+const int EVT_INVERTED = 268;  // EVT_SCREEN_INVERSION_MODE_CHANGED, not in the SDK used here
+
+// Dark mode of the market itself, for the older firmware: light on black, only its windows and keyboard stay light.
 void setDark(bool on);
 bool isDark();
 int shade(int gray);  // the gray of the light screens as it is shown now

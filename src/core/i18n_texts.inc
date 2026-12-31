@@ -165,7 +165,7 @@
 {"idea_text", "A form on GitHub opens on your phone. Write what the market could do or which application is missing (needs a GitHub account; the report is public).", "V mobilu se otevře formulář na GitHubu. Napište, co by market mohl umět nebo která aplikace v něm chybí (je potřeba účet GitHub, zpráva je veřejná).", "V mobile sa otvorí formulár na GitHube. Napíšte, čo by market mohol vedieť alebo ktorá appka v ňom chýba (treba účet GitHub, správa je verejná)."},
 {"more", "More", "Více", "Viac"},
 {"add_app_sub", "How to get another one into the market", "Jak dostat do marketu další", "Ako dostať do marketu ďalšiu"},
-{"settings_sub", "Updates, the catalogue and dark mode", "Aktualizace, katalog a tmavý režim", "Aktualizácie, katalóg a tmavý režim"},
+{"settings_sub", "Updates and the catalogue", "Aktualizace a katalog", "Aktualizácie a katalóg"},
 {"about_sub", "Version, free space, feedback", "Verze, volné místo, zpětná vazba", "Verzia, voľné miesto, spätná väzba"},
 {"web_games", "Games on the web", "Hry na webu", "Hry na webe"},
 {"web_games_sub", "For e-ink, in the browser of the reader", "Pro e-ink, v prohlížeči čtečky", "Pre e-ink, v prehliadači čítačky"},

@@ -48,7 +48,7 @@ const std::string FEEDBACK_PATH = CONFIG + "/feedback.json";
 const std::string STATS_PATH = CONFIG + "/stats.json";
 const std::string CHECKED_PATH = CONFIG + "/checked";  // time of the last quiet check
 const std::string AUTO_PATH = CONFIG + "/auto_refresh";  // "0": the catalogue is refreshed only by hand
-const std::string DARK_PATH = CONFIG + "/dark";         // "1": dark mode
+const std::string DARK_PATH = CONFIG + "/dark";         // "1": dark mode, on firmware without its own
 const std::string ASKED_PATH = CONFIG + "/asked.txt";  // see askAbout in view.h
 const std::string SECRET_PATH = CONFIG + "/secret";      // see confirmation in view.h
 const std::string WORKS_PATH = CONFIG + "/works.txt";   // the applications confirmed here, each with the model
@@ -209,7 +209,8 @@ int Ui::onEvent(int type, int par1, int par2) {
                    orUnknown(GetDeviceModel()).c_str(), orUnknown(GetSoftwareVersion()).c_str(), device_.model.c_str(),
                    device_.firmware.c_str());
             std::string dark;
-            setDark(readFile(DARK_PATH, dark) && dark == "1");
+            followsReader_ = followDarkMode();
+            setDark(!followsReader_ && readFile(DARK_PATH, dark) && dark == "1");
             installer_.load();
             loadWaiting();
             loadCatalog();
@@ -234,6 +235,10 @@ int Ui::onEvent(int type, int par1, int par2) {
                 checkQuietly();
                 if (!updated && !moved) offerApps() || askWorks();
             }
+            break;
+        case EVT_INVERTED:  // dark mode switched in the panel; the rest is inverted by the firmware
+            if (screen_ == Screen::Shots || screen_ == Screen::Address) draw();
+            else FullUpdate();
             break;
         case EVT_POINTERUP:
             typing_ = false;  // the keyboard takes the taps while it is there
@@ -538,7 +543,8 @@ void Ui::buildRows() {
         rows_.push_back({T("check_updates"), Tf("refresh_sub", catalogName(catalog_).c_str()), Icon::Download, [this] { refreshCatalog(); }, ""});
         const bool on = autoRefresh();
         rows_.push_back({T("auto_refresh"), T("auto_refresh_sub"), Icon::Update, [this, on] { setAutoRefresh(!on); }, "", on});
-        rows_.push_back({T("dark_mode"), T("dark_mode_sub"), Icon::Moon, [this] { setDarkMode(!isDark()); }, "", isDark()});
+        if (!followsReader_)
+            rows_.push_back({T("dark_mode"), T("dark_mode_sub"), Icon::Moon, [this] { setDarkMode(!isDark()); }, "", isDark()});
         rows_.push_back({T("save_apps"), T("save_apps_sub"), Icon::Save, [this] { saveApps(); }, ""});
         const int missing = static_cast<int>(missingApps().size());
         rows_.push_back({T("install_apps"), T(missing ? "install_apps_sub" : "install_apps_none"), Icon::Download,
@@ -1258,10 +1264,10 @@ void Ui::drawAddress() {
     const int x0 = (width_ - cell * cells) / 2 + cell * QR_QUIET;
     const int y0 = qrTop + (room - cell * cells) / 2 + cell * QR_QUIET;
     // always dark on light with its quiet zone: many phones do not read an inverted code
-    FillArea(x0 - cell * QR_QUIET, y0 - cell * QR_QUIET, cell * cells, cell * cells, WHITE);
+    FillArea(x0 - cell * QR_QUIET, y0 - cell * QR_QUIET, cell * cells, cell * cells, inverted() ? BLACK : WHITE);
     for (int y = 0; y < addressQr_.size; ++y)
         for (int x = 0; x < addressQr_.size; ++x)
-            if (addressQr_.at(x, y)) FillArea(x0 + x * cell, y0 + y * cell, cell, cell, BLACK);
+            if (addressQr_.at(x, y)) FillArea(x0 + x * cell, y0 + y * cell, cell, cell, inverted() ? WHITE : BLACK);
     SetFont(subFont, muted());
     DrawTextRect(margin_, bottom - hintH, w, hintH, T("address_hint"), ALIGN_CENTER | VALIGN_MIDDLE);
 }

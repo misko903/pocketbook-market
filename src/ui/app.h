@@ -135,6 +135,7 @@ private:
     void newsSeen(const std::vector<const App*>& news) const;
     void setAutoRefresh(bool on);
     void setDarkMode(bool on);
+    bool followsReader_ = false;  // the firmware does the dark mode, see followDarkMode
     void askRemove(const App& app);
     void remove(const App& app, bool withData);
     void askGoBack(const App& app);  // to the version before the last update

@@ -9,6 +9,7 @@
 #include <cstdlib>
 #include <algorithm>
 #include <cstring>
+#include <dlfcn.h>
 #include <map>
 #include <tuple>
 
@@ -56,6 +57,18 @@ bool dark = false;
 
 }  // namespace
 
+bool followDarkMode() {
+    auto allow = reinterpret_cast<void (*)(int)>(dlsym(RTLD_DEFAULT, "IvSetAppCapability"));
+    if (!allow || !dlsym(RTLD_DEFAULT, "IvGetScreenModeInversion")) return false;
+    allow(1 << 0);  // APP_CAPABILITY_SUPPORT_SCREEN_INVERSION
+    return true;
+}
+
+bool inverted() {
+    static const auto get = reinterpret_cast<bool (*)()>(dlsym(RTLD_DEFAULT, "IvGetScreenModeInversion"));
+    return get && get();
+}
+
 void setDark(bool on) { dark = on; }
 bool isDark() { return dark; }
 int shade(int gray) { return dark ? 0xffffff - gray : gray; }
@@ -92,6 +105,7 @@ void drawPicture(const Picture& p, int x, int y, int w, int h) {
     if (!b) return;
     x += (w - pw) / 2;
     y += (h - ph) / 2;
+    for (int i = 0; inverted() && i < pw * ph; ++i) b->data[i] = static_cast<unsigned char>(255 - b->data[i]);
     DrawBitmap(x, y, b);
     std::free(b);
     DrawRect(x - 2, y - 2, pw + 4, ph + 4, ink());

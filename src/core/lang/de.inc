@@ -140,7 +140,7 @@
 {"idea_text", "Auf dem Handy öffnet sich ein Formular auf GitHub. Schreiben Sie, was der Market können sollte oder welche App fehlt (GitHub-Konto nötig, die Meldung ist öffentlich)."},
 {"more", "Mehr"},
 {"add_app_sub", "So kommt eine weitere in den Market"},
-{"settings_sub", "Updates, Katalog und Dunkelmodus"},
+{"settings_sub", "Updates und Katalog"},
 {"about_sub", "Version, freier Speicher, Feedback"},
 {"web_games", "Spiele im Web"},
 {"web_games_sub", "Für E-Ink, im Browser des Readers"},

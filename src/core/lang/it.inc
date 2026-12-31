@@ -140,7 +140,7 @@
 {"idea_text", "Sul telefono si apre un modulo su GitHub. Scriva che cosa potrebbe fare il market o quale applicazione manca (serve un account GitHub, il messaggio è pubblico)."},
 {"more", "Altro"},
 {"add_app_sub", "Come proporne un’altra a Market"},
-{"settings_sub", "Aggiornamenti, catalogo e modalità scura"},
+{"settings_sub", "Aggiornamenti e catalogo"},
 {"about_sub", "Versione, spazio libero, commenti"},
 {"web_games", "Giochi sul web"},
 {"web_games_sub", "Per e-ink, nel browser del lettore"},

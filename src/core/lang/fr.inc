@@ -140,7 +140,7 @@
 {"idea_text", "Un formulaire GitHub s’ouvre sur le téléphone. Écrivez ce que le market pourrait faire ou quelle application manque (compte GitHub nécessaire, le message est public)."},
 {"more", "Plus"},
 {"add_app_sub", "Comment en proposer une autre au Market"},
-{"settings_sub", "Mises à jour, catalogue et mode sombre"},
+{"settings_sub", "Mises à jour et catalogue"},
 {"about_sub", "Version, espace libre, commentaires"},
 {"web_games", "Jeux sur le Web"},
 {"web_games_sub", "Pour l’encre électronique, dans le navigateur"},
