@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202612302102,
- "version": "2026.12.16",
+ "serial": 202612311405,
+ "version": "2026.12.17",
  "apps": [
   {
    "id": "abs-client",
@@ -249,7 +249,7 @@
   },
   {
    "id": "cr3",
-   "version": "1.0.13",
+   "version": "1.0.14",
    "category": "reading",
    "license": "GPL-2.0",
    "author": "dderugin, CoolReader (Vadim Lopatin)",
@@ -314,11 +314,11 @@
     {
      "platform": "allwinner",
      "min_firmware": "6.10",
-     "url": "https://github.com/dderugin/pocketbook-coolreader/releases/download/v1.0.13/coolreader-pocketbook-armv7-softfp.zip",
+     "url": "https://github.com/dderugin/pocketbook-coolreader/releases/download/v1.0.14/coolreader-pocketbook-armv7-softfp.zip",
      "kind": "zip",
      "to": "",
-     "size": 7278699,
-     "sha256": "76d687fc5395a36a12e9824504ba86add81a10f256f3eb33558c045d633f7701"
+     "size": 7452671,
+     "sha256": "4334c3d60bbd5923ae97faf3856a4ba0a3e2121b49d33136587247a37b07d2eb"
     }
    ],
    "data": [
@@ -1190,7 +1190,7 @@
   },
   {
    "id": "inkshelf",
-   "version": "1.4.0",
+   "version": "1.6.0",
    "category": "library",
    "license": "MIT",
    "author": "N-Combinator",
@@ -1235,19 +1235,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.4.0/inkshelf-v1.4.0-b288.zip",
+     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.6.0/inkshelf-v1.6.0-b288.zip",
      "kind": "zip",
      "to": "applications/",
-     "size": 42953,
-     "sha256": "aeb7d558d2ec37e44960c46249096e20de4eb9b9090b3d68a0c3e6d51888330d"
+     "size": 48009,
+     "sha256": "df07d5ccbe97e50ad6f827b71d9f7ead0aa6dd75724143d90e378379c5da3299"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.4.0/inkshelf-v1.4.0-rk3566.zip",
+     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.6.0/inkshelf-v1.6.0-rk3566.zip",
      "kind": "zip",
      "to": "applications/",
-     "size": 50316,
-     "sha256": "e7c9be71c7261ccdbae14c1c19df5769c1ed8aeea47045866f0a17a68129a517"
+     "size": 55890,
+     "sha256": "82710a9efc6f84d634c6a309f9ea42ad0f8745eae463eb8e002e18f591200574"
     }
    ],
    "data": [
