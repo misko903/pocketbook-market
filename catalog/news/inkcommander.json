@@ -1,0 +1,11 @@
+{
+  "version": "0.5.0",
+  "sk": "Tmavý režim podľa čítačky (firmvér 6.8 a novší). Obálky a obrázky ostávajú v normálnych farbách.",
+  "cs": "Tmavý režim podle čtečky (firmware 6.8 a novější). Obálky a obrázky zůstávají v normálních barvách.",
+  "en": "Dark mode, following the reader (firmware 6.8 or newer). Covers and pictures keep their normal colours.",
+  "de": "Dunkelmodus wie auf dem Reader (ab Firmware 6.8). Cover und Bilder behalten ihre normalen Farben.",
+  "pl": "Tryb ciemny zgodny z ustawieniem czytnika (oprogramowanie 6.8 lub nowsze). Okładki i obrazy zachowują normalne kolory.",
+  "fr": "Mode sombre, comme sur la liseuse (firmware 6.8 ou plus récent). Les couvertures et les images gardent leurs couleurs normales.",
+  "es": "Modo oscuro, según el lector (firmware 6.8 o posterior). Las portadas y las imágenes conservan sus colores normales.",
+  "it": "Modalità scura, come sul lettore (firmware 6.8 o successivo). Copertine e immagini mantengono i colori normali."
+}
