@@ -14,7 +14,7 @@ def app(name, version="1.0", **build):
 class OwnUpdates(unittest.TestCase):
     def setUp(self):
         self.releases, self.bad, self.last, self.downloads = {}, set(), None, []
-        self.next, self.approved = [], {}
+        self.next, self.approved, self.news = [], {}, {}
         self.apps = [app("market"), app("notes", max_firmware="6.10"), app("clock")]
 
     def run_robot(self):
@@ -22,6 +22,9 @@ class OwnUpdates(unittest.TestCase):
         with tempfile.TemporaryDirectory() as root, contextlib.ExitStack() as patched:
             os.mkdir(os.path.join(root, "catalog"))
             own_updates.save(os.path.join(root, "catalog", "catalog.json"), {"format": 1, "serial": 1, "apps": self.apps})
+            os.mkdir(os.path.join(root, "catalog", "news"))
+            for name, texts in self.news.items():
+                own_updates.save(os.path.join(root, "catalog", "news", name + ".json"), texts)
             last, folder = os.path.join(root, "last.json"), os.path.join(root, "new")
             os.mkdir(folder)
             own_updates.save(os.path.join(root, "next.json"), {"apps": self.apps + self.next})
@@ -85,6 +88,28 @@ class OwnUpdates(unittest.TestCase):
         # a person signed it meanwhile
         self.apps[1] = app("notes", "1.2")
         self.assertEqual(self.run_robot()["others"], [])
+
+    def test_news_written_after_the_release(self):
+        self.releases = {"notes": "v1.1"}
+        first = self.run_robot()["others"][0]
+        self.assertEqual(first["news"], {})
+        self.downloads.clear()
+        self.news = {"notes": {"version": "1.0", "en": "Old"}}  # of another version
+        self.assertIsNone(self.run_robot())
+        self.news = {"notes": {"version": "1.1", "en": "Dark mode"}}
+        self.bad = {"notes"}  # the market would not take them
+        self.assertIsNone(self.run_robot())
+        self.bad = set()
+        self.assertEqual(self.run_robot()["others"], [{**first, "news": {"en": "Dark mode"}}])  # nothing else changes
+        self.assertIsNone(self.run_robot())
+        self.releases["notes"] = OSError("busy")
+        self.news["notes"]["en"] = "Dark mode, new icon"
+        self.assertEqual(self.run_robot()["others"][0]["news"], {"en": "Dark mode, new icon"})
+        self.news = {"notes": ["broken"]}  # does not stop the robot
+        self.assertIsNone(self.run_robot())
+        self.news = {}  # what was published stays
+        self.assertIsNone(self.run_robot())
+        self.assertEqual(self.downloads, [])
 
     def test_a_bad_package_stops_only_its_application(self):
         self.releases, self.bad = {"notes": "v1.1", "clock": "v3.0"}, {"notes"}

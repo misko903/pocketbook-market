@@ -98,8 +98,8 @@ Which files belong to the application, its entry in the menu and the firmware it
   change in `catalog/apps` and a signature.
 - To stop an application, take it out of `catalog/apps` and sign the catalogue.
 - An application whose address is not a release on GitHub still gets its new versions with a signature.
-- News are optional: before the release put the file `catalog/news/<id>.json` into `main`, with the field `version` and
-  the texts by language.
+- News are optional: put the file `catalog/news/<id>.json` into `main`, with the field `version` and the texts by language.
+  Best before the release; news written later are added to the published version by the next run of the robot.
 - When the files of the package or the entries of the menu change, a new signed catalogue is needed too.
 - The market reads the installed version from the programs, so they must hold it as a string of its own: `0.3.10` or
   `v0.8.1` (`Installer::versionInFiles`).

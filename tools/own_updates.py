@@ -13,7 +13,7 @@ build/check_catalog. The reader takes only the version, the news and the address
   refused   versions of the others that did not pass the check, so that they are not downloaded again; not for readers
 Beside the own.json published last may be next.json and approved.json, the catalog/catalog.json and catalog/approved.json
 of novy-katalog. approved.json has the repository on GitHub of each approved application: {"notes": "anna/notes"}.
-News are optional: catalog/news/<id>.json with "version" and the languages.
+News are optional: catalog/news/<id>.json with "version" and the languages, also when they are written after the release.
 """
 import copy, datetime, hashlib, json, os, subprocess, sys, urllib.request, zoneinfo
 
@@ -102,11 +102,30 @@ def passes(catalog, app, folder, downloaded=True):
     return subprocess.call([os.path.join(root, "build", "check_catalog"), path] + packages) == 0
 
 
+def with_news(app, published, catalog, folder):
+    """The published entry with the news that were written only after its release. Nothing else in it changes."""
+    try:
+        texts = news(app["id"], published["version"])
+    except (OSError, ValueError, AttributeError) as e:
+        print(f"::warning::{app['id']}: news: {type(e).__name__}: {e}")
+        return published
+    if not texts or texts == published["news"]:
+        return published
+    renewed, new = {**published, "news": texts}, copy.deepcopy(app)
+    put(new, renewed)
+    if not passes(catalog, new, folder, False):
+        print(f"::warning::{app['id']} {published['version']}: the news did not pass the check")
+        return published
+    print(app["id"], published["version"], "with news")
+    return renewed
+
+
 def other(app, last, refused, catalog, folder):
     """The entry of an application of somebody else, or None. A failure concerns only this one."""
     published = last.get(app["id"])
     if published and check_updates.number(published["version"]) > check_updates.number(app["version"]) and \
             [builds(b) for b in published["builds"]] == [builds(b) for b in app["builds"]]:
+        published = with_news(app, published, catalog, folder)
         put(app, published)  # the next one is looked for from here; a package once published is never exchanged
     else:
         published = None
