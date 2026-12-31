@@ -1,11 +1,11 @@
 {
-  "version": "0.5.0",
-  "sk": "Tmavý režim podľa čítačky (firmvér 6.8 a novší). Obálky a obrázky ostávajú v normálnych farbách.",
-  "cs": "Tmavý režim podle čtečky (firmware 6.8 a novější). Obálky a obrázky zůstávají v normálních barvách.",
-  "en": "Dark mode, following the reader (firmware 6.8 or newer). Covers and pictures keep their normal colours.",
-  "de": "Dunkelmodus wie auf dem Reader (ab Firmware 6.8). Cover und Bilder behalten ihre normalen Farben.",
-  "pl": "Tryb ciemny zgodny z ustawieniem czytnika (oprogramowanie 6.8 lub nowsze). Okładki i obrazy zachowują normalne kolory.",
-  "fr": "Mode sombre, comme sur la liseuse (firmware 6.8 ou plus récent). Les couvertures et les images gardent leurs couleurs normales.",
-  "es": "Modo oscuro, según el lector (firmware 6.8 o posterior). Las portadas y las imágenes conservan sus colores normales.",
-  "it": "Modalità scura, come sul lettore (firmware 6.8 o successivo). Copertine e immagini mantengono i colori normali."
+  "version": "0.6.0",
+  "sk": "Zobrazenie súborov (zoznam, detaily, obrázky s obálkami) sa prepína tlačidlom vedľa hviezdičky, v každom paneli zvlášť. Tmavý režim podľa čítačky (firmvér 6.8 a novší). Nová ikona.",
+  "cs": "Zobrazení souborů (seznam, podrobnosti, obrázky s obálkami) se přepíná tlačítkem vedle hvězdičky, v každém panelu zvlášť. Tmavý režim podle čtečky (firmware 6.8 a novější). Nová ikona.",
+  "en": "The button next to the star switches how files are shown (list, details, pictures with covers), for each panel alone. Dark mode, following the reader (firmware 6.8 or newer). New icon.",
+  "de": "Die Taste neben dem Stern wechselt die Ansicht der Dateien (Liste, Details, Bilder mit Covern), für jedes Fenster einzeln. Dunkelmodus wie auf dem Reader (ab Firmware 6.8). Neues Symbol.",
+  "pl": "Przycisk obok gwiazdki zmienia układ plików (lista, szczegóły, obrazy z okładkami), osobno w każdym panelu. Tryb ciemny zgodny z ustawieniem czytnika (oprogramowanie 6.8 lub nowsze). Nowa ikona.",
+  "fr": "Le bouton à côté de l’étoile change la présentation des fichiers (liste, détails, images avec les couvertures), pour chaque volet séparément. Mode sombre, comme sur la liseuse (firmware 6.8 ou plus récent). Nouvelle icône.",
+  "es": "El botón junto a la estrella cambia cómo se muestran los archivos (lista, detalles, imágenes con portadas), en cada panel por separado. Modo oscuro, según el lector (firmware 6.8 o posterior). Icono nuevo.",
+  "it": "Il pulsante accanto alla stella cambia la visualizzazione dei file (elenco, dettagli, immagini con le copertine), per ogni pannello separatamente. Modalità scura, come sul lettore (firmware 6.8 o successivo). Nuova icona."
 }
