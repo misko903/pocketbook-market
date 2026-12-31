@@ -1,11 +1,11 @@
 {
-  "version": "0.3.11",
-  "sk": "Doplnené preklady v piatich jazykoch, opisy príšer už nestrácajú vety a otvárajú sa rýchlejšie.",
-  "cs": "Doplněné překlady v pěti jazycích, popisy příšer už neztrácejí věty a otevírají se rychleji.",
-  "en": "More texts translated in five languages, descriptions of monsters no longer lose sentences and open faster.",
-  "de": "Mehr übersetzte Texte in fünf Sprachen, Beschreibungen der Monster verlieren keine Sätze mehr und öffnen sich schneller.",
-  "pl": "Więcej przetłumaczonych tekstów w pięciu językach, opisy potworów nie gubią już zdań i otwierają się szybciej.",
-  "fr": "Davantage de textes traduits en cinq langues ; les descriptions des monstres ne perdent plus de phrases et s’ouvrent plus vite.",
-  "es": "Más textos traducidos en cinco idiomas; las descripciones de los monstruos ya no pierden frases y se abren más rápido.",
-  "it": "Più testi tradotti in cinque lingue; le descrizioni dei mostri non perdono più frasi e si aprono più in fretta."
+  "version": "0.3.12",
+  "sk": "Tmavý režim podľa čítačky (firmvér 6.8 alebo novší).",
+  "cs": "Tmavý režim podle čtečky (firmware 6.8 nebo novější).",
+  "en": "Dark mode follows the reader (firmware 6.8 or newer).",
+  "de": "Dunkler Modus wie im Reader (Firmware 6.8 oder neuer).",
+  "pl": "Tryb ciemny zgodnie z czytnikiem (oprogramowanie 6.8 lub nowsze).",
+  "fr": "Mode sombre selon la liseuse (micrologiciel 6.8 ou plus récent).",
+  "es": "Modo oscuro según el lector (firmware 6.8 o posterior).",
+  "it": "Modalità scura come nel lettore (firmware 6.8 o successivo)."
 }

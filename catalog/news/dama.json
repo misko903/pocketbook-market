@@ -1,0 +1,11 @@
+{
+  "version": "0.1.7",
+  "sk": "Tmavý režim podľa čítačky (firmvér 6.8 alebo novší); doska a kamene si nechávajú farby.",
+  "cs": "Tmavý režim podle čtečky (firmware 6.8 nebo novější); deska a kameny si nechávají barvy.",
+  "en": "Dark mode follows the reader (firmware 6.8 or newer); the board and the pieces keep their colours.",
+  "de": "Dunkler Modus wie im Reader (Firmware 6.8 oder neuer); Brett und Steine behalten ihre Farben.",
+  "pl": "Tryb ciemny zgodnie z czytnikiem (oprogramowanie 6.8 lub nowsze); plansza i pionki zachowują kolory.",
+  "fr": "Mode sombre selon la liseuse (micrologiciel 6.8 ou plus récent) ; le damier et les pions gardent leurs couleurs.",
+  "es": "Modo oscuro según el lector (firmware 6.8 o posterior); el tablero y las piezas conservan sus colores.",
+  "it": "Modalità scura come nel lettore (firmware 6.8 o successivo); la scacchiera e i pezzi mantengono i loro colori."
+}
