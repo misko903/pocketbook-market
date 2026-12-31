@@ -42,6 +42,16 @@ void DrawBitmap(int x, int y, const ibitmap* b) {
 }
 }
 
+#ifndef SIM_OLD_FIRMWARE
+// Dark mode of the firmware since 6.8: SIM_DARK=1, or "dark" in the script switches it.
+bool simInverted = false;
+extern "C" void IvSetAppCapability(int) { simInverted = std::getenv("SIM_DARK") != nullptr; }
+extern "C" bool IvGetScreenModeInversion() { return simInverted; }
+extern "C" int simNegative(int change) { return simInverted ^= change != 0; }
+#else
+extern "C" int simNegative(int) { return 0; }
+#endif
+
 extern "C" {
 int QueryNetwork() { return std::getenv("SIM_OFFLINE") ? 0 : NET_CONNECTED; }
 int NewTask(const char* path, const char* const*, const char*, const char*, const ibitmap*, unsigned int) {

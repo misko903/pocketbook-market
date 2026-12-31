@@ -9,6 +9,8 @@ which keeps them for 12 hours; votes.json holds those taken over:
 {application: {model: {identifier: {firmware, version}}}}. Anybody can write
 there, so every message is checked and one run takes over at most MAX_NEW for an application and model. A reader takes its
 confirmation back with "undo": the key of which the public identifier is a hash, so nobody else can do it.
+The stars come the same way (rating in src/core/view.h), with "format" 2; stars.json next to votes.json holds them:
+{application: {identifier: {stars, model, version}}}. A change brings the key of the stars it replaces.
 Confirmations from elsewhere, such as Reddit, are written by hand into catalog/confirmed.json.
 What is done with gets closed, so the open ones are those that wait for the owner.
 The file is not signed: the readers only show it, as plain text (addFeedback in src/core/catalog.h).
@@ -19,7 +21,7 @@ root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FIELDS = ("Application", "Reader model", "Firmware", "Version of the application", "Comment")
 MAX_TEXT, MAX_COMMENTS = 400, 20
 WORKS_URL = "https://ntfy.sh/pb-community-market-works"  # as in src/core/brand.h
-MAX_NEW, MAX_VOTES, MAX_ANSWER = 5, 500, 10_000_000
+MAX_NEW, MAX_VOTES, MAX_RATINGS, MAX_ANSWER = 5, 500, 5000, 10_000_000
 QUERY = """query($owner: String!, $name: String!, $after: String) {
   repository(owner: $owner, name: $name) {
     issues(first: 100, after: $after, labels: ["works", "comment"], orderBy: {field: CREATED_AT, direction: ASC}) {
@@ -142,6 +144,44 @@ def take(votes, texts, known):
     return json.dumps(votes) != before
 
 
+def take_stars(ratings, texts, known):
+    """The same for the stars. The messages come again for 12 hours, so the result must not depend on how often."""
+    new, before = {}, json.dumps(ratings)
+    for text in texts:
+        try:
+            rating = json.loads(text)
+        except (TypeError, ValueError, RecursionError):
+            continue
+        if not isinstance(rating, dict) or rating.get("format") != 2:
+            continue
+        app, reader, firmware, number, version = (
+            rating.get(k) if isinstance(rating.get(k), str) else "" for k in ("app", "model", "firmware", "id", "version"))
+        stars = rating.get("stars")
+        if app not in known.values() or not re.fullmatch(r"[0-9]{3,4}(k3|-[0-9])?", reader) or type(stars) is not int or \
+                not 0 <= stars <= 5 or not re.fullmatch(r"6(\.[0-9]{1,6}){1,3}", firmware) or not re.fullmatch(r"[0-9a-f]{16}", number):
+            continue
+        numbers = ratings.setdefault(app, {})
+        old = hashlib.sha256(str(rating["replaces"]).encode("utf-8", "replace")).hexdigest()[:16] if "replaces" in rating else ""
+        replaced = numbers.pop(old, None) if old != number else None
+        if not stars or number in numbers:
+            continue
+        if replaced or (new.get((app, reader), 0) < MAX_NEW and len(numbers) < MAX_RATINGS):
+            numbers[number] = {"stars": stars, "model": reader,
+                               "version": version if re.fullmatch(r"[\w.+-]{1,20}", version, re.A) else ""}
+            if not replaced:
+                new[app, reader] = new.get((app, reader), 0) + 1
+    return json.dumps(ratings) != before
+
+
+def add_stars(result, ratings, known):
+    """How many gave 1, 2 … 5 stars, into the contents of feedback.json."""
+    for app, numbers in ratings.items():
+        given = [r["stars"] for r in numbers.values()]
+        if given and app in known.values():
+            result["apps"].setdefault(app, {})["stars"] = [given.count(n) for n in range(1, 6)]
+    result["apps"] = dict(sorted(result["apps"].items()))
+
+
 def add(elsewhere, votes):
     out = {app: dict(works) for app, works in elsewhere.items()}
     for app, readers in votes.items():
@@ -203,15 +243,23 @@ def collect(found, known, elsewhere=None, votes=None):
 
 
 def main(repo, target, votes_path, own_path=""):
-    votes, known = {}, names(own_path)
+    votes, ratings, known = {}, {}, names(own_path)
+    stars_path = os.path.join(os.path.dirname(votes_path), "stars.json")
     if os.path.exists(votes_path):
         with open(votes_path, encoding="utf-8") as f:
             votes = json.load(f)
-    print("Something new from the readers:", take(votes, messages(), known))
+    if os.path.exists(stars_path):
+        with open(stars_path, encoding="utf-8") as f:
+            ratings = json.load(f)
+    sent = messages()
+    print("Something new from the readers:", take(votes, sent, known), take_stars(ratings, sent, known))
+    with open(stars_path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(json.dumps(ratings, indent=1, sort_keys=True) + "\n")
     with open(votes_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(votes, indent=1, sort_keys=True) + "\n")
     with open(os.path.join(root, "catalog", "confirmed.json"), encoding="utf-8") as f:
         result, todo = collect(issues(repo), known, add(json.load(f), votes), votes)
+    add_stars(result, ratings, known)
     with open(target, "w", encoding="utf-8", newline="\n") as f:
         f.write(json.dumps(result, ensure_ascii=False, indent=1) + "\n")
     for number, what in todo.items():

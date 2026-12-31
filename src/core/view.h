@@ -76,6 +76,14 @@ std::string confirmedModels(const App& app, size_t max, bool firmware = false);
 // goes with it, so that only the same reader can do it. "" when the model is not known.
 std::string confirmation(const std::string& app, const std::string& version, const Device& device, const std::string& secret,
                          bool undo = false);
+// The stars the user gives, sent to the same place; stars 0 only takes the last ones back. round: 0 for the first time, one
+// more for every change. What the identifier of the round before was made of goes with it, so that only the same reader can
+// replace its stars. The format 2 is there for a robot that does not know the stars: it would take them for a confirmation.
+std::string rating(const std::string& app, const std::string& version, const Device& device, const std::string& secret, int stars,
+                   int round);
+int ratingCount(const App& app);
+int ratingTenths(const App& app);              // the average in tenths, 43 = 4.3; 0 = nobody has rated it
+std::string ratingText(const App& app);        // "4.3 (12)", "" when nobody has rated it
 // Confirmations and comments together.
 int reviewCount(const App& app);
 // The line above a comment: "anna · PB634 · 0.3.10 · 2026-12-27", without what is not known.

@@ -37,7 +37,9 @@ jobs:
           if [ -n "$(git ls-remote --heads origin feedback)" ]; then
             git fetch -q --depth 1 origin feedback
             git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/last"
-            if [ -e "$RUNNER_TEMP/last/votes.json" ]; then cp "$RUNNER_TEMP/last/votes.json" "$RUNNER_TEMP/new/"; fi
+            for f in votes.json stars.json; do
+              if [ -e "$RUNNER_TEMP/last/$f" ]; then cp "$RUNNER_TEMP/last/$f" "$RUNNER_TEMP/new/"; fi
+            done
           fi
           git fetch -q --depth 1 origin own-updates && git show FETCH_HEAD:own.json > "$RUNNER_TEMP/own.json"
           python3 tools/feedback.py "$GITHUB_REPOSITORY" "$RUNNER_TEMP/new/feedback.json" "$RUNNER_TEMP/new/votes.json" "$RUNNER_TEMP/own.json"
@@ -48,6 +50,6 @@ jobs:
           git checkout -q --orphan feedback-new
           git rm -rfq --cached .
           cp "$RUNNER_TEMP"/new/*.json .
-          git add -f feedback.json votes.json
+          git add -f feedback.json votes.json stars.json
           git commit -qm "What users say about the applications"
           git push -q --force origin HEAD:feedback

@@ -1,5 +1,6 @@
 // The signed list of applications (catalog.json) and the check whether one of them suits this reader.
 #pragma once
+#include <array>
 #include <map>
 #include <string>
 #include <vector>
@@ -61,6 +62,7 @@ struct App {
     std::map<std::string, std::vector<std::string>> confirmedFirmware;  // {"634": {"6.8", "6.10"}}, rising; not all are known
     std::map<std::string, int> confirmed;  // models on which users say it works, and how many of them
     std::vector<Comment> comments;         // the newest first
+    std::array<int, 5> stars{};             // how many users gave it 1, 2 … 5 stars
     std::string released;                  // the day of its release on GitHub, "2026-12-26"; "" = not known
     long long downloads = 0;               // of its packages from GitHub, in all the versions; 0 = not known
     std::string notes;                     // of the author, for this version; not translated

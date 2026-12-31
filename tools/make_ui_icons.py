@@ -47,6 +47,8 @@ ICONS = {
     "Save": '<path d="M21 10H60L79 29V90H21ZM59 11V30H78M35 48H65M35 61H65M35 74H54"/>',
     "Undo": '<path d="M15 41A37 37 0 1 1 14 58M12 18V42H36M50 28V52L64 61"/>',
     "Trash": '<path d="M13 25H87M38 25V13H62V25M22 25L27 88H73L78 25M41 41V72M59 41V72"/>',
+    "Moon": '<path d="M44 12A39 39 0 1 0 87 60A33 33 0 0 1 44 12Z"/>',
+    "Star": '<path fill="black" d="M50 9L62 37L91 40L69 60L76 89L50 73L24 89L31 60L9 40L38 37Z"/>',
 }
 
 if __name__ == "__main__":

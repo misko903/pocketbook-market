@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202612302102,
- "version": "2026.12.16",
+ "serial": 202612311524,
+ "version": "2026.12.17",
  "apps": [
   {
    "id": "abs-client",
@@ -158,6 +158,76 @@
    ]
   },
   {
+   "id": "betterstats",
+   "version": "1.4.5",
+   "category": "tools",
+   "license": "MIT",
+   "author": "nikljuel",
+   "source": "https://github.com/nikljuel/better-stats",
+   "name": {
+    "en": "BetterStats"
+   },
+   "summary": {
+    "en": "Reading statistics",
+    "cs": "Statistiky čtení",
+    "sk": "Štatistiky čítania",
+    "de": "Lesestatistik",
+    "es": "Estadísticas de lectura",
+    "fr": "Statistiques de lecture",
+    "it": "Statistiche di lettura",
+    "pl": "Statystyki czytania"
+   },
+   "description": {
+    "en": "Reading statistics for stock PocketBook e-readers — no KOReader, no account, no cloud. Better Stats reads what the firmware already records and turns it into the kind of stats screen you'd expect from Kobo or Fable.",
+    "cs": "Statistiky čtení pro běžné čtečky PocketBook – bez KOReaderu, bez účtu a bez cloudu. Better Stats čte to, co si firmware už sám zaznamenává, a zobrazí to jako přehled, jaký znáte z Kobo nebo Fable.",
+    "sk": "Štatistiky čítania pre bežné čítačky PocketBook – bez KOReadera, bez účtu a bez cloudu. Better Stats číta to, čo si firmvér už sám zaznamenáva, a zobrazí to ako prehľad, aký poznáte z Kobo alebo Fable.",
+    "de": "Lesestatistik für PocketBook-Reader mit der normalen Firmware – ohne KOReader, ohne Konto, ohne Cloud. Better Stats liest, was die Firmware ohnehin aufzeichnet, und zeigt es als Übersicht, wie man sie von Kobo oder Fable kennt.",
+    "es": "Estadísticas de lectura para los lectores PocketBook con su firmware original: sin KOReader, sin cuenta y sin nube. Better Stats lee lo que el firmware ya registra y lo muestra en una pantalla como las de Kobo o Fable.",
+    "fr": "Statistiques de lecture pour les liseuses PocketBook avec leur firmware d’origine : sans KOReader, sans compte, sans cloud. Better Stats lit ce que le firmware enregistre déjà et l’affiche dans un écran comme ceux de Kobo ou de Fable.",
+    "it": "Statistiche di lettura per gli e-reader PocketBook con il firmware originale: senza KOReader, senza account, senza cloud. Better Stats legge ciò che il firmware registra già e lo mostra in una schermata come quelle di Kobo o Fable.",
+    "pl": "Statystyki czytania dla czytników PocketBook ze zwykłym oprogramowaniem – bez KOReadera, bez konta i bez chmury. Better Stats odczytuje to, co oprogramowanie i tak zapisuje, i pokazuje to na ekranie podobnym do tych z Kobo lub Fable."
+   },
+   "main": "applications/BetterStats.app",
+   "tested": [
+    "1030"
+   ],
+   "languages": [
+    "de",
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_betterstats",
+     "path": "applications/BetterStats.app",
+     "title": {
+      "en": "BetterStats"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/nikljuel/better-stats/releases/download/v1.4.5/BetterStats-v1.4.5.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "from": "applications/",
+     "max_firmware": "6.10",
+     "size": 2073838,
+     "sha256": "a234586defad4490ff904238af70f867fd1c0a61716dc293d682171499c588c6"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/nikljuel/better-stats/releases/download/v1.4.5/BetterStats-v1.4.5.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "from": "applications/",
+     "size": 2073838,
+     "sha256": "a234586defad4490ff904238af70f867fd1c0a61716dc293d682171499c588c6"
+    }
+   ],
+   "icon": "eNrtmUtPE1EUx/9NbNpC/SAIxEeNgiJrQ22NpSbSfgfCtDUu2ZoIszKErX0uFC3gBxC74fENAPv4ANCyoV1NPS3RymQetz13jCbzX3V6bufXe+855/4z0+26cuXKlUO6/JZffzu01PxeW5RQjo1jRI3HtkUI+4/A0tyBLeL9jd7AyaTyZmilkpO933o3bBApGuTPnI66kadpP90gbT0LGjHb4KRLfYZuYTWTfVqolx1eTrbjtFyH5vHHNIsON/HbNJNZzSy6TXvR4FdXjfZk1yz4Angto4QpcRbNqptK74cMxgkQNKn4PWBKTi+6BXw3juSBpBzGElA0jrwDMnIYaWDNOLIKrMphmN9pGEa1oKrFmoMM7dPdqx57b0tziNF8OujkCy1HGM0puvfY85QSHaMP0y0HGBrNwpNp9mmKBwg7wPhIiMKviyxBvshn3Ll2Bq0AIemMKu1Fc3B5HgBqDIaWMzA41Caifw4KA0v0dU4bjZE1cR4ZvQHoKSuXcc0SKDyGljMwOBEgolurKH096loZH6S05+eDy7MAPA3puUutShlcLQP35dfHFtXg78X/QDVYdqCXLBBkpb9cZ8seXSbL6omtaUqjwDNFCVP94faFI729FR7kceTCqXPwc+iKECo7edbWS6paqjt7nv8Nz+AyXMb/wrD2txIYtv6Wz7D3t2yGgL/lMkT8LZch4m+5DBF/y2QI+Vum3zXxt3px/a6hv9WL6XcN/a0kRt/vmvhbvVh+V8jfcnNXxN9yGSL+lt1LBPwtuycK+Ft+b7f3tzLOQTt/K+estfa3/5ZnWLN7Ui4samrrxpECkJDDeAWUjCNSn71WjCOdm8CxDITFM+RuTNKGUP+Pm8V2AH+dj6j6gK+m0Tkqs0suov0QmDcPH3hplm0mYhHwHlkM2KCGMVNjLdQDusWm5ZA0jfClTkYlHCs+2D+13/D2mt9EQhn+PaeSmOi/u9u0/SuHT3jvIOePRCa8Ew+OCgjGd4Vzo1JQh3/PqRYr7a4rV65cOaWfldHx7Q=="
+  },
+  {
    "id": "brogue",
    "version": "0.3.11",
    "category": "games",
@@ -249,7 +319,7 @@
   },
   {
    "id": "cr3",
-   "version": "1.0.13",
+   "version": "1.0.14",
    "category": "reading",
    "license": "GPL-2.0",
    "author": "dderugin, CoolReader (Vadim Lopatin)",
@@ -314,11 +384,11 @@
     {
      "platform": "allwinner",
      "min_firmware": "6.10",
-     "url": "https://github.com/dderugin/pocketbook-coolreader/releases/download/v1.0.13/coolreader-pocketbook-armv7-softfp.zip",
+     "url": "https://github.com/dderugin/pocketbook-coolreader/releases/download/v1.0.14/coolreader-pocketbook-armv7-softfp.zip",
      "kind": "zip",
      "to": "",
-     "size": 7278699,
-     "sha256": "76d687fc5395a36a12e9824504ba86add81a10f256f3eb33558c045d633f7701"
+     "size": 7452671,
+     "sha256": "4334c3d60bbd5923ae97faf3856a4ba0a3e2121b49d33136587247a37b07d2eb"
     }
    ],
    "data": [
@@ -1190,7 +1260,7 @@
   },
   {
    "id": "inkshelf",
-   "version": "1.4.0",
+   "version": "1.6.0",
    "category": "library",
    "license": "MIT",
    "author": "N-Combinator",
@@ -1235,19 +1305,19 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.4.0/inkshelf-v1.4.0-b288.zip",
+     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.6.0/inkshelf-v1.6.0-b288.zip",
      "kind": "zip",
      "to": "applications/",
-     "size": 42953,
-     "sha256": "aeb7d558d2ec37e44960c46249096e20de4eb9b9090b3d68a0c3e6d51888330d"
+     "size": 48009,
+     "sha256": "df07d5ccbe97e50ad6f827b71d9f7ead0aa6dd75724143d90e378379c5da3299"
     },
     {
      "platform": "rk3566",
-     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.4.0/inkshelf-v1.4.0-rk3566.zip",
+     "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.6.0/inkshelf-v1.6.0-rk3566.zip",
      "kind": "zip",
      "to": "applications/",
-     "size": 50316,
-     "sha256": "e7c9be71c7261ccdbae14c1c19df5769c1ed8aeea47045866f0a17a68129a517"
+     "size": 55890,
+     "sha256": "82710a9efc6f84d634c6a309f9ea42ad0f8745eae463eb8e002e18f591200574"
     }
    ],
    "data": [
@@ -1799,6 +1869,77 @@
    "icon": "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"
   },
   {
+   "id": "nextcloud",
+   "version": "1.13",
+   "category": "library",
+   "license": "GPL-3.0",
+   "author": "JuanJakobo",
+   "source": "https://github.com/JuanJakobo/Pocketbook-Nextcloud-Client",
+   "name": {
+    "en": "Nextcloud"
+   },
+   "summary": {
+    "sk": "Knihy a súbory z vášho Nextcloudu",
+    "cs": "Knihy a soubory z vašeho Nextcloudu",
+    "en": "Books and files from your Nextcloud",
+    "de": "Bücher und Dateien aus Ihrer Nextcloud",
+    "pl": "Książki i pliki z twojego Nextclouda",
+    "fr": "Livres et fichiers de votre Nextcloud",
+    "es": "Libros y archivos de su Nextcloud",
+    "it": "Libri e file dal suo Nextcloud"
+   },
+   "description": {
+    "sk": "Prechádza priečinky na vašom serveri, sťahuje súbory a synchronizuje celé priečinky. Pred prvým spustením uložte cez počítač súbor cacert.pem z curl.se/ca/cacert.pem do priečinka applications, inak sa nepripojí. Pri dvojfaktorovom prihlásení treba heslo aplikácie. Po anglicky.",
+    "cs": "Prochází složky na vašem serveru, stahuje soubory a synchronizuje celé složky. Před prvním spuštěním uložte přes počítač soubor cacert.pem z curl.se/ca/cacert.pem do složky applications, jinak se nepřipojí. Při dvoufázovém přihlášení je třeba heslo aplikace. Anglicky.",
+    "en": "Browses the folders on your server, downloads files and syncs whole folders. Before the first start use a computer to save cacert.pem from curl.se/ca/cacert.pem in the folder applications, it does not connect without it. With two-factor login use an app password.",
+    "de": "Zeigt die Ordner auf Ihrem Server, lädt Dateien und synchronisiert ganze Ordner. Speichern Sie vor dem ersten Start am Computer cacert.pem von curl.se/ca/cacert.pem im Ordner applications, sonst gibt es keine Verbindung. Bei Zwei-Faktor-Anmeldung brauchen Sie ein App-Passwort. Auf Englisch.",
+    "pl": "Przegląda foldery na twoim serwerze, pobiera pliki i synchronizuje całe foldery. Przed pierwszym uruchomieniem zapisz na komputerze plik cacert.pem z curl.se/ca/cacert.pem w folderze applications, bez niego się nie połączy. Przy logowaniu dwuskładnikowym użyj hasła aplikacji. Po angielsku.",
+    "fr": "Parcourt les dossiers de votre serveur, télécharge des fichiers et synchronise des dossiers entiers. Avant le premier lancement, placez depuis un ordinateur cacert.pem de curl.se/ca/cacert.pem dans le dossier applications, sinon pas de connexion. Avec la double authentification, utilisez un mot de passe d’application. En anglais.",
+    "es": "Recorre las carpetas de su servidor, descarga archivos y sincroniza carpetas enteras. Antes del primer inicio guarde desde un ordenador cacert.pem de curl.se/ca/cacert.pem en la carpeta applications; sin él no se conecta. Con verificación en dos pasos use una contraseña de aplicación. En inglés.",
+    "it": "Sfoglia le cartelle del suo server, scarica file e sincronizza cartelle intere. Prima del primo avvio salvi da un computer cacert.pem da curl.se/ca/cacert.pem nella cartella applications, altrimenti non si collega. Con l’accesso a due fattori usi una password per le app. In inglese."
+   },
+   "main": "applications/nextcloud.app",
+   "tested": [
+    "626",
+    "628",
+    "629",
+    "631",
+    "632",
+    "641",
+    "700",
+    "740",
+    "743"
+   ],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_nextcloud",
+     "path": "applications/nextcloud.app",
+     "title": {
+      "en": "Nextcloud"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/JuanJakobo/Pocketbook-Nextcloud-Client/releases/download/1.13/nextcloud-client.zip",
+     "kind": "zip",
+     "to": "applications/nextcloud/",
+     "launcher": true,
+     "program": "Nextcloud.app",
+     "size": 2105200,
+     "sha256": "1509c5fde83013aafcde9dc117a488116f17ac039e7f687fbba1120966f089d6"
+    }
+   ],
+   "data": [
+    "system/config/nextcloud"
+   ],
+   "icon": "eNrtWEtPU0EUPrSwEGMlPIyJJUDDXxBQwQ2VRyRAYCPYFlhiqQlg0uhebSI2kDbyXAJGEYKB6FpACPJqgYprsShUrQnd8Ejw3Fsq9zFzb00urOZbdc4933x35jzuTI+OGBgYGBgYGBgYGBjODHu+1x6Xy/PKt3dKAtudxefgGMnmrm3tFdYtSSBCkiWgrcLvZh0/cW6Vw+l0VObyA709rKHEhyvcnDcHtmKGYH8RZzFOaSbxIhHnu70oNi6UozGxWyOJxzjZpXG5fSwDHzzRZhU4U0GQ9CSYh496/3vCg9lBt3tw9kAQCz3ArQjZO2LG7ZpWYsuxYk2NJmaqzRfLKAx3QYRGiOBKjGE6W4Ydi+4k/XXWEG9sBsgI0t/q+2WAFjpbitUc7qnpbltbffTXGhoDSBxXWvoo1slnGlsmYQBIqF2JDpZr0M2AbhZMWuUIlgFYaWzpRmUDpLw/GU8iyRTaxgayoKyxlACJP8hsqSu+8EWRsh/dGjqxutVSsRDAQ2ZLM0oHCe/EpgkMXT7AgJpGD8A1MtsvNlkBaqXkagwnwJaaxibWCJktXsgBZvaKbKf5TqtetybOj8ROExXjRwyRnIyBhEp1jQqgsWeF4yGAernXHSQ71DXsQGMPC8fPAB7IvdqR/Ehd4yHQ2B3CcQdAu9yrLX4NMvu5cDx8Onv1UhLzHLlXVvwxJ7PnpLm7LHVajDN3+R5IYqcfiiw2gBqpVxVfg0E1ia98DZLYjWKLD7vBpNj0FiUKAPrVNLoBrpPZqxJPXIhB1F982NWaugCK1DRuAHjJbKlnCDuCYULwHhcwFr92sLd/UpaYxyNjiMyW+a6hMlQvHQcMdxNSAnyvLFfWKAWw0dhyEb63Zde1ttZl8RnFOQUw6mNKEm9w37/Q2HL8bBB89fVN0aXewzPDN4XGng5wn84mwN+QFvVJa4zlRNgIkE89++xeBcj8Q2cTcTg35HYPzwmKZwqT30wR2S3G2phRYscJ/JZCHnG7NnEV0KfJgfcpzpQxSgg3xgJcGh3ce7m7QZmkTuZLuLtB35FWmDZyoSzs2fzXo7oLOUvmjIYXqXCLns8YU4Xd6bRXmKIJ6tDyrobYsErvnLYN7W+2IU9JckzgfKkndEpX9H3/iNfl8o6s7rP/QxgYGBgYGBgYGBjOEH8BujII4g=="
+  },
+  {
    "id": "opds-client",
    "version": "2026.4.12",
    "category": "library",
@@ -2121,6 +2262,64 @@
     "system/pbnotes"
    ],
    "icon": "eNrtmc1rE0EUwN/sZlMMUuxBD9pKKyImKiRVCyYliQevfsWDIJgonjQR2z9ABEEU9aSCf4GoVFEv1p604KlK/KBa60XwICSpVqhlk92Zceu58e2blbDS+Z3f8ts3M+/tzoyUGo3GP0LKn08r2SFgQGHrcPFu/c/TfhSLdzaCGrGr3/1IhGwcBzAYoxsYMyH7QXJcUT8MUaaYB0Qh9Q7PhB/zAtWxYOccpnDvBVIsSUZdxGH3m1Y0CJYV/YQ4ngGDoFxAHOfY6ivVqaoqr6uP+tgQ4tgL8VqwEs5BFIlIw44ad7gyi95bGojDgLy0A2RhyzyYSIypHdqhHSvIIVyHgitCmof9cuzBmH8m5hUcN7ppX78Tguzgm6013QRi0CI7RIX4Fc9y+ljNT4yT+Bra+qDBdb/6/3tiy6bQDOucN26Vz5b9Uilf/KzgGCVuEjIu2eFuYqu6CERUeuJ1Yk8sCYV1Ndcg0dJ1rh2h6YlNCq2w9sTZU8nBpF9Syf3P6Q5RIPaS9Q69J26jHsXQe6J8ONBLoK/3UljXrkND/8NpR2gcf9+A/BPHZNq0zPbsm1r28J62r02DabTHggPLjinNkUNaYDG4Q746WmjPkUJpOvhYdWRducimhusa7ICjE2f62yH1y989YnsHdjeRg8Q3/IavPU3PEUFiTrK148JRVghRS0AcCboPcCbAhDTl7RgrI0H1nsjAWy9UDYc30gwmkSj3GsCeL9JWmRJh84Uig0PoswvDAPlpL2ubjJQ/SoxtmEXfRc4MAotffq+QR+1mBljPE4Hm4co3uwGM/gydRBfAuseS4+XFZWPEUL1GPTjjLV8/Uyfdj+d3mXS2nH4RpA1pNCuT38O7MKk="
+  },
+  {
+   "id": "pbtetris",
+   "version": "2023.10.4",
+   "category": "games",
+   "license": "GPL-3.0",
+   "author": "neilswann80, gottagofaster236",
+   "source": "https://github.com/neilswann80/pbtetris",
+   "name": {
+    "en": "pbtetris"
+   },
+   "summary": {
+    "sk": "Padajúce kocky, pre displej 1072 × 1448",
+    "cs": "Padající kostky, pro displej 1072 × 1448",
+    "en": "Falling blocks, for 1072 × 1448 screens",
+    "de": "Fallende Blöcke, für Displays mit 1072 × 1448",
+    "pl": "Spadające klocki, dla ekranu 1072 × 1448",
+    "fr": "Blocs qui tombent, pour écrans 1072 × 1448",
+    "es": "Bloques que caen, para pantallas de 1072 × 1448",
+    "it": "Blocchi che cadono, per schermi 1072 × 1448"
+   },
+   "description": {
+    "sk": "Skladajte padajúce kocky do plných riadkov. Obraz je pripravený na displej 1072 × 1448 bodov; na inom môžu byť tlačidlá posunuté alebo mimo obrazu. Hrá sa dotykom aj tlačidlami, bez internetu. Pamätá si najlepší výsledok. Po anglicky.",
+    "cs": "Skládejte padající kostky do plných řádků. Obraz je připraven pro displej 1072 × 1448 bodů; na jiném mohou být tlačítka posunutá nebo mimo obraz. Hraje se dotykem i tlačítky, bez internetu. Pamatuje si nejlepší výsledek. Anglicky.",
+    "en": "Fit the falling blocks into full rows. Drawn for screens of 1072 × 1448 points; on others the buttons may be shifted or off the screen. Played by touch or with the keys, offline. It remembers your best score.",
+    "de": "Fügen Sie fallende Blöcke zu vollen Reihen. Gemacht für Displays mit 1072 × 1448 Punkten; auf anderen können Knöpfe verschoben sein oder fehlen. Mit Touch oder Tasten, ohne Internet. Der beste Punktestand bleibt gespeichert. Auf Englisch.",
+    "pl": "Układaj spadające klocki w pełne rzędy. Przygotowane dla ekranu 1072 × 1448 punktów; na innych przyciski mogą być przesunięte lub poza ekranem. Sterowanie dotykiem lub przyciskami, bez internetu. Zapamiętuje najlepszy wynik. Po angielsku.",
+    "fr": "Formez des lignes pleines avec les blocs qui tombent. Conçu pour les écrans de 1072 × 1448 points ; sur d’autres, des boutons peuvent être décalés ou hors écran. Au toucher ou avec les touches, hors ligne. Retient le meilleur score. En anglais.",
+    "es": "Encaje los bloques que caen en filas completas. Hecho para pantallas de 1072 × 1448 puntos; en otras los botones pueden quedar desplazados o fuera. Con el tacto o las teclas, sin conexión. Recuerda la mejor puntuación. En inglés.",
+    "it": "Incastri i blocchi che cadono in righe piene. Fatto per schermi da 1072 × 1448 punti; su altri i pulsanti possono essere spostati o fuori schermo. Con il tocco o i tasti, senza internet. Ricorda il punteggio migliore. In inglese."
+   },
+   "main": "applications/pbtetris.app",
+   "tested": [
+    "632"
+   ],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_pbtetris",
+     "path": "applications/pbtetris.app",
+     "title": {
+      "en": "pbtetris"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://raw.githubusercontent.com/neilswann80/pbtetris/b7e1febd81fcb49ac8d5b616ad724cb4c4290e19/pbtetris.app",
+     "kind": "file",
+     "launcher": true,
+     "size": 46856,
+     "sha256": "270e6de18b196ae278ec1448123e8932d8e96cc6cb3acd496d95075163af1e14"
+    }
+   ],
+   "icon": "eNrt2DEKwzAMheHeK2vupFFrz2Hf0+nc1tAXyYiE/m80hG9w4Fk6DkLIX2f0p5Q+4kZ7iGlxw1XDU8Zm79mmRznDQ0cYGBgYGFc29o9a3adHOaOiByv6XOhas8y7ZPkFY2BgYGBcwRCKdTr9ypXiUrG2VDVqX3uq4kc3+12svnrU5Q/HwMDAuJOhLoy/cmLUlRfGiVHXawxtYZxYK4cXFyfuHAMDAwOj3NAWxom1ckUPLu7zJg+x4WTWyoSQ++UFxJdg2Q=="
   },
   {
    "id": "pocketbeam",
@@ -2510,7 +2709,13 @@
      "sha256": "a8cb76f25eea1efb215cc600ca5aa793633d1a42591a01a614b6d145286c2c80"
     }
    ],
-   "icon": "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"
+   "icon": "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",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pocketflow-6c82b72435cf.mkp",
+     "sha256": "6c82b72435cf2565f523b64a9450ec3759b1819316ce74c536267f0af02314d4"
+    }
+   ]
   },
   {
    "id": "pocketpuzzles",
@@ -2747,6 +2952,66 @@
     }
    ],
    "icon": "eNrtmc1LG0EYxh+LkFKkGix4qIgHRVFI+nG1CMWrFyvUg/4DJi0IhZ5K6s1C47k9WEpSAqWHWqhQYkoOOVcSUcGDH9B6ktoS+gFJmumbmGBStjuzs/sWSua5hOyG/YWdeZ953hkhjIyMWkjleLzMzYgBMW5GBIgYhmG0KqOYjEbXi6yMbBCkgQwjI+tDVb4cG6NwBegKh7uBq0UuRpIQ+0IcdAIpLsZj4E7lMwxEuRkhRsY6cOlAiD16V+/ZxnwQ6AzNE+Ia25iLe6dTF+c32ebu9oVTRGCDrQZ/UpGPrC0vpxi9ZJ5eUo7XE9+2AU95ffcTWcgUr7f/ugn0fuZlPATOpXnXqEw7sMi7Dn7pB26UeBkzgP+Qdz1/QsX9mjczVDwk5D6X2OWNioeM/nDNsM0bKh4iZ9jmDSUPkTJs84aah0gZdnmjNA70nbhn2OWNRaA9I7xjWOQNVQ+RMhryxsvmOyd9wHjJC0ZhoJ434E803bkFdH/0pjeYxJmmj3U8RMp4UXt84DkFKPS80fAQGWOTHnU7Vc0b3+9SwWEuX/WWtYC6h0gY+WFgKF//9u4yQfpXgrWwlhNeMMpTQMdOw3I02zA4D7zpB5eAtldNVxJ+SHsZR4w0FdnCH9cS8l7GCeOoBxgrOO9lHDAKYzRXjzR6GQeMBXK8tE4vo85YpWp4pNXLKDN2LwKTVtt/GZ+sl1FlfBulJfyr5U+3rkt6GQVGNYbM0R/98LeckrLvZeSMbM0q8Ixt36ceQzDNtrd0FkOCRS5GUt8qlBkurMIxI8TIcGEV6mOubxXqc1ffKhzUoLZVOPISTavg7c8NwzAM439hTCx5J8uD2Qi8ldXBbOwfMMrx+16K/xDbyMiotfQbufNOkA=="
+  },
+  {
+   "id": "remoteink",
+   "version": "0.2",
+   "category": "tools",
+   "license": "MIT",
+   "author": "borzunov",
+   "source": "https://github.com/borzunov/remoteink",
+   "name": {
+    "en": "RemoteInk"
+   },
+   "summary": {
+    "sk": "Čítačka ako monitor počítača s Linuxom",
+    "cs": "Čtečka jako monitor počítače s Linuxem",
+    "en": "The reader as a monitor of a Linux computer",
+    "de": "Der Reader als Monitor für einen Linux-Computer",
+    "pl": "Czytnik jako monitor komputera z Linuksem",
+    "fr": "La liseuse comme écran d’un ordinateur Linux",
+    "es": "El lector como monitor de un ordenador Linux",
+    "it": "Il lettore come monitor di un computer Linux"
+   },
+   "description": {
+    "sk": "Ukáže obrazovku počítača cez Wi-Fi. Treba Linux s X11 a na ňom server remoteinkd, návod je na stránke projektu. Do aplikácie zadajte adresu počítača a heslo. Staršia aplikácia; na niektorých modeloch môže byť obraz posunutý. Časté prekresľovanie displej zaťažuje. Po anglicky.",
+    "cs": "Ukáže obrazovku počítače přes Wi-Fi. Je třeba Linux s X11 a na něm server remoteinkd, návod je na stránce projektu. Do aplikace zadejte adresu počítače a heslo. Starší aplikace; na některých modelech může být obraz posunutý. Časté překreslování displej zatěžuje. Anglicky.",
+    "en": "Shows the screen of a computer over Wi-Fi. Needs Linux with X11 and the server remoteinkd on it, see the page of the project. Enter the address of the computer and the password in the app. An older app; on some models the picture may be shifted. Frequent redrawing wears the display.",
+    "de": "Zeigt den Bildschirm eines Computers über WLAN. Nötig sind Linux mit X11 und darauf der Server remoteinkd, siehe Projektseite. Geben Sie in der App Adresse und Passwort ein. Eine ältere App; auf manchen Modellen ist das Bild verschoben. Häufiges Neuzeichnen belastet das Display. Auf Englisch.",
+    "pl": "Pokazuje ekran komputera przez Wi-Fi. Potrzebny jest Linux z X11 i serwer remoteinkd, instrukcja jest na stronie projektu. W aplikacji podaj adres komputera i hasło. Starsza aplikacja; na niektórych modelach obraz może być przesunięty. Częste odświeżanie obciąża ekran. Po angielsku.",
+    "fr": "Affiche l’écran d’un ordinateur par Wi-Fi. Il faut Linux avec X11 et le serveur remoteinkd, voir la page du projet. Saisissez l’adresse de l’ordinateur et le mot de passe. Appli ancienne ; sur certains modèles l’image peut être décalée. Les rafraîchissements fréquents usent l’écran. En anglais.",
+    "es": "Muestra la pantalla de un ordenador por wifi. Requiere Linux con X11 y el servidor remoteinkd, vea la página del proyecto. Introduzca la dirección del ordenador y la contraseña. Es una app antigua; en algunos modelos la imagen puede salir desplazada. Redibujar a menudo desgasta la pantalla. En inglés.",
+    "it": "Mostra lo schermo di un computer via Wi-Fi. Servono Linux con X11 e il server remoteinkd, vedi la pagina del progetto. Inserisca l’indirizzo del computer e la password. App datata; su alcuni modelli l’immagine può essere spostata. Ridisegnare spesso affatica lo schermo. In inglese."
+   },
+   "main": "applications/remoteink.app",
+   "tested": [
+    "626",
+    "632",
+    "740"
+   ],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_remoteink",
+     "path": "applications/remoteink.app",
+     "title": {
+      "en": "RemoteInk"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://raw.githubusercontent.com/borzunov/remoteink/c186685c21a47b56a5841a02fa3f71e111b4ab13/client/dist/remoteink.app",
+     "kind": "file",
+     "launcher": true,
+     "size": 23268,
+     "sha256": "3cfccc9c081c853cdacb6cc4d3da814cf2ec75ad4129280a7d8a0ab2d1e808a5"
+    }
+   ],
+   "icon": "eNrtmU1ugzAQRucI4RBNeodsuUOk/myrSF0krLpkmUotKGcwJyDp0QIbkF2vqiCM7RlArdP5dii2nmLG9rNRisPhcDi/larM3gnJy8qXID8WQMwik36IBxiRJy/Ip255n7wRkqx019wDcdED9drS3mO7BYg83kkJsGqpxdIuAb68hiqhV+QeIHO3SgFSOsOvNzOYwQxmMOOvM64tJgaI3aKCZdgtxiwqSIbTYkyigmRYLWZIVHAMh8UMiAqO4bIYs6jgGE6LMYoKjuFsbWzAjFtgyKJ3qirkxAxhWEVEgAxZ9BaryceKazdkBu7MSZuDJ9TZmTY/Kr17bpt5GSrTPy93Q3c7h83mcPUYk+agko+4W5iUUhQyj2ZnKFWf86G7nTXAuvuYjitud5/0xhidOVjIWRiiPzOCZHTm4ExjxbXLjP/I6LnAz0WCbZvDMcTw3iRCYhhcoLMo0c7OuLhsrLnz+lhhv1ey21jzAhDVIxl2G9vpfwHHsQi3jT1LNR5itbHoOAHCamP5uVYcDocTYr4B56gYIw=="
   },
   {
    "id": "ruslibrary",
@@ -3184,6 +3449,80 @@
    ]
   },
   {
+   "id": "tic-tac-toe",
+   "version": "0.2",
+   "category": "games",
+   "license": "GPL-3.0",
+   "author": "JuanJakobo",
+   "source": "https://github.com/JuanJakobo/Pocketbook-Tic-Tac-Toe",
+   "name": {
+    "sk": "Piškvorky 3 × 3",
+    "cs": "Piškvorky 3 × 3",
+    "en": "Tic-Tac-Toe",
+    "de": "Tic-Tac-Toe",
+    "pl": "Kółko i krzyżyk",
+    "fr": "Morpion",
+    "es": "Tres en raya",
+    "it": "Tris"
+   },
+   "summary": {
+    "sk": "Tri krúžky alebo krížiky v rade",
+    "cs": "Tři kolečka nebo křížky v řadě",
+    "en": "Three noughts or crosses in a row",
+    "de": "Drei Kreise oder Kreuze in einer Reihe",
+    "pl": "Trzy kółka lub krzyżyki w rzędzie",
+    "fr": "Trois ronds ou croix alignés",
+    "es": "Tres círculos o cruces en línea",
+    "it": "Tre cerchi o croci in fila"
+   },
+   "description": {
+    "sk": "Jednoduchá hra na ploche 3 × 3. Ovláda sa dotykom, bez internetu. Po anglicky.",
+    "cs": "Jednoduchá hra na ploše 3 × 3. Ovládá se dotykem, bez internetu. Anglicky.",
+    "en": "A simple game on a 3 × 3 board. Played by touch, offline.",
+    "de": "Ein einfaches Spiel auf einem Feld von 3 × 3. Mit Touch, ohne Internet. Auf Englisch.",
+    "pl": "Prosta gra na planszy 3 × 3. Sterowanie dotykiem, bez internetu. Po angielsku.",
+    "fr": "Un jeu simple sur une grille de 3 × 3. Se joue au toucher, hors ligne. En anglais.",
+    "es": "Un juego sencillo en un tablero de 3 × 3. Se juega con el tacto, sin conexión. En inglés.",
+    "it": "Un gioco semplice su una griglia 3 × 3. Si gioca con il tocco, senza internet. In inglese."
+   },
+   "main": "applications/tic-tac-toe.app",
+   "tested": [
+    "632"
+   ],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_tic_tac_toe",
+     "path": "applications/tic-tac-toe.app",
+     "title": {
+      "sk": "Piškvorky 3 × 3",
+      "cs": "Piškvorky 3 × 3",
+      "en": "Tic-Tac-Toe",
+      "de": "Tic-Tac-Toe",
+      "pl": "Kółko i krzyżyk",
+      "fr": "Morpion",
+      "es": "Tres en raya",
+      "it": "Tris"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/JuanJakobo/Pocketbook-Tic-Tac-Toe/releases/download/v.02/TicTacToe.zip",
+     "kind": "zip",
+     "to": "applications/tic-tac-toe/",
+     "launcher": true,
+     "program": "TicTacToe.app",
+     "size": 5754,
+     "sha256": "1ccad4bf4a4aa2f9081374a2d36b5d2a799b73779ae6cd60412065979a4a0508"
+    }
+   ],
+   "icon": "eNrtmTtuwkAQhv8KCqxIUIY+hDMgBZC4CIigSDxaSlrOYd+ChxRSENIALXCKxLTY2diYJWBFWmlnksBOZc9K/rTz2tmx7xsxYsSI7zmOp7qiKjZgq66oSg/oqa5cA+O7F8M33QzhxdouetnVAp8SMA6QLwQFI/huCDk8ave59yS+XN0dPRDE1f7bEkERu6GNpM1I8iPYwmEXRDkY7ETGMAkj3EiVksFgKwafM8QuQw5y1BKOmshR2znOqAs4zz2nHy8VoKK60o9v7mxoFfu3GJ7TjZcCUFBd6So2whcYu4N6LpXKPQ7pGKuHyKHFFRHjOS2jJj0hYawEItmZbbezdhLIbCgYwlDZZahZZIESAWMgdrGMVIsEMNLPqAMdqWsBDf2MO+BN6l6Be/0MC3ClzgUsEsaH1L0DNyS2mkndlMRWwudtqWuS+HwoYncRqeYidscEOVgUObiHzG+BMkWer0UtSbSmrjttJqhqiT85qomZF6Lavi5FiPKG7owaNfKWlW+MTZ9o+kTTJ/4hRtz9Tjcj7p5KwDi7b+tmxM0NtPs8Zv6hP67O5zgEsXs2j6LIj9O5GkkOnswgSRgnM8h/aisGnzPELkMOctQSjprIUds5zqgr7EV/miuT/xPm+LdtxIiRfy6fugHkOA=="
+  },
+  {
    "id": "tutti",
    "version": "2.8.9",
    "category": "tools",
@@ -3243,6 +3582,69 @@
     }
    ],
    "icon": "eNrtmk1oFEkUgF919/yEQXPQWYOuitGAV08LXszEJAc9bAT/wIgePAdz8ZDDggjBUwyRFVmTsGDQg4gJ7i6LB/UQkIAmahCDwaBCxKhZI4osXdX1fD3GTc+ku6e6pzvsod9pqOl+X71X1a9e1SvERBKJWwTix/H+rj2NTYUQ0tS4p6t//GNRjZdIxLc9BQOqEqPQ87aoylU4mn3bAbRsmoUFsHRWA9jeZ5Iydz+9aKFuZIqPhhS7cxlyRMsLV38JHGsApgPkD5++MjIcSkaunD6cB9AZNIy5QASOrgGDQb53srppM9mbB2bAmtFlEEtOb4AUYydm6bfJQ4tpIc6eYCwFG6alVT6lmsHQ2FkySMhqzJCCun+WaQY0l00ugb2g69CN3FJRZPn2w+LYbWvrLfWWnKsn8iGszoYlW/AQeaV+rlTbORrvdW9QEfFq7JM/BN+so3E/V9K4sAuy0IOWYkd/rj0m/d2FPaRw14KzbTylsbopvzhTIjsB/vB9WOBUHdNS4862AaIeQKk6Grs17cfnvpFP4gFSOeBs64QMdKGpOqgFMGDrU4+YVBQTu0hlp7OpDRgb8nunnME0qH/m8wLHIcagzdnUCJAeCcQAHbY99p6HHEfSAI2lL0F6OAhDsyH5O55jwnGYGIWqGBT2KEavuu1lSRSMHC0Umg7rZzwg1TNa4Mzl/VmAFOzlloyH0QpXkU/sp5cyHjMlCsZv9kIxlNPgKHf9cqNgDKDtpFu1bONrjI8h7Kh0DVKTrpE0Mga90AEPombI4iySLYsMIR/WRM34/lXvg/7ib4lfDj6Jdjzo/6lf21pb2xtgUC7y7s1HyaA5Onm8pphyatBXYc0MybBwcD2pZ4xRQNz8frH7kcYriZcZZXmLuTOc9zckFMPC6VXw37aBaadiYHA8uYQgOy7550lhGFL+28SWzGC5uegZFr7bYW8cviEMyjMlxuCrdshQGkBDQagOLmJgCLxfR7uXtO2v3C+8UioWdu7e211LgGx9+xOsmBiH/c4RR38/c+HvGVRIKMPGq+8rt8oGInRMlMLexSkl99WuUdKW6BlScC64SSKEWAk70LQ+z0fPmJ/468+71y9cvNjd0XnySNvB5p9mI2ZIvLRldU2u5GTkQeTx6sv72ZmhTbqhp0gMw9D1x9HHRFuuguM86FEcsd2ypp2+ehSHHRI/rHUYEhNj4YeEkTASRsJIGAkjYfyPGQpnr0EZy85eFc6QgzKWnSErnIUHY7ichSuc6QdiuJ3pK9QmAjHcahMKNZZADLcai0KtKAjDtVakUPMKwHCveSnU7soYE94Mj9qdQg2yjPHMg+Fdg1SopZr8H+fe4G7wWqpKTfilc48z6PWUd024cm37xs3jS2Yw2HE9eG27co0+W3anIBO8Rl/5roHOHKKHumuwIncmcCXufiSSSFTyFUO3XwM="
+  },
+  {
+   "id": "zim-reader",
+   "version": "0.1",
+   "category": "reading",
+   "license": "GPL-3.0",
+   "author": "JuanJakobo",
+   "source": "https://github.com/JuanJakobo/Pocketbook-ZIM-Reader",
+   "name": {
+    "en": "ZIM Reader"
+   },
+   "summary": {
+    "sk": "Wikipédia a iné súbory ZIM bez internetu",
+    "cs": "Wikipedie a jiné soubory ZIM bez internetu",
+    "en": "Wikipedia and other ZIM files offline",
+    "de": "Wikipedia und andere ZIM-Dateien offline",
+    "pl": "Wikipedia i inne pliki ZIM bez internetu",
+    "fr": "Wikipédia et autres fichiers ZIM hors ligne",
+    "es": "Wikipedia y otros archivos ZIM sin conexión",
+    "it": "Wikipedia e altri file ZIM offline"
+   },
+   "description": {
+    "sk": "Prvá, skúšobná verzia. Hľadá v súboroch ZIM, napríklad z library.kiwix.org, a článok otvorí v čítačke kníh; autor odporúča KOReader. Súbory uložte cez počítač do priečinka ZIM-Reader, ktorý vznikne po prvom spustení. Po anglicky.",
+    "cs": "První, zkušební verze. Hledá v souborech ZIM, například z library.kiwix.org, a článek otevře ve čtečce knih; autor doporučuje KOReader. Soubory uložte přes počítač do složky ZIM-Reader, která vznikne po prvním spuštění. Anglicky.",
+    "en": "A first, early version. Searches ZIM files, such as those from library.kiwix.org, and opens the article in a book reader; the author recommends KOReader. Copy the files on a computer into the folder ZIM-Reader, which appears after the first start.",
+    "de": "Eine erste, frühe Version. Durchsucht ZIM-Dateien, etwa von library.kiwix.org, und öffnet den Artikel in einer Lese-App; der Autor empfiehlt KOReader. Kopieren Sie die Dateien am Computer in den Ordner ZIM-Reader, der nach dem ersten Start entsteht. Auf Englisch.",
+    "pl": "Pierwsza, wczesna wersja. Przeszukuje pliki ZIM, na przykład z library.kiwix.org, i otwiera artykuł w czytniku książek; autor poleca KOReader. Skopiuj pliki na komputerze do folderu ZIM-Reader, który powstaje po pierwszym uruchomieniu. Po angielsku.",
+    "fr": "Une première version, encore jeune. Cherche dans les fichiers ZIM, par exemple de library.kiwix.org, et ouvre l’article dans une appli de lecture ; l’auteur conseille KOReader. Copiez les fichiers depuis un ordinateur dans le dossier ZIM-Reader, créé au premier lancement. En anglais.",
+    "es": "Una primera versión temprana. Busca en archivos ZIM, como los de library.kiwix.org, y abre el artículo en un lector de libros; el autor recomienda KOReader. Copie los archivos desde un ordenador en la carpeta ZIM-Reader, que aparece tras el primer inicio. En inglés.",
+    "it": "Una prima versione iniziale. Cerca nei file ZIM, come quelli di library.kiwix.org, e apre l’articolo in un lettore di libri; l’autore consiglia KOReader. Copi i file da un computer nella cartella ZIM-Reader, creata al primo avvio. In inglese."
+   },
+   "main": "applications/zim-reader.app",
+   "tested": [
+    "632"
+   ],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_zim_reader",
+     "path": "applications/zim-reader.app",
+     "title": {
+      "en": "ZIM Reader"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/JuanJakobo/Pocketbook-ZIM-Reader/releases/download/0.1/ZIM-Reader.zip",
+     "kind": "zip",
+     "to": "applications/zim-reader/",
+     "launcher": true,
+     "program": "ZIM-Reader.app",
+     "size": 8538882,
+     "sha256": "52bcfcbfe0f71a6976a57721a898e298f70c60d70bd0476e64b1d3c224fd2d90"
+    }
+   ],
+   "data": [
+    "system/config/ZIM-Reader"
+   ],
+   "icon": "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"
   }
  ]
 }

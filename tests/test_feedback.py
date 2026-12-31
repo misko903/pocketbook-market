@@ -74,6 +74,35 @@ class Feedback(unittest.TestCase):
             feedback.take(votes, texts, KNOWN)
             self.assertEqual(len(votes["brogue"]["634"]), count)
 
+    def test_stars(self):
+        def key(n):
+            return f"{n:064x}"
+        def number(n):
+            return hashlib.sha256(key(n).encode()).hexdigest()[:16]
+        def rate(stars, n=1, **more):
+            return json.dumps({"format": 2, "app": "brogue", "version": "0.3.10", "model": "634", "firmware": "6.10.3425",
+                               "stars": stars, "id": number(n), **more})
+        def given(texts, ratings=None):
+            ratings = {} if ratings is None else ratings
+            feedback.take_stars(ratings, texts, KNOWN)
+            return sorted(r["stars"] for r in ratings.get("brogue", {}).values())
+        self.assertEqual(given([None, "[]", rate(6), rate(-1), rate(True), rate("5"), rate(4.5), rate(5, app="gone"), rate(5, id="x"),
+                                rate(5, format=1), rate(5, firmware="5.1"), rate(5, model="<b>")]), [])
+        first, second, back = rate(2), rate(5, 2, replaces=key(1)), rate(0, 3, replaces=key(2))
+        for texts, result in (([first, first], [2]), ([first, second], [5]), ([first, second, back], []),
+                              ([first, rate(1, 9, replaces=key(8))], [1, 2])):
+            ratings = {}
+            for _ in range(3):  # the same messages come again
+                self.assertEqual(given(texts, ratings), result)
+        self.assertEqual(len(given([rate(1, n) for n in range(50)])), feedback.MAX_NEW)
+        votes = {}
+        feedback.take(votes, [first], KNOWN)  # never a confirmation
+        self.assertEqual(votes, {})
+        ratings, result = {}, {"format": 1, "apps": {"market": {"works": {"700": 1}}}}
+        feedback.take_stars(ratings, [rate(5, 1), rate(4, 2), rate(5, 3)], KNOWN)
+        feedback.add_stars(result, {**ratings, "gone": {"a": {"stars": 1}}, "market": {}}, KNOWN)
+        self.assertEqual(result["apps"], {"brogue": {"stars": [0, 0, 0, 1, 2]}, "market": {"works": {"700": 1}}})
+
     def test_text_waits_for_approval(self):
         result, todo = feedback.collect([issue(1, "comment", text="Good"), issue(2, "works", text="Runs well")], KNOWN)
         self.assertEqual(result["apps"], {"brogue": {"works": {"634": 1}, "firmware": {"634": ["6.10"]}}})

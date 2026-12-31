@@ -24,6 +24,7 @@
  *   dialog N           Knopf N (1 oder 2) im offenen Dialog
  *   timer              alle wartenden Zeitgeber ausloesen
  *   wait               fires timers until none is left (background work is over)
+ *   dark               switches the dark mode of the firmware
  *   shot NAME          Bildschirmfoto NAME.pgm
  *   end                Programm beenden
  *   # ...              Kommentar
@@ -39,6 +40,7 @@
 
 static unsigned char fb[W * H];
 static iv_handler handler;
+extern int simNegative(int change);  /* extras.cpp */
 static int laeuft = 1;
 static int panel = PANEL_DISABLED;
 static FT_Library ft;
@@ -265,7 +267,8 @@ static void speichern(const char *name)
     f = fopen(pfad, "wb");
     if (!f) { fprintf(stderr, "kann %s nicht schreiben\n", pfad); return; }
     fprintf(f, "P5\n%d %d\n255\n", W, H);
-    fwrite(fb, 1, sizeof fb, f);
+    if (simNegative(0)) for (int i = 0; i < W * H; i++) fputc(255 - fb[i], f);
+    else fwrite(fb, 1, sizeof fb, f);
     fclose(f);
     printf("BILD %s\n", pfad);
 }
@@ -371,6 +374,7 @@ void InkViewMain(iv_handler h)
             if (!dh) { printf("FEHLER: kein Dialog offen\n"); continue; }
             dlg_handler = 0; dh(a);
         }
+        else if (strcmp(cmd, "dark") == 0) { simNegative(1); handler(268, 0, 0); }
         else if (strcmp(cmd, "timer") == 0) timer_feuern();
         else if (strcmp(cmd, "wait") == 0) { for (a = 0; n_timer && a < 1200; a++) { usleep(100000); timer_feuern(); } }
         else if (strcmp(cmd, "shot") == 0) speichern(zeile + 5);

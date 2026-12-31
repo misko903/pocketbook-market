@@ -380,6 +380,7 @@ bool addFeedback(const std::string& json, Catalog& catalog) {
         a.confirmed.clear();
         a.confirmedFirmware.clear();
         a.comments.clear();
+        a.stars.fill(0);
         const cJSON *entry = item(list, a.id.c_str()), *j = nullptr;
         cJSON_ArrayForEach(j, item(entry, "works"))
             if (j->string && cJSON_IsNumber(j) && j->valueint > 0) a.confirmed[toLower(j->string)] = j->valueint;
@@ -388,6 +389,10 @@ bool addFeedback(const std::string& json, Catalog& catalog) {
             cJSON_ArrayForEach(f, j)
                 if (j->string && cJSON_IsString(f) && *f->valuestring && isFirmware(f->valuestring))
                     a.confirmedFirmware[toLower(j->string)].push_back(f->valuestring);
+        }
+        for (int i = 0; i < 5; ++i) {
+            const cJSON* n = cJSON_GetArrayItem(item(entry, "stars"), i);
+            if (cJSON_IsNumber(n) && n->valueint > 0 && n->valueint < 1000000) a.stars[i] = n->valueint;
         }
         cJSON_ArrayForEach(j, item(entry, "comments")) {
             const Comment c = {str(j, "by"), str(j, "date"), str(j, "model"), str(j, "version"), str(j, "text")};
