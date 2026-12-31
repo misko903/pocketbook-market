@@ -1,0 +1,71 @@
+{
+  "id": "tic-tac-toe",
+  "version": "0.2",
+  "category": "games",
+  "license": "GPL-3.0",
+  "author": "JuanJakobo",
+  "source": "https://github.com/JuanJakobo/Pocketbook-Tic-Tac-Toe",
+  "name": {
+    "sk": "Piškvorky 3 × 3",
+    "cs": "Piškvorky 3 × 3",
+    "en": "Tic-Tac-Toe",
+    "de": "Tic-Tac-Toe",
+    "pl": "Kółko i krzyżyk",
+    "fr": "Morpion",
+    "es": "Tres en raya",
+    "it": "Tris"
+  },
+  "summary": {
+    "sk": "Tri krúžky alebo krížiky v rade",
+    "cs": "Tři kolečka nebo křížky v řadě",
+    "en": "Three noughts or crosses in a row",
+    "de": "Drei Kreise oder Kreuze in einer Reihe",
+    "pl": "Trzy kółka lub krzyżyki w rzędzie",
+    "fr": "Trois ronds ou croix alignés",
+    "es": "Tres círculos o cruces en línea",
+    "it": "Tre cerchi o croci in fila"
+  },
+  "description": {
+    "sk": "Jednoduchá hra na ploche 3 × 3. Ovláda sa dotykom, bez internetu. Po anglicky.",
+    "cs": "Jednoduchá hra na ploše 3 × 3. Ovládá se dotykem, bez internetu. Anglicky.",
+    "en": "A simple game on a 3 × 3 board. Played by touch, offline.",
+    "de": "Ein einfaches Spiel auf einem Feld von 3 × 3. Mit Touch, ohne Internet. Auf Englisch.",
+    "pl": "Prosta gra na planszy 3 × 3. Sterowanie dotykiem, bez internetu. Po angielsku.",
+    "fr": "Un jeu simple sur une grille de 3 × 3. Se joue au toucher, hors ligne. En anglais.",
+    "es": "Un juego sencillo en un tablero de 3 × 3. Se juega con el tacto, sin conexión. En inglés.",
+    "it": "Un gioco semplice su una griglia 3 × 3. Si gioca con il tocco, senza internet. In inglese."
+  },
+  "main": "applications/tic-tac-toe.app",
+  "tested": [
+    "632"
+  ],
+  "languages": [
+    "en"
+  ],
+  "menu": [
+    {
+      "id": "U_tic_tac_toe",
+      "path": "applications/tic-tac-toe.app",
+      "title": {
+        "sk": "Piškvorky 3 × 3",
+        "cs": "Piškvorky 3 × 3",
+        "en": "Tic-Tac-Toe",
+        "de": "Tic-Tac-Toe",
+        "pl": "Kółko i krzyżyk",
+        "fr": "Morpion",
+        "es": "Tres en raya",
+        "it": "Tris"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/JuanJakobo/Pocketbook-Tic-Tac-Toe/releases/download/v.02/TicTacToe.zip",
+      "kind": "zip",
+      "to": "applications/tic-tac-toe/",
+      "launcher": true,
+      "program": "TicTacToe.app"
+    }
+  ]
+}

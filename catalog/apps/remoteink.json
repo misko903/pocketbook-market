@@ -1,0 +1,57 @@
+{
+  "id": "remoteink",
+  "version": "0.2",
+  "category": "tools",
+  "license": "MIT",
+  "author": "borzunov",
+  "source": "https://github.com/borzunov/remoteink",
+  "name": {
+    "en": "RemoteInk"
+  },
+  "summary": {
+    "sk": "Čítačka ako monitor počítača s Linuxom",
+    "cs": "Čtečka jako monitor počítače s Linuxem",
+    "en": "The reader as a monitor of a Linux computer",
+    "de": "Der Reader als Monitor für einen Linux-Computer",
+    "pl": "Czytnik jako monitor komputera z Linuksem",
+    "fr": "La liseuse comme écran d’un ordinateur Linux",
+    "es": "El lector como monitor de un ordenador Linux",
+    "it": "Il lettore come monitor di un computer Linux"
+  },
+  "description": {
+    "sk": "Ukáže obrazovku počítača cez Wi-Fi. Treba Linux s X11 a na ňom server remoteinkd, návod je na stránke projektu. Do aplikácie zadajte adresu počítača a heslo. Staršia aplikácia; na niektorých modeloch môže byť obraz posunutý. Časté prekresľovanie displej zaťažuje. Po anglicky.",
+    "cs": "Ukáže obrazovku počítače přes Wi-Fi. Je třeba Linux s X11 a na něm server remoteinkd, návod je na stránce projektu. Do aplikace zadejte adresu počítače a heslo. Starší aplikace; na některých modelech může být obraz posunutý. Časté překreslování displej zatěžuje. Anglicky.",
+    "en": "Shows the screen of a computer over Wi-Fi. Needs Linux with X11 and the server remoteinkd on it, see the page of the project. Enter the address of the computer and the password in the app. An older app; on some models the picture may be shifted. Frequent redrawing wears the display.",
+    "de": "Zeigt den Bildschirm eines Computers über WLAN. Nötig sind Linux mit X11 und darauf der Server remoteinkd, siehe Projektseite. Geben Sie in der App Adresse und Passwort ein. Eine ältere App; auf manchen Modellen ist das Bild verschoben. Häufiges Neuzeichnen belastet das Display. Auf Englisch.",
+    "pl": "Pokazuje ekran komputera przez Wi-Fi. Potrzebny jest Linux z X11 i serwer remoteinkd, instrukcja jest na stronie projektu. W aplikacji podaj adres komputera i hasło. Starsza aplikacja; na niektórych modelach obraz może być przesunięty. Częste odświeżanie obciąża ekran. Po angielsku.",
+    "fr": "Affiche l’écran d’un ordinateur par Wi-Fi. Il faut Linux avec X11 et le serveur remoteinkd, voir la page du projet. Saisissez l’adresse de l’ordinateur et le mot de passe. Appli ancienne ; sur certains modèles l’image peut être décalée. Les rafraîchissements fréquents usent l’écran. En anglais.",
+    "es": "Muestra la pantalla de un ordenador por wifi. Requiere Linux con X11 y el servidor remoteinkd, vea la página del proyecto. Introduzca la dirección del ordenador y la contraseña. Es una app antigua; en algunos modelos la imagen puede salir desplazada. Redibujar a menudo desgasta la pantalla. En inglés.",
+    "it": "Mostra lo schermo di un computer via Wi-Fi. Servono Linux con X11 e il server remoteinkd, vedi la pagina del progetto. Inserisca l’indirizzo del computer e la password. App datata; su alcuni modelli l’immagine può essere spostata. Ridisegnare spesso affatica lo schermo. In inglese."
+  },
+  "main": "applications/remoteink.app",
+  "tested": [
+    "626",
+    "632",
+    "740"
+  ],
+  "languages": [
+    "en"
+  ],
+  "menu": [
+    {
+      "id": "U_remoteink",
+      "path": "applications/remoteink.app",
+      "title": {
+        "en": "RemoteInk"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://raw.githubusercontent.com/borzunov/remoteink/c186685c21a47b56a5841a02fa3f71e111b4ab13/client/dist/remoteink.app",
+      "kind": "file",
+      "launcher": true
+    }
+  ]
+}

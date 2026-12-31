@@ -1,0 +1,68 @@
+{
+  "id": "nextcloud",
+  "version": "1.13",
+  "category": "library",
+  "license": "GPL-3.0",
+  "author": "JuanJakobo",
+  "source": "https://github.com/JuanJakobo/Pocketbook-Nextcloud-Client",
+  "name": {
+    "en": "Nextcloud"
+  },
+  "summary": {
+    "sk": "Knihy a súbory z vášho Nextcloudu",
+    "cs": "Knihy a soubory z vašeho Nextcloudu",
+    "en": "Books and files from your Nextcloud",
+    "de": "Bücher und Dateien aus Ihrer Nextcloud",
+    "pl": "Książki i pliki z twojego Nextclouda",
+    "fr": "Livres et fichiers de votre Nextcloud",
+    "es": "Libros y archivos de su Nextcloud",
+    "it": "Libri e file dal suo Nextcloud"
+  },
+  "description": {
+    "sk": "Prechádza priečinky na vašom serveri, sťahuje súbory a synchronizuje celé priečinky. Pred prvým spustením uložte cez počítač súbor cacert.pem z curl.se/ca/cacert.pem do priečinka applications, inak sa nepripojí. Pri dvojfaktorovom prihlásení treba heslo aplikácie. Po anglicky.",
+    "cs": "Prochází složky na vašem serveru, stahuje soubory a synchronizuje celé složky. Před prvním spuštěním uložte přes počítač soubor cacert.pem z curl.se/ca/cacert.pem do složky applications, jinak se nepřipojí. Při dvoufázovém přihlášení je třeba heslo aplikace. Anglicky.",
+    "en": "Browses the folders on your server, downloads files and syncs whole folders. Before the first start use a computer to save cacert.pem from curl.se/ca/cacert.pem in the folder applications, it does not connect without it. With two-factor login use an app password.",
+    "de": "Zeigt die Ordner auf Ihrem Server, lädt Dateien und synchronisiert ganze Ordner. Speichern Sie vor dem ersten Start am Computer cacert.pem von curl.se/ca/cacert.pem im Ordner applications, sonst gibt es keine Verbindung. Bei Zwei-Faktor-Anmeldung brauchen Sie ein App-Passwort. Auf Englisch.",
+    "pl": "Przegląda foldery na twoim serwerze, pobiera pliki i synchronizuje całe foldery. Przed pierwszym uruchomieniem zapisz na komputerze plik cacert.pem z curl.se/ca/cacert.pem w folderze applications, bez niego się nie połączy. Przy logowaniu dwuskładnikowym użyj hasła aplikacji. Po angielsku.",
+    "fr": "Parcourt les dossiers de votre serveur, télécharge des fichiers et synchronise des dossiers entiers. Avant le premier lancement, placez depuis un ordinateur cacert.pem de curl.se/ca/cacert.pem dans le dossier applications, sinon pas de connexion. Avec la double authentification, utilisez un mot de passe d’application. En anglais.",
+    "es": "Recorre las carpetas de su servidor, descarga archivos y sincroniza carpetas enteras. Antes del primer inicio guarde desde un ordenador cacert.pem de curl.se/ca/cacert.pem en la carpeta applications; sin él no se conecta. Con verificación en dos pasos use una contraseña de aplicación. En inglés.",
+    "it": "Sfoglia le cartelle del suo server, scarica file e sincronizza cartelle intere. Prima del primo avvio salvi da un computer cacert.pem da curl.se/ca/cacert.pem nella cartella applications, altrimenti non si collega. Con l’accesso a due fattori usi una password per le app. In inglese."
+  },
+  "main": "applications/nextcloud.app",
+  "tested": [
+    "626",
+    "628",
+    "629",
+    "631",
+    "632",
+    "641",
+    "700",
+    "740",
+    "743"
+  ],
+  "languages": [
+    "en"
+  ],
+  "menu": [
+    {
+      "id": "U_nextcloud",
+      "path": "applications/nextcloud.app",
+      "title": {
+        "en": "Nextcloud"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/JuanJakobo/Pocketbook-Nextcloud-Client/releases/download/1.13/nextcloud-client.zip",
+      "kind": "zip",
+      "to": "applications/nextcloud/",
+      "launcher": true,
+      "program": "Nextcloud.app"
+    }
+  ],
+  "data": [
+    "system/config/nextcloud"
+  ]
+}

@@ -50,6 +50,11 @@ DRAWN = {
                      '<circle cx="58" cy="58" r="4"/><circle cx="82" cy="25" r="4"/>',
     "simple-news-feed": '<path d="M16 17a67 67 0 0 1 67 67M16 41a43 43 0 0 1 43 43"/><circle cx="24" cy="76" r="8"/>',
     "songbook": '<path d="M20 10H63L80 27V90H20ZM63 10V27H80M43 68V41L62 36V63"/><circle cx="37" cy="68" r="6"/><circle cx="56" cy="63" r="6"/>',
+    "nextcloud": '<circle cx="50" cy="50" r="19"/><circle cx="19" cy="50" r="11"/><circle cx="81" cy="50" r="11"/>',
+    "zim-reader": '<circle cx="50" cy="50" r="38"/><ellipse cx="50" cy="50" rx="17" ry="38"/><path d="M12 50H88M18 30H82M18 70H82"/>',
+    "tic-tac-toe": '<path d="M37 12V88M63 12V88M12 37H88M12 63H88M17 17L31 31M31 17L17 31M69 69L83 83M83 69L69 83"/><circle cx="50" cy="50" r="7.5"/>',
+    "pbtetris": '<path d="M31 12H69V31H50V50H31ZM50 12V31H31M12 69H50V88H12ZM31 69V88M50 69H88V88H50M69 50H88V88M69 50V88"/>',
+    "remoteink": '<rect x="10" y="16" width="62" height="46" rx="5"/><path d="M41 62V80M24 80H48"/><rect x="56" y="38" width="33" height="48" rx="5"/><path d="M64 50H81M64 59H81M64 68H75"/>',
 }
 
 

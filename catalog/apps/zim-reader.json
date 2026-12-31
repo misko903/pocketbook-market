@@ -1,0 +1,60 @@
+{
+  "id": "zim-reader",
+  "version": "0.1",
+  "category": "reading",
+  "license": "GPL-3.0",
+  "author": "JuanJakobo",
+  "source": "https://github.com/JuanJakobo/Pocketbook-ZIM-Reader",
+  "name": {
+    "en": "ZIM Reader"
+  },
+  "summary": {
+    "sk": "Wikipédia a iné súbory ZIM bez internetu",
+    "cs": "Wikipedie a jiné soubory ZIM bez internetu",
+    "en": "Wikipedia and other ZIM files offline",
+    "de": "Wikipedia und andere ZIM-Dateien offline",
+    "pl": "Wikipedia i inne pliki ZIM bez internetu",
+    "fr": "Wikipédia et autres fichiers ZIM hors ligne",
+    "es": "Wikipedia y otros archivos ZIM sin conexión",
+    "it": "Wikipedia e altri file ZIM offline"
+  },
+  "description": {
+    "sk": "Prvá, skúšobná verzia. Hľadá v súboroch ZIM, napríklad z library.kiwix.org, a článok otvorí v čítačke kníh; autor odporúča KOReader. Súbory uložte cez počítač do priečinka ZIM-Reader, ktorý vznikne po prvom spustení. Po anglicky.",
+    "cs": "První, zkušební verze. Hledá v souborech ZIM, například z library.kiwix.org, a článek otevře ve čtečce knih; autor doporučuje KOReader. Soubory uložte přes počítač do složky ZIM-Reader, která vznikne po prvním spuštění. Anglicky.",
+    "en": "A first, early version. Searches ZIM files, such as those from library.kiwix.org, and opens the article in a book reader; the author recommends KOReader. Copy the files on a computer into the folder ZIM-Reader, which appears after the first start.",
+    "de": "Eine erste, frühe Version. Durchsucht ZIM-Dateien, etwa von library.kiwix.org, und öffnet den Artikel in einer Lese-App; der Autor empfiehlt KOReader. Kopieren Sie die Dateien am Computer in den Ordner ZIM-Reader, der nach dem ersten Start entsteht. Auf Englisch.",
+    "pl": "Pierwsza, wczesna wersja. Przeszukuje pliki ZIM, na przykład z library.kiwix.org, i otwiera artykuł w czytniku książek; autor poleca KOReader. Skopiuj pliki na komputerze do folderu ZIM-Reader, który powstaje po pierwszym uruchomieniu. Po angielsku.",
+    "fr": "Une première version, encore jeune. Cherche dans les fichiers ZIM, par exemple de library.kiwix.org, et ouvre l’article dans une appli de lecture ; l’auteur conseille KOReader. Copiez les fichiers depuis un ordinateur dans le dossier ZIM-Reader, créé au premier lancement. En anglais.",
+    "es": "Una primera versión temprana. Busca en archivos ZIM, como los de library.kiwix.org, y abre el artículo en un lector de libros; el autor recomienda KOReader. Copie los archivos desde un ordenador en la carpeta ZIM-Reader, que aparece tras el primer inicio. En inglés.",
+    "it": "Una prima versione iniziale. Cerca nei file ZIM, come quelli di library.kiwix.org, e apre l’articolo in un lettore di libri; l’autore consiglia KOReader. Copi i file da un computer nella cartella ZIM-Reader, creata al primo avvio. In inglese."
+  },
+  "main": "applications/zim-reader.app",
+  "tested": [
+    "632"
+  ],
+  "languages": [
+    "en"
+  ],
+  "menu": [
+    {
+      "id": "U_zim_reader",
+      "path": "applications/zim-reader.app",
+      "title": {
+        "en": "ZIM Reader"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/JuanJakobo/Pocketbook-ZIM-Reader/releases/download/0.1/ZIM-Reader.zip",
+      "kind": "zip",
+      "to": "applications/zim-reader/",
+      "launcher": true,
+      "program": "ZIM-Reader.app"
+    }
+  ],
+  "data": [
+    "system/config/ZIM-Reader"
+  ]
+}

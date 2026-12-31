@@ -1,0 +1,55 @@
+{
+  "id": "pbtetris",
+  "version": "2023.10.4",
+  "category": "games",
+  "license": "GPL-3.0",
+  "author": "neilswann80, gottagofaster236",
+  "source": "https://github.com/neilswann80/pbtetris",
+  "name": {
+    "en": "pbtetris"
+  },
+  "summary": {
+    "sk": "Padajúce kocky, pre displej 1072 × 1448",
+    "cs": "Padající kostky, pro displej 1072 × 1448",
+    "en": "Falling blocks, for 1072 × 1448 screens",
+    "de": "Fallende Blöcke, für Displays mit 1072 × 1448",
+    "pl": "Spadające klocki, dla ekranu 1072 × 1448",
+    "fr": "Blocs qui tombent, pour écrans 1072 × 1448",
+    "es": "Bloques que caen, para pantallas de 1072 × 1448",
+    "it": "Blocchi che cadono, per schermi 1072 × 1448"
+  },
+  "description": {
+    "sk": "Skladajte padajúce kocky do plných riadkov. Obraz je pripravený na displej 1072 × 1448 bodov; na inom môžu byť tlačidlá posunuté alebo mimo obrazu. Hrá sa dotykom aj tlačidlami, bez internetu. Pamätá si najlepší výsledok. Po anglicky.",
+    "cs": "Skládejte padající kostky do plných řádků. Obraz je připraven pro displej 1072 × 1448 bodů; na jiném mohou být tlačítka posunutá nebo mimo obraz. Hraje se dotykem i tlačítky, bez internetu. Pamatuje si nejlepší výsledek. Anglicky.",
+    "en": "Fit the falling blocks into full rows. Drawn for screens of 1072 × 1448 points; on others the buttons may be shifted or off the screen. Played by touch or with the keys, offline. It remembers your best score.",
+    "de": "Fügen Sie fallende Blöcke zu vollen Reihen. Gemacht für Displays mit 1072 × 1448 Punkten; auf anderen können Knöpfe verschoben sein oder fehlen. Mit Touch oder Tasten, ohne Internet. Der beste Punktestand bleibt gespeichert. Auf Englisch.",
+    "pl": "Układaj spadające klocki w pełne rzędy. Przygotowane dla ekranu 1072 × 1448 punktów; na innych przyciski mogą być przesunięte lub poza ekranem. Sterowanie dotykiem lub przyciskami, bez internetu. Zapamiętuje najlepszy wynik. Po angielsku.",
+    "fr": "Formez des lignes pleines avec les blocs qui tombent. Conçu pour les écrans de 1072 × 1448 points ; sur d’autres, des boutons peuvent être décalés ou hors écran. Au toucher ou avec les touches, hors ligne. Retient le meilleur score. En anglais.",
+    "es": "Encaje los bloques que caen en filas completas. Hecho para pantallas de 1072 × 1448 puntos; en otras los botones pueden quedar desplazados o fuera. Con el tacto o las teclas, sin conexión. Recuerda la mejor puntuación. En inglés.",
+    "it": "Incastri i blocchi che cadono in righe piene. Fatto per schermi da 1072 × 1448 punti; su altri i pulsanti possono essere spostati o fuori schermo. Con il tocco o i tasti, senza internet. Ricorda il punteggio migliore. In inglese."
+  },
+  "main": "applications/pbtetris.app",
+  "tested": [
+    "632"
+  ],
+  "languages": [
+    "en"
+  ],
+  "menu": [
+    {
+      "id": "U_pbtetris",
+      "path": "applications/pbtetris.app",
+      "title": {
+        "en": "pbtetris"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://raw.githubusercontent.com/neilswann80/pbtetris/b7e1febd81fcb49ac8d5b616ad724cb4c4290e19/pbtetris.app",
+      "kind": "file",
+      "launcher": true
+    }
+  ]
+}
