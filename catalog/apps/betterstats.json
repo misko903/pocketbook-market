@@ -9,10 +9,24 @@
     "en": "BetterStats"
   },
   "summary": {
-    "en": "Reading statistics"
+    "en": "Reading statistics",
+    "cs": "Statistiky čtení",
+    "sk": "Štatistiky čítania",
+    "de": "Lesestatistik",
+    "es": "Estadísticas de lectura",
+    "fr": "Statistiques de lecture",
+    "it": "Statistiche di lettura",
+    "pl": "Statystyki czytania"
   },
   "description": {
-    "en": "Reading statistics for stock PocketBook e-readers — no KOReader, no account, no cloud. Better Stats reads what the firmware already records and turns it into the kind of stats screen you'd expect from Kobo or Fable."
+    "en": "Reading statistics for stock PocketBook e-readers — no KOReader, no account, no cloud. Better Stats reads what the firmware already records and turns it into the kind of stats screen you'd expect from Kobo or Fable.",
+    "cs": "Statistiky čtení pro běžné čtečky PocketBook – bez KOReaderu, bez účtu a bez cloudu. Better Stats čte to, co si firmware už sám zaznamenává, a zobrazí to jako přehled, jaký znáte z Kobo nebo Fable.",
+    "sk": "Štatistiky čítania pre bežné čítačky PocketBook – bez KOReadera, bez účtu a bez cloudu. Better Stats číta to, čo si firmvér už sám zaznamenáva, a zobrazí to ako prehľad, aký poznáte z Kobo alebo Fable.",
+    "de": "Lesestatistik für PocketBook-Reader mit der normalen Firmware – ohne KOReader, ohne Konto, ohne Cloud. Better Stats liest, was die Firmware ohnehin aufzeichnet, und zeigt es als Übersicht, wie man sie von Kobo oder Fable kennt.",
+    "es": "Estadísticas de lectura para los lectores PocketBook con su firmware original: sin KOReader, sin cuenta y sin nube. Better Stats lee lo que el firmware ya registra y lo muestra en una pantalla como las de Kobo o Fable.",
+    "fr": "Statistiques de lecture pour les liseuses PocketBook avec leur firmware d’origine : sans KOReader, sans compte, sans cloud. Better Stats lit ce que le firmware enregistre déjà et l’affiche dans un écran comme ceux de Kobo ou de Fable.",
+    "it": "Statistiche di lettura per gli e-reader PocketBook con il firmware originale: senza KOReader, senza account, senza cloud. Better Stats legge ciò che il firmware registra già e lo mostra in una schermata come quelle di Kobo o Fable.",
+    "pl": "Statystyki czytania dla czytników PocketBook ze zwykłym oprogramowaniem – bez KOReadera, bez konta i bez chmury. Better Stats odczytuje to, co oprogramowanie i tak zapisuje, i pokazuje to na ekranie podobnym do tych z Kobo lub Fable."
   },
   "main": "applications/BetterStats.app",
   "tested": [
