@@ -1,6 +1,6 @@
 {
   "id": "inkshelf",
-  "version": "1.4.0",
+  "version": "1.6.0",
   "category": "library",
   "license": "MIT",
   "author": "N-Combinator",
@@ -45,13 +45,13 @@
   "builds": [
     {
       "platform": "allwinner",
-      "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.4.0/inkshelf-v1.4.0-b288.zip",
+      "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.6.0/inkshelf-v1.6.0-b288.zip",
       "kind": "zip",
       "to": "applications/"
     },
     {
       "platform": "rk3566",
-      "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.4.0/inkshelf-v1.4.0-rk3566.zip",
+      "url": "https://github.com/N-Combinator/inkshelf/releases/download/v1.6.0/inkshelf-v1.6.0-rk3566.zip",
       "kind": "zip",
       "to": "applications/"
     }
