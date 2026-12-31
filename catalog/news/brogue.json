@@ -1,11 +1,11 @@
 {
-  "version": "0.3.12",
-  "sk": "Tmavý režim podľa čítačky (firmvér 6.8 alebo novší).",
-  "cs": "Tmavý režim podle čtečky (firmware 6.8 nebo novější).",
-  "en": "Dark mode follows the reader (firmware 6.8 or newer).",
-  "de": "Dunkler Modus wie im Reader (Firmware 6.8 oder neuer).",
-  "pl": "Tryb ciemny zgodnie z czytnikiem (oprogramowanie 6.8 lub nowsze).",
-  "fr": "Mode sombre selon la liseuse (micrologiciel 6.8 ou plus récent).",
-  "es": "Modo oscuro según el lector (firmware 6.8 o posterior).",
-  "it": "Modalità scura come nel lettore (firmware 6.8 o successivo)."
+  "version": "0.3.13",
+  "sk": "Súbory hry sa už neukazujú medzi knihami.",
+  "cs": "Soubory hry se už neukazují mezi knihami.",
+  "en": "The files of the game no longer appear among your books.",
+  "de": "Die Dateien des Spiels erscheinen nicht mehr unter Ihren Büchern.",
+  "pl": "Pliki gry nie pojawiają się już wśród książek.",
+  "fr": "Les fichiers du jeu n’apparaissent plus parmi vos livres.",
+  "es": "Los archivos del juego ya no aparecen entre sus libros.",
+  "it": "I file del gioco non compaiono più tra i libri."
 }
