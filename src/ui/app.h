@@ -40,7 +40,7 @@ public:
     };
 
 private:
-    enum class Screen { Main, More, List, Detail, About, Shots, Settings, Feedback, Address, Web, Comments };
+    enum class Screen { Main, More, List, Detail, About, Shots, Settings, Feedback, Address, Web, Comments, Rate };
     enum class Filter { All, Updates, Installed, Category, Unsuitable, News, Search, Popular };  // Category and Search with a text
     struct Row {
         std::string title, subtitle;
@@ -51,6 +51,7 @@ private:
         std::string id;       // of the application
         int count = -1;       // of applications, on the right
         bool fresh = false;   // they are new ones: with a plus, in black
+        int stars = -1;       // 0 to 5 of them, on the right
     };
     struct Button {
         int x, y, w, h;
@@ -77,6 +78,7 @@ private:
     void open(Screen s);
     void back();
     void draw();
+    void clearPage();
     void buildRows();
     void drawHeader();
     void drawFooter(int page, int count);
@@ -91,7 +93,12 @@ private:
     void askUndoConfirm(const std::string& appId);
     void sendConfirmation(const std::string& appId, bool undo);
     static bool confirmedHere(const std::string& appId);
-    static void addOwnConfirmations(Catalog& catalog);  // until the collected ones have them
+    static void addOwnConfirmations(Catalog& catalog);  // until the collected ones have them, and the stars given here
+    bool readSecret(std::string& secret);  // made when there is none; false after an error was shown
+    void drawStars(int x, int y, int size, int stars);
+    void openRate(const std::string& appId);
+    void askRate(const std::string& appId, int stars);  // 0: to take them back
+    void sendRating(const std::string& appId, int stars);
     void showForm(Feedback kind, const char* text);  // about feedbackId_
     bool askWorks();  // about an application installed a few days ago; false when there is none
     void showAddress(const std::string& text, const std::string& url);  // as a QR code for a phone
@@ -127,6 +134,7 @@ private:
     int unseenNews(const std::vector<const App*>& news) const;  // since the list of news was open, 0 before the first time
     void newsSeen(const std::vector<const App*>& news) const;
     void setAutoRefresh(bool on);
+    void setDarkMode(bool on);
     void askRemove(const App& app);
     void remove(const App& app, bool withData);
     void askGoBack(const App& app);  // to the version before the last update
@@ -153,7 +161,7 @@ private:
     Filter filter_ = Filter::All;
     std::string category_, appId_;
     std::string feedbackId_;
-    Screen feedbackFrom_ = Screen::Detail;
+    Screen feedbackFrom_ = Screen::Detail, rateFrom_ = Screen::Detail;
     Screen addressFrom_ = Screen::Feedback;  // the screen with the row that opened the address
     std::string addressText_;
     QrCode addressQr_;
@@ -163,6 +171,7 @@ private:
     std::vector<Row> rows_;
     std::vector<Button> buttons_;
     std::vector<Spot> spots_;
+    Spot starSpot_{};  // the stars in the details of an application
     std::vector<std::string> listIds_;  // the applications of the last list, for turning between their details
     std::string showId_;                // the list opens on the page with this application
     bool keys_ = false;                 // controlled with the arrow keys now

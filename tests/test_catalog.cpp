@@ -400,6 +400,32 @@ TEST(feedback_of_users) {
     CHECK_EQ(mk::reviewCount(a), 0);
 }
 
+TEST(stars) {
+    mk::Catalog c;
+    c.apps.resize(2);
+    c.apps[0].id = "notes";
+    c.apps[1].id = "other";
+    const mk::App& a = c.apps[0];
+    CHECK_EQ(mk::ratingText(a), "");
+    CHECK(mk::addFeedback(R"({"format":1,"apps":{"notes":{"stars":[1,0,-3,"x",3]},"other":{"stars":5}}})", c));
+    CHECK_EQ(mk::ratingCount(a), 4);
+    CHECK_EQ(mk::ratingTenths(a), 40);
+    mk::setLang("en");
+    CHECK_EQ(mk::ratingText(a), "4.0 (4)");
+    CHECK_EQ(mk::ratingTenths(c.apps[1]), 0);
+    CHECK(mk::addFeedback(R"({"format":1,"apps":{}})", c));
+    CHECK_EQ(mk::ratingCount(a), 0);
+    const mk::Device reader = mk::deviceFrom("allwinner", "U634.6.10.3425");
+    const std::string first = mk::rating("notes", "1.2", reader, "secret", 4, 0), second = mk::rating("notes", "1.2", reader, "secret", 5, 1);
+    CHECK_EQ(first.substr(0, first.size() - 18), R"({"format":2,"app":"notes","version":"1.2","model":"634","firmware":"6.10.3425","stars":4,"id":")");
+    const std::string field = R"("replaces":")";
+    CHECK(first.find(field) == std::string::npos);
+    const std::string key = second.substr(second.find(field) + field.size(), 64);
+    CHECK(first.find("\"id\":\"" + mk::sha256Hex(key).substr(0, 16) + "\"") != std::string::npos);  // only this reader knows it
+    CHECK_EQ(mk::rating("notes", "1.2", reader, "secret", 6, 0), "");
+    CHECK_EQ(mk::rating("notes", "1.2", mk::deviceFrom("allwinner", "6.5.1"), "secret", 5, 0), "");
+}
+
 TEST(feedback_url) {
     const std::string issues = "https://github.com/misko903/pocketbook-market/issues/new?template=";
     CHECK_EQ(mk::feedbackUrl(mk::Feedback::Works, "Brogue", "0.3.4", "PB634", "U634.6.10.3425"),

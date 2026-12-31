@@ -48,9 +48,11 @@ const std::string FEEDBACK_PATH = CONFIG + "/feedback.json";
 const std::string STATS_PATH = CONFIG + "/stats.json";
 const std::string CHECKED_PATH = CONFIG + "/checked";  // time of the last quiet check
 const std::string AUTO_PATH = CONFIG + "/auto_refresh";  // "0": the catalogue is refreshed only by hand
+const std::string DARK_PATH = CONFIG + "/dark";         // "1": dark mode
 const std::string ASKED_PATH = CONFIG + "/asked.txt";  // see askAbout in view.h
 const std::string SECRET_PATH = CONFIG + "/secret";      // see confirmation in view.h
 const std::string WORKS_PATH = CONFIG + "/works.txt";   // the applications confirmed here, each with the model
+const std::string RATED_PATH = CONFIG + "/stars.txt";   // the stars given here: application, round (rating in view.h), stars
 const std::string SEEN_PATH = CONFIG + "/news_seen";   // the newest time in the list of news when it was last open
 const std::string OFFERED_PATH = CONFIG + "/list_offered";  // the installation of the list was offered at the start
 const char* const APP_LIST = "/PB Community Market apps.list";  // in the root, for USB; a .txt would be among the books
@@ -125,6 +127,21 @@ void dialog(int icon, const std::string& text, const char* b1, const char* b2, c
 }
 void info(int icon, const std::string& text) { dialog(icon, text, T("close"), nullptr, nullptr, [](int) {}); }
 
+// The stars given on this reader; round -1: none so far.
+struct Rated {
+    int round = -1, stars = 0;
+};
+std::map<std::string, Rated> ratedHere() {
+    std::map<std::string, Rated> out;
+    std::string saved;
+    readFile(RATED_PATH, saved);
+    std::istringstream lines(saved);
+    Rated r;
+    for (std::string id; lines >> id >> r.round >> r.stars;)
+        if (r.round >= 0 && r.stars >= 0 && r.stars <= 5) out[id] = r;
+    return out;
+}
+
 const int CIRCLE = 0xbbbbbb;  // behind the icon of a button
 
 // A filled frame with round corners. DrawRectRound of the firmware breaks the line at the bottom.
@@ -138,7 +155,7 @@ void fillRound(int x, int y, int w, int h, int r, int line, int frame, int insid
         for (int j = 0; j < r; ++j) {
             const double dx = r - i - 0.5, dy = r - j - 0.5;
             const double d = std::sqrt(dx * dx + dy * dy), outer = part(r - d), inner = part(r - line - d);
-            const int gray = static_cast<int>(255 * (1 - outer) + (frame & 0xff) * (outer - inner) + (inside & 0xff) * inner);
+            const int gray = static_cast<int>((paper() & 0xff) * (1 - outer) + (frame & 0xff) * (outer - inner) + (inside & 0xff) * inner);
             for (const int px : {x + i, x + w - 1 - i})
                 for (const int py : {y + j, y + h - 1 - j}) FillArea(px, py, 1, 1, gray * 0x010101);
         }
@@ -191,6 +208,8 @@ int Ui::onEvent(int type, int par1, int par2) {
             appLog("start %s, lang %s, reader %s, firmware %s -> model %s, %s", MK_VERSION, code.c_str(),
                    orUnknown(GetDeviceModel()).c_str(), orUnknown(GetSoftwareVersion()).c_str(), device_.model.c_str(),
                    device_.firmware.c_str());
+            std::string dark;
+            setDark(readFile(DARK_PATH, dark) && dark == "1");
             installer_.load();
             loadWaiting();
             loadCatalog();
@@ -343,6 +362,13 @@ void Ui::setAutoRefresh(bool on) {
     if (!written) error("write: auto_refresh");
 }
 
+void Ui::setDarkMode(bool on) {
+    const bool written = writeFileAtomic(DARK_PATH, on ? "1" : "0");
+    setDark(on);
+    draw();
+    if (!written) error("write: dark");
+}
+
 void Ui::checkQuietly() {
     std::string last;
     const long long now = std::time(nullptr);
@@ -449,6 +475,8 @@ void Ui::back() {
         open(Screen::List);
     } else if (screen_ == Screen::Comments) {
         open(Screen::Feedback);
+    } else if (screen_ == Screen::Rate) {
+        open(rateFrom_);
     } else if (screen_ == Screen::Settings || screen_ == Screen::About ||
                (screen_ == Screen::List && filter_ == Filter::Unsuitable)) {
         open(Screen::More);
@@ -510,6 +538,7 @@ void Ui::buildRows() {
         rows_.push_back({T("check_updates"), Tf("refresh_sub", catalogName(catalog_).c_str()), Icon::Download, [this] { refreshCatalog(); }, ""});
         const bool on = autoRefresh();
         rows_.push_back({T("auto_refresh"), T("auto_refresh_sub"), Icon::Update, [this, on] { setAutoRefresh(!on); }, "", on});
+        rows_.push_back({T("dark_mode"), T("dark_mode_sub"), Icon::Moon, [this] { setDarkMode(!isDark()); }, "", isDark()});
         rows_.push_back({T("save_apps"), T("save_apps_sub"), Icon::Save, [this] { saveApps(); }, ""});
         const int missing = static_cast<int>(missingApps().size());
         rows_.push_back({T("install_apps"), T(missing ? "install_apps_sub" : "install_apps_none"), Icon::Download,
@@ -524,6 +553,19 @@ void Ui::buildRows() {
         if (about && !about->confirmed.empty())
             rows_.push_back({T("confirmed_on"), confirmedModels(*about, 4, true), Icon::Check, nullptr, "", -1, "",
                              count - static_cast<int>(about->comments.size())});
+        const bool here = market || (about && stateOf(*about) != State::None);
+        if (about) {
+            const std::string average = ratingText(*about);
+            Row r = {T("rating"), average.empty() ? T("not_rated") : average, Icon::Star, nullptr, ""};
+            r.stars = (ratingTenths(*about) + 5) / 10;
+            rows_.push_back(r);
+        }
+        if (about && here && !device_.model.empty()) {
+            const int mine = ratedHere()[feedbackId_].stars;
+            Row r = {T("rate"), T(mine ? "rate_yours" : "rate_sub"), Icon::New, [this] { openRate(feedbackId_); }, ""};
+            if (mine) r.stars = mine;
+            rows_.push_back(r);
+        }
         if (!count) rows_.push_back({T("no_reviews"), "", Icon::Reviews, nullptr, ""});
         if (about && !about->comments.empty())
             rows_.push_back({T("comments"), "", Icon::Info, [this] {
@@ -531,7 +573,7 @@ void Ui::buildRows() {
                 open(Screen::Comments);
             }, "", -1, "", static_cast<int>(about->comments.size())});
         if (confirmedHere(feedbackId_)) rows_.push_back({T("works_here"), T("works_done"), Icon::Check, [this] { askUndoConfirm(feedbackId_); }, ""});
-        else if (market || (about && stateOf(*about) != State::None))
+        else if (here)
             rows_.push_back({T("works_here"), T("works_tap"), Icon::Check, [this] { askConfirm(feedbackId_); }, ""});
         form("write_comment", Icon::Plus, Feedback::Comment, "comment_text");
         form("report_bug", Icon::Info, Feedback::Bug, "bug_text");
@@ -543,6 +585,16 @@ void Ui::buildRows() {
                 if (a) showAddress(T("developer_text"), developerUrl(*a, installer_.version(*a), model ? model : "", firmware ? firmware : ""));
             }, ""});
         if (market) form("suggest_idea", Icon::Plus, Feedback::Idea, "idea_text");
+    } else if (screen_ == Screen::Rate) {
+        const int mine = ratedHere()[feedbackId_].stars;
+        const char* const WORDS[] = {"rate_1", "rate_2", "rate_3", "rate_4", "rate_5"};
+        for (int stars = 5; stars > 0; --stars) {
+            Row r = {T(WORDS[stars - 1]), stars == mine ? T("rate_mine") : "", stars == mine ? Icon::Check : Icon::None,
+                     [this, stars] { askRate(feedbackId_, stars); }, ""};
+            r.stars = stars;
+            rows_.push_back(r);
+        }
+        if (mine) rows_.push_back({T("rate_undo"), "", Icon::Undo, [this] { askRate(feedbackId_, 0); }, ""});
     } else if (screen_ == Screen::List) {
         const std::vector<const App*> apps = filtered(filter_, category_);
         if (filter_ == Filter::News) newsSeen(apps);
@@ -588,6 +640,12 @@ void Ui::buildRows() {
     }
 }
 
+// The panel of the firmware below the page keeps its own colours.
+void Ui::clearPage() {
+    ClearScreen();
+    if (isDark()) FillArea(0, 0, width_, height_, paper());
+}
+
 void Ui::draw() {
     if (task_) return;  // the system progress window is on top
     width_ = ScreenWidth();
@@ -619,7 +677,8 @@ void Ui::draw() {
             }
     showId_.clear();
 
-    ClearScreen();
+    clearPage();
+    starSpot_ = Spot{};
     drawHeader();
     if (screen_ == Screen::Detail) drawDetail();
     if (screen_ == Screen::About) drawAbout();
@@ -634,6 +693,7 @@ void Ui::draw() {
     if (screen_ == Screen::Main) drawBar();
     for (const Button& b : buttons_)
         if (b.action) spots_.push_back({b.x, b.y, b.w, b.h, b.action, b.icon == Icon::None});
+    if (starSpot_.action) spots_.push_back(starSpot_);
     std::stable_sort(spots_.begin(), spots_.end(),
                      [](const Spot& a, const Spot& b) { return a.y != b.y ? a.y < b.y : a.x < b.x; });
     if (searchable()) {  // the last one for the keys, so that they start in the list
@@ -641,7 +701,7 @@ void Ui::draw() {
         spots_.push_back({width_ - 2 * margin_ - s, 0, s + 2 * margin_, headerH_ - 3, [this] { search(); }, false});
     }
     focus_ = std::min(focus_, static_cast<int>(spots_.size()) - 1);
-    drawFocus(BLACK, false);
+    drawFocus(ink(), false);
     if (pager_->pageCount() > 1) drawFooter(pager_->page(), pager_->pageCount());
     DrawPanel(nullptr, "", nullptr, -1);
     FullUpdate();
@@ -649,23 +709,23 @@ void Ui::draw() {
 
 void Ui::drawFooter(int page, int count) {
     const int fy = height_ - footerH_, s = footerH_ / 2;
-    FillArea(0, fy, width_, 2, BLACK);
-    drawIcon(Icon::Back, margin_, fy + (footerH_ - s) / 2, s, BLACK);
-    drawIcon(Icon::Next, width_ - margin_ - s, fy + (footerH_ - s) / 2, s, BLACK);
+    FillArea(0, fy, width_, 2, ink());
+    drawIcon(Icon::Back, margin_, fy + (footerH_ - s) / 2, s, ink());
+    drawIcon(Icon::Next, width_ - margin_ - s, fy + (footerH_ - s) / 2, s, ink());
     const std::string text = std::to_string(page + 1) + " / " + std::to_string(count);
-    SetFont(rowFont, BLACK);
+    SetFont(rowFont, ink());
     DrawTextRect(0, fy, width_, footerH_, text.c_str(), ALIGN_CENTER | VALIGN_MIDDLE);
 }
 
 void Ui::drawBar() {
     const int y = height_ - footerH_, half = width_ / 2, s = footerH_ * 9 / 20, gap = margin_ / 2;
-    FillArea(0, y, width_, 2, BLACK);
-    FillArea(half, y + footerH_ / 5, 2, footerH_ * 3 / 5, LGRAY);
+    FillArea(0, y, width_, 2, ink());
+    FillArea(half, y + footerH_ / 5, 2, footerH_ * 3 / 5, faint());
     auto part = [&](int x, Icon icon, const char* key, std::function<void()> action) {
-        SetFont(rowFont, BLACK);
+        SetFont(rowFont, ink());
         const std::string text = T(key);
         const int w = std::min(StringWidth(text.c_str()) + 2, half - s - gap - margin_), left = x + (half - s - gap - w) / 2;
-        drawIcon(icon, left, y + (footerH_ - s) / 2, s, BLACK);
+        drawIcon(icon, left, y + (footerH_ - s) / 2, s, ink());
         DrawTextRect(left + s + gap, y, w, footerH_, text.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
         spots_.push_back({x, y + 2, half, footerH_ - 2, std::move(action), false});
     };
@@ -676,7 +736,8 @@ void Ui::drawBar() {
 void Ui::drawHeader() {
     const bool adding = screen_ == Screen::Address && addressFrom_ == Screen::More;
     const bool web = screen_ == Screen::Web || (screen_ == Screen::Address && addressFrom_ == Screen::Web);
-    const bool feedback = screen_ == Screen::Feedback || screen_ == Screen::Address || screen_ == Screen::Comments;
+    const bool feedback = screen_ == Screen::Feedback || screen_ == Screen::Address || screen_ == Screen::Comments ||
+                          screen_ == Screen::Rate;
     const App* app = screen_ == Screen::Detail || screen_ == Screen::Shots ? catalog_.find(appId_) : nullptr;
     const std::string title = screen_ == Screen::Main     ? T("title")
                               : screen_ == Screen::More   ? T("more")
@@ -684,6 +745,7 @@ void Ui::drawHeader() {
                               : screen_ == Screen::Settings ? T("settings")
                               : web                       ? T("web_games")
                               : adding                    ? T("add_app")
+                              : screen_ == Screen::Rate   ? T("rate")
                               : feedback ? T(feedbackId_ == MARKET_ID ? "feedback" : "reviews")
                               : app                       ? pick(app->name, lang_)
                               : filter_ == Filter::All    ? T("all_apps")
@@ -695,47 +757,53 @@ void Ui::drawHeader() {
                               : filter_ == Filter::Unsuitable ? T("unsuitable")
                                                              : categoryName(category_);
     const int s = headerH_ / 2, iy = (headerH_ - s) / 2;
-    SetFont(titleFont, BLACK);
-    if (searchable()) drawIcon(Icon::Search, width_ - margin_ - s * 4 / 5, iy + s / 10, s * 4 / 5, BLACK);
+    SetFont(titleFont, ink());
+    if (searchable()) drawIcon(Icon::Search, width_ - margin_ - s * 4 / 5, iy + s / 10, s * 4 / 5, ink());
     if (screen_ == Screen::Main) {  // the icon and the name together in the middle
         const int gap = margin_ / 2, room = width_ - 4 * margin_ - 3 * s - gap;
         const int w = std::min(StringWidth(title.c_str()) + 2, room), x = (width_ - s - gap - w) / 2;
-        drawIcon(Icon::App, x, iy, s, BLACK);
+        drawIcon(Icon::App, x, iy, s, ink());
         DrawTextRect(x + s + gap, 0, w, headerH_, title.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
     } else {
         const int x = margin_ * 2 + s;
-        drawIcon(Icon::Back, margin_, iy, s, BLACK);
+        drawIcon(Icon::Back, margin_, iy, s, ink());
         DrawTextRect(x, 0, width_ - x - margin_ - (searchable() ? s + margin_ : 0), headerH_, title.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
     }
-    FillArea(0, headerH_ - 3, width_, 3, BLACK);
+    FillArea(0, headerH_ - 3, width_, 3, ink());
+}
+
+void Ui::drawStars(int x, int y, int size, int stars) {
+    for (int i = 0; i < 5; ++i) drawIcon(i < stars ? Icon::Star : Icon::New, x + i * size * 9 / 8, y, size, ink());
 }
 
 void Ui::drawRow(int index) {
     const Row& row = rows_[index];
     const int y = headerH_ + (index - pager_->first()) * rowH_, s = rowH_ * 9 / 20;
     const int big = rowH_ * 3 / 5, small = rowH_ / 3;
+    const int star = rowH_ * 3 / 10, starsW = star * 11 / 2;
     const bool own = drawAppIcon(row.appIcon, margin_, y + (rowH_ - big) / 2, big);
-    if (own) drawIcon(row.icon, width_ - margin_ - small, y + (rowH_ - small) / 2, small, BLACK);
-    else drawIcon(row.icon, margin_, y + (rowH_ - s) / 2, s, BLACK);
+    if (own) drawIcon(row.icon, width_ - margin_ - small, y + (rowH_ - small) / 2, small, ink());
+    else drawIcon(row.icon, margin_, y + (rowH_ - s) / 2, s, ink());
     const int x = own ? margin_ * 3 / 2 + big : row.icon == Icon::None ? margin_ : margin_ * 2 + s;
-    const int w = width_ - x - margin_ - (own ? small + margin_ / 2 : row.toggle >= 0 ? rowH_ * 6 / 7 + margin_ / 2 : row.count >= 0 ? rowH_ : 0);
+    const int w = width_ - x - margin_ - (own ? small + margin_ / 2 : row.toggle >= 0 ? rowH_ * 6 / 7 + margin_ / 2 : row.stars >= 0 ? starsW + margin_ / 2 : row.count >= 0 ? rowH_ : 0);
+    if (row.stars >= 0) drawStars(width_ - margin_ - starsW, y + (rowH_ - star) / 2, star, row.stars);
     if (row.count >= 0) {
-        SetFont(rowFont, row.fresh ? BLACK : DGRAY);
+        SetFont(rowFont, row.fresh ? ink() : muted());
         DrawTextRect(width_ - margin_ - rowH_, y, rowH_, rowH_, ((row.fresh ? "+" : "") + std::to_string(row.count)).c_str(), ALIGN_RIGHT | VALIGN_MIDDLE);
     }
     if (row.toggle >= 0) {
         const int size = rowH_ * 6 / 7;
-        drawIcon(row.toggle ? Icon::On : Icon::Off, width_ - margin_ - size, y + (rowH_ - size) / 2, size, BLACK);
+        drawIcon(row.toggle ? Icon::On : Icon::Off, width_ - margin_ - size, y + (rowH_ - size) / 2, size, ink());
     }
-    SetFont(rowFont, row.action ? BLACK : DGRAY);
+    SetFont(rowFont, row.action ? ink() : muted());
     if (row.subtitle.empty()) {
         DrawTextRect(x, y, w, rowH_, row.title.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
     } else {
         DrawTextRect(x, y + rowH_ / 10, w, rowH_ / 2, row.title.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
-        SetFont(subFont, DGRAY);
+        SetFont(subFont, muted());
         DrawTextRect(x, y + rowH_ * 11 / 20, w, rowH_ * 7 / 20, row.subtitle.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
     }
-    DrawLine(margin_, y + rowH_ - 1, width_ - margin_, y + rowH_ - 1, LGRAY);
+    DrawLine(margin_, y + rowH_ - 1, width_ - margin_, y + rowH_ - 1, faint());
 }
 
 void Ui::drawDetail() {
@@ -765,25 +833,37 @@ void Ui::drawDetail() {
         w -= side + margin_ * 3 / 4;
     }
     // the name is in the header; what the application is stands here, unless the text below says only the same
-    if (!app->description.empty()) text(rowFont, BLACK, pick(app->summary, lang_), margin_ / 4);
+    if (!app->description.empty()) text(rowFont, ink(), pick(app->summary, lang_), margin_ / 4);
     std::string facts = Tf("version", app->version.c_str());
     if (c.build) facts += " · " + sizeText(c.build->size);
     facts += " · " + app->license;
-    text(subFont, DGRAY, facts, 0);
+    text(subFont, muted(), facts, 0);
     const std::string day = dayText(app->released);
     std::string release = day.empty() ? "" : Tf("released", day.c_str());
-    if (app->downloads) release += (release.empty() ? "" : " · ") + Tf("downloads", numberText(app->downloads).c_str());
-    text(subFont, DGRAY, app->author, release.empty() ? margin_ / 2 : 0);
-    if (!release.empty()) text(subFont, DGRAY, release, margin_ / 2);
+    text(subFont, muted(), app->author, release.empty() ? margin_ / 2 : 0);
+    if (!release.empty()) text(subFont, muted(), release, margin_ / 2);
     left = margin_;
     w = width_ - 2 * margin_;
     y = std::max(y, headerH_ + margin_ + side + margin_ / 2);
+    {  // the stars and the downloads on one line; a tap on it rates the application
+        const int star = height_ / 34, x = left + star * 11 / 2 + margin_ / 2;
+        drawStars(left, y, star, (ratingTenths(*app) + 5) / 10);
+        std::string numbers = ratingText(*app);
+        if (numbers.empty()) numbers = T("not_rated");
+        if (app->downloads) numbers += " · " + Tf("downloads", numberText(app->downloads).c_str());
+        SetFont(rowFont, ink());
+        DrawTextRect(x, y - star / 4, left + w - x, star * 3 / 2, numbers.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
+        const std::string id = app->id;
+        if (state != State::None && !device_.model.empty())
+            starSpot_ = {0, y - margin_ / 2, width_, star + margin_, [this, id] { openRate(id); }, false};
+        y += star + margin_ * 3 / 4;
+    }
     const Languages languages = languageNames(app->languages, lang_, 2);
     const bool known = !app->languages.empty();
     const std::string confirmed = confirmedModels(*app, 6);
-    text(rowFont, BLACK, fitText(c), margin_ / 4);
-    text(subFont, DGRAY, readersText(*app, device_.platform), known || !confirmed.empty() ? margin_ / 8 : margin_ / 2);
-    if (!confirmed.empty()) text(subFont, DGRAY, Tf("confirmed", confirmed.c_str()), known ? margin_ / 8 : margin_ / 2);
+    text(rowFont, ink(), fitText(c), margin_ / 4);
+    text(subFont, muted(), readersText(*app, device_.platform), known || !confirmed.empty() ? margin_ / 8 : margin_ / 2);
+    if (!confirmed.empty()) text(subFont, muted(), Tf("confirmed", confirmed.c_str()), known ? margin_ / 8 : margin_ / 2);
     if (known) {  // on one line, the language of the reader in bold
         const int h = height_ / 34;
         int x = left;
@@ -793,31 +873,31 @@ void Ui::drawDetail() {
             DrawTextRect(x, y, left + w - x, h, s.c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
             x += StringWidth(s.c_str());
         };
-        part(subFont, DGRAY, Tf("languages", ""));
-        part(subBoldFont, BLACK, languages.own);
-        part(subFont, DGRAY, (languages.own.empty() || languages.others.empty() ? "" : languages.others[0] == '+' ? " " : ", ") + languages.others);
+        part(subFont, muted(), Tf("languages", ""));
+        part(subBoldFont, ink(), languages.own);
+        part(subFont, muted(), (languages.own.empty() || languages.others.empty() ? "" : languages.others[0] == '+' ? " " : ", ") + languages.others);
         y += h + margin_ / 2;
     }
-    FillArea(margin_, y, w, 1, LGRAY);
+    FillArea(margin_, y, w, 1, faint());
     y += margin_ / 2;
-    if (state == State::Changed) text(subFont, BLACK, Tf("changed_note", app->version.c_str()), margin_ / 2);
-    if (state == State::Manual) text(subFont, BLACK, Tf("manual_note", app->version.c_str()), margin_ / 2);
-    if (present && waiting_.count(app->id)) text(subFont, BLACK, T("restart_hint"), margin_ / 2);
+    if (state == State::Changed) text(subFont, ink(), Tf("changed_note", app->version.c_str()), margin_ / 2);
+    if (state == State::Manual) text(subFont, ink(), Tf("manual_note", app->version.c_str()), margin_ / 2);
+    if (present && waiting_.count(app->id)) text(subFont, ink(), T("restart_hint"), margin_ / 2);
     const std::string here = app->id == MARKET_ID ? MK_VERSION : installer_.version(*app);
     if (!here.empty() && here != app->version)
-        text(subFont, BLACK, Tf("installed_version", here.c_str()), margin_ / 2);
+        text(subFont, ink(), Tf("installed_version", here.c_str()), margin_ / 2);
     // gone back from the version of the catalogue, see Installer::restore
     const bool held = present && state == State::Installed && compareVersions(here, app->version) < 0;
-    if (held) text(subFont, BLACK, Tf("held_note", app->version.c_str()), margin_ / 2);
+    if (held) text(subFont, ink(), Tf("held_note", app->version.c_str()), margin_ / 2);
     // what an update brings is the first thing to read; the notes of the author are in the language of the author
     const std::string news = !app->news.empty()    ? Tf("news", pick(app->news, lang_).c_str())
                              : !app->notes.empty() ? Tf("author_notes", app->notes.c_str())
                                                    : "";
-    if (state == State::Update) text(rowFont, BLACK, news, margin_);
+    if (state == State::Update) text(rowFont, ink(), news, margin_);
     const std::string description = app->description.empty() ? pick(app->summary, lang_) : pick(app->description, lang_);
-    text(rowFont, BLACK, description, margin_);
-    if (state != State::Update) text(rowFont, BLACK, news, margin_);
-    text(subFont, DGRAY, app->source, 0);
+    text(rowFont, ink(), description, margin_);
+    if (state != State::Update) text(rowFont, ink(), news, margin_);
+    text(subFont, muted(), app->source, 0);
 
     // Always the same buttons at the same places; what cannot be used now is gray.
     const std::string id = app->id;
@@ -833,7 +913,7 @@ void Ui::drawDetail() {
     auto small = [&](Icon icon, const std::string& label, std::function<void()> action) {
         buttons_.push_back({margin_ + tile * column++, bottom, tile, tiles, label, false, std::move(action), icon});
     };
-    FillArea(margin_, bottom - 1, width_ - 2 * margin_, 1, LGRAY);
+    FillArea(margin_, bottom - 1, width_ - 2 * margin_, 1, faint());
     small(Icon::Picture, Tf("pictures", static_cast<int>(app->shots.size())), on(!app->shots.empty(), &Ui::showShots));
     const int count = reviewCount(*app);
     small(Icon::Reviews, T("reviews") + (count ? ": " + std::to_string(count) : std::string()), [this, id] { openFeedback(id); });
@@ -903,7 +983,7 @@ void Ui::drawAbout() {
     const std::string text = Tf("about_text", MK_VERSION, orUnknown(GetDeviceModel()).c_str(),
                                 orUnknown(GetSoftwareVersion()).c_str(), catalogName(catalog_).c_str(),
                                 std::max(0LL, freeSpace()) / (1024 * 1024));
-    SetFont(rowFont, BLACK);
+    SetFont(rowFont, ink());
     DrawTextRect(margin_, headerH_ + margin_, width_ - 2 * margin_, height_ - headerH_ - 2 * margin_, text.c_str(),
                  ALIGN_LEFT);
 
@@ -917,7 +997,7 @@ void Ui::drawAbout() {
         };
         const std::string news = pick(market->news, lang_);
         if (!news.empty()) {
-            SetFont(subFont, BLACK);
+            SetFont(subFont, ink());
             const int nh = rowH_ * 3 / 2;
             DrawTextRect(margin_, b.y - h * 3 / 4 - nh - margin_, b.w, nh, Tf("news", news.c_str()).c_str(), ALIGN_LEFT | VALIGN_BOTTOM);
         }
@@ -945,6 +1025,12 @@ void Ui::openFeedback(const std::string& appId) {
     open(Screen::Feedback);
 }
 
+void Ui::openRate(const std::string& appId) {
+    feedbackId_ = appId;
+    rateFrom_ = screen_;
+    open(Screen::Rate);
+}
+
 bool Ui::confirmedHere(const std::string& appId) {
     std::string saved;
     readFile(WORKS_PATH, saved);
@@ -961,6 +1047,11 @@ void Ui::addOwnConfirmations(Catalog& catalog) {
     for (std::string id, model; lines >> id >> model;)
         for (App& a : catalog.apps)
             if (a.id == id) a.confirmed.insert({model, 1});
+    const auto rated = ratedHere();
+    for (App& a : catalog.apps) {
+        const auto r = rated.find(a.id);
+        if (r != rated.end() && r->second.stars && !ratingCount(a)) a.stars[r->second.stars - 1] = 1;
+    }
 }
 
 void Ui::askConfirm(const std::string& appId) {
@@ -982,18 +1073,73 @@ void Ui::askUndoConfirm(const std::string& appId) {
     });
 }
 
+bool Ui::readSecret(std::string& secret) {
+    if (readFile(SECRET_PATH, secret) && secret.size() >= 32) return true;
+    char random[16];
+    std::ifstream source("/dev/urandom", std::ios::binary);
+    if (!source.read(random, sizeof random)) {
+        error("read: urandom");
+        return false;
+    }
+    secret = sha256Hex(std::string(random, sizeof random));
+    if (makeDirs(CONFIG) && writeFileAtomic(SECRET_PATH, secret)) return true;
+    error("write: secret");
+    return false;
+}
+
+void Ui::askRate(const std::string& appId, int stars) {
+    const App* a = catalog_.find(appId);
+    if (!a) return;
+    if (stars && stars == ratedHere()[appId].stars) return back();  // nothing changes
+    const std::string name = pick(a->name, lang_);
+    dialog(ICON_QUESTION, stars ? Tf("rate_ask", name.c_str(), stars) : Tf("rate_undo_ask", name.c_str()), T(stars ? "rate_send" : "rate_undo"),
+           T("cancel"), nullptr, [this, appId, stars](int b) {
+        if (b == 1) sendRating(appId, stars);
+        else draw();
+    });
+}
+
+void Ui::sendRating(const std::string& appId, int stars) {
+    const App* a = catalog_.find(appId);
+    std::string secret;
+    if (!a || !readSecret(secret) || !online()) return;
+    const int round = ratedHere()[appId].round + 1;
+    const std::string body = rating(appId, appId == MARKET_ID ? MK_VERSION : installer_.version(*a), device_, secret, stars, round);
+    appLog("rating %d, round %d: %s", stars, round, appId.c_str());
+    run(T("rate_sending"), [body](Task& t, std::string& err) {
+        Http http;
+        http.setCancel(&t.cancel);
+        HttpResponse r;
+        if (!http.request("POST", WORKS_URL, {"Content-Type: text/plain", "Firebase: no"}, body, 30, r, err)) return false;
+        if (r.code != 200) err = "HTTP " + std::to_string(r.code);
+        return r.code == 200;
+    }, [this, appId, stars, round](bool ok, const std::string& err) {
+        if (!ok) {
+            draw();
+            return error(err);
+        }
+        auto rated = ratedHere();
+        const int before = rated[appId].stars;
+        rated[appId].round = round;
+        rated[appId].stars = stars;
+        std::string now;
+        for (const auto& r : rated) now += r.first + " " + std::to_string(r.second.round) + " " + std::to_string(r.second.stars) + "\n";
+        if (!writeFileAtomic(RATED_PATH, now)) appLog("cannot write %s", RATED_PATH.c_str());
+        for (App& app : catalog_.apps) {  // shown at once, the collected ones come with the next catalogue
+            if (app.id != appId) continue;
+            if (before && app.stars[before - 1]) --app.stars[before - 1];
+            if (stars) ++app.stars[stars - 1];
+        }
+        back();
+        info(ICON_INFORMATION, T(stars ? "rate_thanks" : "rate_undone"));
+    });
+}
+
 void Ui::sendConfirmation(const std::string& appId, bool undo) {
     const App* a = catalog_.find(appId);
     if (!a) return;
     std::string secret;
-    if (!readFile(SECRET_PATH, secret) || secret.size() < 32) {
-        char random[16];
-        std::ifstream source("/dev/urandom", std::ios::binary);
-        if (!source.read(random, sizeof random)) return error("read: urandom");
-        secret = sha256Hex(std::string(random, sizeof random));
-        if (!makeDirs(CONFIG) || !writeFileAtomic(SECRET_PATH, secret)) return error("write: secret");
-    }
-    if (!online()) return;
+    if (!readSecret(secret) || !online()) return;
     const std::string body = confirmation(appId, appId == MARKET_ID ? MK_VERSION : installer_.version(*a), device_, secret, undo);
     appLog("confirmation%s: %s", undo ? " taken back" : "", appId.c_str());
     run(T(undo ? "works_undoing" : "works_sending"), [body](Task& t, std::string& err) {
@@ -1100,10 +1246,10 @@ void Ui::showAddress(const std::string& text, const std::string& url) {
 void Ui::drawAddress() {
     const int w = width_ - 2 * margin_, gap = margin_ / 2, top = headerH_ + margin_, bottom = height_ - margin_;
     const int hintH = height_ / 18, cells = addressQr_.size + 2 * QR_QUIET;
-    SetFont(rowFont, BLACK);
+    SetFont(rowFont, ink());
     int textH = TextRectHeight(w, addressText_.c_str(), ALIGN_LEFT);
     if (textH > (bottom - top) / 2) {  // the code needs its half
-        SetFont(subFont, BLACK);
+        SetFont(subFont, ink());
         textH = std::min(TextRectHeight(w, addressText_.c_str(), ALIGN_LEFT), (bottom - top) / 2);
     }
     DrawTextRect(margin_, top, w, textH, addressText_.c_str(), ALIGN_LEFT);
@@ -1111,10 +1257,12 @@ void Ui::drawAddress() {
     const int cell = std::max(1, std::min(w * 3 / 4, room) / cells);  // whole pixels: sharp edges
     const int x0 = (width_ - cell * cells) / 2 + cell * QR_QUIET;
     const int y0 = qrTop + (room - cell * cells) / 2 + cell * QR_QUIET;
+    // always dark on light with its quiet zone: many phones do not read an inverted code
+    FillArea(x0 - cell * QR_QUIET, y0 - cell * QR_QUIET, cell * cells, cell * cells, WHITE);
     for (int y = 0; y < addressQr_.size; ++y)
         for (int x = 0; x < addressQr_.size; ++x)
             if (addressQr_.at(x, y)) FillArea(x0 + x * cell, y0 + y * cell, cell, cell, BLACK);
-    SetFont(subFont, DGRAY);
+    SetFont(subFont, muted());
     DrawTextRect(margin_, bottom - hintH, w, hintH, T("address_hint"), ALIGN_CENTER | VALIGN_MIDDLE);
 }
 
@@ -1126,7 +1274,7 @@ void Ui::drawComments() {
     const int headH = height_ / 32;
     int page = 0, y = top;
     for (const Comment& c : app->comments) {
-        SetFont(rowFont, BLACK);
+        SetFont(rowFont, ink());
         const int textH = std::min(TextRectHeight(w, c.text.c_str(), ALIGN_LEFT), bottom - top - headH - gap);
         if (y > top && y + headH + textH + gap > bottom) {
             ++page;
@@ -1134,9 +1282,9 @@ void Ui::drawComments() {
         }
         if (page == commentPage_) {
             DrawTextRect(margin_, y + headH, w, textH, c.text.c_str(), ALIGN_LEFT);
-            SetFont(subFont, DGRAY);
+            SetFont(subFont, muted());
             DrawTextRect(margin_, y, w, headH, commentHeader(c).c_str(), ALIGN_LEFT | VALIGN_MIDDLE | DOTS);
-            DrawLine(margin_, y + headH + textH + gap / 2, width_ - margin_, y + headH + textH + gap / 2, LGRAY);
+            DrawLine(margin_, y + headH + textH + gap / 2, width_ - margin_, y + headH + textH + gap / 2, faint());
         }
         y += headH + textH + gap;
     }
@@ -1147,21 +1295,21 @@ void Ui::drawComments() {
 void Ui::drawButtons() {
     const int line = 3, r = margin_ / 4;
     for (const Button& b : buttons_) {
-        const int color = b.action ? BLACK : LGRAY;
+        const int color = b.action ? ink() : faint();
         if (b.icon != Icon::None) {
             // a gray circle, as in the notification panel of PocketBook
             const int size = b.h * 11 / 20, text = b.h * 3 / 10, top = b.y + b.h - size - text, icon = size * 5 / 8;
-            const int inside = b.action ? CIRCLE : WHITE;
-            FillArea(b.x, b.y, b.w, b.h, WHITE);
-            fillRound(b.x + (b.w - size) / 2, top, size, size, size / 2, line, b.action ? CIRCLE : LGRAY, inside);
+            const int inside = b.action ? shade(CIRCLE) : paper();
+            FillArea(b.x, b.y, b.w, b.h, paper());
+            fillRound(b.x + (b.w - size) / 2, top, size, size, size / 2, line, b.action ? shade(CIRCLE) : faint(), inside);
             drawIcon(b.icon, b.x + (b.w - icon) / 2, top + (size - icon) / 2, icon, color, inside);
             SetFont(subFont, color);
             DrawTextRect(b.x, top + size, b.w, text, b.text.c_str(), ALIGN_CENTER | VALIGN_MIDDLE | DOTS);
             continue;
         }
         const bool full = b.strong && b.action;
-        fillRound(b.x, b.y, b.w, b.h, r, line, color, full ? BLACK : WHITE);
-        SetFont(rowFont, full ? WHITE : color);
+        fillRound(b.x, b.y, b.w, b.h, r, line, color, full ? ink() : paper());
+        SetFont(rowFont, full ? paper() : color);
         DrawTextRect(b.x, b.y, b.w, b.h, b.text.c_str(), ALIGN_CENTER | VALIGN_MIDDLE);
     }
 }
@@ -1226,13 +1374,13 @@ void Ui::moveFocus(int step) {
         if (step < 0 && pager_->page() == 0) return;
         turn(step);
         if (step > 0) return;
-        drawFocus(WHITE, true);
+        drawFocus(paper(), true);
         focus_ = static_cast<int>(spots_.size()) - (searchable() ? 2 : 1);
-        return drawFocus(BLACK, true);
+        return drawFocus(ink(), true);
     }
-    drawFocus(WHITE, true);
+    drawFocus(paper(), true);
     focus_ = next;
-    drawFocus(BLACK, true);
+    drawFocus(ink(), true);
 }
 
 void Ui::drawFocus(int color, bool update) {
@@ -1258,7 +1406,7 @@ void Ui::press(int spot) {
 
 void Ui::tap(int x, int y) {
     if (task_ || !pager_) return;
-    drawFocus(WHITE, true);
+    drawFocus(paper(), true);
     focus_ = -1;
     keys_ = false;
     if (y < headerH_) {
@@ -1587,8 +1735,8 @@ void Ui::pollTask() {
 }
 
 void Ui::drawConnecting() {
-    ClearScreen();
-    SetFont(rowFont, BLACK);
+    clearPage();
+    SetFont(rowFont, ink());
     DrawTextRect(margin_, 0, width_ - 2 * margin_, height_, T("connecting"), ALIGN_CENTER | VALIGN_MIDDLE);
     FullUpdate();
 }

@@ -201,6 +201,41 @@ std::string confirmation(const std::string& app, const std::string& version, con
     return text ? text.get() : "";
 }
 
+std::string rating(const std::string& app, const std::string& version, const Device& device, const std::string& secret, int stars,
+                   int round) {
+    if (device.model.empty() || secret.empty() || stars < 0 || stars > 5 || round < 0) return "";
+    auto key = [&](int n) { return sha256Hex(secret + "\nstars\n" + app + "\n" + std::to_string(n)); };
+    std::unique_ptr<cJSON, void (*)(cJSON*)> root(cJSON_CreateObject(), cJSON_Delete);
+    cJSON_AddNumberToObject(root.get(), "format", 2);
+    cJSON_AddStringToObject(root.get(), "app", app.c_str());
+    cJSON_AddStringToObject(root.get(), "version", version.c_str());
+    cJSON_AddStringToObject(root.get(), "model", device.model.c_str());
+    cJSON_AddStringToObject(root.get(), "firmware", device.firmware.c_str());
+    cJSON_AddNumberToObject(root.get(), "stars", stars);
+    cJSON_AddStringToObject(root.get(), "id", sha256Hex(key(round)).substr(0, 16).c_str());
+    if (round) cJSON_AddStringToObject(root.get(), "replaces", key(round - 1).c_str());
+    std::unique_ptr<char, void (*)(void*)> text(cJSON_PrintUnformatted(root.get()), cJSON_free);
+    return text ? text.get() : "";
+}
+
+int ratingCount(const App& app) {
+    int n = 0;
+    for (const int s : app.stars) n += s;
+    return n;
+}
+
+int ratingTenths(const App& app) {
+    const int n = ratingCount(app);
+    long long sum = 0;
+    for (int i = 0; i < 5; ++i) sum += static_cast<long long>(app.stars[i]) * (i + 1);
+    return n ? static_cast<int>((sum * 10 + n / 2) / n) : 0;
+}
+
+std::string ratingText(const App& app) {
+    const int t = ratingTenths(app);
+    return t ? std::to_string(t / 10) + T("decimal_point") + std::to_string(t % 10) + " (" + numberText(ratingCount(app)) + ")" : "";
+}
+
 int reviewCount(const App& app) {
     int n = static_cast<int>(app.comments.size());
     for (const auto& m : app.confirmed) n += m.second;
