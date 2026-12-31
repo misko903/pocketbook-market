@@ -215,6 +215,7 @@ int Ui::onEvent(int type, int par1, int par2) {
             followsReader_ = followDarkMode();
             setDark(!followsReader_ && readFile(DARK_PATH, dark) && dark == "1");
             installer_.load();
+            installer_.hidePapers();
             loadWaiting();
             loadCatalog();
             break;

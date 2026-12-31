@@ -339,3 +339,40 @@ TEST(version_on_the_reader_counts) {
     CHECK_EQ(o.in.version(two), "1.1.0");
     CHECK(o.in.state(three) == mk::State::Update);
 }
+
+TEST(papers_are_not_among_the_books) {
+    CHECK_EQ(mk::besideBooks("applications/a/cJSON-LICENSE.txt"), "applications/a/cJSON-LICENSE-txt");
+    CHECK_EQ(mk::besideBooks("applications/a/Readme.HTML"), "applications/a/Readme-HTML");
+    CHECK_EQ(mk::besideBooks("applications/a/licenses/GPL-3.0.txt"), "applications/a/licenses/GPL-3.0-txt");
+    CHECK_EQ(mk::besideBooks("applications/a-emoji-OFL.txt"), "applications/a-emoji-OFL-txt");
+    for (const char* same : {"applications/a/lang/sk.txt", "applications/a/LICENSE", "applications/a/license.svg", "system/a/LICENSE.txt",
+                             "applications/a/noticeboard/data.txt"})
+        CHECK_EQ(mk::besideBooks(same), same);
+    Reader r;
+    const std::string zip = makeZip({{"notes.app", "program 1"}, {"notes/LICENSE.txt", "MIT"}, {"notes/words.txt", "w"}});
+    CHECK(r.install(makeApp("1.0", zip), zip));
+    CHECK_EQ(r.at("applications/notes/LICENSE-txt"), "MIT");
+    CHECK_EQ(r.at("applications/notes/LICENSE.txt"), "<none>");
+    CHECK_EQ(r.at("applications/notes/words.txt"), "w");
+}
+
+TEST(papers_installed_before_get_new_names) {
+    Reader r;
+    const std::string zip = makeZip({{"notes.app", "program 1"}, {"notes/LICENSE.txt", "MIT"}});
+    CHECK(r.install(makeApp("1.0", zip), zip));
+    // as an older market left it
+    const std::string own = r.root + "/applications/notes/", list = r.root + "/applications/market/data/installed.json";
+    std::string text = get(list);
+    text.replace(text.find("LICENSE-txt"), 11, "LICENSE.txt");
+    CHECK(mk::writeFileAtomic(list, text));
+    std::rename((own + "LICENSE-txt").c_str(), (own + "LICENSE.txt").c_str());
+    for (int i = 0; i < 2; ++i) {  // the second time as if the list had not been written
+        mk::Installer in(r.root);
+        in.load();
+        in.hidePapers();
+        CHECK_EQ(get(own + "LICENSE-txt"), "MIT");
+        CHECK_EQ(get(own + "LICENSE.txt"), "<none>");
+        CHECK(get(list).find("LICENSE-txt") != std::string::npos);
+        CHECK(mk::writeFileAtomic(list, text));
+    }
+}
