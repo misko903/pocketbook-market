@@ -123,7 +123,7 @@ releases, always from the same repository. The apps come from their own authors,
 up to them.
 
 Something does not work? [Open an issue](https://github.com/misko903/pocketbook-market/issues) and attach
-`applications/market/data/log.txt` from the reader.
+`applications/market/data/market.log` from the reader.
 
 Not made, endorsed or supported by PocketBook. Licence GPL-3.0, parts by others have theirs in `third_party/`.
 The Brogue icon is "Brogue CE" from [Arcticons](https://github.com/Arcticons-Team/Arcticons), CC BY-SA 4.0, with the margin cropped.
@@ -256,7 +256,7 @@ nenainštaluje sa. Každú appku schvaľuje pri zaradení človek, robot ju skon
 vždy z toho istého repozitára. Appky sú od svojich autorov, každá s vlastnou licenciou, a za ich správanie zodpovedajú oni.
 
 Niečo nefunguje? [Napíšte hlásenie](https://github.com/misko903/pocketbook-market/issues) a priložte
-`applications/market/data/log.txt` z čítačky.
+`applications/market/data/market.log` z čítačky.
 
 Market nevytvoril, neschválil ani nepodporuje PocketBook. Licencia GPL-3.0, časti od iných autorov majú licencie
 v `third_party/`. Poznámky pre vývojárov sú po anglicky v [docs/development.md](docs/development.md).

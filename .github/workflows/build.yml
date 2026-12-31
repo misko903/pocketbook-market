@@ -29,6 +29,7 @@ jobs:
       - run: python3 tests/test_own_updates.py
       - run: python3 tests/test_stats.py
       - run: python3 tests/test_make_site.py
+      - run: python3 tests/test_package.py
       - run: pip install pillow
       - name: Catalogue is complete and every package fits
         run: python3 tools/build_catalog.py && git diff --exit-code catalog/catalog.json

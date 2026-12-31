@@ -197,5 +197,6 @@ private:
 };
 
 void appLog(const char* fmt, ...);
+void renameOldFiles();  // see moveOldFiles in oldfiles.h; before the first appLog
 
 }  // namespace mk

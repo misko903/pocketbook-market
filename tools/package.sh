@@ -18,5 +18,11 @@ cp LICENSE "$own/"
     done
     printf '===== Icons in the catalogue =====\n\n'
     cat catalog/icons/CREDITS.txt
-} > "$own/THIRD-PARTY-LICENSES.txt"
+} > "$own/THIRD-PARTY-LICENSES"
+# The reader shows files with these endings among the books, wherever they are.
+books=$(find "$3" -type f | grep -iE '\.(txt|pdf|epub|fb2|html?|rtf|docx?|djvu?|chm|mobi|prc|azw3?|acsm|tcr|cb[rz]|zip|tar)$' || true)
+if [ -n "$books" ]; then
+    echo "These files would be shown among the books:" "$books" >&2
+    exit 1
+fi
 chmod 755 "$3/applications/market.app" "$own/market" "$own/market-allwinner" "$own/market-rk3566"
