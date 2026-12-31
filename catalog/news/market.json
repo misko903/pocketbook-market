@@ -1,11 +1,11 @@
 {
-  "version": "0.7.0",
-  "sk": "Tmavý režim spolu s čítačkou, hodnotenie appiek hviezdičkami a počet stiahnutí na stránke appky.",
-  "cs": "Tmavý režim spolu se čtečkou, hodnocení aplikací hvězdičkami a počet stažení na stránce aplikace.",
-  "en": "Dark mode together with the reader, stars for the apps and the number of downloads on the page of an app.",
-  "de": "Dunkler Modus zusammen mit dem Reader, Sterne für die Apps und die Zahl der Downloads auf der Seite der App.",
-  "pl": "Tryb ciemny razem z czytnikiem, oceny aplikacji gwiazdkami i liczba pobrań na stronie aplikacji.",
-  "fr": "Mode sombre en même temps que la liseuse, étoiles pour les apps et nombre de téléchargements sur la page de l’app.",
-  "es": "Modo oscuro junto con el lector, estrellas para las apps y número de descargas en la página de la app.",
-  "it": "Modalità scura insieme al lettore, stelle per le app e numero di download nella pagina dell’app."
+  "version": "0.7.1",
+  "sk": "Súbory Marketu sa už nezobrazujú medzi knihami čítačky.",
+  "cs": "Soubory Marketu se už nezobrazují mezi knihami čtečky.",
+  "en": "The files of the market no longer show up among the books of the reader.",
+  "de": "Die Dateien des Marktes erscheinen nicht mehr unter den Büchern des Readers.",
+  "pl": "Pliki Marketu nie pojawiają się już wśród książek czytnika.",
+  "fr": "Les fichiers du Market n’apparaissent plus parmi les livres de la liseuse.",
+  "es": "Los archivos del Market ya no aparecen entre los libros del lector.",
+  "it": "I file del Market non compaiono più tra i libri del lettore."
 }
