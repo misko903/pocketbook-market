@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202612311524,
- "version": "2026.12.17",
+ "serial": 202612312305,
+ "version": "2026.12.18",
  "apps": [
   {
    "id": "abs-client",
@@ -2494,6 +2494,67 @@
      "sha256": "363e8fb0d57abfcc0b9a4248217fb024525e069795fa8f3f091c4e602bae79b3"
     }
    ]
+  },
+  {
+   "id": "pocketbook-storygraph",
+   "version": "0.1.0",
+   "category": "reading",
+   "license": "MIT",
+   "author": "Lyooth016",
+   "source": "https://github.com/Lyooth016/pocketbook-storygraph",
+   "name": {
+    "en": "PocketBook StoryGraph"
+   },
+   "summary": {
+    "sk": "Denník čítania pre StoryGraph",
+    "cs": "Čtenářský deník pro StoryGraph",
+    "en": "A reading log for StoryGraph",
+    "de": "Lesetagebuch für StoryGraph",
+    "pl": "Dziennik czytania dla StoryGraph",
+    "fr": "Un journal de lecture pour StoryGraph",
+    "es": "Un diario de lectura para StoryGraph",
+    "it": "Un diario di lettura per StoryGraph"
+   },
+   "description": {
+    "sk": "Neoficiálna appka na stav, priebeh, hodnotenie a recenzie kníh. Knihy vezme z knižnice čítačky alebo zo súboru CSV zo StoryGraphu a pripraví súbor, ktorý na web nahráte ručne. Nepripája sa na internet. Autor ju skúšal na Era Lite, je to skúšobná verzia. Po anglicky.",
+    "cs": "Neoficiální aplikace na stav, průběh, hodnocení a recenze knih. Knihy vezme z knihovny čtečky nebo ze souboru CSV ze StoryGraphu a připraví soubor, který na web nahrajete ručně. Nepřipojuje se k internetu. Autor ji zkoušel na Era Lite, je to zkušební verze. Anglicky.",
+    "en": "An unofficial app for the status, progress, rating and reviews of your books. It takes books from the library of the reader or a CSV file from StoryGraph, and prepares a file that you upload to the website by hand. It never goes online. The author tried it on the Era Lite; it is a test version.",
+    "de": "Inoffizielle App für Status, Fortschritt, Bewertung und Rezensionen. Sie nimmt Bücher aus der Bibliothek des Readers oder einer CSV-Datei von StoryGraph und erstellt eine Datei, die Sie selbst auf der Website hochladen. Kein Internetzugriff. Testversion, vom Autor auf dem Era Lite ausprobiert. Auf Englisch.",
+    "pl": "Nieoficjalna aplikacja do statusu, postępu, ocen i recenzji książek. Bierze książki z biblioteki czytnika lub pliku CSV ze StoryGraph i tworzy plik, który ręcznie wgrasz na stronę. Nie łączy się z internetem. Wersja testowa, autor wypróbował ją na Era Lite. Po angielsku.",
+    "fr": "Une appli non officielle pour le statut, la progression, les notes et les critiques. Elle lit la bibliothèque de la liseuse ou un fichier CSV de StoryGraph et prépare un fichier à envoyer vous-même sur le site. Aucun accès à Internet. Version d’essai, testée par l’auteur sur Era Lite. En anglais.",
+    "es": "Una aplicación no oficial para el estado, el progreso, las notas y las reseñas. Toma los libros de la biblioteca del lector o de un CSV de StoryGraph y prepara un archivo que usted sube a la web. No se conecta a internet. Versión de prueba, el autor la probó en Era Lite. En inglés.",
+    "it": "Un’app non ufficiale per stato, avanzamento, voti e recensioni. Prende i libri dalla biblioteca del lettore o da un CSV di StoryGraph e prepara un file da caricare a mano sul sito. Non si collega a internet. Versione di prova, provata dall’autore su Era Lite. In inglese."
+   },
+   "main": "applications/pocketbook-storygraph.app",
+   "tested": [
+    "710"
+   ],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_pocketbook-storygraph",
+     "path": "applications/pocketbook-storygraph.app",
+     "title": {
+      "en": "StoryGraph"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://raw.githubusercontent.com/Lyooth016/pocketbook-storygraph/fea3384b5f5116e2c6f60b9c67ca37fa9425ae31/dist/pocketbook-storygraph.app",
+     "kind": "file",
+     "launcher": true,
+     "size": 840332,
+     "sha256": "8c02a275e3158bbba86900f32de1016d1c97f68556b9000603a9ea1485c2918f"
+    }
+   ],
+   "data": [
+    "system/config/pocketbook-storygraph"
+   ],
+   "icon": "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"
   },
   {
    "id": "pocketchat",

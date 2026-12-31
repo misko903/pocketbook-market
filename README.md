@@ -70,6 +70,7 @@ get it with the next signed catalogue). It is approved only this once: a robot f
 | <img src="catalog/icons/inkrss.png" width="32" alt=""> | [InkRSS](https://github.com/0rb1ta/InkRSS) | RSS reader, also with Miniflux | Reading and articles |
 | <img src="catalog/icons/koreader.png" width="32" alt=""> | [KOReader](https://github.com/koreader/koreader) | A book reader with countless settings | Reading and articles |
 | <img src="catalog/icons/pocketbook-statistics.png" width="32" alt=""> | [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Reading time, a calendar of books and streaks | Reading and articles |
+| <img src="catalog/icons/pocketbook-storygraph.png" width="32" alt=""> | [PocketBook StoryGraph](https://github.com/Lyooth016/pocketbook-storygraph) | A reading log for StoryGraph | Reading and articles |
 | <img src="catalog/icons/pocketdeck.png" width="32" alt=""> | [Pocketdeck](https://github.com/AndreasUfert/pocketdeck) | Saved articles from a Readeck server | Reading and articles |
 | <img src="catalog/icons/reading-stats.png" width="32" alt=""> | [Reading Stats](https://github.com/Aluriak/pb-stats) | Finished books, pace and a yearly goal | Reading and articles |
 | <img src="catalog/icons/storyback.png" width="32" alt=""> | [StoryBack](https://github.com/sualci/storyback) | A recap of what you have read so far | Reading and articles |
@@ -203,6 +204,7 @@ katalógom). Človek ju schvaľuje len raz: jej nové vydania robot sám nájde,
 | <img src="catalog/icons/inkrss.png" width="32" alt=""> | [InkRSS](https://github.com/0rb1ta/InkRSS) | Čítačka RSS, aj s Minifluxom | Čítanie a články |
 | <img src="catalog/icons/koreader.png" width="32" alt=""> | [KOReader](https://github.com/koreader/koreader) | Čítačka kníh s množstvom nastavení | Čítanie a články |
 | <img src="catalog/icons/pocketbook-statistics.png" width="32" alt=""> | [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Čas čítania, kalendár kníh a séria dní | Čítanie a články |
+| <img src="catalog/icons/pocketbook-storygraph.png" width="32" alt=""> | [PocketBook StoryGraph](https://github.com/Lyooth016/pocketbook-storygraph) | Denník čítania pre StoryGraph | Čítanie a články |
 | <img src="catalog/icons/pocketdeck.png" width="32" alt=""> | [Pocketdeck](https://github.com/AndreasUfert/pocketdeck) | Uložené články zo servera Readeck | Čítanie a články |
 | <img src="catalog/icons/storyback.png" width="32" alt=""> | [StoryBack](https://github.com/sualci/storyback) | Zhrnie, čo ste v knihe už prečítali | Čítanie a články |
 | <img src="catalog/icons/zim-reader.png" width="32" alt=""> | [ZIM Reader](https://github.com/JuanJakobo/Pocketbook-ZIM-Reader) | Wikipédia a iné súbory ZIM bez internetu | Čítanie a články |

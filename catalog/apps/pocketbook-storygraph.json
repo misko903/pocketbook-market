@@ -1,0 +1,58 @@
+{
+  "id": "pocketbook-storygraph",
+  "version": "0.1.0",
+  "category": "reading",
+  "license": "MIT",
+  "author": "Lyooth016",
+  "source": "https://github.com/Lyooth016/pocketbook-storygraph",
+  "name": {
+    "en": "PocketBook StoryGraph"
+  },
+  "summary": {
+    "sk": "Denník čítania pre StoryGraph",
+    "cs": "Čtenářský deník pro StoryGraph",
+    "en": "A reading log for StoryGraph",
+    "de": "Lesetagebuch für StoryGraph",
+    "pl": "Dziennik czytania dla StoryGraph",
+    "fr": "Un journal de lecture pour StoryGraph",
+    "es": "Un diario de lectura para StoryGraph",
+    "it": "Un diario di lettura per StoryGraph"
+  },
+  "description": {
+    "sk": "Neoficiálna appka na stav, priebeh, hodnotenie a recenzie kníh. Knihy vezme z knižnice čítačky alebo zo súboru CSV zo StoryGraphu a pripraví súbor, ktorý na web nahráte ručne. Nepripája sa na internet. Autor ju skúšal na Era Lite, je to skúšobná verzia. Po anglicky.",
+    "cs": "Neoficiální aplikace na stav, průběh, hodnocení a recenze knih. Knihy vezme z knihovny čtečky nebo ze souboru CSV ze StoryGraphu a připraví soubor, který na web nahrajete ručně. Nepřipojuje se k internetu. Autor ji zkoušel na Era Lite, je to zkušební verze. Anglicky.",
+    "en": "An unofficial app for the status, progress, rating and reviews of your books. It takes books from the library of the reader or a CSV file from StoryGraph, and prepares a file that you upload to the website by hand. It never goes online. The author tried it on the Era Lite; it is a test version.",
+    "de": "Inoffizielle App für Status, Fortschritt, Bewertung und Rezensionen. Sie nimmt Bücher aus der Bibliothek des Readers oder einer CSV-Datei von StoryGraph und erstellt eine Datei, die Sie selbst auf der Website hochladen. Kein Internetzugriff. Testversion, vom Autor auf dem Era Lite ausprobiert. Auf Englisch.",
+    "pl": "Nieoficjalna aplikacja do statusu, postępu, ocen i recenzji książek. Bierze książki z biblioteki czytnika lub pliku CSV ze StoryGraph i tworzy plik, który ręcznie wgrasz na stronę. Nie łączy się z internetem. Wersja testowa, autor wypróbował ją na Era Lite. Po angielsku.",
+    "fr": "Une appli non officielle pour le statut, la progression, les notes et les critiques. Elle lit la bibliothèque de la liseuse ou un fichier CSV de StoryGraph et prépare un fichier à envoyer vous-même sur le site. Aucun accès à Internet. Version d’essai, testée par l’auteur sur Era Lite. En anglais.",
+    "es": "Una aplicación no oficial para el estado, el progreso, las notas y las reseñas. Toma los libros de la biblioteca del lector o de un CSV de StoryGraph y prepara un archivo que usted sube a la web. No se conecta a internet. Versión de prueba, el autor la probó en Era Lite. En inglés.",
+    "it": "Un’app non ufficiale per stato, avanzamento, voti e recensioni. Prende i libri dalla biblioteca del lettore o da un CSV di StoryGraph e prepara un file da caricare a mano sul sito. Non si collega a internet. Versione di prova, provata dall’autore su Era Lite. In inglese."
+  },
+  "main": "applications/pocketbook-storygraph.app",
+  "tested": [
+    "710"
+  ],
+  "languages": [
+    "en"
+  ],
+  "menu": [
+    {
+      "id": "U_pocketbook-storygraph",
+      "path": "applications/pocketbook-storygraph.app",
+      "title": {
+        "en": "StoryGraph"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://raw.githubusercontent.com/Lyooth016/pocketbook-storygraph/fea3384b5f5116e2c6f60b9c67ca37fa9425ae31/dist/pocketbook-storygraph.app",
+      "kind": "file",
+      "launcher": true
+    }
+  ],
+  "data": [
+    "system/config/pocketbook-storygraph"
+  ]
+}
