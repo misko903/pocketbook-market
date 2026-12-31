@@ -63,6 +63,7 @@ get it with the next signed catalogue). It is approved only this once: a robot f
 | <img src="catalog/icons/opds-client.png" width="32" alt=""> | [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Books from OPDS catalogues | Libraries and books |
 | <img src="catalog/icons/pocketbeam.png" width="32" alt=""> | [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Brings new books from your server | Libraries and books |
 | <img src="catalog/icons/pokopds.png" width="32" alt=""> | [PokOPDS](https://github.com/realcnbs/PokOPDS) | Books from OPDS catalogues, several at once | Libraries and books |
+| <img src="catalog/icons/ruslibrary.png" width="32" alt=""> | [Rus.Library](https://github.com/lis1991/RusLibrary-pbapp) | Books from OPDS, WebDAV and Russian shops | Libraries and books |
 | <img src="catalog/icons/inkrss.png" width="32" alt=""> | [InkRSS](https://github.com/0rb1ta/InkRSS) | RSS reader, also with Miniflux | Reading and articles |
 | <img src="catalog/icons/koreader.png" width="32" alt=""> | [KOReader](https://github.com/koreader/koreader) | A book reader with countless settings | Reading and articles |
 | <img src="catalog/icons/pocketbook-statistics.png" width="32" alt=""> | [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Reading time, a calendar of books and streaks | Reading and articles |
@@ -78,9 +79,11 @@ get it with the next signed catalogue). It is approved only this once: a robot f
 | <img src="catalog/icons/easy-connect.png" width="32" alt=""> | [Easy Connect](https://github.com/dderugin/pocketbook-easy-connect) | Files on the reader from a browser over Wi-Fi | Tools |
 | <img src="catalog/icons/hassframe.png" width="32" alt=""> | [hassframe](https://github.com/gtedriver81/pocketbook-hass) | A display for Home Assistant | Tools |
 | <img src="catalog/icons/inkcanvas.png" width="32" alt=""> | [InkCanvas](https://github.com/alhussein-jamil/InkCanvas) | Writing and drawing with the pen, for InkPad One | Tools |
+| <img src="catalog/icons/inkcommander.png" width="32" alt=""> | [Ink Commander](https://github.com/misko903/ink-commander) | File manager with two panels | Tools |
 | <img src="catalog/icons/inkstation.png" width="32" alt=""> | [InkStation](https://github.com/N-Combinator/inkstation) | Train departures in the UK | Tools |
 | <img src="catalog/icons/pbnotes.png" width="32" alt=""> | [PB Notes](https://github.com/voneinem/notes-pocketbook) | Notes from your Nextcloud, for InkPad One | Tools |
 | <img src="catalog/icons/pocketchat.png" width="32" alt=""> | [PocketChat](https://github.com/T3XMK2/PocketChat) | Chat with AI characters on your own server | Tools |
+| <img src="catalog/icons/pocketflow.png" width="32" alt=""> | [PocketFlow](https://github.com/ealol2142/PocketFlow) | Transfer books over Wi-Fi in your browser | Tools |
 | <img src="catalog/icons/songbook.png" width="32" alt=""> | [Songbook](https://github.com/MichaelMraka/songbook) | An offline songbook with chords | Tools |
 | <img src="catalog/icons/taranis.png" width="32" alt=""> | [Taranis](https://github.com/orontee/taranis) | The weather where you are | Tools |
 | <img src="catalog/icons/teleink.png" width="32" alt=""> | [Teleink](https://github.com/logo-ua/teleink) | An unofficial client for Telegram | Tools |
@@ -185,6 +188,7 @@ katalógom). Človek ju schvaľuje len raz: jej nové vydania robot sám nájde,
 | <img src="catalog/icons/opds-client.png" width="32" alt=""> | [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Knihy z katalógov OPDS | Knižnice a knihy |
 | <img src="catalog/icons/pocketbeam.png" width="32" alt=""> | [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Sťahuje nové knihy z vášho servera | Knižnice a knihy |
 | <img src="catalog/icons/pokopds.png" width="32" alt=""> | [PokOPDS](https://github.com/realcnbs/PokOPDS) | Knihy z OPDS katalógov, aj viac naraz | Knižnice a knihy |
+| <img src="catalog/icons/ruslibrary.png" width="32" alt=""> | [Rus.Library](https://github.com/lis1991/RusLibrary-pbapp) | Knihy z OPDS, WebDAV a ruských obchodov | Knižnice a knihy |
 | <img src="catalog/icons/inkrss.png" width="32" alt=""> | [InkRSS](https://github.com/0rb1ta/InkRSS) | Čítačka RSS, aj s Minifluxom | Čítanie a články |
 | <img src="catalog/icons/koreader.png" width="32" alt=""> | [KOReader](https://github.com/koreader/koreader) | Čítačka kníh s množstvom nastavení | Čítanie a články |
 | <img src="catalog/icons/pocketbook-statistics.png" width="32" alt=""> | [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Čas čítania, kalendár kníh a séria dní | Čítanie a články |
@@ -200,9 +204,11 @@ katalógom). Človek ju schvaľuje len raz: jej nové vydania robot sám nájde,
 | <img src="catalog/icons/easy-connect.png" width="32" alt=""> | [Easy Connect](https://github.com/dderugin/pocketbook-easy-connect) | Súbory v čítačke cez prehliadač a Wi-Fi | Nástroje |
 | <img src="catalog/icons/hassframe.png" width="32" alt=""> | [hassframe](https://github.com/gtedriver81/pocketbook-hass) | Displej pre Home Assistant | Nástroje |
 | <img src="catalog/icons/inkcanvas.png" width="32" alt=""> | [InkCanvas](https://github.com/alhussein-jamil/InkCanvas) | Písanie a kreslenie perom, pre InkPad One | Nástroje |
+| <img src="catalog/icons/inkcommander.png" width="32" alt=""> | [Ink Commander](https://github.com/misko903/ink-commander) | Správca súborov s dvoma panelmi | Nástroje |
 | <img src="catalog/icons/inkstation.png" width="32" alt=""> | [InkStation](https://github.com/N-Combinator/inkstation) | Odchody vlakov v Británii | Nástroje |
 | <img src="catalog/icons/pbnotes.png" width="32" alt=""> | [PB Notes](https://github.com/voneinem/notes-pocketbook) | Poznámky z vášho Nextcloudu, pre InkPad One | Nástroje |
 | <img src="catalog/icons/pocketchat.png" width="32" alt=""> | [PocketChat](https://github.com/T3XMK2/PocketChat) | Rozhovory s AI postavami cez vlastný server | Nástroje |
+| <img src="catalog/icons/pocketflow.png" width="32" alt=""> | [PocketFlow](https://github.com/ealol2142/PocketFlow) | Prenos kníh cez Wi-Fi v prehliadači | Nástroje |
 | <img src="catalog/icons/songbook.png" width="32" alt=""> | [Songbook](https://github.com/MichaelMraka/songbook) | Spevník s akordmi, aj bez internetu | Nástroje |
 | <img src="catalog/icons/taranis.png" width="32" alt=""> | [Taranis](https://github.com/orontee/taranis) | Počasie pre vaše miesto | Nástroje |
 | <img src="catalog/icons/teleink.png" width="32" alt=""> | [Teleink](https://github.com/logo-ua/teleink) | Neoficiálny klient pre Telegram | Nástroje |
