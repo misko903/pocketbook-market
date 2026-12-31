@@ -2,7 +2,8 @@
 
 Usage: python3 tools/make_site.py <folder with own.json, feedback.json and stats.json, each may be missing> <folder to write>
 Everything comes from the signed catalogue and from those files; the frame is in tools/site.html. The page loads nothing
-from elsewhere and works without scripts, also in the browser of a reader; the script only searches and sorts.
+from elsewhere and works without scripts, also in the browser of a reader; the script only searches, sorts
+and switches the dark mode, which otherwise follows the system.
 """
 import glob, html, json, os, shutil, string, sys
 
@@ -46,6 +47,12 @@ def models(app, works, firmware):
     return ", ".join("PB" + m.upper() + (f" (firmware {', '.join(firmware[m])})" if m in firmware else "") for m in sorted(counts, key=lambda m: (-counts[m], m)))
 
 
+def rating(stars):
+    """(the average in tenths, how many users) from how many gave 1, 2 … 5 stars; as ratingTenths in src/core/view.cpp."""
+    n = sum(stars)
+    return ((sum(s * i for i, s in enumerate(stars, 1)) * 10 + n // 2) // n if n else 0), n
+
+
 def runs_on(app):
     out = []
     for platform, readers in READERS.items():
@@ -69,7 +76,10 @@ def row(app, date, count, feedback):
     description = english(app.get("description", {}))
     confirmed = models(app, feedback.get("works", {}), feedback.get("firmware", {}))
     shots = sorted(glob.glob(os.path.join(root, "catalog", "shots", app["id"] + "-[0-9].png")))
-    facts = [("Runs on", runs_on(app)), ("Confirmed on", confirmed or "nobody has confirmed it yet"),
+    tenths, rated = rating(feedback.get("stars", []))
+    average = f"{tenths // 10}.{tenths % 10}"
+    facts = [("Rating", f"{average} of 5 ({rated:,} rating{'s' if rated > 1 else ''})" if rated else "nobody has rated it yet"),
+             ("Runs on", runs_on(app)), ("Confirmed on", confirmed or "nobody has confirmed it yet"),
              ("Languages", languages(app.get("languages", []))), ("Version", app["version"]),
              ("Released", count.get("released", "") if count.get("version") == app["version"] else ""),
              ("Licence", app["license"]), ("Author", app["author"])]
@@ -82,8 +92,9 @@ def row(app, date, count, feedback):
     source = address(app["source"])
     words = " ".join([name, summary, description, app["author"], CATEGORIES[app["category"]]])
     downloads = count.get("downloads")
-    return f'''<details class="app" id="{e(app["id"])}" data-category="{e(app["category"])}" data-platforms="{e(" ".join(sorted({b["platform"] for b in app["builds"]})))}" data-downloads="{downloads or 0}" data-date="{date.get("updated", 0)}" data-name="{e(name.lower())}" data-words="{e(words.lower())}">
-<summary><img src="icons/{e(app["id"])}.png" width="64" height="64" alt=""><span class="what"><b>{e(name)}</b><span>{e(summary)}</span></span><span class="number">{f"<b>{downloads:,}</b> downloads" if downloads else ""}</span></summary>
+    stars = f'<span class="stars"><i aria-hidden="true">★</i> {average} ({rated:,})</span>' if rated else ""
+    return f'''<details class="app" id="{e(app["id"])}" data-category="{e(app["category"])}" data-platforms="{e(" ".join(sorted({b["platform"] for b in app["builds"]})))}" data-downloads="{downloads or 0}" data-rating="{tenths}" data-ratings="{rated}" data-date="{date.get("updated", 0)}" data-name="{e(name.lower())}" data-words="{e(words.lower())}">
+<summary><img src="icons/{e(app["id"])}.png" width="64" height="64" alt=""><span class="what"><b>{e(name)}</b><span>{e(summary)}</span></span><span class="number">{f"<b>{downloads:,}</b> downloads" if downloads else ""}{stars}</span></summary>
 <div class="more"><div class="text">{paragraphs(description if description != summary else "")}{f"<h4>New in version {e(app['version'])}</h4>" + paragraphs(news or notes) if news or notes else ""}{comments}
 {f'<p><a href="{source}">Page of the author</a></p>' if source else ""}</div>
 <dl>{"".join(f"<div><dt>{k}</dt><dd>{e(v)}</dd></div>" for k, v in facts if v)}</dl>
@@ -102,9 +113,11 @@ def make(catalog, own, feedback, counts, target):
     rows = [row(a, dates.get(a["id"], {}), counts.get(a["id"], {}), feedback.get(a["id"], {})) for a in apps]
     used = [c for c in CATEGORIES if any(a["category"] == c for a in apps)]
     chips = "".join(f'<button type="button" data-category="{c}">{e(CATEGORIES[c])}</button>' for c in used)
+    rated = any(rating(feedback.get(a["id"], {}).get("stars", []))[1] for a in apps)
+    by_rating = '      <option value="rating">Best rated</option>\n' if rated else ""
     with open(os.path.join(root, "tools", "site.html"), encoding="utf-8") as f:
         page = string.Template(f.read()).substitute(
-            address=ADDRESS, count=len(apps), rows="\n".join(rows), chips=chips, version=e(catalog.get("version", "")),
+            address=ADDRESS, count=len(apps), rows="\n".join(rows), chips=chips, by_rating=by_rating, version=e(catalog.get("version", "")),
             market=e(next((a["version"] for a in catalog["apps"] if a["id"] == "market"), "")))
     for folder in ("icons", "shots", "images"):
         os.makedirs(os.path.join(target, folder), exist_ok=True)
