@@ -13,8 +13,16 @@
 <meta property="og:url" content="$address">
 <meta property="og:image" content="${address}images/share.png">
 <meta name="twitter:card" content="summary_large_image">
+<script>
+try { if (/^(dark|light)$$/.test(localStorage.getItem('theme'))) document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')); } catch (e) {}
+</script>
 <style>
-:root { color-scheme: light; --ink: #111; --quiet: #555; --line: #111; --sun: #ffce1f; --paper: #fff; }
+:root { color-scheme: light; --sun: #ffce1f; --ink: #111; --quiet: #555; --line: #111; --paper: #fff; --field: #fff; --soft: #f3f3f3; --hero: #ffce1f; --edge: #e0ad00; --button: #111; --on-button: #fff; --steps: #111; --foot: #ececec; }
+/* the dark mode of the system, unless the button has chosen the light one; the same colours twice, old browsers know no better way */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) { color-scheme: dark; --ink: #eee; --quiet: #b0b0b0; --line: #666; --paper: #121212; --field: #1e1e1e; --soft: #242424; --hero: #2b2407; --edge: #a88400; --button: #ffce1f; --on-button: #111; --steps: #1e1e1e; --foot: #1a1a1a; }
+}
+:root[data-theme=dark] { color-scheme: dark; --ink: #eee; --quiet: #b0b0b0; --line: #666; --paper: #121212; --field: #1e1e1e; --soft: #242424; --hero: #2b2407; --edge: #a88400; --button: #ffce1f; --on-button: #111; --steps: #1e1e1e; --foot: #1a1a1a; }
 * { box-sizing: border-box; min-width: 0; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.5 system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
@@ -28,23 +36,26 @@ p { margin: 0 0 .8em; }
 .band { padding: 56px 20px; padding-left: max(20px, calc((100vw - 1120px) / 2)); padding-right: max(20px, calc((100vw - 1120px) / 2)); }
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-.hero { background: var(--sun); display: flex; gap: 48px; align-items: flex-end; padding-top: 24px; padding-bottom: 0; overflow: hidden; }
+.hero { position: relative; background: var(--hero); display: flex; gap: 48px; align-items: flex-end; padding-top: 76px; padding-bottom: 0; overflow: hidden; }
 .hero > div { flex: 1 1 55%; padding: 32px 0 64px; align-self: center; }
 .hero p { font-size: 1.25rem; max-width: 32em; margin: 24px 0; }
 .hero small { display: block; font-size: .95rem; margin-top: 18px; }
-.button { display: inline-block; background: var(--ink); color: #fff; font-weight: 700; padding: 14px 24px; border-radius: 10px; text-decoration: none; margin: 0 12px 8px 0; }
+.button { display: inline-block; background: var(--button); color: var(--on-button); font-weight: 700; padding: 14px 24px; border-radius: 10px; text-decoration: none; margin: 0 12px 8px 0; }
 .button.light { background: none; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
-.reader { flex: 0 1 400px; background: #1b1b1b; border-radius: 26px 26px 0 0; padding: 26px 22px 0; height: 540px; overflow: hidden; box-shadow: -18px 0 0 #e0ad00; }
+.reader { flex: 0 1 400px; background: #1b1b1b; border-radius: 26px 26px 0 0; padding: 26px 22px 0; height: 540px; overflow: hidden; box-shadow: -18px 0 0 var(--edge); }
 .reader img { display: block; width: 100%; height: auto; background: #fff; }
+
+#theme { position: absolute; top: 16px; right: 20px; right: max(20px, calc((100vw - 1120px) / 2)); z-index: 1; font: inherit; font-size: .95rem; font-weight: 700; color: var(--ink); background: var(--hero); border: 2px solid var(--ink); border-radius: 10px; min-height: 44px; padding: 6px 14px; cursor: pointer; }
+#theme[hidden] { display: none; }
 
 .tools { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; align-items: center; }
 .tools[hidden] { display: none; }
-input, select, .tools button { font: inherit; color: inherit; background: #fff; border: 2px solid var(--ink); border-radius: 10px; min-height: 46px; padding: 8px 14px; }
+input, select, .tools button { font: inherit; color: inherit; background: var(--field); border: 2px solid var(--ink); border-radius: 10px; min-height: 46px; padding: 8px 14px; }
 input { flex: 1 1 220px; }
 select { max-width: 100%; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; flex: 1 1 100%; }
 .chips button { cursor: pointer; }
-.chips button[aria-pressed=true] { background: var(--ink); color: #fff; }
+.chips button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
 
 .app { border-top: 2px solid var(--line); scroll-margin-top: 12px; }
 .app:last-of-type { border-bottom: 2px solid var(--line); }
@@ -57,6 +68,8 @@ select { max-width: 100%; }
 .what span { color: var(--quiet); }
 .number { text-align: right; color: var(--quiet); font-size: .95rem; }
 .number b { display: block; color: var(--ink); font-size: 1.15rem; }
+.stars { display: block; white-space: nowrap; }
+.stars i { font-style: normal; color: var(--ink); }
 .more { display: flex; flex-wrap: wrap; gap: 24px 48px; padding: 6px 0 28px 82px; }
 .text { flex: 1 1 340px; max-width: 65ch; overflow-wrap: anywhere; }
 .text h4 { margin: 18px 0 4px; }
@@ -64,14 +77,14 @@ dl { flex: 1 1 280px; margin: 0; }
 dl div { display: flex; gap: 12px; padding: 4px 0; }
 dt { flex: 0 0 7.5em; color: var(--quiet); }
 dd { margin: 0; overflow-wrap: anywhere; }
-blockquote { margin: 16px 0; padding: 12px 16px; background: #f3f3f3; border-radius: 10px; }
+blockquote { margin: 16px 0; padding: 12px 16px; background: var(--soft); border-radius: 10px; }
 blockquote p { margin: 0; }
 cite { font-style: normal; color: var(--quiet); font-size: .95rem; }
 .shots { flex: 1 1 100%; display: flex; gap: 14px; overflow-x: auto; }
 .shots img { flex: none; height: 340px; width: auto; max-width: none; border: 1px solid #999; }
 #none { padding: 24px 0; }
 
-.steps { background: var(--ink); color: #fff; }
+.steps { background: var(--steps); color: #fff; }
 .steps ol { display: flex; flex-wrap: wrap; gap: 28px 40px; list-style: none; padding: 0; margin: 28px 0 24px; counter-reset: s; }
 .steps li { flex: 1 1 260px; counter-increment: s; }
 .steps li::before { content: counter(s); display: block; font-size: 3rem; line-height: 1; font-weight: 800; color: var(--sun); margin-bottom: 8px; }
@@ -81,14 +94,14 @@ cite { font-style: normal; color: var(--quiet); font-size: .95rem; }
 .two h2 { margin-bottom: 16px; }
 .two ul { padding: 0; list-style: none; margin: 0; }
 .two li { padding: 8px 0; }
-footer { background: #ececec; font-size: .95rem; }
+footer { background: var(--foot); font-size: .95rem; }
 footer.band { padding-top: 28px; padding-bottom: 28px; }
 @media (max-width: 720px) {
   .hero { display: block; }
   .hero > div { padding-bottom: 32px; }
   .reader { max-width: 340px; height: 360px; margin: 0 auto; }
   .band { padding-top: 40px; padding-bottom: 40px; }
-  .hero.band { padding-top: 0; padding-bottom: 0; }
+  .hero.band { padding-top: 48px; padding-bottom: 0; }
   .app summary { gap: 12px; }
   .app summary img { width: 52px; height: 52px; }
   .more { padding-left: 0; }
@@ -101,6 +114,7 @@ footer.band { padding-top: 28px; padding-bottom: 28px; }
 </head>
 <body>
 <header class="hero band">
+  <button type="button" id="theme" hidden>Dark mode</button>
   <div>
     <h1>Apps for your PocketBook reader</h1>
     <p>$count free apps and games in one market. Browse, install and update them right on the reader, without a computer.</p>
@@ -123,7 +137,7 @@ footer.band { padding-top: 28px; padding-bottom: 28px; }
     </select>
     <select id="sort" aria-label="Order">
       <option value="downloads">Most downloaded</option>
-      <option value="date">Newest</option>
+$by_rating      <option value="date">Newest</option>
       <option value="name">By name</option>
     </select>
     <div class="chips" id="chips"><button type="button" data-category="" aria-pressed="true">All</button>$chips</div>
@@ -150,6 +164,7 @@ $rows
     <p>The market holds no apps, only a signed list with the address and the fingerprint (SHA-256) of each author's file. A file that differs is not installed.</p>
     <p>A person checks and signs every app when it comes in. Its later versions, always from the same place, are checked and signed by a robot. What an app does is up to its author.</p>
     <p>Nothing is collected about you. The numbers of downloads come from GitHub and include those made without the market and updates.</p>
+    <p>The stars come from people who use the apps. Give yours in the market on the reader, on the page of an app; no account is needed.</p>
   </div>
   <div>
     <h2>Games on the web</h2>
@@ -192,9 +207,22 @@ $rows
   function order() {
     var by = sort.value;
     apps.sort(function (a, b) {
-      return (by === 'name' ? 0 : b.dataset[by] - a.dataset[by]) || a.dataset.name.localeCompare(b.dataset.name);
+      return (by === 'name' ? 0 : b.dataset[by] - a.dataset[by]) || (by === 'rating' ? b.dataset.ratings - a.dataset.ratings : 0) || a.dataset.name.localeCompare(b.dataset.name);
     }).forEach(function (a) { list.appendChild(a); });
   }
+  var root = document.documentElement, theme = document.getElementById('theme');
+  var system = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : { matches: false };
+  function dark() { var t = root.getAttribute('data-theme'); return t ? t === 'dark' : system.matches; }
+  function label() { theme.textContent = dark() ? 'Light mode' : 'Dark mode'; }
+  theme.addEventListener('click', function () {
+    var now = dark() ? 'light' : 'dark', own = (now === 'dark') !== system.matches;  // the same as the system: follow it again
+    if (own) root.setAttribute('data-theme', now); else root.removeAttribute('data-theme');
+    try { if (own) localStorage.setItem('theme', now); else localStorage.removeItem('theme'); } catch (e) {}
+    label();
+  });
+  if (system.addEventListener) system.addEventListener('change', label);
+  label();
+  theme.hidden = false;
   function target() {  // a link to one app opens it
     var a = location.hash && document.getElementById(location.hash.slice(1));
     if (a && a.className === 'app') { a.open = true; a.scrollIntoView(); }
