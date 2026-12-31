@@ -18,5 +18,5 @@ cp LICENSE "$own/"
     done
     printf '===== Icons in the catalogue =====\n\n'
     cat catalog/icons/CREDITS.txt
-} > "$own/THIRD-PARTY-LICENSES.txt"
+} > "$own/THIRD-PARTY-LICENSES"  # not .txt: the reader would show it among the books
 chmod 755 "$3/applications/market.app" "$own/market" "$own/market-allwinner" "$own/market-rk3566"

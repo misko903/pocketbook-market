@@ -16,4 +16,8 @@ bool isDir(const std::string& path);
 // Names of the sub-folders of dir (unsorted, without "." and "..").
 std::vector<std::string> listSubdirs(const std::string& dir);
 
+// The reader takes every .txt on its storage, also in applications/, for a book. Versions up to 0.7.x had such files:
+// gives them in programDir and its data/ the names used now, or deletes those that are not needed. Before the log is open.
+void renameTextFiles(const std::string& programDir);
+
 }  // namespace mk

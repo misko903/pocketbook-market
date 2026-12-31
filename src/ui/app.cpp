@@ -37,10 +37,10 @@ namespace {
 #endif
 const std::string ROOT = MK_STORAGE;
 const std::string PROGRAM_DIR = ROOT + "/applications/" + MARKET_ID;
-const std::string CONFIG = PROGRAM_DIR + "/data";
-const std::string WAITING = CONFIG + "/restart.txt";  // the boot and the applications installed since then
+const std::string CONFIG = PROGRAM_DIR + "/data";  // no .txt in it: the reader would show it among the books
+const std::string WAITING = CONFIG + "/restart";  // the boot and the applications installed since then
 const char* const BOOT_ID = "/proc/sys/kernel/random/boot_id";
-const std::string LOG_PATH = CONFIG + "/log.txt";
+const std::string LOG_PATH = CONFIG + "/market.log";
 const std::string CATALOG_PATH = CONFIG + "/catalog.json";
 const std::string UPDATED_PATH = CONFIG + "/updated";  // the version the market has just been updated to
 const std::string OWN_PATH = CONFIG + "/own.json";
@@ -49,10 +49,10 @@ const std::string STATS_PATH = CONFIG + "/stats.json";
 const std::string CHECKED_PATH = CONFIG + "/checked";  // time of the last quiet check
 const std::string AUTO_PATH = CONFIG + "/auto_refresh";  // "0": the catalogue is refreshed only by hand
 const std::string DARK_PATH = CONFIG + "/dark";         // "1": dark mode, on firmware without its own
-const std::string ASKED_PATH = CONFIG + "/asked.txt";  // see askAbout in view.h
+const std::string ASKED_PATH = CONFIG + "/asked";  // see askAbout in view.h
 const std::string SECRET_PATH = CONFIG + "/secret";      // see confirmation in view.h
-const std::string WORKS_PATH = CONFIG + "/works.txt";   // the applications confirmed here, each with the model
-const std::string RATED_PATH = CONFIG + "/stars.txt";   // the stars given here: application, round (rating in view.h), stars
+const std::string WORKS_PATH = CONFIG + "/works";   // the applications confirmed here, each with the model
+const std::string RATED_PATH = CONFIG + "/stars";   // the stars given here: application, round (rating in view.h), stars
 const std::string SEEN_PATH = CONFIG + "/news_seen";   // the newest time in the list of news when it was last open
 const std::string OFFERED_PATH = CONFIG + "/list_offered";  // the installation of the list was offered at the start
 const char* const APP_LIST = "/PB Community Market apps.list";  // in the root, for USB; a .txt would be among the books
@@ -176,6 +176,7 @@ void appLog(const char* fmt, ...) {
     std::lock_guard<std::mutex> lock(mutex);
     if (!f) {
         makeDirs(CONFIG);
+        renameTextFiles(PROGRAM_DIR);  // the first line is written before anything else is read
         struct stat st;
         bool big = stat(LOG_PATH.c_str(), &st) == 0 && st.st_size > MAX_LOG;
         f = std::fopen(LOG_PATH.c_str(), big ? "w" : "a");
@@ -1810,7 +1811,7 @@ bool Ui::refreshMenu() {
     }
     // Every entry is moved once: versions before 0.5.2 put all of them in "@General". The file has a line "id group"
     // for each, so that one the user moves back stays there.
-    const std::string file = CONFIG + "/groups.txt";
+    const std::string file = CONFIG + "/groups";
     std::string saved, now;
     bool moved = false;
     readFile(file, saved);

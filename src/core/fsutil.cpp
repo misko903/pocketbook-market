@@ -72,4 +72,17 @@ std::vector<std::string> listSubdirs(const std::string& dir) {
     return out;
 }
 
+void renameTextFiles(const std::string& programDir) {
+    const std::string data = programDir + "/data/";
+    const char* const names[][2] = {{"log.txt", "market.log"}, {"restart.txt", "restart"}, {"asked.txt", "asked"},
+                                    {"works.txt", "works"},    {"stars.txt", "stars"},     {"groups.txt", "groups"}};
+    for (const auto& n : names) {
+        const std::string old = data + n[0], now = data + n[1];
+        if (!fileExistsOnDisk(old)) continue;
+        if (fileExistsOnDisk(now)) removeFile(old);
+        else std::rename(old.c_str(), now.c_str());
+    }
+    removeFile(programDir + "/THIRD-PARTY-LICENSES.txt");  // now without .txt in the package
+}
+
 }  // namespace mk
