@@ -35,12 +35,6 @@ For firmware 6.x. Browse, install, update and remove apps right on the reader, w
 
 ## Install
 
-**On Windows:** run [market-windows-setup.exe](https://github.com/misko903/pocketbook-market/releases/latest/download/market-windows-setup.exe) and connect the reader over USB. The
-installer finds it and copies the market there; it installs nothing on the computer. It is not signed, so Windows may warn you:
-More info, Run anyway.
-
-**By hand, on any computer:**
-
 1. Download [market-pocketbook.zip](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) and unpack it.
 2. Connect the reader over USB and copy the folder `applications` to the root of its storage. The reader already has a folder of
    that name: let the computer merge the two, so that `market.app` ends up directly in `applications`.
@@ -174,12 +168,6 @@ odstránite priamo v čítačke, bez počítača.
   <img src="docs/images/flags/sk.png" width="20" alt="">&nbsp;slovenčina · <img src="docs/images/flags/cz.png" width="20" alt="">&nbsp;čeština · <img src="docs/images/flags/gb.png" width="20" alt="">&nbsp;angličtina · <img src="docs/images/flags/de.png" width="20" alt="">&nbsp;nemčina · <img src="docs/images/flags/pl.png" width="20" alt="">&nbsp;poľština · <img src="docs/images/flags/fr.png" width="20" alt="">&nbsp;francúzština · <img src="docs/images/flags/es.png" width="20" alt="">&nbsp;španielčina · <img src="docs/images/flags/it.png" width="20" alt="">&nbsp;taliančina
 
 ## Inštalácia
-
-**Vo Windows:** spustite [market-windows-setup.exe](https://github.com/misko903/pocketbook-market/releases/latest/download/market-windows-setup.exe) a pripojte čítačku cez USB. Inštalátor ju
-nájde a market do nej skopíruje, do počítača nič neinštaluje. Nie je podpísaný, takže Windows môže zobraziť varovanie:
-Ďalšie informácie, Napriek tomu spustiť.
-
-**Ručne, na ktoromkoľvek počítači:**
 
 1. Stiahnite [market-pocketbook.zip](https://github.com/misko903/pocketbook-market/releases/latest/download/market-pocketbook.zip) a rozbaľte ho.
 2. Pripojte čítačku cez USB a priečinok `applications` skopírujte priamo do jej pamäte. Priečinok s týmto názvom tam už je,
