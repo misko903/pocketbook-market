@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202612312351,
- "version": "2026.12.19",
+ "serial": 202701011354,
+ "version": "2027.1.1",
  "apps": [
   {
    "id": "abs-client",
@@ -226,6 +226,123 @@
     }
    ],
    "icon": "eNrtmUtPE1EUx/9NbNpC/SAIxEeNgiJrQ22NpSbSfgfCtDUu2ZoIszKErX0uFC3gBxC74fENAPv4ANCyoV1NPS3RymQetz13jCbzX3V6bufXe+855/4z0+26cuXKlUO6/JZffzu01PxeW5RQjo1jRI3HtkUI+4/A0tyBLeL9jd7AyaTyZmilkpO933o3bBApGuTPnI66kadpP90gbT0LGjHb4KRLfYZuYTWTfVqolx1eTrbjtFyH5vHHNIsON/HbNJNZzSy6TXvR4FdXjfZk1yz4Angto4QpcRbNqptK74cMxgkQNKn4PWBKTi+6BXw3juSBpBzGElA0jrwDMnIYaWDNOLIKrMphmN9pGEa1oKrFmoMM7dPdqx57b0tziNF8OujkCy1HGM0puvfY85QSHaMP0y0HGBrNwpNp9mmKBwg7wPhIiMKviyxBvshn3Ll2Bq0AIemMKu1Fc3B5HgBqDIaWMzA41Caifw4KA0v0dU4bjZE1cR4ZvQHoKSuXcc0SKDyGljMwOBEgolurKH096loZH6S05+eDy7MAPA3puUutShlcLQP35dfHFtXg78X/QDVYdqCXLBBkpb9cZ8seXSbL6omtaUqjwDNFCVP94faFI729FR7kceTCqXPwc+iKECo7edbWS6paqjt7nv8Nz+AyXMb/wrD2txIYtv6Wz7D3t2yGgL/lMkT8LZch4m+5DBF/y2QI+Vum3zXxt3px/a6hv9WL6XcN/a0kRt/vmvhbvVh+V8jfcnNXxN9yGSL+lt1LBPwtuycK+Ft+b7f3tzLOQTt/K+estfa3/5ZnWLN7Ui4samrrxpECkJDDeAWUjCNSn71WjCOdm8CxDITFM+RuTNKGUP+Pm8V2AH+dj6j6gK+m0Tkqs0suov0QmDcPH3hplm0mYhHwHlkM2KCGMVNjLdQDusWm5ZA0jfClTkYlHCs+2D+13/D2mt9EQhn+PaeSmOi/u9u0/SuHT3jvIOePRCa8Ew+OCgjGd4Vzo1JQh3/PqRYr7a4rV65cOaWfldHx7Q=="
+  },
+  {
+   "id": "biblia",
+   "version": "0.3.0",
+   "category": "reading",
+   "license": "GPL-3.0",
+   "author": "misko903",
+   "source": "https://github.com/misko903/bible-pocketbook",
+   "name": {
+    "sk": "Biblia",
+    "cs": "Bible",
+    "en": "Bible",
+    "de": "Bibel",
+    "pl": "Biblia",
+    "fr": "Bible",
+    "es": "Biblia",
+    "it": "Bibbia"
+   },
+   "summary": {
+    "sk": "Katolícka Biblia v siedmich jazykoch",
+    "cs": "Katolická Bible v sedmi jazycích",
+    "en": "The Catholic Bible in seven languages",
+    "de": "Die katholische Bibel in sieben Sprachen",
+    "pl": "Biblia katolicka w siedmiu językach",
+    "fr": "La Bible catholique en sept langues",
+    "es": "La Biblia católica en siete idiomas",
+    "it": "La Bibbia cattolica in sette lingue"
+   },
+   "description": {
+    "sk": "Skúšobná verzia. Celá Biblia s deuterokánonickými knihami v slovenčine, latinčine, angličtine, nemčine, francúzštine, španielčine a poľštine. Hľadanie, záložky, zvýraznenie a porovnanie veršov, verš dňa a plán čítania. Funguje bez internetu.",
+    "cs": "Zkušební verze. Celá Bible s deuterokanonickými knihami ve slovenštině, latině, angličtině, němčině, francouzštině, španělštině a polštině, český překlad chybí. Hledání, záložky, zvýraznění a porovnání veršů, verš dne a plán čtení. Funguje bez internetu.",
+    "en": "Test version. The whole Bible with the deuterocanonical books in Slovak, Latin, English, German, French, Spanish and Polish. Search, bookmarks, highlighting and comparing of verses, a verse of the day and reading plans. Works offline.",
+    "de": "Testversion. Die ganze Bibel mit den deuterokanonischen Büchern auf Slowakisch, Latein, Englisch, Deutsch, Französisch, Spanisch und Polnisch. Suche, Lesezeichen, Hervorheben und Vergleichen von Versen, Vers des Tages und Lesepläne. Läuft ohne Internet.",
+    "pl": "Wersja testowa. Cała Biblia z księgami deuterokanonicznymi po słowacku, łacinie, angielsku, niemiecku, francusku, hiszpańsku i polsku. Wyszukiwanie, zakładki, wyróżnianie i porównywanie wersetów, werset dnia i plany czytania. Działa bez internetu.",
+    "fr": "Version de test. Toute la Bible avec les livres deutérocanoniques en slovaque, latin, anglais, allemand, français, espagnol et polonais. Recherche, signets, surlignage et comparaison des versets, verset du jour et plans de lecture. Fonctionne hors ligne.",
+    "es": "Versión de prueba. Toda la Biblia con los libros deuterocanónicos en eslovaco, latín, inglés, alemán, francés, español y polaco. Búsqueda, marcadores, resaltado y comparación de versículos, versículo del día y planes de lectura. Funciona sin conexión.",
+    "it": "Versione di prova. Tutta la Bibbia con i libri deuterocanonici in slovacco, latino, inglese, tedesco, francese, spagnolo e polacco, ma non in italiano. Ricerca, segnalibri, evidenziazione e confronto dei versetti, versetto del giorno e piani di lettura. Funziona senza internet."
+   },
+   "main": "applications/biblia/biblia",
+   "tested": [
+    "634"
+   ],
+   "languages": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hr",
+    "hu",
+    "it",
+    "nl",
+    "pl",
+    "pt",
+    "ro",
+    "sk",
+    "sl",
+    "uk"
+   ],
+   "menu": [
+    {
+     "id": "U_biblia",
+     "path": "applications/biblia.app",
+     "title": {
+      "sk": "Biblia",
+      "cs": "Bible",
+      "en": "Bible",
+      "de": "Bibel",
+      "pl": "Biblia",
+      "fr": "Bible",
+      "es": "Biblia",
+      "it": "Bibbia"
+     },
+     "icon": "applications/biblia/icon.bmp",
+     "icon_focused": "applications/biblia/icon_f.bmp"
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/bible-pocketbook/releases/download/v0.3.0/bible-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 11282912,
+     "sha256": "e1a47bf4014e43b2ff5f7cddcccc8bfcdcef79f99c2525920ddebe918524b5be"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/bible-pocketbook/releases/download/v0.3.0/bible-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 11282912,
+     "sha256": "e1a47bf4014e43b2ff5f7cddcccc8bfcdcef79f99c2525920ddebe918524b5be"
+    }
+   ],
+   "data": [
+    "system/biblia"
+   ],
+   "icon": "eNrtml1oFFcUx8/MzuRrY5bERjGIxtZWTRspaiXVgKQtsRSlaWykpgEfxLYPeZAiPhbECH40MUgS8iCJiCC2RRRtG0FowWhbadOmKbS0Vn0QP1JYkjQl2b0fxzO7MVGzM7tzZ3dLy5yXnWXPvb+5c8698z97L+L/2KSypUrgXP3uUmsrrHsZDSvZiNVWJL8RxM+3P19aUlLs2kpKSiuazsW6SIL4pQY8WfVAEojAr0JgGpavpqkQAiYE+xwhQv46B3IAXv2ocxXAc50dnW6so2PvRo2a5//kFBMhq8mnsp8umwA2KuTVd6upg9VcOASjjzwqwsgnWQNADYswl8ZxbBV1cQaZPaNJMwPXMEpXWwFeSSENn7QoDpmGVm8bEYliudUzR3UGtdwEUB5FaccYmQuwTzIvDCZbQZtz354RLgboQm8MPA5a8K4zo9Mro9dn+Ayf4TN8hs9IKLczyRAsLgU4ExliiBhgNDwWE84iAwxJhBtdW16YN3d+xZaO6+Qi082gq4Gm4LSszX/nWxt9rs7g+M/uQKz3vMK82Ke2869ZYpAxDwyGg5VAan7dgcu37tzqP1RNAh0WX3x8JPF8U2UwPB8iRM2ladevXwcqHQ4/GhS6OtYtpCKD4WnQIbedPBgXUnBGHZx4irTzrhmIQP4uwFGcUGIw/FI3YeGVqeR9WFreWA/50IxMTiEmNkMQWtUYHL8PGrD0Jknyx/NnsoEgu+OBFzhWQ9/ejwqVZyXkvXJNL/tzVhLRoBqp23brB0KshzzYQ3FXYXCsBbNgIEHRQlP9LciFLygmYmIDIfZZD06BwbGN+vk0YV0kxORaMIqsIdbRiA7GYuOeIeT1oAkfPhGLmcl/uywAL3NsJkRL3Mk9g+NroK2I2KxN5Nav58DHp+lB7ZrKMNeMCM0MQ79iX28z3A8GGbz9MIndj2O8XIf37ItUmpSyCnQNnv1bCMU1EbtBKwsL6fTHxB8hXS8amh6qe0ZXcsbvHhlifEnGn1UKMW/xHPOkuXvZc+4mn4MLvM/BFNaSkNe1JCtrYlbWdlfvqA+4YBl/16q+zxNrhpOlszRDI0CbKiOR9nljlvYh36NtTKZXwy1Kq4ZLpEVhx3ACLSrTqqmvpl1TZ6U2yEqNk51aLTs1p/8fgM/wGT7DZ/iMf23vztqDbPG6B3nEeQ+SLwOo9bqXWgewOGLHoN+3aYbxo7c94d9yDe1N+wqS4wUSyi+OIVPd22Y4UUVdfOJQCguxljzW/ICxPfpa908KB9dRByujTucA8Od88glsPtD7EsCK3p5eV9ZzuM6k5uY1xwMNHPsKIEdXPzNBpXTO2SQHM6gyq4oR4hiXZjVa800KB0zkZw3PhAqDClZY9HT9KY7Jj+NY4YoO31Wy4QhiSgkvvZ0pSvXoUubPRv0n7QFWoVyX",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/biblia-ffd7d3cba7a9.mkp",
+     "sha256": "ffd7d3cba7a9aa9716291fdf2b8cecafbd6b36969a68702d3c13af18b7254e77"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/biblia-878c7df26c8c.mkp",
+     "sha256": "878c7df26c8c08823fee43982cdac9f0b865ad5992ccc8e00d32f289821f2cbd"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/biblia-95438faa8bb6.mkp",
+     "sha256": "95438faa8bb6c8f5656487cefb3fc6b5626af862a076de52c442eba86d73230a"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/biblia-c3a84bc49a10.mkp",
+     "sha256": "c3a84bc49a1011d8932d483b1cd89514c1ba467d76a69befacba5b33183ec57d"
+    }
+   ]
   },
   {
    "id": "brogue",

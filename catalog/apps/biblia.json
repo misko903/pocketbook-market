@@ -1,0 +1,94 @@
+{
+  "id": "biblia",
+  "version": "0.3.0",
+  "category": "reading",
+  "license": "GPL-3.0",
+  "author": "misko903",
+  "source": "https://github.com/misko903/bible-pocketbook",
+  "name": {
+    "sk": "Biblia",
+    "cs": "Bible",
+    "en": "Bible",
+    "de": "Bibel",
+    "pl": "Biblia",
+    "fr": "Bible",
+    "es": "Biblia",
+    "it": "Bibbia"
+  },
+  "summary": {
+    "sk": "Katolícka Biblia v siedmich jazykoch",
+    "cs": "Katolická Bible v sedmi jazycích",
+    "en": "The Catholic Bible in seven languages",
+    "de": "Die katholische Bibel in sieben Sprachen",
+    "pl": "Biblia katolicka w siedmiu językach",
+    "fr": "La Bible catholique en sept langues",
+    "es": "La Biblia católica en siete idiomas",
+    "it": "La Bibbia cattolica in sette lingue"
+  },
+  "description": {
+    "sk": "Skúšobná verzia. Celá Biblia s deuterokánonickými knihami v slovenčine, latinčine, angličtine, nemčine, francúzštine, španielčine a poľštine. Hľadanie, záložky, zvýraznenie a porovnanie veršov, verš dňa a plán čítania. Funguje bez internetu.",
+    "cs": "Zkušební verze. Celá Bible s deuterokanonickými knihami ve slovenštině, latině, angličtině, němčině, francouzštině, španělštině a polštině, český překlad chybí. Hledání, záložky, zvýraznění a porovnání veršů, verš dne a plán čtení. Funguje bez internetu.",
+    "en": "Test version. The whole Bible with the deuterocanonical books in Slovak, Latin, English, German, French, Spanish and Polish. Search, bookmarks, highlighting and comparing of verses, a verse of the day and reading plans. Works offline.",
+    "de": "Testversion. Die ganze Bibel mit den deuterokanonischen Büchern auf Slowakisch, Latein, Englisch, Deutsch, Französisch, Spanisch und Polnisch. Suche, Lesezeichen, Hervorheben und Vergleichen von Versen, Vers des Tages und Lesepläne. Läuft ohne Internet.",
+    "pl": "Wersja testowa. Cała Biblia z księgami deuterokanonicznymi po słowacku, łacinie, angielsku, niemiecku, francusku, hiszpańsku i polsku. Wyszukiwanie, zakładki, wyróżnianie i porównywanie wersetów, werset dnia i plany czytania. Działa bez internetu.",
+    "fr": "Version de test. Toute la Bible avec les livres deutérocanoniques en slovaque, latin, anglais, allemand, français, espagnol et polonais. Recherche, signets, surlignage et comparaison des versets, verset du jour et plans de lecture. Fonctionne hors ligne.",
+    "es": "Versión de prueba. Toda la Biblia con los libros deuterocanónicos en eslovaco, latín, inglés, alemán, francés, español y polaco. Búsqueda, marcadores, resaltado y comparación de versículos, versículo del día y planes de lectura. Funciona sin conexión.",
+    "it": "Versione di prova. Tutta la Bibbia con i libri deuterocanonici in slovacco, latino, inglese, tedesco, francese, spagnolo e polacco, ma non in italiano. Ricerca, segnalibri, evidenziazione e confronto dei versetti, versetto del giorno e piani di lettura. Funziona senza internet."
+  },
+  "main": "applications/biblia/biblia",
+  "tested": [
+    "634"
+  ],
+  "languages": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "hr",
+    "hu",
+    "it",
+    "nl",
+    "pl",
+    "pt",
+    "ro",
+    "sk",
+    "sl",
+    "uk"
+  ],
+  "menu": [
+    {
+      "id": "U_biblia",
+      "path": "applications/biblia.app",
+      "title": {
+        "sk": "Biblia",
+        "cs": "Bible",
+        "en": "Bible",
+        "de": "Bibel",
+        "pl": "Biblia",
+        "fr": "Bible",
+        "es": "Biblia",
+        "it": "Bibbia"
+      },
+      "icon": "applications/biblia/icon.bmp",
+      "icon_focused": "applications/biblia/icon_f.bmp"
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/misko903/bible-pocketbook/releases/download/v0.3.0/bible-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    },
+    {
+      "platform": "rk3566",
+      "url": "https://github.com/misko903/bible-pocketbook/releases/download/v0.3.0/bible-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ],
+  "data": [
+    "system/biblia"
+  ]
+}
