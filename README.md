@@ -19,7 +19,7 @@ For firmware 6.x. Browse, install, update and remove apps right on the reader, w
 
 - Shows only apps that suit your model and firmware, and says which ones somebody has really tried.
 - Installs an app with one tap and puts its icon into the right group in the menu of the reader: General, Services or Games. Some apps appear there only after the reader is turned off completely and on again; the market tells you so.
-- Lets you make your own categories in that menu for the apps from the market (Settings, off by default). One switch puts the apps back into the original groups.
+- Can sort the apps from the market in that menu into categories of their own, such as Tools or Audiobooks (Settings, off by default). The same switch puts them back into the original groups.
 - Works with the keys too: Forward and Back turn pages, pictures and apps. On readers with arrows a frame shows the choice and OK confirms it.
 - Looks for new versions when you open it and updates the apps and itself. This can be switched off in the settings.
 - Searches by name, description or author, accents do not matter, and lists what is new in the catalogue and what is downloaded the most.

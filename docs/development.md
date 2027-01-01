@@ -32,11 +32,12 @@ application is a matter for its author: report it in that repository, with the c
    The group in the menu of the reader follows from the category: `games` go to Games, `library` and `audio` to Services,
    the others to General. The field `menu_group` of an application sets another one: `general`, `services` or `games`.
    Services is for applications that work with an online service or a server.
-   The user can make own groups instead (`arrangeOwnGroups` in `src/core/desktop.h`, kept in `data/menu_groups.json`). Rules
+   With "Sort apps from the market in the menu" on, the market makes groups of its own by the `category` instead, named as
+   in the market (`arrangeOwnGroups` in `src/core/desktop.h`, kept in `data/menu_groups.json`); games stay in Games. Rules
    that keep this safe: off until switched on; groups are only added at the end, and only for entries of applications the
    market has installed; the market itself and everything of the firmware stay where they are; a menu with an unknown
    `version` is left alone. A firmware update may put the original menu back: the market then adds the entries of the
-   installed applications again and asks before it makes the own groups. Tried on a PB634 (menu version 7).
+   installed applications again and asks before it makes its groups. Tried on a PB634 (menu version 7).
    The catalogue gets the number year.month.order, such as 2026.12.7. The order grows after each signed catalogue.
 3. `pwsh tools/sign_catalog.ps1` signs the catalogue. The private key belongs neither in the repository nor on GitHub.
 4. `catalog.json` and `catalog.json.minisig` always go to the branch `main` together. Readers take them from there and

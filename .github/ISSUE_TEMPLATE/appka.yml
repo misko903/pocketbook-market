@@ -23,6 +23,7 @@ body:
     id: category
     attributes:
       label: Category
+      description: Where the market lists the application, and its category in the menu of the reader when the user lets the market sort it.
       options: [tools, library, reading, audio, games]
     validations:
       required: true

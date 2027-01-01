@@ -145,13 +145,12 @@ TEST(own_groups_leave_the_rest_alone) {
 TEST(own_groups_are_stored) {
     mk::OwnGroups own;
     own.on = true;
-    own.groups = {{"Nástroje \"x\"", {"notes", "chess"}}, {"B", {}}};
+    own.titles = {"Nástroje \"x\"", "B"};
     const mk::OwnGroups back = mk::parseOwnGroups(mk::printOwnGroups(own));
-    CHECK(back.on && back.groups.size() == 2 && back.groups[0].apps.size() == 2);
-    CHECK_EQ(back.groups[0].title, own.groups[0].title);
-    for (const char* bad : {"", "{", "[]", R"({"on":1,"groups":{"a":1}})", R"({"groups":[{"title":"@Games"}]})"}) {
+    CHECK(back.on && back.titles == own.titles);
+    for (const char* bad : {"", "{", "[]", R"({"on":1,"titles":{"a":1}})", R"({"titles":["@Games"]})"}) {
         CHECK(!mk::parseOwnGroups(bad).on);
-        CHECK(mk::parseOwnGroups(bad).groups.empty());
+        CHECK(mk::parseOwnGroups(bad).titles.empty());
     }
     CHECK(mk::ownGroupTitleOk("Nástroje") && !mk::ownGroupTitleOk("") && !mk::ownGroupTitleOk("@General"));
     CHECK(!mk::ownGroupTitleOk("a\nb") && !mk::ownGroupTitleOk(std::string(61, 'a')));

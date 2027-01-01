@@ -41,7 +41,7 @@ public:
     };
 
 private:
-    enum class Screen { Main, More, List, Detail, About, Shots, Settings, Feedback, Address, Web, Comments, Rate, Groups, Group };
+    enum class Screen { Main, More, List, Detail, About, Shots, Settings, Feedback, Address, Web, Comments, Rate };
     enum class Filter { All, Updates, Installed, Category, Unsuitable, News, Search, Popular };  // Category and Search with a text
     struct Row {
         std::string title, subtitle;
@@ -154,13 +154,10 @@ private:
     void loadWaiting();
     void setWaiting(const std::string& id, bool waiting);
     void prepareFiles();  // certificates and icons of the market, its own entry in the menu
-    // change, then the own groups when they are on; those in retired go away.
-    bool changeMenu(const std::function<bool(const std::string&, std::string&)>& change,
-                    const std::vector<std::string>& retired = {});
-    void buildGroupRows();
-    std::vector<OwnGroup> wantedGroups() const;  // with the entries of the menu in the place of the applications
-    void setOwnGroups(const OwnGroups& own, const std::vector<std::string>& retired);  // stores them and changes the menu
-    void askGroupTitle(const std::string& old);  // "": a new group
+    // change, then the own groups when they are on, else those made before go away.
+    bool changeMenu(const std::function<bool(const std::string&, std::string&)>& change);
+    std::vector<OwnGroup> wantedGroups() const;  // the installed applications by their category in the catalogue
+    void setOwnGroups(bool on);  // stores it and changes the menu
     bool askRestoreGroups();  // after the firmware has put its original menu back; false when there are none
 
     Catalog catalog_;
@@ -169,9 +166,7 @@ private:
     std::string lang_;
     std::set<std::string> waiting_;
     OwnGroups own_;
-    std::string group_;           // the title of the own group shown
     bool groupsPaused_ = false;   // until the user says whether to put them back
-    bool groupsChanged_ = false;  // since the screen with them was opened
     Screen screen_ = Screen::Main;
     Filter filter_ = Filter::All;
     std::string category_, appId_;

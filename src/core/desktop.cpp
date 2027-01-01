@@ -162,31 +162,17 @@ OwnGroups parseOwnGroups(const std::string& json) {
     std::unique_ptr<cJSON, void (*)(cJSON*)> root(cJSON_Parse(json.c_str()), cJSON_Delete);
     OwnGroups own;
     own.on = cJSON_IsTrue(item(root.get(), "on"));
-    cJSON* g = nullptr;
-    cJSON_ArrayForEach(g, item(root.get(), "groups")) {
-        const cJSON* title = item(g, "title");
-        if (!cJSON_IsString(title) || !ownGroupTitleOk(title->valuestring)) continue;
-        OwnGroup group;
-        group.title = title->valuestring;
-        cJSON* a = nullptr;
-        cJSON_ArrayForEach(a, item(g, "apps"))
-            if (cJSON_IsString(a)) group.apps.push_back(a->valuestring);
-        own.groups.push_back(group);
-    }
+    cJSON* t = nullptr;
+    cJSON_ArrayForEach(t, item(root.get(), "titles"))
+        if (cJSON_IsString(t) && ownGroupTitleOk(t->valuestring)) own.titles.push_back(t->valuestring);
     return own;
 }
 
 std::string printOwnGroups(const OwnGroups& own) {
     std::unique_ptr<cJSON, void (*)(cJSON*)> root(cJSON_CreateObject(), cJSON_Delete);
     cJSON_AddBoolToObject(root.get(), "on", own.on);
-    cJSON* groups = cJSON_AddArrayToObject(root.get(), "groups");
-    for (const OwnGroup& group : own.groups) {
-        cJSON* g = cJSON_CreateObject();
-        cJSON_AddStringToObject(g, "title", group.title.c_str());
-        cJSON* apps = cJSON_AddArrayToObject(g, "apps");
-        for (const std::string& a : group.apps) cJSON_AddItemToArray(apps, cJSON_CreateString(a.c_str()));
-        cJSON_AddItemToArray(groups, g);
-    }
+    cJSON* titles = cJSON_AddArrayToObject(root.get(), "titles");
+    for (const std::string& t : own.titles) cJSON_AddItemToArray(titles, cJSON_CreateString(t.c_str()));
     char* s = cJSON_Print(root.get());
     const std::string out = s ? s : "";
     cJSON_free(s);

@@ -26,14 +26,14 @@ std::string groupOf(const std::string& viewJson, const std::string& id);
 // Takes the entries with these ids out of the applications and of all groups.
 bool removeMenuEntries(const std::string& viewJson, const std::vector<std::string>& ids, std::string& out);
 
-// A group of the user in that menu. It holds only applications installed by the market.
+// A group that the market adds to that menu. It holds only applications installed by the market.
 struct OwnGroup {
     std::string title;
-    std::vector<std::string> apps;  // ids in the catalogue; one that is not installed waits here
+    std::vector<std::string> apps;  // ids of the entries
 };
 struct OwnGroups {
     bool on = false;
-    std::vector<OwnGroup> groups;
+    std::vector<std::string> titles;  // made so far; another language has other ones
 };
 OwnGroups parseOwnGroups(const std::string& json);  // off and empty when the text is damaged
 std::string printOwnGroups(const OwnGroups& own);
@@ -45,8 +45,7 @@ bool ownGroupsSupported(const std::string& viewJson);
 std::vector<std::string> entriesOf(const std::string& viewJson, const std::string& title);
 // None of these entries is there any more: the firmware has put its original menu back.
 bool menuWasReset(const std::string& viewJson, const std::vector<std::string>& ids);
-// Makes the wanted groups at the end of the menu and moves the entries there. `wanted` has the ids of the entries in apps,
-// `home` the original group of every entry of the market: only these are ever moved. Those that are in no wanted group
+// Makes the wanted groups at the end of the menu and moves the entries there. `home` has the original group of every entry of the market: only these are ever moved. Those that are in no wanted group
 // leave the groups of `wanted` and `retired` for their original ones, and a group of these that is then empty goes away.
 // The groups of the firmware and its entries stay. Returns as addMenuEntries.
 bool arrangeOwnGroups(const std::string& viewJson, const std::vector<OwnGroup>& wanted,
