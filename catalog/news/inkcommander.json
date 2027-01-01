@@ -1,11 +1,11 @@
 {
-  "version": "0.6.0",
-  "sk": "Zobrazenie súborov (zoznam, detaily, obrázky s obálkami) sa prepína tlačidlom vedľa hviezdičky, v každom paneli zvlášť. Tmavý režim podľa čítačky (firmvér 6.8 a novší). Nová ikona.",
-  "cs": "Zobrazení souborů (seznam, podrobnosti, obrázky s obálkami) se přepíná tlačítkem vedle hvězdičky, v každém panelu zvlášť. Tmavý režim podle čtečky (firmware 6.8 a novější). Nová ikona.",
-  "en": "The button next to the star switches how files are shown (list, details, pictures with covers), for each panel alone. Dark mode, following the reader (firmware 6.8 or newer). New icon.",
-  "de": "Die Taste neben dem Stern wechselt die Ansicht der Dateien (Liste, Details, Bilder mit Covern), für jedes Fenster einzeln. Dunkelmodus wie auf dem Reader (ab Firmware 6.8). Neues Symbol.",
-  "pl": "Przycisk obok gwiazdki zmienia układ plików (lista, szczegóły, obrazy z okładkami), osobno w każdym panelu. Tryb ciemny zgodny z ustawieniem czytnika (oprogramowanie 6.8 lub nowsze). Nowa ikona.",
-  "fr": "Le bouton à côté de l’étoile change la présentation des fichiers (liste, détails, images avec les couvertures), pour chaque volet séparément. Mode sombre, comme sur la liseuse (firmware 6.8 ou plus récent). Nouvelle icône.",
-  "es": "El botón junto a la estrella cambia cómo se muestran los archivos (lista, detalles, imágenes con portadas), en cada panel por separado. Modo oscuro, según el lector (firmware 6.8 o posterior). Icono nuevo.",
-  "it": "Il pulsante accanto alla stella cambia la visualizzazione dei file (elenco, dettagli, immagini con le copertine), per ogni pannello separatamente. Modalità scura, come sul lettore (firmware 6.8 o successivo). Nuova icona."
+  "version": "0.7.0",
+  "sk": "Appka sa otvára na výšku s jedným panelom, na druhý sa prepne ťuknutím na jeho hlavičku. Panely vedľa seba alebo nad sebou: Viac, Zobrazenie. Nové ikony podľa typu súboru: PDF, texty, webové stránky, obrázky, hudba, archívy, programy, nastavenia a písma.",
+  "cs": "Aplikace se otevírá na výšku s jedním panelem, na druhý se přepne klepnutím na jeho hlavičku. Panely vedle sebe nebo nad sebou: Více, Zobrazení. Nové ikony podle typu souboru: PDF, texty, webové stránky, obrázky, hudba, archivy, programy, nastavení a písma.",
+  "en": "The app opens upright with one panel, a tap on the header of the other one switches to it. Panels side by side or one above the other: More, View. New icons by the type of the file: PDF, texts, web pages, pictures, music, archives, programs, settings and fonts.",
+  "de": "Die App öffnet im Hochformat mit einem Fenster, ein Tippen auf den Kopf des anderen wechselt dorthin. Fenster nebeneinander oder übereinander: Mehr, Ansicht. Neue Symbole je nach Dateityp: PDF, Texte, Webseiten, Bilder, Musik, Archive, Programme, Einstellungen und Schriften.",
+  "pl": "Aplikacja otwiera się w pionie z jednym panelem, dotknięcie nagłówka drugiego przełącza na niego. Panele obok siebie lub jeden nad drugim: Więcej, Widok. Nowe ikony według typu pliku: PDF, teksty, strony internetowe, obrazy, muzyka, archiwa, programy, ustawienia i czcionki.",
+  "fr": "L’application s’ouvre à la verticale avec un seul volet ; touchez l’en-tête de l’autre pour y passer. Volets côte à côte ou l’un au-dessus de l’autre : Plus, Affichage. Nouvelles icônes selon le type de fichier : PDF, textes, pages web, images, musique, archives, programmes, réglages et polices.",
+  "es": "La aplicación se abre en vertical con un solo panel; toca la cabecera del otro para pasar a él. Paneles uno al lado del otro o uno encima del otro: Más, Vista. Iconos nuevos según el tipo de archivo: PDF, textos, páginas web, imágenes, música, archivos comprimidos, programas, ajustes y fuentes.",
+  "it": "L’app si apre in verticale con un solo pannello; tocca l’intestazione dell’altro per passarci. Pannelli affiancati o uno sopra l’altro: Altro, Vista. Nuove icone secondo il tipo di file: PDF, testi, pagine web, immagini, musica, archivi, programmi, impostazioni e caratteri."
 }
