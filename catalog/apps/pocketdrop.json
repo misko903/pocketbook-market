@@ -1,0 +1,52 @@
+{
+  "id": "pocketdrop",
+  "version": "1.0.0",
+  "category": "tools",
+  "license": "MIT",
+  "author": "LikiPiki",
+  "source": "https://github.com/LikiPiki/PocketDrop",
+  "name": {
+    "en": "PocketDrop"
+  },
+  "summary": {
+    "en": "Receive books over Wi-Fi via QR code or PIN"
+  },
+  "description": {
+    "en": "Scan a QR code or enter a temporary PIN to send books from a browser to Books/Inbox. Senders cannot browse, replace or delete existing files. The session ends after three minutes of inactivity. Uses plain HTTP on trusted Wi-Fi. No internet or account needed. Tested on Era Lite. Other models with the same ABI and compatible firmware should work. The RK3566 build is experimental."
+  },
+  "main": "applications/pocketdrop.app",
+  "tested": [
+    "710"
+  ],
+  "languages": [
+    "en",
+    "ru"
+  ],
+  "menu": [
+    {
+      "id": "U_pocketdrop",
+      "path": "applications/pocketdrop.app",
+      "title": {
+        "en": "PocketDrop"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "rk3566",
+      "url": "https://github.com/LikiPiki/PocketDrop/releases/download/v1.0.0/PocketDrop-v1.0.0-armhf.zip",
+      "kind": "zip",
+      "to": "applications/pocketdrop/",
+      "program": "PocketDrop.app",
+      "launcher": true
+    },
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/LikiPiki/PocketDrop/releases/download/v1.0.0/PocketDrop-v1.0.0.zip",
+      "kind": "zip",
+      "to": "applications/pocketdrop/",
+      "program": "PocketDrop.app",
+      "launcher": true
+    }
+  ]
+}

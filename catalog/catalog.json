@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202701011959,
+ "serial": 202701020008,
  "version": "2027.1.2",
  "apps": [
   {
@@ -2888,6 +2888,63 @@
      "sha256": "2469e534b240fdbb32fb59c04c688f79862ee3d52dc4413b03165da98d6d9e0d"
     }
    ]
+  },
+  {
+   "id": "pocketdrop",
+   "version": "1.0.0",
+   "category": "tools",
+   "license": "MIT",
+   "author": "LikiPiki",
+   "source": "https://github.com/LikiPiki/PocketDrop",
+   "name": {
+    "en": "PocketDrop"
+   },
+   "summary": {
+    "en": "Receive books over Wi-Fi via QR code or PIN"
+   },
+   "description": {
+    "en": "Scan a QR code or enter a temporary PIN to send books from a browser to Books/Inbox. Senders cannot browse, replace or delete existing files. The session ends after three minutes of inactivity. Uses plain HTTP on trusted Wi-Fi. No internet or account needed. Tested on Era Lite. Other models with the same ABI and compatible firmware should work. The RK3566 build is experimental."
+   },
+   "main": "applications/pocketdrop.app",
+   "tested": [
+    "710"
+   ],
+   "languages": [
+    "en",
+    "ru"
+   ],
+   "menu": [
+    {
+     "id": "U_pocketdrop",
+     "path": "applications/pocketdrop.app",
+     "title": {
+      "en": "PocketDrop"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/LikiPiki/PocketDrop/releases/download/v1.0.0/PocketDrop-v1.0.0-armhf.zip",
+     "kind": "zip",
+     "to": "applications/pocketdrop/",
+     "program": "PocketDrop.app",
+     "launcher": true,
+     "size": 56501,
+     "sha256": "bbd73f211ada19a3e48654fa24fd20bb1fad43788ef129ce3ab7b89949623dcf"
+    },
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/LikiPiki/PocketDrop/releases/download/v1.0.0/PocketDrop-v1.0.0.zip",
+     "kind": "zip",
+     "to": "applications/pocketdrop/",
+     "program": "PocketDrop.app",
+     "launcher": true,
+     "size": 63540,
+     "sha256": "39627049dc78615aaa3fe86f923f024f342d1a9fbce91fbdd780a1986f6aece6"
+    }
+   ],
+   "icon": "eNrtmc+LE2cYx993ZrLZNrYiiKinPRSiXf8AXdyDR6MDSm/N6qHUU7WLBxGlrLtVWg8uDYkLsog1ahBcQbR0t+CyIHiyh0KDJXvowcMurIdCKTaJ8848fTLvTGYyv5LszFtE8g1D8s774zPP+z7v877zBmCggd5TGZZavzX4jiiE4FXE32IkiNHY4PpbGIPBz5mPM5nM1sxXrUYFMR6Tlij5QiDjCVUopSl6ijO+l4YkCa9Sogwimw/+JWd8S7h+EMZgMDfyycgIXrfxd2KMn6SU2Tmn+IPrGpfO547OZcRjPLI656SwScdgJbs3m81+mv3G6hzXrDdgvbZaq+H1RliU0SBverJMniY2Onbv2yMggiHeDgNe/+boNaaTZ2hQII4KmBbBKGJI4UrRosk4IadlWR6Sl5NjmE9N2jFRg8+s9C/CGAymx8bHxvD6FXRBDBGe6mfYM0Yk4/+wY8AYMN5VhqE5qmsFF6OAaUdGYpbcdDFuJmUFrJfvlG39WJ4wt1rEXDEmMG3rTnkdNmsJg0XSmxY3HdsZLCtpxZHkalVy3U8ryzEYT9u9E6U4a61tRxRHjm2H+PHQYXXy7OSZyRyRQtqWSA7zz06uxl5rl9rzwiuFLCUyz+va/QjGfXO+G7Hj1IMIxoN+4pYr+ngZC8pwgHe1PGpYWfAyQtuJtuNehEfd68eOKUuXpope73o5c3nm0oza4V0SUfHe5ZmXXo8qYguWfAyn+s7gh7jbMSoKuRtcbKdTxpdnB58hZV+wd815GHPBHrUPW7AUaodE9gSPyg0P40bwSOxxujSCkeVewTyMedO7JCvmDivzHgbj1bI9MUa7v+HYbzkBGu2BQcm206ivT892rG06VEvXS4WSSlJExe/rpWqHRxkwi3VQ27CFboy2RgPjXIF8iBYExc9RXwsRDMrXtoMehm561xXyAbliepQnFw7yNZP2xLDWtgMBdmhwVflIuRowEjoc8K2Z3Rn7tabPvTSYwrypTobpUE1t/yYY44G7oWq5Uq4G7nTG+2ZQsj3/eT5/In+tyxKnwzUshWW3E9ono61DnUu17h1tBofCqnZnWO51rMt2gMExn0P1Z4dM1K4MNWwT1jPjKGuyKDXZ0diM411Xt+MxGZTsyB3OuXREVdUj7huHczsIjcWIpZ4ZVHZpSJ5YWVqZwG+XaGyGZz81jUWnQ/dbyTDOs3/YecGMC/AvXBgwBox3iVE19Xt1kcZk0EVsxVRoFF2TCI3BoERaC1+XTTG9UeP6o1bxv86GMiRSwRpcDWyl1xPZF1S2jtcjGFYJmb7o662c663+rK++eoY1+j1QZvA8lU5xyS6G8cZwMWSrRDr1fFNHDY1XXH++KtmNKuQiNOCikyxhLlcj5iv6w9YfH7zRc/W/6uc4o/U3yMO4pwxW/zb1iuPOW3bv2r3FcdQK5iZxrK/BQmZrJu0b5TTeXUjseLS+sbYxa3WQhB/ebbN4t57o8e4tj8Mq5Fay58fGW2Pex5jHuzDQQO+1/gOSE5eg"
   },
   {
    "id": "pocketflow",
