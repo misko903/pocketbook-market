@@ -46,7 +46,9 @@ application is a matter for its author: report it in that repository, with the c
 ## Releasing the market
 Write the release notes in English. The tag `vX.Y.Z` starts `.github/workflows/release.yml`, which adds
 `market-pocketbook.zip` to the release. It is one package for all readers: it holds the programs for both kinds of
-processors and `assets/market.sh` picks the right one at the start. The robot then offers the new version to the readers,
+processors and `assets/market.sh` picks the right one at the start. The release also gets `market-windows-setup.exe`, made of the
+same files by `tools/windows/build.sh` (NSIS; texts of all eight languages in `tools/windows/texts.nsh`). A reader is a drive
+with the folder `system/config` or `system/explorer-3`; other removable drives can be chosen only after a question. The robot then offers the new version to the readers,
 see below. With the next signed catalogue also change the version and the address (the same in both builds) in
 `catalog/apps/market.json`.
 
