@@ -2,7 +2,6 @@
   "id": "taranis",
   "version": "1.21.1",
   "category": "tools",
-  "section": "tools",
   "menu_group": "services",
   "license": "GPL-3.0",
   "author": "Matthias Meulien",

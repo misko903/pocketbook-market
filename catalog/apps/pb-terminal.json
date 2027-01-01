@@ -2,7 +2,6 @@
   "id": "pb-terminal",
   "version": "0.7.0",
   "category": "tools",
-  "section": "tools",
   "license": "MIT",
   "author": "CatInBeard",
   "source": "https://github.com/CatInBeard/pb-terminal",

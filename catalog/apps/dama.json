@@ -2,7 +2,6 @@
   "id": "dama",
   "version": "0.1.6",
   "category": "games",
-  "section": "games",
   "license": "GPL-3.0",
   "author": "misko903",
   "source": "https://github.com/misko903/checkers-pocketbook",

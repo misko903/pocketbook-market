@@ -2,7 +2,6 @@
   "id": "audiopocketshelf",
   "version": "1.4.1",
   "category": "audio",
-  "section": "audio",
   "license": "MIT",
   "author": "leelynne, misko903",
   "source": "https://github.com/misko903/abs-pocketbook",

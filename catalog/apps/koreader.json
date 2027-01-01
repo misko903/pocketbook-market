@@ -2,7 +2,6 @@
   "id": "koreader",
   "version": "2026.07.1",
   "category": "reading",
-  "section": "readers",
   "license": "AGPL-3.0",
   "author": "KOReader",
   "source": "https://github.com/koreader/koreader",

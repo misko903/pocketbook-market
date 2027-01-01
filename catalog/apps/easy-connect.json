@@ -2,7 +2,6 @@
   "id": "easy-connect",
   "version": "0.4.1",
   "category": "tools",
-  "section": "files",
   "menu_group": "services",
   "license": "GPL-2.0",
   "author": "dderugin",

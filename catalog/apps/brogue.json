@@ -2,7 +2,6 @@
   "id": "brogue",
   "version": "0.3.11",
   "category": "games",
-  "section": "games",
   "license": "AGPL-3.0",
   "author": "Brian Walker, Brogue CE, misko903",
   "source": "https://github.com/misko903/brogue-pocketbook",

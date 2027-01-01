@@ -1,8 +1,8 @@
 {
   "id": "nextcloud",
   "version": "1.13",
-  "category": "library",
-  "section": "files",
+  "category": "tools",
+  "menu_group": "services",
   "license": "GPL-3.0",
   "author": "JuanJakobo",
   "source": "https://github.com/JuanJakobo/Pocketbook-Nextcloud-Client",

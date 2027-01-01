@@ -2,7 +2,6 @@
   "id": "simple-news-feed",
   "version": "0.2-beta2",
   "category": "reading",
-  "section": "news",
   "license": "GPL-3.0",
   "author": "GuillaumeTz",
   "source": "https://github.com/GuillaumeTz/PBSimpleNewsFeed",

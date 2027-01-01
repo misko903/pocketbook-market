@@ -2,7 +2,6 @@
   "id": "miniflux-reader",
   "version": "1.00",
   "category": "reading",
-  "section": "news",
   "menu_group": "services",
   "license": "GPL-3.0",
   "author": "JuanJakobo",

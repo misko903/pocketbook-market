@@ -1,8 +1,7 @@
 {
   "id": "betterstats",
   "version": "1.4.5",
-  "category": "tools",
-  "section": "stats",
+  "category": "reading",
   "license": "MIT",
   "author": "nikljuel",
   "source": "https://github.com/nikljuel/better-stats",
