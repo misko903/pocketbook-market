@@ -110,8 +110,6 @@
 {"rating", "Bewertung"},
 {"not_rated", "Noch keine Bewertung"},
 {"rate", "App bewerten"},
-{"rate_sub", "1 bis 5 Sterne, ohne Konto"},
-{"rate_yours", "Ihre Bewertung. Tippen zum Ändern"},
 {"rate_mine", "Ihre Bewertung"},
 {"rate_5", "Ausgezeichnet"},
 {"rate_4", "Gut"},

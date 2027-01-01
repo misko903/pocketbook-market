@@ -131,8 +131,6 @@
 {"rating", "Rating", "Hodnocení", "Hodnotenie"},
 {"not_rated", "Not rated yet", "Zatím bez hodnocení", "Zatiaľ bez hodnotenia"},
 {"rate", "Rate the app", "Ohodnotit aplikaci", "Ohodnotiť appku"},
-{"rate_sub", "1 to 5 stars, no account needed", "1 až 5 hvězdiček, účet není potřeba", "1 až 5 hviezdičiek, účet netreba"},
-{"rate_yours", "Your rating. Tap to change it", "Vaše hodnocení. Ťuknutím ho změníte", "Vaše hodnotenie. Ťuknutím ho zmeníte"},
 {"rate_mine", "Your rating", "Vaše hodnocení", "Vaše hodnotenie"},
 {"rate_5", "Excellent", "Výborná", "Výborná"},
 {"rate_4", "Good", "Dobrá", "Dobrá"},

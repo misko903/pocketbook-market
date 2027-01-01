@@ -564,16 +564,15 @@ void Ui::buildRows() {
             rows_.push_back({T("confirmed_on"), confirmedModels(*about, 4, true), Icon::Check, nullptr, "", -1, "",
                              count - static_cast<int>(about->comments.size())});
         const bool here = market || (about && stateOf(*about) != State::None);
-        if (about) {
+        if (about) {  // the average and the way to rate in one row
             const std::string average = ratingText(*about);
-            Row r = {T("rating"), average.empty() ? T("not_rated") : average, Icon::Star, nullptr, ""};
+            Row r = {average.empty() ? T("not_rated") : T("rating") + std::string(": ") + average, "", Icon::Star, nullptr, ""};
             r.stars = (ratingTenths(*about) + 5) / 10;
-            rows_.push_back(r);
-        }
-        if (about && here && !device_.model.empty()) {
-            const int mine = ratedHere()[feedbackId_].stars;
-            Row r = {T("rate"), T(mine ? "rate_yours" : "rate_sub"), Icon::New, [this] { openRate(feedbackId_); }, ""};
-            if (mine) r.stars = mine;
+            if (here && !device_.model.empty()) {
+                const int mine = ratedHere()[feedbackId_].stars;
+                r.subtitle = mine ? T("rate_mine") + std::string(": ") + std::to_string(mine) : T("rate");
+                r.action = [this] { openRate(feedbackId_); };
+            }
             rows_.push_back(r);
         }
         if (!count) rows_.push_back({T("no_reviews"), "", Icon::Reviews, nullptr, ""});

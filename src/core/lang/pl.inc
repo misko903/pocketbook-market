@@ -110,8 +110,6 @@
 {"rating", "Ocena"},
 {"not_rated", "Jeszcze bez oceny"},
 {"rate", "Oceń aplikację"},
-{"rate_sub", "Od 1 do 5 gwiazdek, bez konta"},
-{"rate_yours", "Twoja ocena. Dotknij, aby zmienić"},
 {"rate_mine", "Twoja ocena"},
 {"rate_5", "Świetna"},
 {"rate_4", "Dobra"},

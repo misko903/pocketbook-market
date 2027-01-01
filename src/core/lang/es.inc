@@ -110,8 +110,6 @@
 {"rating", "Valoración"},
 {"not_rated", "Aún sin valoración"},
 {"rate", "Valorar la app"},
-{"rate_sub", "De 1 a 5 estrellas, sin cuenta"},
-{"rate_yours", "Su valoración. Toque para cambiarla"},
 {"rate_mine", "Su valoración"},
 {"rate_5", "Excelente"},
 {"rate_4", "Buena"},

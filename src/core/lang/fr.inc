@@ -110,8 +110,6 @@
 {"rating", "Note"},
 {"not_rated", "Pas encore de note"},
 {"rate", "Noter l’appli"},
-{"rate_sub", "De 1 à 5 étoiles, sans compte"},
-{"rate_yours", "Votre note. Touchez pour la changer"},
 {"rate_mine", "Votre note"},
 {"rate_5", "Excellente"},
 {"rate_4", "Bonne"},
