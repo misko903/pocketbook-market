@@ -1,11 +1,11 @@
 {
-  "version": "0.7.2",
-  "sk": "Licencie a návody appiek z marketu sa už nezobrazujú medzi knihami čítačky, ani tie nainštalované predtým.",
-  "cs": "Licence a návody aplikací z marketu se už nezobrazují mezi knihami čtečky, ani ty nainstalované dříve.",
-  "en": "Licences and manuals of apps from the market no longer show up among the books of the reader, not even those installed before.",
-  "de": "Lizenzen und Anleitungen der Apps aus dem Markt erscheinen nicht mehr unter den Büchern des Readers, auch früher installierte nicht.",
-  "pl": "Licencje i instrukcje aplikacji z marketu nie pojawiają się już wśród książek czytnika, także te zainstalowane wcześniej.",
-  "fr": "Les licences et notices des applis du market n’apparaissent plus parmi les livres de la liseuse, même celles déjà installées.",
-  "es": "Las licencias y los manuales de las aplicaciones del market ya no aparecen entre los libros del lector, tampoco los instalados antes.",
-  "it": "Licenze e manuali delle app del market non compaiono più tra i libri del lettore, nemmeno quelli installati prima."
+  "version": "0.7.3",
+  "sk": "Appku ohodnotíte ťuknutím priamo na hviezdičky v Hodnoteniach. Priemer a vaše hodnotenie sú v jednom riadku.",
+  "cs": "Aplikaci ohodnotíte ťuknutím přímo na hvězdičky v Hodnocení. Průměr a vaše hodnocení jsou v jednom řádku.",
+  "en": "Rate an app by tapping the stars in its Reviews. The average and your rating are in one row.",
+  "de": "Zum Bewerten einer App tippen Sie in den Bewertungen direkt auf die Sterne. Durchschnitt und Ihre Bewertung stehen in einer Zeile.",
+  "pl": "Aby ocenić aplikację, dotknij gwiazdek w jej ocenach. Średnia i Twoja ocena są w jednym wierszu.",
+  "fr": "Pour noter une appli, touchez directement les étoiles dans ses avis. La moyenne et votre note sont sur une seule ligne.",
+  "es": "Para valorar una aplicación, toque las estrellas en sus opiniones. La media y su valoración están en una sola línea.",
+  "it": "Per valutare un’app tocchi le stelle nelle sue recensioni. La media e il suo voto sono in una sola riga."
 }
