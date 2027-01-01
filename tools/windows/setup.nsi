@@ -89,7 +89,8 @@ Function guiInit
   GetDlgItem $Next $HWNDPARENT 1
 FunctionEnd
 
-; Sets $Kind and $Label of the drive $Scanned. A reader has the folders of its firmware in the root.
+; Sets $Kind and $Label of the drive $Scanned. A reader has the folders of its firmware in the
+; root. One with user profiles has no system\config there (seen on a PB634); system\profiles may be on a card too.
 Function look
   Push $0
   Push $1
@@ -104,6 +105,7 @@ Function look
       ${If} $0 <> 0
         StrCpy $Label $1
         ${If} ${FileExists} "$Scanned\system\config\*.*"
+        ${OrIf} ${FileExists} "$Scanned\system\explorer-3\*.*"
           StrCpy $Kind reader
         ${Else}
           System::Call 'kernel32::GetDriveType(t "$Scanned\") i.r0'
