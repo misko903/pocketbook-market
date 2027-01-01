@@ -129,10 +129,10 @@ std::string sizeText(long long bytes) {
     return std::to_string(tenths / 10) + T("decimal_point") + std::to_string(tenths % 10) + " MB";
 }
 
-std::string categoryName(const std::string& section) {
-    const std::string key = "cat_" + section;
+std::string categoryName(const std::string& category) {
+    const std::string key = "cat_" + category;
     const char* name = T(key.c_str());
-    return key == name ? section : name;
+    return key == name ? category : name;
 }
 
 Languages languageNames(const std::vector<std::string>& codes, const std::string& current, size_t max) {

@@ -10,8 +10,6 @@ import urllib.request, zlib, zoneinfo
 
 from PIL import Image
 
-from sections import CATEGORIES, SECTIONS
-
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 cache = os.path.join(root, "build-packages")
 SHOTS = "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/"
@@ -45,8 +43,6 @@ for name in sorted(glob.glob(os.path.join(root, "catalog", "apps", "*.json"))):
         app = json.load(f)
     if app["id"] + ".json" != os.path.basename(name):
         sys.exit(f"{name}: the id does not match the file name")
-    if "section" in app and app["section"] not in SECTIONS.values() or app["category"] not in [*CATEGORIES, "system"]:
-        sys.exit(f"{name}: unknown section or category")
     for i, build in enumerate(app["builds"]):
         path, data = package(build["url"])
         build["size"], build["sha256"] = len(data), hashlib.sha256(data).hexdigest()

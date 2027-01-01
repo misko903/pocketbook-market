@@ -1,8 +1,6 @@
 #include "desktop.h"
-#include <algorithm>
-
-#include "view.h"
 #include "test.h"
+#include "view.h"
 
 namespace {
 
@@ -49,17 +47,11 @@ TEST(menu_of_an_unexpected_shape_stays) {
 }
 
 TEST(menu_groups) {
-    CHECK_EQ(mk::sectionOf("files", "tools"), "files");
-    CHECK_EQ(mk::sectionOf("", "reading"), "readers");
-    CHECK_EQ(mk::sectionOf("from the future", "audio"), "audio");
-    CHECK_EQ(mk::sectionOf("", "from the future"), "tools");
-    CHECK_EQ(mk::sectionOf("tools", "system"), "system");
-    for (const std::string& s : mk::SECTIONS) {  // each has a name and, but for games, one group in the menu
-        CHECK(mk::categoryName(s) != s);
-        int groups = 0;
-        for (const auto& m : mk::MENU_SECTIONS) groups += static_cast<int>(std::count(m.sections.begin(), m.sections.end(), s));
-        CHECK_EQ(groups, s == "games" ? 0 : 1);
-    }
+    CHECK_EQ(mk::sectionOf("library"), "reading");
+    CHECK_EQ(mk::sectionOf("audio"), "audio");
+    CHECK_EQ(mk::sectionOf("from the future"), "tools");
+    CHECK_EQ(mk::sectionOf("system"), "system");
+    for (const std::string& s : mk::SECTIONS) CHECK(mk::categoryName(s) != s);
     CHECK_EQ(mk::menuGroup("", "games"), "@Games");
     CHECK_EQ(mk::menuGroup("", "library"), "@Services");
     CHECK_EQ(mk::menuGroup("", "tools"), "@General");

@@ -133,7 +133,7 @@ bool readApp(const cJSON* j, App& a, std::string& err) {
     a.id = str(j, "id");
     a.version = str(j, "version");
     a.category = str(j, "category");
-    a.section = sectionOf(str(j, "section"), a.category);
+    a.section = sectionOf(a.category);
     a.license = str(j, "license");
     a.author = str(j, "author");
     a.source = str(j, "source");
@@ -473,16 +473,11 @@ Compatibility compatibility(const App& app, const Device& device) {
     return best;
 }
 
-const std::vector<std::string> SECTIONS = {"games", "library", "readers", "news", "stats", "audio", "files", "notes", "tools"};
+const std::vector<std::string> SECTIONS = {"games", "reading", "audio", "tools"};
 
-const std::vector<MenuSections> MENU_SECTIONS = {{"group_reading", {"library", "readers", "news", "stats"}},
-                                                 {"cat_audio", {"audio"}},
-                                                 {"cat_tools", {"tools", "files", "notes"}}};
-
-std::string sectionOf(const std::string& section, const std::string& category) {
-    auto known = [](const std::string& s) { return std::find(SECTIONS.begin(), SECTIONS.end(), s) != SECTIONS.end(); };
-    if (category == "system") return category;
-    return known(section) ? section : known(category) ? category : category == "reading" ? "readers" : "tools";
+std::string sectionOf(const std::string& category) {
+    if (category == "library") return "reading";
+    return category == "system" || std::count(SECTIONS.begin(), SECTIONS.end(), category) ? category : "tools";
 }
 
 std::string menuGroup(const std::string& chosen, const std::string& category) {
