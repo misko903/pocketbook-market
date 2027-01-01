@@ -79,6 +79,7 @@ get it with the next signed catalogue). It is approved only this once: a robot f
 | <img src="catalog/icons/cr3.png" width="32" alt=""> | [CoolReader](https://github.com/dderugin/pocketbook-coolreader) | An EPUB and FB2 reader with dictionaries | Readers |
 | <img src="catalog/icons/miniflux-reader.png" width="32" alt=""> | [Miniflux Reader](https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader) | Articles from your Miniflux server | News |
 | <img src="catalog/icons/simple-news-feed.png" width="32" alt=""> | [Simple News Feed](https://github.com/GuillaumeTz/PBSimpleNewsFeed) | An RSS and Atom reader without an account | News |
+| <img src="catalog/icons/plop-reader.png" width="32" alt=""> | [Plop! reader](https://github.com/FrapiFrance/plop-reader) | Saved articles from your wallabag server | News |
 | <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audiobooks from your own server | Audio |
 | <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audiobooks from your own server, also offline and with the keys | Audio |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 everyday apps](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Notes, tasks, calendar, recipes, games and more | Notes |
@@ -213,6 +214,7 @@ katalógom). Človek ju schvaľuje len raz: jej nové vydania robot sám nájde,
 | <img src="catalog/icons/cr3.png" width="32" alt=""> | [CoolReader](https://github.com/dderugin/pocketbook-coolreader) | Čítačka EPUB a FB2 so slovníkmi | Čítačky |
 | <img src="catalog/icons/miniflux-reader.png" width="32" alt=""> | [Miniflux Reader](https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader) | Články z vášho servera Miniflux | Správy |
 | <img src="catalog/icons/simple-news-feed.png" width="32" alt=""> | [Simple News Feed](https://github.com/GuillaumeTz/PBSimpleNewsFeed) | Čítačka RSS a Atom bez účtu | Správy |
+| <img src="catalog/icons/plop-reader.png" width="32" alt=""> | [Plop! reader](https://github.com/FrapiFrance/plop-reader) | Uložené články z vášho servera wallabag | Správy |
 | <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audioknihy z vlastného servera | Audio |
 | <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audioknihy z vlastného servera, aj bez Wi-Fi a s tlačidlami | Audio |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 appiek na každý deň](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Poznámky, úlohy, kalendár, recepty, hry a ďalšie | Poznámky |
