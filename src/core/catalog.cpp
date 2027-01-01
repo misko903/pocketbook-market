@@ -133,6 +133,7 @@ bool readApp(const cJSON* j, App& a, std::string& err) {
     a.id = str(j, "id");
     a.version = str(j, "version");
     a.category = str(j, "category");
+    a.section = sectionOf(a.category);
     a.license = str(j, "license");
     a.author = str(j, "author");
     a.source = str(j, "source");
@@ -470,6 +471,13 @@ Compatibility compatibility(const App& app, const Device& device) {
         best = c;
     }
     return best;
+}
+
+const std::vector<std::string> SECTIONS = {"games", "reading", "audio", "tools"};
+
+std::string sectionOf(const std::string& category) {
+    if (category == "library") return "reading";
+    return category == "system" || std::count(SECTIONS.begin(), SECTIONS.end(), category) ? category : "tools";
 }
 
 std::string menuGroup(const std::string& chosen, const std::string& category) {

@@ -23,6 +23,12 @@ struct MenuItem {
 // The group for the entries of an application, by its menu_group ("general", "services", "games") or else its category.
 std::string menuGroup(const std::string& chosen, const std::string& category);
 
+// The categories shown to people, in this order: the lists of the market and the groups it makes in the menu of the reader.
+extern const std::vector<std::string> SECTIONS;
+// The one of them for the field "category" of the catalogue: "library" is a part of Reading, an unknown one belongs to
+// Tools, "system", the market itself, to none. Markets before 0.8.0 show "library" on its own.
+std::string sectionOf(const std::string& category);
+
 struct Build {
     std::string platform;  // "allwinner" (soft-float) or "rk3566" (hard-float)
     std::string minFirmware, maxFirmware;  // "6.8"; empty = any. The maximum includes its own sub-versions
@@ -48,7 +54,7 @@ struct Comment {  // of a user, approved by the owner of the market
 };
 
 struct App {
-    std::string id, version, category, license, author, source;
+    std::string id, version, category, section, license, author, source;
     Texts name, summary, description;
     Texts news;                       // what this version brings
     std::string icon;                 // see appicon.h; may be empty

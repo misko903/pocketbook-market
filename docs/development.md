@@ -33,7 +33,7 @@ application is a matter for its author: report it in that repository, with the c
    the others to General. The field `menu_group` of an application sets another one: `general`, `services` or `games`.
    Services is for applications that work with an online service or a server.
    With "Sort apps from the market in the menu" on, the market makes groups of its own by the `category` instead, named as
-   in the market (`arrangeOwnGroups` in `src/core/desktop.h`, kept in `data/menu_groups.json`); games stay in Games. Rules
+   in the market: Reading, Audio and Tools, `library` belongs to Reading (`arrangeOwnGroups` in `src/core/desktop.h`, kept in `data/menu_groups.json`); games stay in Games. Rules
    that keep this safe: off until switched on; groups are only added at the end, and only for entries of applications the
    market has installed; the market itself and everything of the firmware stay where they are; a menu with an unknown
    `version` is left alone. A firmware update may put the original menu back: the market then adds the entries of the

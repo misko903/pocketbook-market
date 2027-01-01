@@ -23,8 +23,8 @@ body:
     id: category
     attributes:
       label: Category
-      description: Where the market lists the application, and its category in the menu of the reader when the user lets the market sort it.
-      options: [tools, library, reading, audio, games]
+      description: Reading is for everything around books and articles, also for libraries and statistics. The market lists the application there; it is also its category in the menu of the reader when the user lets the market sort it.
+      options: [Games, Reading, Audio, Tools]
     validations:
       required: true
   - type: input

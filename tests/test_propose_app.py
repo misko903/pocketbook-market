@@ -50,6 +50,11 @@ class Propose(unittest.TestCase):
                 "kind": "zip", "to": "applications/drop/", "launcher": True, "program": "Drop.app"})
         self.assertNotIn("Only up to firmware", notes)
 
+    def test_category(self):
+        for chosen, category in ("Games", "games"), ("Reading", "reading"), ("library", "library"), ("?", "tools"):
+            with mock.patch.dict(FORM, {"Category": chosen}):
+                self.assertEqual(self.propose({"Drop.app": SOFT})[0]["category"], category)
+
     def test_program_in_a_folder(self):
         for more, start in ({}, "x/applications/"), ({"x\\a": "b"}, "x/applications/Drop.app"):
             app, _ = self.propose({"Drop.zip": package({"x/applications/Drop.app": SOFT, "x/README.md": "r", **more})})

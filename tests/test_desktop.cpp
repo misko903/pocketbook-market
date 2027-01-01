@@ -1,5 +1,6 @@
 #include "desktop.h"
 #include "test.h"
+#include "view.h"
 
 namespace {
 
@@ -46,6 +47,11 @@ TEST(menu_of_an_unexpected_shape_stays) {
 }
 
 TEST(menu_groups) {
+    CHECK_EQ(mk::sectionOf("library"), "reading");
+    CHECK_EQ(mk::sectionOf("audio"), "audio");
+    CHECK_EQ(mk::sectionOf("from the future"), "tools");
+    CHECK_EQ(mk::sectionOf("system"), "system");
+    for (const std::string& s : mk::SECTIONS) CHECK(mk::categoryName(s) != s);
     CHECK_EQ(mk::menuGroup("", "games"), "@Games");
     CHECK_EQ(mk::menuGroup("", "library"), "@Services");
     CHECK_EQ(mk::menuGroup("", "tools"), "@General");

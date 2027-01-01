@@ -19,7 +19,7 @@ For firmware 6.x. Browse, install, update and remove apps right on the reader, w
 
 - Shows only apps that suit your model and firmware, and says which ones somebody has really tried.
 - Installs an app with one tap and puts its icon into the right group in the menu of the reader: General, Services or Games. Some apps appear there only after the reader is turned off completely and on again; the market tells you so.
-- Can sort the apps from the market in that menu into categories of their own, such as Tools or Audiobooks (Settings, off by default). The same switch puts them back into the original groups.
+- Can sort the apps from the market in that menu into categories of their own, such as Reading or Tools (Settings, off by default). The same switch puts them back into the original groups.
 - Works with the keys too: Forward and Back turn pages, pictures and apps. On readers with arrows a frame shows the choice and OK confirms it.
 - Looks for new versions when you open it and updates the apps and itself. This can be switched off in the settings.
 - Searches by name, description or author, accents do not matter, and lists what is new in the catalogue and what is downloaded the most.
@@ -66,30 +66,30 @@ get it with the next signed catalogue). It is approved only this once: a robot f
 
 | | App | What it is | Category |
 |---|---|---|---|
-| <img src="catalog/icons/inkshelf.png" width="32" alt=""> | [Inkshelf](https://github.com/N-Combinator/inkshelf) | Books from OPDS catalogues and over Wi-Fi | Libraries and books |
-| <img src="catalog/icons/inktoday.png" width="32" alt=""> | [InkToday](https://github.com/0rb1ta/InkToday) | Russian books from author.today | Libraries and books |
-| <img src="catalog/icons/knihovnicek.png" width="32" alt=""> | [Knihovníček](https://github.com/misko903/knihovnicek) | E-books from Slovak and Czech libraries | Libraries and books |
-| <img src="catalog/icons/opds-client.png" width="32" alt=""> | [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Books from OPDS catalogues | Libraries and books |
-| <img src="catalog/icons/pocketbeam.png" width="32" alt=""> | [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Brings new books from your server | Libraries and books |
-| <img src="catalog/icons/pokopds.png" width="32" alt=""> | [PokOPDS](https://github.com/realcnbs/PokOPDS) | Books from OPDS catalogues, several at once | Libraries and books |
-| <img src="catalog/icons/nextcloud.png" width="32" alt=""> | [Nextcloud](https://github.com/JuanJakobo/Pocketbook-Nextcloud-Client) | Books and files from your Nextcloud | Libraries and books |
-| <img src="catalog/icons/ruslibrary.png" width="32" alt=""> | [Rus.Library](https://github.com/lis1991/RusLibrary-pbapp) | Books from OPDS, WebDAV and Russian shops | Libraries and books |
-| <img src="catalog/icons/inkrss.png" width="32" alt=""> | [InkRSS](https://github.com/0rb1ta/InkRSS) | RSS reader, also with Miniflux | Reading and articles |
-| <img src="catalog/icons/koreader.png" width="32" alt=""> | [KOReader](https://github.com/koreader/koreader) | A book reader with countless settings | Reading and articles |
-| <img src="catalog/icons/pocketbook-statistics.png" width="32" alt=""> | [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Reading time, a calendar of books and streaks | Reading and articles |
-| <img src="catalog/icons/pocketbook-storygraph.png" width="32" alt=""> | [PocketBook StoryGraph](https://github.com/Lyooth016/pocketbook-storygraph) | A reading log for StoryGraph | Reading and articles |
-| <img src="catalog/icons/pocketdeck.png" width="32" alt=""> | [Pocketdeck](https://github.com/AndreasUfert/pocketdeck) | Saved articles from a Readeck server | Reading and articles |
-| <img src="catalog/icons/reading-stats.png" width="32" alt=""> | [Reading Stats](https://github.com/Aluriak/pb-stats) | Finished books, pace and a yearly goal | Reading and articles |
-| <img src="catalog/icons/storyback.png" width="32" alt=""> | [StoryBack](https://github.com/sualci/storyback) | A recap of what you have read so far | Reading and articles |
-| <img src="catalog/icons/zim-reader.png" width="32" alt=""> | [ZIM Reader](https://github.com/JuanJakobo/Pocketbook-ZIM-Reader) | Wikipedia and other ZIM files offline | Reading and articles |
-| <img src="catalog/icons/cr3.png" width="32" alt=""> | [CoolReader](https://github.com/dderugin/pocketbook-coolreader) | An EPUB and FB2 reader with dictionaries | Reading and articles |
-| <img src="catalog/icons/miniflux-reader.png" width="32" alt=""> | [Miniflux Reader](https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader) | Articles from your Miniflux server | Reading and articles |
-| <img src="catalog/icons/simple-news-feed.png" width="32" alt=""> | [Simple News Feed](https://github.com/GuillaumeTz/PBSimpleNewsFeed) | An RSS and Atom reader without an account | Reading and articles |
-| <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audiobooks from your own server | Audiobooks |
-| <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audiobooks from your own server, also offline and with the keys | Audiobooks |
+| <img src="catalog/icons/inkshelf.png" width="32" alt=""> | [Inkshelf](https://github.com/N-Combinator/inkshelf) | Books from OPDS catalogues and over Wi-Fi | Reading |
+| <img src="catalog/icons/inktoday.png" width="32" alt=""> | [InkToday](https://github.com/0rb1ta/InkToday) | Russian books from author.today | Reading |
+| <img src="catalog/icons/knihovnicek.png" width="32" alt=""> | [Knihovníček](https://github.com/misko903/knihovnicek) | E-books from Slovak and Czech libraries | Reading |
+| <img src="catalog/icons/opds-client.png" width="32" alt=""> | [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Books from OPDS catalogues | Reading |
+| <img src="catalog/icons/pocketbeam.png" width="32" alt=""> | [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Brings new books from your server | Reading |
+| <img src="catalog/icons/pokopds.png" width="32" alt=""> | [PokOPDS](https://github.com/realcnbs/PokOPDS) | Books from OPDS catalogues, several at once | Reading |
+| <img src="catalog/icons/nextcloud.png" width="32" alt=""> | [Nextcloud](https://github.com/JuanJakobo/Pocketbook-Nextcloud-Client) | Books and files from your Nextcloud | Tools |
+| <img src="catalog/icons/ruslibrary.png" width="32" alt=""> | [Rus.Library](https://github.com/lis1991/RusLibrary-pbapp) | Books from OPDS, WebDAV and Russian shops | Reading |
+| <img src="catalog/icons/inkrss.png" width="32" alt=""> | [InkRSS](https://github.com/0rb1ta/InkRSS) | RSS reader, also with Miniflux | Reading |
+| <img src="catalog/icons/koreader.png" width="32" alt=""> | [KOReader](https://github.com/koreader/koreader) | A book reader with countless settings | Reading |
+| <img src="catalog/icons/pocketbook-statistics.png" width="32" alt=""> | [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Reading time, a calendar of books and streaks | Reading |
+| <img src="catalog/icons/pocketbook-storygraph.png" width="32" alt=""> | [PocketBook StoryGraph](https://github.com/Lyooth016/pocketbook-storygraph) | A reading log for StoryGraph | Reading |
+| <img src="catalog/icons/pocketdeck.png" width="32" alt=""> | [Pocketdeck](https://github.com/AndreasUfert/pocketdeck) | Saved articles from a Readeck server | Reading |
+| <img src="catalog/icons/reading-stats.png" width="32" alt=""> | [Reading Stats](https://github.com/Aluriak/pb-stats) | Finished books, pace and a yearly goal | Reading |
+| <img src="catalog/icons/storyback.png" width="32" alt=""> | [StoryBack](https://github.com/sualci/storyback) | A recap of what you have read so far | Reading |
+| <img src="catalog/icons/zim-reader.png" width="32" alt=""> | [ZIM Reader](https://github.com/JuanJakobo/Pocketbook-ZIM-Reader) | Wikipedia and other ZIM files offline | Reading |
+| <img src="catalog/icons/cr3.png" width="32" alt=""> | [CoolReader](https://github.com/dderugin/pocketbook-coolreader) | An EPUB and FB2 reader with dictionaries | Reading |
+| <img src="catalog/icons/miniflux-reader.png" width="32" alt=""> | [Miniflux Reader](https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader) | Articles from your Miniflux server | Reading |
+| <img src="catalog/icons/simple-news-feed.png" width="32" alt=""> | [Simple News Feed](https://github.com/GuillaumeTz/PBSimpleNewsFeed) | An RSS and Atom reader without an account | Reading |
+| <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audiobooks from your own server | Audio |
+| <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audiobooks from your own server, also offline and with the keys | Audio |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 everyday apps](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Notes, tasks, calendar, recipes, games and more | Tools |
 | <img src="catalog/icons/easy-connect.png" width="32" alt=""> | [Easy Connect](https://github.com/dderugin/pocketbook-easy-connect) | Files on the reader from a browser over Wi-Fi | Tools |
-| <img src="catalog/icons/betterstats.png" width="32" alt=""> | [BetterStats](https://github.com/nikljuel/better-stats) | Reading statistics | Tools |
+| <img src="catalog/icons/betterstats.png" width="32" alt=""> | [BetterStats](https://github.com/nikljuel/better-stats) | Reading statistics | Reading |
 | <img src="catalog/icons/hassframe.png" width="32" alt=""> | [hassframe](https://github.com/gtedriver81/pocketbook-hass) | A display for Home Assistant | Tools |
 | <img src="catalog/icons/inkcanvas.png" width="32" alt=""> | [InkCanvas](https://github.com/alhussein-jamil/InkCanvas) | Writing and drawing with the pen, for InkPad One | Tools |
 | <img src="catalog/icons/inkcommander.png" width="32" alt=""> | [Ink Commander](https://github.com/misko903/ink-commander) | File manager with two panels | Tools |
@@ -98,10 +98,10 @@ get it with the next signed catalogue). It is approved only this once: a robot f
 | <img src="catalog/icons/pocketchat.png" width="32" alt=""> | [PocketChat](https://github.com/T3XMK2/PocketChat) | Chat with AI characters on your own server | Tools |
 | <img src="catalog/icons/pocketflow.png" width="32" alt=""> | [PocketFlow](https://github.com/ealol2142/PocketFlow) | Transfer books over Wi-Fi in your browser | Tools |
 | <img src="catalog/icons/remoteink.png" width="32" alt=""> | [RemoteInk](https://github.com/borzunov/remoteink) | The reader as a monitor of a Linux computer | Tools |
-| <img src="catalog/icons/songbook.png" width="32" alt=""> | [Songbook](https://github.com/MichaelMraka/songbook) | An offline songbook with chords | Tools |
+| <img src="catalog/icons/songbook.png" width="32" alt=""> | [Songbook](https://github.com/MichaelMraka/songbook) | An offline songbook with chords | Audio |
 | <img src="catalog/icons/taranis.png" width="32" alt=""> | [Taranis](https://github.com/orontee/taranis) | The weather where you are | Tools |
 | <img src="catalog/icons/teleink.png" width="32" alt=""> | [Teleink](https://github.com/logo-ua/teleink) | An unofficial client for Telegram | Tools |
-| <img src="catalog/icons/tutti.png" width="32" alt=""> | [Tutti](https://github.com/kastl0525/tutti) | Sheet music for brass bands | Tools |
+| <img src="catalog/icons/tutti.png" width="32" alt=""> | [Tutti](https://github.com/kastl0525/tutti) | Sheet music for brass bands | Audio |
 | <img src="catalog/icons/pb-terminal.png" width="32" alt=""> | [Terminal](https://github.com/CatInBeard/pb-terminal) | A Linux command line for advanced users | Tools |
 | <img src="catalog/icons/game2048.png" width="32" alt=""> | [2048](https://github.com/esix/2048-pocketbook) | Join equal numbers up to 2048 | Games |
 | <img src="catalog/icons/brogue.png" width="32" alt=""> | [Brogue](https://github.com/misko903/brogue-pocketbook) | A dungeon that is different every time | Games |
@@ -206,30 +206,30 @@ katalógom). Človek ju schvaľuje len raz: jej nové vydania robot sám nájde,
 
 | | Appka | Čo to je | Kategória |
 |---|---|---|---|
-| <img src="catalog/icons/inkshelf.png" width="32" alt=""> | [Inkshelf](https://github.com/N-Combinator/inkshelf) | Knihy z OPDS katalógov a prenos cez Wi-Fi | Knižnice a knihy |
-| <img src="catalog/icons/inktoday.png" width="32" alt=""> | [InkToday](https://github.com/0rb1ta/InkToday) | Ruské knihy z portálu author.today | Knižnice a knihy |
-| <img src="catalog/icons/knihovnicek.png" width="32" alt=""> | [Knihovníček](https://github.com/misko903/knihovnicek) | E-knihy zo slovenských a českých knižníc | Knižnice a knihy |
-| <img src="catalog/icons/opds-client.png" width="32" alt=""> | [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Knihy z katalógov OPDS | Knižnice a knihy |
-| <img src="catalog/icons/pocketbeam.png" width="32" alt=""> | [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Sťahuje nové knihy z vášho servera | Knižnice a knihy |
-| <img src="catalog/icons/pokopds.png" width="32" alt=""> | [PokOPDS](https://github.com/realcnbs/PokOPDS) | Knihy z OPDS katalógov, aj viac naraz | Knižnice a knihy |
-| <img src="catalog/icons/nextcloud.png" width="32" alt=""> | [Nextcloud](https://github.com/JuanJakobo/Pocketbook-Nextcloud-Client) | Knihy a súbory z vášho Nextcloudu | Knižnice a knihy |
-| <img src="catalog/icons/ruslibrary.png" width="32" alt=""> | [Rus.Library](https://github.com/lis1991/RusLibrary-pbapp) | Knihy z OPDS, WebDAV a ruských obchodov | Knižnice a knihy |
-| <img src="catalog/icons/inkrss.png" width="32" alt=""> | [InkRSS](https://github.com/0rb1ta/InkRSS) | Čítačka RSS, aj s Minifluxom | Čítanie a články |
-| <img src="catalog/icons/koreader.png" width="32" alt=""> | [KOReader](https://github.com/koreader/koreader) | Čítačka kníh s množstvom nastavení | Čítanie a články |
-| <img src="catalog/icons/pocketbook-statistics.png" width="32" alt=""> | [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Čas čítania, kalendár kníh a séria dní | Čítanie a články |
-| <img src="catalog/icons/pocketbook-storygraph.png" width="32" alt=""> | [PocketBook StoryGraph](https://github.com/Lyooth016/pocketbook-storygraph) | Denník čítania pre StoryGraph | Čítanie a články |
-| <img src="catalog/icons/pocketdeck.png" width="32" alt=""> | [Pocketdeck](https://github.com/AndreasUfert/pocketdeck) | Uložené články zo servera Readeck | Čítanie a články |
-| <img src="catalog/icons/storyback.png" width="32" alt=""> | [StoryBack](https://github.com/sualci/storyback) | Zhrnie, čo ste v knihe už prečítali | Čítanie a články |
-| <img src="catalog/icons/zim-reader.png" width="32" alt=""> | [ZIM Reader](https://github.com/JuanJakobo/Pocketbook-ZIM-Reader) | Wikipédia a iné súbory ZIM bez internetu | Čítanie a články |
-| <img src="catalog/icons/reading-stats.png" width="32" alt=""> | [Štatistiky čítania](https://github.com/Aluriak/pb-stats) | Prečítané knihy, tempo a ročný cieľ | Čítanie a články |
-| <img src="catalog/icons/cr3.png" width="32" alt=""> | [CoolReader](https://github.com/dderugin/pocketbook-coolreader) | Čítačka EPUB a FB2 so slovníkmi | Čítanie a články |
-| <img src="catalog/icons/miniflux-reader.png" width="32" alt=""> | [Miniflux Reader](https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader) | Články z vášho servera Miniflux | Čítanie a články |
-| <img src="catalog/icons/simple-news-feed.png" width="32" alt=""> | [Simple News Feed](https://github.com/GuillaumeTz/PBSimpleNewsFeed) | Čítačka RSS a Atom bez účtu | Čítanie a články |
-| <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audioknihy z vlastného servera | Audioknihy |
-| <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audioknihy z vlastného servera, aj bez Wi-Fi a s tlačidlami | Audioknihy |
+| <img src="catalog/icons/inkshelf.png" width="32" alt=""> | [Inkshelf](https://github.com/N-Combinator/inkshelf) | Knihy z OPDS katalógov a prenos cez Wi-Fi | Čítanie |
+| <img src="catalog/icons/inktoday.png" width="32" alt=""> | [InkToday](https://github.com/0rb1ta/InkToday) | Ruské knihy z portálu author.today | Čítanie |
+| <img src="catalog/icons/knihovnicek.png" width="32" alt=""> | [Knihovníček](https://github.com/misko903/knihovnicek) | E-knihy zo slovenských a českých knižníc | Čítanie |
+| <img src="catalog/icons/opds-client.png" width="32" alt=""> | [OPDS Client](https://github.com/j2robin/Pocketbook-OPDSClient) | Knihy z katalógov OPDS | Čítanie |
+| <img src="catalog/icons/pocketbeam.png" width="32" alt=""> | [pocketbeam](https://github.com/haraldpdl/pocketbeam) | Sťahuje nové knihy z vášho servera | Čítanie |
+| <img src="catalog/icons/pokopds.png" width="32" alt=""> | [PokOPDS](https://github.com/realcnbs/PokOPDS) | Knihy z OPDS katalógov, aj viac naraz | Čítanie |
+| <img src="catalog/icons/nextcloud.png" width="32" alt=""> | [Nextcloud](https://github.com/JuanJakobo/Pocketbook-Nextcloud-Client) | Knihy a súbory z vášho Nextcloudu | Nástroje |
+| <img src="catalog/icons/ruslibrary.png" width="32" alt=""> | [Rus.Library](https://github.com/lis1991/RusLibrary-pbapp) | Knihy z OPDS, WebDAV a ruských obchodov | Čítanie |
+| <img src="catalog/icons/inkrss.png" width="32" alt=""> | [InkRSS](https://github.com/0rb1ta/InkRSS) | Čítačka RSS, aj s Minifluxom | Čítanie |
+| <img src="catalog/icons/koreader.png" width="32" alt=""> | [KOReader](https://github.com/koreader/koreader) | Čítačka kníh s množstvom nastavení | Čítanie |
+| <img src="catalog/icons/pocketbook-statistics.png" width="32" alt=""> | [PocketBook Statistics](https://github.com/winst0niuss/pocketbook-statistics) | Čas čítania, kalendár kníh a séria dní | Čítanie |
+| <img src="catalog/icons/pocketbook-storygraph.png" width="32" alt=""> | [PocketBook StoryGraph](https://github.com/Lyooth016/pocketbook-storygraph) | Denník čítania pre StoryGraph | Čítanie |
+| <img src="catalog/icons/pocketdeck.png" width="32" alt=""> | [Pocketdeck](https://github.com/AndreasUfert/pocketdeck) | Uložené články zo servera Readeck | Čítanie |
+| <img src="catalog/icons/storyback.png" width="32" alt=""> | [StoryBack](https://github.com/sualci/storyback) | Zhrnie, čo ste v knihe už prečítali | Čítanie |
+| <img src="catalog/icons/zim-reader.png" width="32" alt=""> | [ZIM Reader](https://github.com/JuanJakobo/Pocketbook-ZIM-Reader) | Wikipédia a iné súbory ZIM bez internetu | Čítanie |
+| <img src="catalog/icons/reading-stats.png" width="32" alt=""> | [Štatistiky čítania](https://github.com/Aluriak/pb-stats) | Prečítané knihy, tempo a ročný cieľ | Čítanie |
+| <img src="catalog/icons/cr3.png" width="32" alt=""> | [CoolReader](https://github.com/dderugin/pocketbook-coolreader) | Čítačka EPUB a FB2 so slovníkmi | Čítanie |
+| <img src="catalog/icons/miniflux-reader.png" width="32" alt=""> | [Miniflux Reader](https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader) | Články z vášho servera Miniflux | Čítanie |
+| <img src="catalog/icons/simple-news-feed.png" width="32" alt=""> | [Simple News Feed](https://github.com/GuillaumeTz/PBSimpleNewsFeed) | Čítačka RSS a Atom bez účtu | Čítanie |
+| <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audioknihy z vlastného servera | Audio |
+| <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audioknihy z vlastného servera, aj bez Wi-Fi a s tlačidlami | Audio |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 appiek na každý deň](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Poznámky, úlohy, kalendár, recepty, hry a ďalšie | Nástroje |
 | <img src="catalog/icons/easy-connect.png" width="32" alt=""> | [Easy Connect](https://github.com/dderugin/pocketbook-easy-connect) | Súbory v čítačke cez prehliadač a Wi-Fi | Nástroje |
-| <img src="catalog/icons/betterstats.png" width="32" alt=""> | [BetterStats](https://github.com/nikljuel/better-stats) | Štatistiky čítania | Nástroje |
+| <img src="catalog/icons/betterstats.png" width="32" alt=""> | [BetterStats](https://github.com/nikljuel/better-stats) | Štatistiky čítania | Čítanie |
 | <img src="catalog/icons/hassframe.png" width="32" alt=""> | [hassframe](https://github.com/gtedriver81/pocketbook-hass) | Displej pre Home Assistant | Nástroje |
 | <img src="catalog/icons/inkcanvas.png" width="32" alt=""> | [InkCanvas](https://github.com/alhussein-jamil/InkCanvas) | Písanie a kreslenie perom, pre InkPad One | Nástroje |
 | <img src="catalog/icons/inkcommander.png" width="32" alt=""> | [Ink Commander](https://github.com/misko903/ink-commander) | Správca súborov s dvoma panelmi | Nástroje |
@@ -238,10 +238,10 @@ katalógom). Človek ju schvaľuje len raz: jej nové vydania robot sám nájde,
 | <img src="catalog/icons/pocketchat.png" width="32" alt=""> | [PocketChat](https://github.com/T3XMK2/PocketChat) | Rozhovory s AI postavami cez vlastný server | Nástroje |
 | <img src="catalog/icons/pocketflow.png" width="32" alt=""> | [PocketFlow](https://github.com/ealol2142/PocketFlow) | Prenos kníh cez Wi-Fi v prehliadači | Nástroje |
 | <img src="catalog/icons/remoteink.png" width="32" alt=""> | [RemoteInk](https://github.com/borzunov/remoteink) | Čítačka ako monitor počítača s Linuxom | Nástroje |
-| <img src="catalog/icons/songbook.png" width="32" alt=""> | [Songbook](https://github.com/MichaelMraka/songbook) | Spevník s akordmi, aj bez internetu | Nástroje |
+| <img src="catalog/icons/songbook.png" width="32" alt=""> | [Songbook](https://github.com/MichaelMraka/songbook) | Spevník s akordmi, aj bez internetu | Audio |
 | <img src="catalog/icons/taranis.png" width="32" alt=""> | [Taranis](https://github.com/orontee/taranis) | Počasie pre vaše miesto | Nástroje |
 | <img src="catalog/icons/teleink.png" width="32" alt=""> | [Teleink](https://github.com/logo-ua/teleink) | Neoficiálny klient pre Telegram | Nástroje |
-| <img src="catalog/icons/tutti.png" width="32" alt=""> | [Tutti](https://github.com/kastl0525/tutti) | Noty pre dychovú hudbu | Nástroje |
+| <img src="catalog/icons/tutti.png" width="32" alt=""> | [Tutti](https://github.com/kastl0525/tutti) | Noty pre dychovú hudbu | Audio |
 | <img src="catalog/icons/pb-terminal.png" width="32" alt=""> | [Terminál](https://github.com/CatInBeard/pb-terminal) | Príkazový riadok Linuxu pre skúsených | Nástroje |
 | <img src="catalog/icons/game2048.png" width="32" alt=""> | [2048](https://github.com/esix/2048-pocketbook) | Spájajte rovnaké čísla až po 2048 | Hry |
 | <img src="catalog/icons/brogue.png" width="32" alt=""> | [Brogue](https://github.com/misko903/brogue-pocketbook) | Podzemie, ktoré je zakaždým iné | Hry |

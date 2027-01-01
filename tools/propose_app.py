@@ -241,7 +241,7 @@ def prepare(form, notes):
     assets = [a for a in release["assets"] if re.search(r"\.(zip|tar\.gz|tgz|app)$", a["name"], re.I) and a["size"] <= MAX_PACKAGE]
     # packages for other systems are common; those that name PocketBook go first
     assets.sort(key=lambda a: (not re.search(r"pocketbook|pb\d|b288|rk3566|inkpad|\.app$", a["name"], re.I), a["name"]))
-    category = form.get("Category", "")
+    category = form.get("Category", "").lower()
     category = category if category in CATEGORIES else "tools"
     builds, programs, seen, app_id, main, icon_notes = [], [], set(), "", "", []
     for asset in assets[:8]:

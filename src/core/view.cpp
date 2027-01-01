@@ -41,7 +41,7 @@ int pagerBottom(int top, int screenBottom, int footerHeight, int rowHeight, int 
 }
 
 int searchRank(const App& app, const std::string& query, const std::string& lang) {
-    std::string names = app.id, rest = categoryName(app.category) + " " + app.author;
+    std::string names = app.id, rest = categoryName(app.section) + " " + app.author;
     for (const auto& n : app.name) names += " " + n.second;
     for (const std::string& l : {lang, std::string("en")}) rest += " " + pick(app.summary, l) + " " + pick(app.description, l);
     names = foldText(names);

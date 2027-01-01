@@ -23,6 +23,10 @@ class Site(unittest.TestCase):
         self.assertIn("<b>1,234</b> downloads", row)
         self.assertIn("<dd>5.0 of 5 (1 rating)</dd>", make_site.row(APP, {}, {}, {"stars": [0, 0, 0, 0, 1]}))
 
+    def test_category(self):
+        for category, shown in ("tools", "tools"), ("library", "reading"), ("games", "games"), ("from the future", "tools"):
+            self.assertIn(f'data-category="{shown}"', make_site.row({**APP, "category": category}, {}, {}, {}))
+
     def test_row_without_stars(self):
         row = make_site.row(APP, {}, {}, {})
         self.assertIn('data-rating="0" data-ratings="0"', row)
