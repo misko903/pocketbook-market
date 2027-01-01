@@ -23,6 +23,21 @@ struct MenuItem {
 // The group for the entries of an application, by its menu_group ("general", "services", "games") or else its category.
 std::string menuGroup(const std::string& chosen, const std::string& category);
 
+// The categories shown to people, in this order: the lists of the market and the groups it makes in the menu of the reader.
+// They are in the field "section" of the catalogue. The older field "category" stays as it was: the markets before 0.8.0
+// know only its values and would leave an application with another one out of their lists.
+extern const std::vector<std::string> SECTIONS;
+// The section of an application; a missing or unknown one follows from its category. "system" for the market itself.
+std::string sectionOf(const std::string& section, const std::string& category);
+
+// Nine groups would be too many in the menu of the reader, most of them with one application. So the market makes only
+// these there, each of several sections; "title" is the key of its text. Games stay in the group of the firmware.
+struct MenuSections {
+    const char* title;
+    std::vector<std::string> sections;
+};
+extern const std::vector<MenuSections> MENU_SECTIONS;
+
 struct Build {
     std::string platform;  // "allwinner" (soft-float) or "rk3566" (hard-float)
     std::string minFirmware, maxFirmware;  // "6.8"; empty = any. The maximum includes its own sub-versions
@@ -48,7 +63,7 @@ struct Comment {  // of a user, approved by the owner of the market
 };
 
 struct App {
-    std::string id, version, category, license, author, source;
+    std::string id, version, category, section, license, author, source;
     Texts name, summary, description;
     Texts news;                       // what this version brings
     std::string icon;                 // see appicon.h; may be empty

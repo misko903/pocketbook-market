@@ -61,7 +61,7 @@ std::string catalogDate(long long serial);
 // "2026.12.7 (25. 12. 2026 14:10)", or only the date.
 std::string catalogName(const Catalog& c);
 std::string sizeText(long long bytes);  // "850 kB", "12,3 MB"
-std::string categoryName(const std::string& category);
+std::string categoryName(const std::string& section);
 // The languages of an application by their own names: own is the current one, "" when it is not among them; others are at
 // most max of the rest, the widespread ones first, and the number of those left out: "English, Deutsch +50".
 struct Languages {

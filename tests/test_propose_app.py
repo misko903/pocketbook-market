@@ -50,6 +50,19 @@ class Propose(unittest.TestCase):
                 "kind": "zip", "to": "applications/drop/", "launcher": True, "program": "Drop.app"})
         self.assertNotIn("Only up to firmware", notes)
 
+    def test_category(self):
+        for chosen, section, category in (("Files", "files", "tools"), ("News", "news", "reading"), ("Games", "games", "games"),
+                                          ("reading", "readers", "reading"), ("audio", "audio", "audio"), ("?", "tools", "tools")):
+            with mock.patch.dict(FORM, {"Category": chosen}):
+                app, _ = self.propose({"Drop.app": SOFT})
+            self.assertEqual((app["section"], app["category"]), (section, category))
+
+    def test_the_form_offers_all_the_sections(self):
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, ".github", "ISSUE_TEMPLATE", "appka.yml"), encoding="utf-8") as f:
+            self.assertIn("options: [" + ", ".join(propose_app.SECTIONS) + "]", f.read())
+        self.assertEqual(set(propose_app.DRAWN), set(propose_app.SECTIONS.values()))
+
     def test_program_in_a_folder(self):
         for more, start in ({}, "x/applications/"), ({"x\\a": "b"}, "x/applications/Drop.app"):
             app, _ = self.propose({"Drop.zip": package({"x/applications/Drop.app": SOFT, "x/README.md": "r", **more})})

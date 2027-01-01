@@ -35,7 +35,7 @@ TEST(letters_without_accents) {
 TEST(search_in_the_catalogue) {
     mk::App a;
     a.id = "knihovnicek";
-    a.category = "library";
+    a.category = a.section = "library";
     a.author = "Anna";
     a.name = {{"en", "Knihovníček"}};
     a.summary = {{"en", "Library loans"}, {"sk", "Výpožičky z knižnice"}};

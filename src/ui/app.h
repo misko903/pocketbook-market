@@ -156,7 +156,7 @@ private:
     void prepareFiles();  // certificates and icons of the market, its own entry in the menu
     // change, then the own groups when they are on, else those made before go away.
     bool changeMenu(const std::function<bool(const std::string&, std::string&)>& change);
-    std::vector<OwnGroup> wantedGroups() const;  // the installed applications by their category in the catalogue
+    std::vector<OwnGroup> wantedGroups() const;  // the installed applications by their section in the catalogue
     void setOwnGroups(bool on);  // stores it and changes the menu
     bool askRestoreGroups();  // after the firmware has put its original menu back; false when there are none
 

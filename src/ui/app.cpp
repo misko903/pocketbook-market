@@ -60,7 +60,6 @@ const std::string OFFERED_PATH = CONFIG + "/list_offered";  // the installation 
 const char* const APP_LIST = "/PB Community Market apps.list";  // in the root, for USB; a .txt would be among the books
 const std::string SHOTS = CONFIG + "/shots";           // screenshots seen so far, named by their SHA-256
 const long MAX_LOG = 256 * 1024;
-const char* const CATEGORIES[] = {"library", "reading", "audio", "tools", "games", "system"};
 
 // Pages with games made for electronic ink, opened in the browser of the reader.
 const struct {
@@ -72,12 +71,16 @@ const struct {
     {"e-ink CLUB", "https://e-ink.club/", "web_eink_club"},
 };
 
-Icon categoryIcon(const std::string& category) {
-    return category == "library"   ? Icon::Library
-           : category == "reading" ? Icon::Reading
-           : category == "audio"   ? Icon::Audio
-           : category == "games"   ? Icon::Games
-                                   : Icon::Tools;
+Icon categoryIcon(const std::string& section) {
+    return section == "library"   ? Icon::Library
+           : section == "readers" ? Icon::Reading
+           : section == "news"    ? Icon::Newspaper
+           : section == "stats"   ? Icon::Popular
+           : section == "audio"   ? Icon::Audio
+           : section == "files"   ? Icon::Folder
+           : section == "notes"   ? Icon::Notes
+           : section == "games"   ? Icon::Games
+                                  : Icon::Tools;
 }
 
 
@@ -450,7 +453,7 @@ std::vector<const App*> Ui::filtered(Filter f, const std::string& category) cons
         if (rank < 0) continue;
         const State s = matters ? stateOf(a) : State::None;
         const bool fits = offered(s, c);
-        if ((f == Filter::All && fits) || (f == Filter::Category && fits && a.category == category) ||
+        if ((f == Filter::All && fits) || (f == Filter::Category && fits && a.section == category) ||
             (f == Filter::Unsuitable && !fits) || (f == Filter::Updates && s == State::Update && c.build) ||
             (f == Filter::Installed && s != State::None) || (f == Filter::News && fits && a.added) ||
             (f == Filter::Popular && fits && a.downloads && a.id != MARKET_ID) || f == Filter::Search)
@@ -541,8 +544,7 @@ void Ui::buildRows() {
         const int unseen = unseenNews(news);
         if (!news.empty()) rows_.push_back({T("whats_new"), "", Icon::New, list(Filter::News, ""), "", -1, "", unseen ? unseen : -1, true});
         add(T("all_apps"), Icon::Apps, Filter::All, "", true);
-        for (const char* c : CATEGORIES)
-            if (std::string(c) != "system") add(categoryName(c), categoryIcon(c), Filter::Category, c, false);
+        for (const std::string& s : SECTIONS) add(categoryName(s), categoryIcon(s), Filter::Category, s, false);
         add(T("installed_apps"), Icon::Check, Filter::Installed, "", true);
     } else if (screen_ == Screen::More) {
         rows_.push_back({T("add_app"), T("add_app_sub"), Icon::Plus, [this] { showAddress(T("add_app_text"), addAppUrl()); }, ""});
@@ -1916,11 +1918,11 @@ bool Ui::changeMenu(const std::function<bool(const std::string&, std::string&)>&
 std::vector<OwnGroup> Ui::wantedGroups() const {
     std::vector<OwnGroup> out;
     if (!own_.on) return out;
-    for (const std::string category : {"library", "reading", "audio", "tools"}) {  // the firmware has a group for games
-        OwnGroup group = {categoryName(category), {}};
+    for (const MenuSections& menu : MENU_SECTIONS) {
+        OwnGroup group = {T(menu.title), {}};
         for (const auto& r : installer_.installed()) {
             const App* app = catalog_.find(r.first);
-            if (app && app->id != MARKET_ID && app->category == category)
+            if (app && app->id != MARKET_ID && std::count(menu.sections.begin(), menu.sections.end(), app->section))
                 group.apps.insert(group.apps.end(), r.second.menu.begin(), r.second.menu.end());
         }
         if (!group.apps.empty()) out.push_back(group);
