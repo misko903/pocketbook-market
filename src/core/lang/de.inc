@@ -97,7 +97,7 @@
 {"works_undoing", "Bestätigung wird zurückgenommen…"},
 {"works_undone", "Die Bestätigung wurde zurückgenommen. Bei den anderen verschwindet sie in etwa einer Stunde."},
 {"confirmed_on", "Bestätigt auf"},
-{"no_reviews", "Noch keine Bewertungen"},
+{"no_reviews", "Noch keine Kommentare"},
 {"works_ask", "Bestätigen, dass %s auf %s läuft?\n\nName und Version der App, Modell und Firmware werden über den Dienst ntfy.sh gesendet und sind öffentlich. Ihr Name wird nicht gesendet."},
 {"works_send", "Bestätigen"},
 {"works_sending", "Bestätigung wird gesendet…"},

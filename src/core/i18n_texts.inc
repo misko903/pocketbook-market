@@ -118,7 +118,7 @@
 {"works_undoing", "Taking the confirmation back…", "Potvrzení se ruší…", "Potvrdenie sa ruší…"},
 {"works_undone", "The confirmation was taken back. It disappears for the others within about an hour.", "Potvrzení je zrušené. Ostatním zmizí asi do hodiny.", "Potvrdenie je zrušené. Ostatným zmizne asi do hodiny."},
 {"confirmed_on", "Confirmed on", "Potvrzeno na", "Potvrdené na"},
-{"no_reviews", "No reviews yet", "Zatím žádná hodnocení", "Zatiaľ žiadne hodnotenia"},
+{"no_reviews", "No comments yet", "Zatím žádné komentáře", "Zatiaľ žiadne komentáre"},
 {"works_ask", "Confirm that %s works on %s?\n\nThe name and version of the app, the model and the firmware are sent through the service ntfy.sh and are public. Your name is not sent.", "Potvrdit, že %s funguje na %s?\n\nPřes službu ntfy.sh se odešle název a verze aplikace, model a firmware. Tyto údaje jsou veřejné, vaše jméno se neposílá.", "Potvrdiť, že %s funguje na %s?\n\nCez službu ntfy.sh sa odošle názov a verzia appky, model a firmvér. Tieto údaje sú verejné, vaše meno sa neposiela."},
 {"works_send", "Confirm", "Potvrdit", "Potvrdiť"},
 {"works_sending", "Sending the confirmation…", "Odesílá se potvrzení…", "Odosiela sa potvrdenie…"},

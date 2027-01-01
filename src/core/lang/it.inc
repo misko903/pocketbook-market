@@ -97,7 +97,7 @@
 {"works_undoing", "Ritiro della conferma…"},
 {"works_undone", "La conferma è stata ritirata. Per gli altri sparirà entro circa un’ora."},
 {"confirmed_on", "Confermato su"},
-{"no_reviews", "Ancora nessuna recensione"},
+{"no_reviews", "Ancora nessun commento"},
 {"works_ask", "Confermare che %s funziona su %s?\n\nNome e versione dell’app, modello e firmware vengono inviati tramite il servizio ntfy.sh e sono pubblici. Il suo nome non viene inviato."},
 {"works_send", "Conferma"},
 {"works_sending", "Invio della conferma…"},

@@ -97,7 +97,7 @@
 {"works_undoing", "Retirando la confirmación…"},
 {"works_undone", "La confirmación se ha retirado. Para los demás desaparecerá en una hora aproximadamente."},
 {"confirmed_on", "Confirmado en"},
-{"no_reviews", "Aún no hay opiniones"},
+{"no_reviews", "Aún no hay comentarios"},
 {"works_ask", "¿Confirmar que %s funciona en %s?\n\nEl nombre y la versión de la app, el modelo y el firmware se envían por el servicio ntfy.sh y son públicos. Su nombre no se envía."},
 {"works_send", "Confirmar"},
 {"works_sending", "Enviando la confirmación…"},

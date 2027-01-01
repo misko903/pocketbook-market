@@ -97,7 +97,7 @@
 {"works_undoing", "Annulation de la confirmation…"},
 {"works_undone", "La confirmation est annulée. Elle disparaîtra chez les autres d’ici une heure environ."},
 {"confirmed_on", "Confirmé sur"},
-{"no_reviews", "Aucun avis pour l’instant"},
+{"no_reviews", "Aucun commentaire pour l’instant"},
 {"works_ask", "Confirmer que %s fonctionne sur %s ?\n\nLe nom et la version de l’app, le modèle et le micrologiciel sont envoyés par le service ntfy.sh et sont publics. Votre nom n’est pas envoyé."},
 {"works_send", "Confirmer"},
 {"works_sending", "Envoi de la confirmation…"},
