@@ -1,11 +1,11 @@
 {
-  "version": "0.7.1",
-  "sk": "Súbory Marketu sa už nezobrazujú medzi knihami čítačky.",
-  "cs": "Soubory Marketu se už nezobrazují mezi knihami čtečky.",
-  "en": "The files of the market no longer show up among the books of the reader.",
-  "de": "Die Dateien des Marktes erscheinen nicht mehr unter den Büchern des Readers.",
-  "pl": "Pliki Marketu nie pojawiają się już wśród książek czytnika.",
-  "fr": "Les fichiers du Market n’apparaissent plus parmi les livres de la liseuse.",
-  "es": "Los archivos del Market ya no aparecen entre los libros del lector.",
-  "it": "I file del Market non compaiono più tra i libri del lettore."
+  "version": "0.7.2",
+  "sk": "Licencie a návody appiek z marketu sa už nezobrazujú medzi knihami čítačky, ani tie nainštalované predtým.",
+  "cs": "Licence a návody aplikací z marketu se už nezobrazují mezi knihami čtečky, ani ty nainstalované dříve.",
+  "en": "Licences and manuals of apps from the market no longer show up among the books of the reader, not even those installed before.",
+  "de": "Lizenzen und Anleitungen der Apps aus dem Markt erscheinen nicht mehr unter den Büchern des Readers, auch früher installierte nicht.",
+  "pl": "Licencje i instrukcje aplikacji z marketu nie pojawiają się już wśród książek czytnika, także te zainstalowane wcześniej.",
+  "fr": "Les licences et notices des applis du market n’apparaissent plus parmi les livres de la liseuse, même celles déjà installées.",
+  "es": "Las licencias y los manuales de las aplicaciones del market ya no aparecen entre los libros del lector, tampoco los instalados antes.",
+  "it": "Licenze e manuali delle app del market non compaiono più tra i libri del lettore, nemmeno quelli installati prima."
 }

@@ -128,6 +128,21 @@ void Installer::load() {
     }
 }
 
+void Installer::hidePapers() {
+    bool changed = false;
+    for (auto& e : records_)
+        for (std::string& f : e.second.files) {
+            const std::string to = besideBooks(f);
+            if (to == f || f == e.second.main) continue;
+            // when the power went off before the list was written, the file has its new name already
+            if (fileExistsOnDisk(abs(to)) ? fileExistsOnDisk(abs(f)) : std::rename(abs(f).c_str(), abs(to).c_str()) != 0) continue;
+            f = to;
+            changed = true;
+        }
+    std::string err;
+    if (changed) save(err);
+}
+
 bool Installer::save(std::string& err) const {
     Json root(cJSON_CreateObject(), cJSON_Delete);
     for (const auto& e : records_) {

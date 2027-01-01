@@ -150,6 +150,20 @@ bool wanted(const std::string& from, std::string& path) {
 
 }  // namespace
 
+std::string besideBooks(const std::string& path) {
+    if (!startsWith(path, "applications/")) return path;
+    const size_t dot = path.find_last_of('.'), slash = path.find_last_of('/');
+    if (dot == std::string::npos || dot < slash) return path;
+    const std::string low = toLower(path), end = low.substr(dot + 1), name = low.substr(slash + 1);
+    if (end != "txt" && end != "html" && end != "htm" && end != "rtf" && end != "pdf") return path;
+    // a licence is known by its folder too: licenses/GPL-3.0.txt
+    bool paper = low.find("license") != std::string::npos || low.find("licence") != std::string::npos;
+    for (const char* word : {"copying", "notice", "readme", "changelog", "ofl"})
+        paper = paper || name.compare(0, std::string(word).size(), word) == 0;
+    paper = paper || name.find("notices.") != std::string::npos || name.find("-ofl.") != std::string::npos;
+    return paper ? path.substr(0, dot) + "-" + path.substr(dot + 1) : path;
+}
+
 std::string launcherScript(const std::string& id) {
     return "#!/bin/sh\n"
            "# Firmware 6.11 and newer refuses libinkview.so (executable stack) in other than its own applications.\n"
@@ -181,7 +195,7 @@ bool unpack(const std::string& data, const App& app, const Build& build,
     for (Entry e : archive.entries()) {
         if (!wanted(build.from, e.path)) continue;
         const bool program = build.launcher && build.program == e.path;
-        e.path = program ? mainFile(app, build) : build.to + e.path;
+        e.path = program ? mainFile(app, build) : besideBooks(build.to + e.path);
         if (e.link || !installablePath(e.path, app.id) || !seen.insert(toLower(e.path)).second) {
             err = "package: file not allowed: " + e.path;
             return false;

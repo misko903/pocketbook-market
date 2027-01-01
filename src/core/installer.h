@@ -39,6 +39,7 @@ public:
     explicit Installer(const std::string& root);
     // Loads installed.json, after recover(). Call once at the start.
     void load();
+    void hidePapers();               // files installed by market 0.7.1 and older get the names of besideBooks()
     const std::map<std::string, Installed>& installed() const { return records_; }
     State state(const App& app) const { return look(app).state; }
     // The version on the reader, "" when there is none or it is not known.
