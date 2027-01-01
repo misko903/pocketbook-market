@@ -110,6 +110,28 @@ def platforms(files):
     return found
 
 
+DOCUMENTS = re.compile(r"(readme|licen[cs]e|copying|changelog|install|notice)[^/]*$", re.I)
+
+
+def alone(files, app_file):
+    """A program with nothing but documents around it, so it does not matter from which folder it starts."""
+    return is_program(files[app_file]) and all(
+        f == app_file or "\\" in f or DOCUMENTS.match(f.rsplit("/", 1)[-1]) and not is_program(c) for f, c in files.items())
+
+
+def with_launcher(builds, app_id):
+    """The market makes the script that starts the program, see launcherScript in src/core/package.cpp. It is the main
+    file of the application, so all the builds have it."""
+    for build in builds:
+        build.pop("max_firmware", None)
+        if build["kind"] == "zip":
+            build["to"] = f"applications/{app_id}/"
+        else:
+            build.pop("to")
+        build["launcher"] = True
+    return f"applications/{app_id}.app"
+
+
 def layout(files, app_file):
     """(from, to) that bring the package to the folders of the reader."""
     folder = app_file[: app_file.rfind("/") + 1]
@@ -124,8 +146,7 @@ def layout(files, app_file):
             refuse("Next to the folders applications and system the package has other files.")
         return base, ""
     beside = [f for f in files if f.startswith(folder) and f != app_file]
-    documents = re.compile(r"(readme|licen[cs]e|copying|changelog|install|notice)[^/]*$", re.I)
-    if all("\\" in f or documents.match(f[len(folder):]) for f in beside):
+    if all("\\" in f or DOCUMENTS.match(f[len(folder):]) for f in beside):
         return app_file if beside or folder else "", "applications/"
     return folder, "applications/"
 
@@ -222,7 +243,7 @@ def prepare(form, notes):
     assets.sort(key=lambda a: (not re.search(r"pocketbook|pb\d|b288|rk3566|inkpad|\.app$", a["name"], re.I), a["name"]))
     category = form.get("Category", "")
     category = category if category in CATEGORIES else "tools"
-    builds, seen, app_id, main, icon_notes = [], set(), "", "", []
+    builds, programs, seen, app_id, main, icon_notes = [], [], set(), "", "", []
     for asset in assets[:8]:
         url = f"https://github.com/{repo}/releases/download/{urllib.parse.quote(release['tag_name'])}/{urllib.parse.quote(asset['name'])}"
         try:
@@ -262,6 +283,9 @@ def prepare(form, notes):
             if platform == "allwinner" and (is_program(script) or b"execstack" not in script):
                 build["max_firmware"] = "6.10"
             builds.append(build)
+            # the licence goes along, unless the package has files with a backslash, which the market would refuse
+            folder = app_file if "\\" in files else app_file[: app_file.rfind("/") + 1]
+            programs.append((folder, name) if alone(files, app_file) else None)
         seen |= fits
         notes.append(f"- {plain(asset['name'])}: {', '.join(sorted(fits))}, {len(files)} files")
     if not builds:
@@ -270,6 +294,15 @@ def prepare(form, notes):
     if not summary or len(summary) > 60:
         refuse("The short description is missing or over 60 characters.")
     title = re.sub(r"[_-]+", " ", main.rsplit("/", 1)[-1][:-4]).strip()
+    if all(programs) and any("max_firmware" in b for b in builds):
+        for build, program in zip(builds, programs):
+            if build["kind"] == "zip":
+                build.pop("from", None)
+                if program[0]:
+                    build["from"] = program[0]
+                build["program"] = program[1]
+        main = with_launcher(builds, app_id)
+        notes.append("- The market starts the program from its own script, which newer firmware than 6.10 needs.")
     app = {
         "id": app_id, "version": version[0], "category": category, "license": licence,
         "author": about["owner"]["login"], "source": "https://github.com/" + repo, "name": {"en": title}, "summary": {"en": summary},

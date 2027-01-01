@@ -6,7 +6,9 @@ The author fills in the form "Add an application". `.github/workflows/appka.yml`
 puts the application into the branch `novy-katalog`, where the daily check puts new versions too, and into its list
 `catalog/approved.json` (`tools/approve_app.py`), closes the form and starts the robot. The robot offers the application to
 the markets since 0.6.9 at once; the older ones get it after the catalogue is signed and `main` moved to that branch. The icon comes from the link in the form,
-else from the package, else it is drawn by the category. The description is in English only; translations and a better
+else from the package, else it is drawn by the category. A package with one program and nothing but documents
+around it gets `launcher`, the script of the market that firmware 6.11 needs; a program with other files only up to
+firmware 6.10, unless the author starts it from such a script. The description is in English only; translations and a better
 icon can be added to that branch later, the robot takes them over. Only the owner decides what is in `approved.json`.
 To withdraw an application that is not signed yet, take it out of that list.
 
