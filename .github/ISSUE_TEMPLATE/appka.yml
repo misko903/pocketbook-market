@@ -23,7 +23,8 @@ body:
     id: category
     attributes:
       label: Category
-      options: [tools, library, reading, audio, games]
+      description: Where the market lists the application. Libraries are sources of books, Readers open books and other texts, News are articles and RSS, Files move files to and from the reader. In the menu of the reader the market puts Libraries, Readers, News and Statistics together as Reading, and Files and Notes among Tools, when the user lets it sort the apps.
+      options: [Games, Libraries, Readers, News, Statistics, Audio, Files, Notes, Tools]
     validations:
       required: true
   - type: input

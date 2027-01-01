@@ -158,4 +158,123 @@ bool removeMenuEntries(const std::string& viewJson, const std::vector<std::strin
     return changed && v.print(out);
 }
 
+OwnGroups parseOwnGroups(const std::string& json) {
+    std::unique_ptr<cJSON, void (*)(cJSON*)> root(cJSON_Parse(json.c_str()), cJSON_Delete);
+    OwnGroups own;
+    own.on = cJSON_IsTrue(item(root.get(), "on"));
+    cJSON* t = nullptr;
+    cJSON_ArrayForEach(t, item(root.get(), "titles"))
+        if (cJSON_IsString(t) && ownGroupTitleOk(t->valuestring)) own.titles.push_back(t->valuestring);
+    return own;
+}
+
+std::string printOwnGroups(const OwnGroups& own) {
+    std::unique_ptr<cJSON, void (*)(cJSON*)> root(cJSON_CreateObject(), cJSON_Delete);
+    cJSON_AddBoolToObject(root.get(), "on", own.on);
+    cJSON* titles = cJSON_AddArrayToObject(root.get(), "titles");
+    for (const std::string& t : own.titles) cJSON_AddItemToArray(titles, cJSON_CreateString(t.c_str()));
+    char* s = cJSON_Print(root.get());
+    const std::string out = s ? s : "";
+    cJSON_free(s);
+    return out;
+}
+
+bool ownGroupTitleOk(const std::string& title) {
+    const size_t MAX = 60;
+    if (title.empty() || title.size() > MAX || title[0] == '@' || title != trim(title)) return false;
+    for (const char c : title)
+        if (static_cast<unsigned char>(c) < 0x20 || c == 0x7f) return false;
+    return true;
+}
+
+bool ownGroupsSupported(const std::string& viewJson) {
+    View v(viewJson);
+    const cJSON* version = item(v.root.get(), "version");
+    if (!v.valid() || !cJSON_IsString(version)) return false;
+    const std::string have = version->valuestring;
+    return have == "5" || have == "6" || have == "7";
+}
+
+std::vector<std::string> entriesOf(const std::string& viewJson, const std::string& title) {
+    View v(viewJson);
+    std::vector<std::string> out;
+    cJSON* a = nullptr;
+    cJSON_ArrayForEach(a, item(groupNamed(v.groups, title), "apps"))
+        if (cJSON_IsString(a)) out.push_back(a->valuestring);
+    return out;
+}
+
+bool menuWasReset(const std::string& viewJson, const std::vector<std::string>& ids) {
+    View v(viewJson);
+    if (!v.valid() || ids.empty()) return false;
+    for (const std::string& id : ids)
+        if (item(v.apps, id.c_str())) return false;
+    return true;
+}
+
+bool arrangeOwnGroups(const std::string& viewJson, const std::vector<OwnGroup>& wanted,
+                      const std::vector<std::string>& retired, const std::map<std::string, std::string>& home,
+                      std::string& out) {
+    if (!ownGroupsSupported(viewJson)) return false;
+    View v(viewJson);
+    cJSON* g = nullptr;
+    cJSON_ArrayForEach(g, v.groups) if (!listOf(g)) return false;  // an unknown shape: nothing is moved
+    cJSON* general = groupNamed(v.groups, "@General");
+    if (!general) general = cJSON_GetArrayItem(v.groups, 0);
+
+    std::map<std::string, std::string> place;  // the wanted group of an entry
+    std::vector<std::string> titles = retired;
+    for (const OwnGroup& w : wanted) {
+        if (!ownGroupTitleOk(w.title)) return false;
+        titles.push_back(w.title);
+        for (const std::string& id : w.apps)
+            if (home.count(id) && item(v.apps, id.c_str())) place.emplace(id, w.title);
+    }
+    bool changed = false;
+    auto takeOut = [&](const std::string& id) {
+        cJSON_ArrayForEach(g, v.groups)
+            for (int i; (i = indexOf(item(g, "apps"), id)) >= 0;) cJSON_DeleteItemFromArray(item(g, "apps"), i);
+        changed = true;
+    };
+    auto put = [&](cJSON* group, const std::string& id) {
+        cJSON_AddItemToArray(item(group, "apps"), cJSON_CreateString(id.c_str()));
+    };
+    for (const std::string& title : titles) {
+        if (!ownGroupTitleOk(title)) continue;
+        for (const std::string& id : entriesOf(viewJson, title)) {
+            const auto original = home.find(id);
+            if (original == home.end() || place.count(id)) continue;
+            takeOut(id);
+            cJSON* to = groupNamed(v.groups, original->second);
+            put(to ? to : general, id);
+        }
+    }
+    for (const OwnGroup& w : wanted)
+        for (const std::string& id : w.apps) {
+            const auto to = place.find(id);
+            if (to == place.end() || to->second != w.title) continue;
+            cJSON* group = groupNamed(v.groups, w.title);
+            int listed = 0;  // in all groups
+            cJSON_ArrayForEach(g, v.groups) listed += indexOf(item(g, "apps"), id) >= 0;
+            // one that the user has taken out of the menu stays out
+            if (!listed || (listed == 1 && group && indexOf(item(group, "apps"), id) >= 0)) continue;
+            takeOut(id);
+            if (!group) {
+                group = cJSON_CreateObject();
+                cJSON_AddStringToObject(group, "title", w.title.c_str());
+                cJSON_AddStringToObject(group, "sort", "title");
+                cJSON_AddArrayToObject(group, "apps");
+                cJSON_AddItemToArray(v.groups, group);
+            }
+            put(group, id);
+        }
+    for (const std::string& title : titles) {
+        cJSON* group = ownGroupTitleOk(title) ? groupNamed(v.groups, title) : nullptr;
+        if (!group || group == general || cJSON_GetArraySize(item(group, "apps"))) continue;
+        cJSON_Delete(cJSON_DetachItemViaPointer(v.groups, group));
+        changed = true;
+    }
+    return changed && v.print(out);
+}
+
 }  // namespace mk

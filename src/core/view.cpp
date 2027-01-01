@@ -41,7 +41,7 @@ int pagerBottom(int top, int screenBottom, int footerHeight, int rowHeight, int 
 }
 
 int searchRank(const App& app, const std::string& query, const std::string& lang) {
-    std::string names = app.id, rest = categoryName(app.category) + " " + app.author;
+    std::string names = app.id, rest = categoryName(app.section) + " " + app.author;
     for (const auto& n : app.name) names += " " + n.second;
     for (const std::string& l : {lang, std::string("en")}) rest += " " + pick(app.summary, l) + " " + pick(app.description, l);
     names = foldText(names);
@@ -129,10 +129,10 @@ std::string sizeText(long long bytes) {
     return std::to_string(tenths / 10) + T("decimal_point") + std::to_string(tenths % 10) + " MB";
 }
 
-std::string categoryName(const std::string& category) {
-    const std::string key = "cat_" + category;
+std::string categoryName(const std::string& section) {
+    const std::string key = "cat_" + section;
     const char* name = T(key.c_str());
-    return key == name ? category : name;
+    return key == name ? section : name;
 }
 
 Languages languageNames(const std::vector<std::string>& codes, const std::string& current, size_t max) {

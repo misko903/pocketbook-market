@@ -5,7 +5,7 @@ import math
 import os
 
 from make_app_icons import drawing, render
-from propose_app import DRAWN
+from propose_app import DRAWN, FOLDER, CHART
 
 
 def gear(teeth=8, outer=43, inner=32):
@@ -24,7 +24,7 @@ ICONS = {
     "Info": '<circle cx="50" cy="50" r="40"/><path d="M50 45V71M50 30v.01"/>',
     "Check": '<circle cx="50" cy="50" r="40"/><path d="M31 52L45 66L70 37"/>',
     "Plus": '<circle cx="50" cy="50" r="40"/><path d="M50 31V69M31 50H69"/>',
-    "Folder": '<path d="M10 82V20H38L47 31H90V82Z"/>',
+    "Folder": FOLDER,
     "Mail": '<rect x="9" y="21" width="82" height="58" rx="4"/><path d="M11 25L50 56L89 25"/>',
     "Back": '<path d="M64 12L26 50L64 88"/>',
     "Next": '<path d="M36 12L74 50L36 88"/>',
@@ -32,7 +32,8 @@ ICONS = {
     "Update": '<path d="M85 41A37 37 0 1 0 86 58M88 18V42H64M50 28V52L64 61"/>',
     "Apps": "".join(f'<rect x="{x}" y="{y}" width="31" height="31" rx="4"/>' for y in (13, 56) for x in (13, 56)),
     "More": '<path d="M14 27H86M14 50H86M14 73H86"/>',
-    **{name.capitalize(): DRAWN[name] for name in ("library", "reading", "audio", "tools", "games")},
+    **{name: DRAWN[section] for name, section in (("Library", "library"), ("Reading", "readers"), ("Audio", "audio"), ("Tools", "tools"),
+                                                  ("Games", "games"), ("Newspaper", "news"), ("Notes", "notes"))},
     "Web": '<circle cx="50" cy="50" r="40"/><ellipse cx="50" cy="50" rx="17" ry="40"/><path d="M10 50H90M16 30H84M16 70H84"/>',
     "Search": '<circle cx="42" cy="42" r="30"/><path d="M64 64L89 89"/>',
     "New": '<path d="M50 9L62 37L91 40L69 60L76 89L50 73L24 89L31 60L9 40L38 37Z"/>',
@@ -43,7 +44,7 @@ ICONS = {
            '<g stroke="white" fill="none" stroke-width="2.8"><ellipse cx="24" cy="50.5" rx="5.6" ry="6.3"/><path d="M37.5 57V44Q37.5 39.5 42 40M34 46H41M47.5 57V44Q47.5 39.5 52 40M44 46H51"/></g>',
     "Picture": '<rect x="10" y="17" width="80" height="66" rx="5"/><circle cx="32" cy="38" r="7"/><path d="M10 72L38 52L54 65L70 48L90 66"/>',
     "Reviews": '<path d="M16 16H84Q91 16 91 23V63Q91 70 84 70H46L26 87V70H16Q9 70 9 63V23Q9 16 16 16ZM28 36H72M28 51H57"/>',
-    "Popular": '<path d="M10 88V56H37V88M37 88V14H63V88M63 88V38H90V88ZM10 88H63"/>',
+    "Popular": CHART,
     "Save": '<path d="M21 10H60L79 29V90H21ZM59 11V30H78M35 48H65M35 61H65M35 74H54"/>',
     "Undo": '<path d="M15 41A37 37 0 1 1 14 58M12 18V42H36M50 28V52L64 61"/>',
     "Trash": '<path d="M13 25H87M38 25V13H62V25M22 25L27 88H73L78 25M41 41V72M59 41V72"/>',

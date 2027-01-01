@@ -11,6 +11,7 @@
 #include <vector>
 
 #include "catalog.h"
+#include "desktop.h"
 #include "icons.h"
 #include "installer.h"
 #include "qr.h"
@@ -146,18 +147,26 @@ private:
     void error(const std::string& err);
 
     void writeIcons(const App& app);
-    bool refreshMenu();   // icons, titles and groups of what is installed; true when one went to another group
+    // Icons, titles and groups of what is installed; true when one went to another group. all: also the entries that are
+    // not in the menu, after the firmware has put its original one back.
+    bool refreshMenu(bool all = false);
     // The firmware may read its menu only when the reader starts: the applications added since then have a note.
     void loadWaiting();
     void setWaiting(const std::string& id, bool waiting);
     void prepareFiles();  // certificates and icons of the market, its own entry in the menu
+    // change, then the own groups when they are on, else those made before go away.
     bool changeMenu(const std::function<bool(const std::string&, std::string&)>& change);
+    std::vector<OwnGroup> wantedGroups() const;  // the installed applications by their section in the catalogue
+    void setOwnGroups(bool on);  // stores it and changes the menu
+    bool askRestoreGroups();  // after the firmware has put its original menu back; false when there are none
 
     Catalog catalog_;
     Installer installer_;
     Device device_;
     std::string lang_;
     std::set<std::string> waiting_;
+    OwnGroups own_;
+    bool groupsPaused_ = false;   // until the user says whether to put them back
     Screen screen_ = Screen::Main;
     Filter filter_ = Filter::All;
     std::string category_, appId_;

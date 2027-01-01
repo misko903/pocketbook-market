@@ -6,7 +6,9 @@ The author fills in the form "Add an application". `.github/workflows/appka.yml`
 puts the application into the branch `novy-katalog`, where the daily check puts new versions too, and into its list
 `catalog/approved.json` (`tools/approve_app.py`), closes the form and starts the robot. The robot offers the application to
 the markets since 0.6.9 at once; the older ones get it after the catalogue is signed and `main` moved to that branch. The icon comes from the link in the form,
-else from the package, else it is drawn by the category. The description is in English only; translations and a better
+else from the package, else it is drawn by the category. A package with one program and nothing but documents
+around it gets `launcher`, the script of the market that firmware 6.11 needs; a program with other files only up to
+firmware 6.10, unless the author starts it from such a script. The description is in English only; translations and a better
 icon can be added to that branch later, the robot takes them over. Only the owner decides what is in `approved.json`.
 To withdraw an application that is not signed yet, take it out of that list.
 
@@ -30,6 +32,18 @@ application is a matter for its author: report it in that repository, with the c
    The group in the menu of the reader follows from the category: `games` go to Games, `library` and `audio` to Services,
    the others to General. The field `menu_group` of an application sets another one: `general`, `services` or `games`.
    Services is for applications that work with an online service or a server.
+   `section` is the category people see in the market and on the web page: `games`, `library`, `readers`, `news`, `stats`,
+   `audio`, `files`, `notes` or `tools` (`SECTIONS` in `src/core/catalog.h`). Keep `category` at one of its old values
+   (`games`, `library`, `reading`, `audio`, `tools`): markets before 0.8.0 know only those and would leave an application
+   with another one out of their lists. Without a `section` the market derives it from the `category`.
+   With "Sort apps from the market in the menu" on, the market makes groups of its own instead, only three so that the menu
+   stays short: Reading (`library`, `readers`, `news`, `stats`), Audio and Tools (`tools`, `files`, `notes`), see
+   `MENU_SECTIONS`; games stay in Games. The code is `arrangeOwnGroups` in `src/core/desktop.h`, its memory
+   `data/menu_groups.json`. Rules
+   that keep this safe: off until switched on; groups are only added at the end, and only for entries of applications the
+   market has installed; the market itself and everything of the firmware stay where they are; a menu with an unknown
+   `version` is left alone. A firmware update may put the original menu back: the market then adds the entries of the
+   installed applications again and asks before it makes its groups. Tried on a PB634 (menu version 7).
    The catalogue gets the number year.month.order, such as 2026.12.7. The order grows after each signed catalogue.
 3. `pwsh tools/sign_catalog.ps1` signs the catalogue. The private key belongs neither in the repository nor on GitHub.
 4. `catalog.json` and `catalog.json.minisig` always go to the branch `main` together. Readers take them from there and

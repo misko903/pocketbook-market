@@ -55,11 +55,11 @@ const std::string SECRET_PATH = CONFIG + "/secret";      // see confirmation in 
 const std::string WORKS_PATH = CONFIG + "/works";      // the applications confirmed here, each with the model
 const std::string RATED_PATH = CONFIG + "/stars";      // the stars given here: application, round (rating in view.h), stars
 const std::string SEEN_PATH = CONFIG + "/news_seen";   // the newest time in the list of news when it was last open
+const std::string GROUPS_PATH = CONFIG + "/menu_groups.json";  // OwnGroups in desktop.h
 const std::string OFFERED_PATH = CONFIG + "/list_offered";  // the installation of the list was offered at the start
 const char* const APP_LIST = "/PB Community Market apps.list";  // in the root, for USB; a .txt would be among the books
 const std::string SHOTS = CONFIG + "/shots";           // screenshots seen so far, named by their SHA-256
 const long MAX_LOG = 256 * 1024;
-const char* const CATEGORIES[] = {"library", "reading", "audio", "tools", "games", "system"};
 
 // Pages with games made for electronic ink, opened in the browser of the reader.
 const struct {
@@ -71,12 +71,16 @@ const struct {
     {"e-ink CLUB", "https://e-ink.club/", "web_eink_club"},
 };
 
-Icon categoryIcon(const std::string& category) {
-    return category == "library"   ? Icon::Library
-           : category == "reading" ? Icon::Reading
-           : category == "audio"   ? Icon::Audio
-           : category == "games"   ? Icon::Games
-                                   : Icon::Tools;
+Icon categoryIcon(const std::string& section) {
+    return section == "library"   ? Icon::Library
+           : section == "readers" ? Icon::Reading
+           : section == "news"    ? Icon::Newspaper
+           : section == "stats"   ? Icon::Popular
+           : section == "audio"   ? Icon::Audio
+           : section == "files"   ? Icon::Folder
+           : section == "notes"   ? Icon::Notes
+           : section == "games"   ? Icon::Games
+                                  : Icon::Tools;
 }
 
 
@@ -225,8 +229,15 @@ int Ui::onEvent(int type, int par1, int par2) {
             draw();
             if (!started_) {
                 started_ = true;
+                std::string view, saved;
+                if (readFile(GROUPS_PATH, saved)) own_ = parseOwnGroups(saved);
+                std::vector<std::string> ids = {std::string("U_") + MARKET_ID};
+                for (const auto& r : installer_.installed()) ids.insert(ids.end(), r.second.menu.begin(), r.second.menu.end());
+                const bool reset = ids.size() > 1 && readFile(ROOT + "/" + VIEW_JSON, view) && menuWasReset(view, ids);
+                if (reset) appLog("menu: the original one is back");
+                groupsPaused_ = reset;
                 prepareFiles();
-                const bool moved = refreshMenu();
+                const bool moved = refreshMenu(reset) || reset;
                 std::string version;
                 const bool updated = readFile(UPDATED_PATH, version);
                 if (updated) {
@@ -234,7 +245,9 @@ int Ui::onEvent(int type, int par1, int par2) {
                     // the new version may show data that the old one did not download
                     if (QueryNetwork() & NET_CONNECTED) removeFile(CHECKED_PATH);
                 }
-                if (updated && version == MK_VERSION) info(ICON_INFORMATION, Tf("market_updated", MK_VERSION));
+                groupsPaused_ = reset && askRestoreGroups();
+                if (groupsPaused_) {  // the question is shown
+                } else if (updated && version == MK_VERSION) info(ICON_INFORMATION, Tf("market_updated", MK_VERSION));
                 else if (moved) info(ICON_INFORMATION, T("menu_changed"));
                 checkQuietly();
                 if (!updated && !moved) offerApps() || askWorks();
@@ -440,7 +453,7 @@ std::vector<const App*> Ui::filtered(Filter f, const std::string& category) cons
         if (rank < 0) continue;
         const State s = matters ? stateOf(a) : State::None;
         const bool fits = offered(s, c);
-        if ((f == Filter::All && fits) || (f == Filter::Category && fits && a.category == category) ||
+        if ((f == Filter::All && fits) || (f == Filter::Category && fits && a.section == category) ||
             (f == Filter::Unsuitable && !fits) || (f == Filter::Updates && s == State::Update && c.build) ||
             (f == Filter::Installed && s != State::None) || (f == Filter::News && fits && a.added) ||
             (f == Filter::Popular && fits && a.downloads && a.id != MARKET_ID) || f == Filter::Search)
@@ -531,8 +544,7 @@ void Ui::buildRows() {
         const int unseen = unseenNews(news);
         if (!news.empty()) rows_.push_back({T("whats_new"), "", Icon::New, list(Filter::News, ""), "", -1, "", unseen ? unseen : -1, true});
         add(T("all_apps"), Icon::Apps, Filter::All, "", true);
-        for (const char* c : CATEGORIES)
-            if (std::string(c) != "system") add(categoryName(c), categoryIcon(c), Filter::Category, c, false);
+        for (const std::string& s : SECTIONS) add(categoryName(s), categoryIcon(s), Filter::Category, s, false);
         add(T("installed_apps"), Icon::Check, Filter::Installed, "", true);
     } else if (screen_ == Screen::More) {
         rows_.push_back({T("add_app"), T("add_app_sub"), Icon::Plus, [this] { showAddress(T("add_app_text"), addAppUrl()); }, ""});
@@ -549,6 +561,10 @@ void Ui::buildRows() {
         rows_.push_back({T("auto_refresh"), T("auto_refresh_sub"), Icon::Update, [this, on] { setAutoRefresh(!on); }, "", on});
         if (!followsReader_)
             rows_.push_back({T("dark_mode"), T("dark_mode_sub"), Icon::Moon, [this] { setDarkMode(!isDark()); }, "", isDark()});
+        std::string view;
+        if (readFile(ROOT + "/" + VIEW_JSON, view) && ownGroupsSupported(view))
+            rows_.push_back({T("menu_groups"), T("menu_groups_sub"), Icon::Folder, [this] { setOwnGroups(!own_.on); }, "", own_.on});
+        else rows_.push_back({T("menu_groups"), T("groups_unavailable"), Icon::Folder, nullptr, ""});
         rows_.push_back({T("save_apps"), T("save_apps_sub"), Icon::Save, [this] { saveApps(); }, ""});
         const int missing = static_cast<int>(missingApps().size());
         rows_.push_back({T("install_apps"), T(missing ? "install_apps_sub" : "install_apps_none"), Icon::Download,
@@ -1801,7 +1817,7 @@ void Ui::setWaiting(const std::string& id, bool waiting) {
     if (!writeFileAtomic(WAITING, text)) appLog("cannot write %s", WAITING.c_str());
 }
 
-bool Ui::refreshMenu() {
+bool Ui::refreshMenu(bool all) {
     std::vector<MenuItem> items;
     for (const auto& r : installer_.installed()) {
         const App* app = catalog_.find(r.first);
@@ -1826,7 +1842,7 @@ bool Ui::refreshMenu() {
         now += m.id + " " + m.group + "\n";
     }
     const bool ok = changeMenu([&](const std::string& in, std::string& out) {
-        if (!refreshMenuEntries(in, items, lang_, out)) return false;
+        if (!(all ? addMenuEntries : refreshMenuEntries)(in, items, lang_, out)) return false;
         for (const MenuItem& m : items) moved = moved || groupOf(in, m.id) != groupOf(out, m.id);
         return true;
     });
@@ -1861,7 +1877,35 @@ bool Ui::changeMenu(const std::function<bool(const std::string&, std::string&)>&
         appLog("menu: cannot read %s", path.c_str());
         return false;
     }
-    if (!change(text, out)) return true;
+    bool changed = change(text, out);
+    if (!groupsPaused_ && (own_.on || !own_.titles.empty())) {
+        const std::vector<OwnGroup> wanted = wantedGroups();
+        std::map<std::string, std::string> home;
+        for (const auto& r : installer_.installed()) {
+            for (const std::string& id : r.second.menu) home[id] = "@General";
+            if (const App* app = catalog_.find(r.first))
+                for (const MenuItem& m : app->menu)
+                    if (home.count(m.id) && !m.group.empty()) home[m.id] = m.group;
+        }
+        home.erase(std::string("U_") + MARKET_ID);  // always where the user can find it
+        std::string arranged;
+        if (arrangeOwnGroups(changed ? out : text, wanted, own_.titles, home, arranged)) {
+            out = arranged;
+            changed = true;
+        }
+        // remembered before the menu is written, so that they can always be taken away again
+        OwnGroups own = own_;
+        for (const OwnGroup& w : wanted)
+            if (std::find(own.titles.begin(), own.titles.end(), w.title) == own.titles.end()) own.titles.push_back(w.title);
+        if (own.titles != own_.titles) {
+            if (!writeFileAtomic(GROUPS_PATH, printOwnGroups(own))) {
+                appLog("menu: cannot write %s", GROUPS_PATH.c_str());
+                return false;
+            }
+            own_ = own;
+        }
+    }
+    if (!changed) return true;
     if (!fileExistsOnDisk(backup) && !writeFileAtomic(backup, text)) {
         appLog("menu: no backup, not changed");
         return false;
@@ -1869,6 +1913,49 @@ bool Ui::changeMenu(const std::function<bool(const std::string&, std::string&)>&
     const bool ok = writeFileAtomic(path, out);
     appLog("menu: %s", ok ? "changed" : "write failed");
     return ok;
+}
+
+std::vector<OwnGroup> Ui::wantedGroups() const {
+    std::vector<OwnGroup> out;
+    if (!own_.on) return out;
+    for (const MenuSections& menu : MENU_SECTIONS) {
+        OwnGroup group = {T(menu.title), {}};
+        for (const auto& r : installer_.installed()) {
+            const App* app = catalog_.find(r.first);
+            if (app && app->id != MARKET_ID && std::count(menu.sections.begin(), menu.sections.end(), app->section))
+                group.apps.insert(group.apps.end(), r.second.menu.begin(), r.second.menu.end());
+        }
+        if (!group.apps.empty()) out.push_back(group);
+    }
+    return out;
+}
+
+void Ui::setOwnGroups(bool on) {
+    const bool before = own_.on;
+    std::string menu, now;
+    readFile(ROOT + "/" + VIEW_JSON, menu);
+    own_.on = on;
+    makeDirs(CONFIG);
+    bool ok = writeFileAtomic(GROUPS_PATH, printOwnGroups(own_));
+    if (ok && !changeMenu([](const std::string&, std::string&) { return false; })) {
+        ok = false;
+        own_.on = before;
+        writeFileAtomic(GROUPS_PATH, printOwnGroups(own_));
+    }
+    if (!ok) own_.on = before;
+    draw();
+    if (!ok) return error("write: menu_groups");
+    if (readFile(ROOT + "/" + VIEW_JSON, now) && now != menu) info(ICON_INFORMATION, T("menu_changed"));
+}
+
+bool Ui::askRestoreGroups() {
+    std::string view;
+    if (!own_.on || !readFile(ROOT + "/" + VIEW_JSON, view) || !ownGroupsSupported(view)) return false;
+    dialog(ICON_QUESTION, T("groups_restore"), T("groups_restore_yes"), T("groups_restore_no"), nullptr, [this](int b) {
+        groupsPaused_ = false;
+        setOwnGroups(b == 1);
+    });
+    return true;
 }
 
 }  // namespace mk

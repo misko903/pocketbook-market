@@ -1,5 +1,6 @@
 // The entries of the installed applications in the menu of the firmware (config/desktop/view.json).
 #pragma once
+#include <map>
 #include <string>
 #include <vector>
 
@@ -24,5 +25,31 @@ bool refreshMenuEntries(const std::string& viewJson, const std::vector<MenuItem>
 std::string groupOf(const std::string& viewJson, const std::string& id);
 // Takes the entries with these ids out of the applications and of all groups.
 bool removeMenuEntries(const std::string& viewJson, const std::vector<std::string>& ids, std::string& out);
+
+// A group that the market adds to that menu. It holds only applications installed by the market.
+struct OwnGroup {
+    std::string title;
+    std::vector<std::string> apps;  // ids of the entries
+};
+struct OwnGroups {
+    bool on = false;
+    std::vector<std::string> titles;  // made so far; another language has other ones
+};
+OwnGroups parseOwnGroups(const std::string& json);  // off and empty when the text is damaged
+std::string printOwnGroups(const OwnGroups& own);
+// Not empty, without control characters and not too long; names with @ belong to the firmware.
+bool ownGroupTitleOk(const std::string& title);
+// The firmware has a menu of a kind on which own groups are known to be safe.
+bool ownGroupsSupported(const std::string& viewJson);
+// The entries in the group with this title, empty when there is none.
+std::vector<std::string> entriesOf(const std::string& viewJson, const std::string& title);
+// None of these entries is there any more: the firmware has put its original menu back.
+bool menuWasReset(const std::string& viewJson, const std::vector<std::string>& ids);
+// Makes the wanted groups at the end of the menu and moves the entries there. `home` has the original group of every entry of the market: only these are ever moved. Those that are in no wanted group
+// leave the groups of `wanted` and `retired` for their original ones, and a group of these that is then empty goes away.
+// The groups of the firmware and its entries stay. Returns as addMenuEntries.
+bool arrangeOwnGroups(const std::string& viewJson, const std::vector<OwnGroup>& wanted,
+                      const std::vector<std::string>& retired, const std::map<std::string, std::string>& home,
+                      std::string& out);
 
 }  // namespace mk
