@@ -9,10 +9,24 @@
     "en": "PocketDrop"
   },
   "summary": {
-    "en": "Receive books over Wi-Fi via QR code or PIN"
+    "sk": "Príjem kníh cez Wi-Fi, s QR kódom či PIN",
+    "cs": "Příjem knih přes Wi-Fi, s QR kódem či PIN",
+    "en": "Receive books over Wi-Fi via QR code or PIN",
+    "de": "Bücher per WLAN empfangen, mit QR-Code/PIN",
+    "pl": "Odbiór książek przez Wi-Fi, kod QR lub PIN",
+    "fr": "Recevoir des livres en Wi-Fi, code QR ou PIN",
+    "es": "Recibir libros por Wi-Fi con código QR o PIN",
+    "it": "Ricevere libri via Wi-Fi con codice QR o PIN"
   },
   "description": {
-    "en": "Scan a QR code or enter a temporary PIN to send books from a browser to Books/Inbox. Senders cannot browse, replace or delete existing files. The session ends after three minutes of inactivity. Uses plain HTTP on trusted Wi-Fi. No internet or account needed. Tested on Era Lite. Other models with the same ABI and compatible firmware should work. The RK3566 build is experimental."
+    "sk": "Naskenujte QR kód alebo zadajte dočasný PIN a pošlite knihy z prehliadača do Books/Inbox. Odosielateľ nemôže súbory v čítačke prezerať, nahradiť ani zmazať. Spojenie sa ukončí po troch minútach nečinnosti. Používa nešifrované HTTP, len pre dôveryhodnú Wi-Fi. Netreba internet ani účet. Vyskúšané na Era Lite, iné modely s rovnakým ABI a vhodným firmvérom by mali fungovať. Verzia pre RK3566 je experimentálna.",
+    "cs": "Naskenujte QR kód nebo zadejte dočasný PIN a pošlete knihy z prohlížeče do Books/Inbox. Odesílatel nemůže soubory ve čtečce procházet, nahradit ani smazat. Spojení se ukončí po třech minutách nečinnosti. Používá nešifrované HTTP, jen pro důvěryhodnou Wi-Fi. Není třeba internet ani účet. Vyzkoušeno na Era Lite, jiné modely se stejným ABI a vhodným firmwarem by měly fungovat. Verze pro RK3566 je experimentální.",
+    "en": "Scan a QR code or enter a temporary PIN to send books from a browser to Books/Inbox. Senders cannot browse, replace or delete existing files. The session ends after three minutes of inactivity. Uses plain HTTP on trusted Wi-Fi. No internet or account needed. Tested on Era Lite. Other models with the same ABI and compatible firmware should work. The RK3566 build is experimental.",
+    "de": "QR-Code scannen oder temporäre PIN eingeben und Bücher aus dem Browser an Books/Inbox senden. Absender können vorhandene Dateien weder ansehen noch ersetzen oder löschen. Die Sitzung endet nach drei Minuten Inaktivität. Nutzt unverschlüsseltes HTTP, nur für vertrauenswürdiges WLAN. Ohne Internet und Konto. Auf Era Lite getestet; andere Modelle mit gleicher ABI und passender Firmware sollten funktionieren. Die Version für RK3566 ist experimentell.",
+    "pl": "Zeskanuj kod QR lub wpisz tymczasowy PIN, aby wysłać książki z przeglądarki do Books/Inbox. Nadawca nie może przeglądać, zastępować ani usuwać istniejących plików. Sesja kończy się po trzech minutach bezczynności. Używa nieszyfrowanego HTTP, tylko w zaufanej sieci Wi-Fi. Bez internetu i konta. Sprawdzono na Era Lite; inne modele z tym samym ABI i zgodnym firmware powinny działać. Wersja dla RK3566 jest eksperymentalna.",
+    "fr": "Scannez un code QR ou saisissez un PIN temporaire pour envoyer des livres du navigateur vers Books/Inbox. L'expéditeur ne peut ni parcourir, ni remplacer, ni supprimer les fichiers existants. La session se termine après trois minutes d'inactivité. Utilise HTTP non chiffré, sur un Wi-Fi de confiance. Sans internet ni compte. Testé sur Era Lite ; d'autres modèles avec la même ABI et un firmware compatible devraient fonctionner. La version RK3566 est expérimentale.",
+    "es": "Escanee un código QR o introduzca un PIN temporal para enviar libros desde el navegador a Books/Inbox. El remitente no puede ver, reemplazar ni borrar los archivos existentes. La sesión termina tras tres minutos de inactividad. Usa HTTP sin cifrar, solo en una Wi-Fi de confianza. Sin internet ni cuenta. Probado en Era Lite; otros modelos con la misma ABI y firmware compatible deberían funcionar. La versión para RK3566 es experimental.",
+    "it": "Scansioni un codice QR o inserisca un PIN temporaneo per inviare libri dal browser a Books/Inbox. Il mittente non può sfogliare, sostituire o eliminare i file esistenti. La sessione termina dopo tre minuti di inattività. Usa HTTP non cifrato, solo su Wi-Fi fidata. Senza internet né account. Provato su Era Lite; altri modelli con la stessa ABI e firmware compatibile dovrebbero funzionare. La versione per RK3566 è sperimentale."
   },
   "main": "applications/pocketdrop.app",
   "tested": [

@@ -86,6 +86,7 @@ get it with the next signed catalogue). It is approved only this once: a robot f
 | <img src="catalog/icons/miniflux-reader.png" width="32" alt=""> | [Miniflux Reader](https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader) | Articles from your Miniflux server | Reading |
 | <img src="catalog/icons/simple-news-feed.png" width="32" alt=""> | [Simple News Feed](https://github.com/GuillaumeTz/PBSimpleNewsFeed) | An RSS and Atom reader without an account | Reading |
 | <img src="catalog/icons/plop-reader.png" width="32" alt=""> | [Plop! reader](https://github.com/FrapiFrance/plop-reader) | Saved articles from your wallabag server | Reading |
+| <img src="catalog/icons/postoj.png" width="32" alt=""> | [Postoj Reader](https://github.com/misko903/postoj-pocketbook) | Slovak daily Postoj, unofficial reader | Reading |
 | <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audiobooks from your own server | Audio |
 | <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audiobooks from your own server, also offline and with the keys | Audio |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 everyday apps](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Notes, tasks, calendar, recipes, games and more | Tools |
@@ -98,6 +99,7 @@ get it with the next signed catalogue). It is approved only this once: a robot f
 | <img src="catalog/icons/pbnotes.png" width="32" alt=""> | [PB Notes](https://github.com/voneinem/notes-pocketbook) | Notes from your Nextcloud, for InkPad One | Tools |
 | <img src="catalog/icons/pocketchat.png" width="32" alt=""> | [PocketChat](https://github.com/T3XMK2/PocketChat) | Chat with AI characters on your own server | Tools |
 | <img src="catalog/icons/pocketflow.png" width="32" alt=""> | [PocketFlow](https://github.com/ealol2142/PocketFlow) | Transfer books over Wi-Fi in your browser | Tools |
+| <img src="catalog/icons/pocketdrop.png" width="32" alt=""> | [PocketDrop](https://github.com/LikiPiki/PocketDrop) | Receive books over Wi-Fi via QR code or PIN | Tools |
 | <img src="catalog/icons/remoteink.png" width="32" alt=""> | [RemoteInk](https://github.com/borzunov/remoteink) | The reader as a monitor of a Linux computer | Tools |
 | <img src="catalog/icons/songbook.png" width="32" alt=""> | [Songbook](https://github.com/MichaelMraka/songbook) | An offline songbook with chords | Audio |
 | <img src="catalog/icons/taranis.png" width="32" alt=""> | [Taranis](https://github.com/orontee/taranis) | The weather where you are | Tools |
@@ -227,6 +229,7 @@ katalógom). Človek ju schvaľuje len raz: jej nové vydania robot sám nájde,
 | <img src="catalog/icons/miniflux-reader.png" width="32" alt=""> | [Miniflux Reader](https://github.com/JuanJakobo/Pocketbook-Miniflux-Reader) | Články z vášho servera Miniflux | Čítanie |
 | <img src="catalog/icons/simple-news-feed.png" width="32" alt=""> | [Simple News Feed](https://github.com/GuillaumeTz/PBSimpleNewsFeed) | Čítačka RSS a Atom bez účtu | Čítanie |
 | <img src="catalog/icons/plop-reader.png" width="32" alt=""> | [Plop! reader](https://github.com/FrapiFrance/plop-reader) | Uložené články z vášho servera wallabag | Čítanie |
+| <img src="catalog/icons/postoj.png" width="32" alt=""> | [Čítačka Postoja](https://github.com/misko903/postoj-pocketbook) | Denník Postoj, neoficiálna čítačka | Čítanie |
 | <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audioknihy z vlastného servera | Audio |
 | <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audioknihy z vlastného servera, aj bez Wi-Fi a s tlačidlami | Audio |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 appiek na každý deň](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Poznámky, úlohy, kalendár, recepty, hry a ďalšie | Nástroje |
@@ -239,6 +242,7 @@ katalógom). Človek ju schvaľuje len raz: jej nové vydania robot sám nájde,
 | <img src="catalog/icons/pbnotes.png" width="32" alt=""> | [PB Notes](https://github.com/voneinem/notes-pocketbook) | Poznámky z vášho Nextcloudu, pre InkPad One | Nástroje |
 | <img src="catalog/icons/pocketchat.png" width="32" alt=""> | [PocketChat](https://github.com/T3XMK2/PocketChat) | Rozhovory s AI postavami cez vlastný server | Nástroje |
 | <img src="catalog/icons/pocketflow.png" width="32" alt=""> | [PocketFlow](https://github.com/ealol2142/PocketFlow) | Prenos kníh cez Wi-Fi v prehliadači | Nástroje |
+| <img src="catalog/icons/pocketdrop.png" width="32" alt=""> | [PocketDrop](https://github.com/LikiPiki/PocketDrop) | Príjem kníh cez Wi-Fi, s QR kódom či PIN | Nástroje |
 | <img src="catalog/icons/remoteink.png" width="32" alt=""> | [RemoteInk](https://github.com/borzunov/remoteink) | Čítačka ako monitor počítača s Linuxom | Nástroje |
 | <img src="catalog/icons/songbook.png" width="32" alt=""> | [Songbook](https://github.com/MichaelMraka/songbook) | Spevník s akordmi, aj bez internetu | Audio |
 | <img src="catalog/icons/taranis.png" width="32" alt=""> | [Taranis](https://github.com/orontee/taranis) | Počasie pre vaše miesto | Nástroje |
