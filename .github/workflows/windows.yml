@@ -1,0 +1,29 @@
+name: Installer for Windows
+
+# Started by hand: makes market-windows-setup.exe from the package of a release that exists and attaches it there.
+# New releases get it from release.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The release, such as v0.7.3
+        required: true
+
+jobs:
+  attach:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: |
+          gh release download "$TAG" -p market-pocketbook.zip
+          unzip -q market-pocketbook.zip -d package
+          sudo apt-get update -qq && sudo apt-get install -y -qq nsis
+          tools/windows/build.sh "${TAG#v}" package market-windows-setup.exe
+          gh release upload "$TAG" market-windows-setup.exe --clobber

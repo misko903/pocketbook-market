@@ -1,6 +1,6 @@
 """Draws the icon of the market, a stall with its community, with lines as thin as in the menu of PocketBook (3.6 % of
-the height of the drawing): assets/icon.bmp, assets/icon_f.bmp (menu), catalog/icons/market.png, docs/images/icon.png
-and src/ui/app_icon_data.inc (128x128).
+the height of the drawing): assets/icon.bmp, assets/icon_f.bmp (menu), catalog/icons/market.png, docs/images/icon.png,
+src/ui/app_icon_data.inc (128x128), and for the installer for Windows tools/windows/market.ico and side.bmp.
 Usage: python tools/make_icon.py   (needs Pillow and rsvg-convert)"""
 import io
 import os
@@ -44,3 +44,9 @@ if __name__ == "__main__":
         for i in range(0, len(data), 32):
             f.write(",".join(map(str, data[i:i + 32])) + ",\n")
         f.write("},\n")
+    sizes = (16, 24, 32, 48, 64, 128, 256)
+    draw(256).convert("RGB").save(os.path.join(root, "tools/windows/market.ico"), sizes=[(n, n) for n in sizes],
+                                  append_images=[draw(n).convert("RGB") for n in sizes[:-1]])
+    side = Image.new("L", (328, 628), 255)  # twice the 164x314 of NSIS, for dense screens
+    side.paste(draw(240), (44, 194))
+    side.convert("RGB").quantize(16).save(os.path.join(root, "tools/windows/side.bmp"))

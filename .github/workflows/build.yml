@@ -87,3 +87,11 @@ jobs:
         with:
           name: market-pocketbook
           path: dist/
+      - name: Installer for Windows
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq nsis
+          tools/windows/build.sh "${VERSION#v}" dist market-windows-setup.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: market-windows-setup
+          path: market-windows-setup.exe
