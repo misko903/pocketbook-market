@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202701011354,
- "version": "2027.1.1",
+ "serial": 202701011454,
+ "version": "2027.1.2",
  "apps": [
   {
    "id": "abs-client",
@@ -3049,6 +3049,90 @@
     {
      "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pokopds-e1eefed966c6.mkp",
      "sha256": "e1eefed966c6711af11d714c30cfba1488cabb1f579afc6f0a65ed0107c8682f"
+    }
+   ]
+  },
+  {
+   "id": "postoj",
+   "version": "0.1.0",
+   "category": "reading",
+   "license": "GPL-3.0",
+   "author": "misko903",
+   "source": "https://github.com/misko903/postoj-pocketbook",
+   "name": {
+    "sk": "Čítačka Postoja",
+    "cs": "Čtečka Postoje",
+    "en": "Postoj Reader",
+    "de": "Postoj-Reader",
+    "pl": "Czytnik Postoja",
+    "fr": "Lecteur Postoj",
+    "es": "Lector de Postoj",
+    "it": "Lettore Postoj"
+   },
+   "summary": {
+    "sk": "Denník Postoj, neoficiálna čítačka",
+    "cs": "Deník Postoj, neoficiální čtečka",
+    "en": "Slovak daily Postoj, unofficial reader",
+    "de": "Slowakische Zeitung Postoj, inoffiziell",
+    "pl": "Słowacki dziennik Postoj, nieoficjalnie",
+    "fr": "Quotidien slovaque Postoj, non officiel",
+    "es": "Diario eslovaco Postoj, no oficial",
+    "it": "Quotidiano slovacco Postoj, non ufficiale"
+   },
+   "description": {
+    "sk": "Články denníka Postoj a Sveta kresťanstva s čistým textom a obrázkami. Stiahne ich na čítanie bez internetu, označené hviezdičkou si nechá. Appka je neoficiálna, s redakciou nie je spojená a články číta priamo z webu Postoja.",
+    "cs": "Články slovenského deníku Postoj a Sveta kresťanstva s čistým textem a obrázky. Stáhne je ke čtení bez internetu, označené hvězdičkou si ponechá. Aplikace je neoficiální, s redakcí není spojená a články čte přímo z webu Postoje.",
+    "en": "Articles of the Slovak daily Postoj as clean text with pictures. Downloads them for reading offline and keeps those with a star. Unofficial, not connected with the newspaper; the articles come straight from its website. In Slovak only.",
+    "de": "Artikel der slowakischen Zeitung Postoj als klarer Text mit Bildern. Lädt sie zum Lesen ohne Internet herunter und behält die mit einem Stern. Inoffiziell, ohne Verbindung zur Redaktion; die Artikel kommen direkt von deren Website. Nur auf Slowakisch.",
+    "pl": "Artykuły słowackiego dziennika Postoj jako czysty tekst z obrazkami. Pobiera je do czytania bez internetu i zachowuje te z gwiazdką. Nieoficjalna, niezwiązana z redakcją; artykuły pochodzą prosto z jej strony. Tylko po słowacku.",
+    "fr": "Les articles du quotidien slovaque Postoj en texte clair avec images. Les télécharge pour les lire hors ligne et garde ceux marqués d'une étoile. Non officielle, sans lien avec la rédaction ; les articles viennent directement de son site. En slovaque uniquement.",
+    "es": "Artículos del diario eslovaco Postoj como texto limpio con imágenes. Los descarga para leerlos sin conexión y conserva los marcados con una estrella. No oficial, sin relación con la redacción; los artículos vienen directamente de su web. Solo en eslovaco.",
+    "it": "Gli articoli del quotidiano slovacco Postoj come testo pulito con immagini. Li scarica per leggerli senza internet e conserva quelli con la stella. Non ufficiale, senza legami con la redazione; gli articoli arrivano direttamente dal suo sito. Solo in slovacco."
+   },
+   "main": "applications/postoj/postoj",
+   "tested": [
+    "634"
+   ],
+   "languages": [
+    "sk"
+   ],
+   "menu": [
+    {
+     "id": "U_postoj",
+     "path": "applications/Postoj.app",
+     "title": {
+      "en": "Postoj"
+     },
+     "icon": "applications/postoj/icon.bmp",
+     "icon_focused": "applications/postoj/icon_f.bmp"
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/postoj-pocketbook/releases/download/v0.1.0/postoj-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 276204,
+     "sha256": "f94787b863353af997d56d4aa5e6716bf5ae3e990ef8375882cadbd12f71f7c3"
+    }
+   ],
+   "data": [
+    "system/postoj"
+   ],
+   "icon": "eNrtWU1rE0EYfvejtWop3aytqCDFUBIFDyKI9iD4DyKlRyHtPxCvxdA/4ElBPHkSQREPXnoRBD3opQeJJrX2pBSx2aQpWuvOzjjttt3vyc5kUi3uQxt2yM4+eWfe531eZgnJkCFDBunAgkhPYGPhH2c7qW5D9L9lCaG5M70zxdfK5eNmTgDmyIVb9RQkiDwbhS5w9H5HEkSeb905mBPCEIAK9zqQOHjFUOHc4y+NhsB2NFZeXAFde4+ZG2+T26AWLPGkt68qcIMZCE3wiwo8Jb9E9bFJ3qnKqZ+EkfyYrB2DwW8Yi2vXHgN9kTgsjkYOzCYR5yDkLKg1NoeVg5y1wyFQR+hHkYuDPwZ+Dr7E5Y+Dbl7JMI3UMI2JNbpcfBykcYizinygT+bksExFVVJDVbaf7HJ8xCjZTQIcBijpg6C3ehxLLDeRxPHWWk12ExkcBVCHWW4iiYPpJl3teT0UR4KbBHL3CGfuVkP7keAmfg1uToCWnkCF/OqeBpdYbuKrJZj8qHGgXmu5s/z6iHUTyTUx1k0CHNjhQkxNjHWTruKI5Sj+JxyszhzZYSB5cWC5cSQ6Kv1+vjJX8WOu8sTTR0oO12sjjfmuo7aHo1JfjvhgJ44kr3UdtXU4+s0iPwetu5oRiqPPdVT697A8U/ZjunzH4V6rrStj2fK17/RyvEM/IMCRa4ce4VUGGbnrXjWw4ymDXhZ7EEdAKYEZ8uJI5uh9HJI0yOKQpkEmhywNMtZKogb/6p5Lzd190GAz9IgDqUFT0ceLQQy4nbM0DSb01FWJGtzuqdUQtN3OWYoG43vqnc5Zkgb3qffBiZ1zr3u4rKeO44guORP/6H5EywUTYrUkrlwwIeDnceWCCf5aEi0XTEitJQcnd01L1hlywhlA04Sh712chRMnD5rH4R95r7rOKzBPNkXP9H/jqg4jbeJ4o9H10LLY5CYol+wu3siVACa9H14C5Xr4kMwhnwd0uPZ6Q2S5qD8vTIKuvcRob9QPbyKnfYg82DoaGysUitwoFM4o0Kfred8IZmOORhG52w/yMBv7TgeRhemxfi3Sk3SGpuknph7NnHYn09HJqVcJHR8l3vhUE0J9nfgm19vJbyQdJJ5WCKHAiJEhjiBwYDImGTJkyCAdfwCpEv0a",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/postoj-a74393de6ee3.mkp",
+     "sha256": "a74393de6ee35d9110f17e42f3f747ab72289c1d42fe28dbcdf1a60e788c62de"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/postoj-3e84b58aebeb.mkp",
+     "sha256": "3e84b58aebeb1de29c3984d0234dc165527c8529e09bfc19aff5765356072d35"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/postoj-5d71e419f54b.mkp",
+     "sha256": "5d71e419f54bcd79d0f0f8981a508fcd284fc5d5f293f2cb14f05e638b42742d"
     }
    ]
   },
