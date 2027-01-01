@@ -1,11 +1,11 @@
 {
-  "version": "0.7.3",
-  "sk": "Appku ohodnotíte ťuknutím priamo na hviezdičky v Hodnoteniach. Priemer a vaše hodnotenie sú v jednom riadku.",
-  "cs": "Aplikaci ohodnotíte ťuknutím přímo na hvězdičky v Hodnocení. Průměr a vaše hodnocení jsou v jednom řádku.",
-  "en": "Rate an app by tapping the stars in its Reviews. The average and your rating are in one row.",
-  "de": "Zum Bewerten einer App tippen Sie in den Bewertungen direkt auf die Sterne. Durchschnitt und Ihre Bewertung stehen in einer Zeile.",
-  "pl": "Aby ocenić aplikację, dotknij gwiazdek w jej ocenach. Średnia i Twoja ocena są w jednym wierszu.",
-  "fr": "Pour noter une appli, touchez directement les étoiles dans ses avis. La moyenne et votre note sont sur une seule ligne.",
-  "es": "Para valorar una aplicación, toque las estrellas en sus opiniones. La media y su valoración están en una sola línea.",
-  "it": "Per valutare un’app tocchi le stelle nelle sue recensioni. La media e il suo voto sono in una sola riga."
+  "version": "0.8.0",
+  "sk": "V ponuke čítačky môžete mať vlastné kategórie pre appky z marketu: Viac → Nastavenia → Kategórie v ponuke čítačky. Jedným prepínačom sa appky vrátia do pôvodných. Po aktualizácii firmvéru market doplní ikony appiek, ak z ponuky zmizli.",
+  "cs": "V nabídce čtečky můžete mít vlastní kategorie pro aplikace z marketu: Více → Nastavení → Kategorie v nabídce čtečky. Jedním přepínačem se aplikace vrátí do původních. Po aktualizaci firmwaru market doplní ikony aplikací, pokud z nabídky zmizely.",
+  "en": "Make your own categories for the apps from the market in the menu of the reader: More → Settings → Categories in the menu of the reader. One switch puts the apps back into the original ones. After a firmware update the market adds the icons of your apps again if they are gone from the menu.",
+  "de": "Im Menü des Readers sind eigene Kategorien für die Apps aus dem Market möglich: in den Einstellungen unter „Kategorien im Menü des Readers“. Ein Schalter bringt die Apps in die ursprünglichen zurück. Fehlen die Symbole der Apps nach einem Firmware-Update, ergänzt der Market sie wieder.",
+  "pl": "W menu czytnika można mieć własne kategorie dla aplikacji z marketu: w ustawieniach „Kategorie w menu czytnika”. Jeden przełącznik przywraca aplikacje do pierwotnych. Jeśli po aktualizacji oprogramowania ikony aplikacji znikną z menu, market doda je ponownie.",
+  "fr": "Créez vos propres catégories pour les applis du Market dans le menu de la liseuse : dans les réglages, « Catégories dans le menu de la liseuse ». Un interrupteur remet les applis dans celles d'origine. Si les icônes des applis disparaissent du menu après une mise à jour du firmware, le Market les ajoute de nouveau.",
+  "es": "Cree sus propias categorías para las aplicaciones del market en el menú del lector: en los ajustes, «Categorías en el menú del lector». Un interruptor devuelve las aplicaciones a las originales. Si tras actualizar el firmware los iconos desaparecen del menú, el market los añade de nuevo.",
+  "it": "Nel menu del lettore può creare categorie personali per le app del market: nelle impostazioni, «Categorie nel menu del lettore». Un interruttore riporta le app in quelle originali. Se dopo un aggiornamento del firmware le icone delle app spariscono dal menu, il market le aggiunge di nuovo."
 }
