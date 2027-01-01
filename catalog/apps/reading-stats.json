@@ -2,6 +2,7 @@
   "id": "reading-stats",
   "version": "0.2.1",
   "category": "reading",
+  "section": "stats",
   "license": "GPL-3.0",
   "author": "Aluriak",
   "source": "https://github.com/Aluriak/pb-stats",

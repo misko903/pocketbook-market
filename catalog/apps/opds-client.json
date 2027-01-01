@@ -2,6 +2,7 @@
   "id": "opds-client",
   "version": "2026.4.12",
   "category": "library",
+  "section": "library",
   "license": "MIT",
   "author": "j2robin",
   "source": "https://github.com/j2robin/Pocketbook-OPDSClient",

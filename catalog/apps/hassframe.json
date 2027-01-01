@@ -2,6 +2,7 @@
   "id": "hassframe",
   "version": "1.4.0",
   "category": "tools",
+  "section": "tools",
   "menu_group": "services",
   "license": "MIT",
   "author": "gtedriver81",

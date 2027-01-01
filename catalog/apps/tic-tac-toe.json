@@ -2,6 +2,7 @@
   "id": "tic-tac-toe",
   "version": "0.2",
   "category": "games",
+  "section": "games",
   "license": "GPL-3.0",
   "author": "JuanJakobo",
   "source": "https://github.com/JuanJakobo/Pocketbook-Tic-Tac-Toe",

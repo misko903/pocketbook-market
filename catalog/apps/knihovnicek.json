@@ -2,6 +2,7 @@
   "id": "knihovnicek",
   "version": "0.8.3",
   "category": "library",
+  "section": "library",
   "license": "GPL-3.0",
   "author": "misko903",
   "source": "https://github.com/misko903/knihovnicek",

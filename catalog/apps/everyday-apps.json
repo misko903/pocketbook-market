@@ -2,6 +2,7 @@
   "id": "everyday-apps",
   "version": "1.0.0",
   "category": "tools",
+  "section": "notes",
   "license": "MIT",
   "author": "eVersor-HN",
   "source": "https://github.com/eVersor-HN/POCKETBOOK-APPS",

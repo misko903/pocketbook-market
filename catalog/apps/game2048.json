@@ -2,6 +2,7 @@
   "id": "game2048",
   "version": "2026.3.11",
   "category": "games",
+  "section": "games",
   "license": "Unlicense",
   "author": "esix",
   "source": "https://github.com/esix/2048-pocketbook",

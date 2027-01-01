@@ -2,6 +2,7 @@
   "id": "songbook",
   "version": "1.0",
   "category": "tools",
+  "section": "audio",
   "license": "GPL-3.0",
   "author": "MichaelMraka",
   "source": "https://github.com/MichaelMraka/songbook",

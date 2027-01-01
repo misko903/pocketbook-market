@@ -2,6 +2,7 @@
   "id": "pbtetris",
   "version": "2023.10.4",
   "category": "games",
+  "section": "games",
   "license": "GPL-3.0",
   "author": "neilswann80, gottagofaster236",
   "source": "https://github.com/neilswann80/pbtetris",

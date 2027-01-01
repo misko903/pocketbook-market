@@ -2,6 +2,7 @@
   "id": "cr3",
   "version": "1.0.14",
   "category": "reading",
+  "section": "readers",
   "license": "GPL-2.0",
   "author": "dderugin, CoolReader (Vadim Lopatin)",
   "source": "https://github.com/dderugin/pocketbook-coolreader",

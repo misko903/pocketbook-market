@@ -2,6 +2,7 @@
   "id": "zim-reader",
   "version": "0.1",
   "category": "reading",
+  "section": "readers",
   "license": "GPL-3.0",
   "author": "JuanJakobo",
   "source": "https://github.com/JuanJakobo/Pocketbook-ZIM-Reader",

@@ -2,6 +2,7 @@
   "id": "remoteink",
   "version": "0.2",
   "category": "tools",
+  "section": "tools",
   "license": "MIT",
   "author": "borzunov",
   "source": "https://github.com/borzunov/remoteink",

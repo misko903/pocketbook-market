@@ -2,6 +2,7 @@
   "id": "pokopds",
   "version": "0.2.1",
   "category": "library",
+  "section": "library",
   "license": "AGPL-3.0",
   "author": "realcnbs",
   "source": "https://github.com/realcnbs/PokOPDS",

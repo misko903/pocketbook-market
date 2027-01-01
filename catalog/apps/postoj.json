@@ -2,6 +2,7 @@
   "id": "postoj",
   "version": "0.1.0",
   "category": "reading",
+  "section": "readers",
   "license": "GPL-3.0",
   "author": "misko903",
   "source": "https://github.com/misko903/postoj-pocketbook",

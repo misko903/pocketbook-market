@@ -2,6 +2,7 @@
   "id": "pocketpuzzles",
   "version": "0.8.2",
   "category": "games",
+  "section": "games",
   "license": "MIT",
   "author": "Steffen Bauer, Simon Tatham",
   "source": "https://github.com/SteffenBauer/PocketPuzzles",

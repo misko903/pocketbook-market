@@ -2,6 +2,7 @@
   "id": "tutti",
   "version": "2.8.9",
   "category": "tools",
+  "section": "audio",
   "menu_group": "services",
   "license": "MIT",
   "author": "kastl0525",

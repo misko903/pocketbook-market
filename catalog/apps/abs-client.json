@@ -2,6 +2,7 @@
   "id": "abs-client",
   "version": "1.0.0",
   "category": "audio",
+  "section": "audio",
   "license": "MIT",
   "author": "leelynne",
   "source": "https://github.com/leelynne/abs-pocketbook",
