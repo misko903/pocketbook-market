@@ -8,11 +8,10 @@ and switches the dark mode, which otherwise follows the system.
 import glob, html, json, os, shutil, string, sys
 
 import check_updates, own_updates, stats
-from sections import SECTIONS, section_of
 
 root = check_updates.root
 ADDRESS = "https://misko903.github.io/pocketbook-market/"
-CATEGORIES = {section: name for name, section in SECTIONS.items()}
+CATEGORIES = {"games": "Games", "reading": "Reading", "audio": "Audio", "tools": "Tools"}
 LANGUAGES = {"en": "English", "de": "German", "fr": "French", "es": "Spanish", "it": "Italian", "pl": "Polish", "cs": "Czech",
              "sk": "Slovak", "ru": "Russian", "uk": "Ukrainian", "nl": "Dutch", "pt": "Portuguese", "hu": "Hungarian"}
 READERS = {"allwinner": "most readers", "rk3566": "InkPad One, Verta, PocketBook Q"}
@@ -22,6 +21,11 @@ e = html.escape
 
 def english(texts):
     return texts.get("en") or next(iter(texts.values()), "")
+
+
+def section(app):
+    """As sectionOf in src/core/catalog.cpp."""
+    return "reading" if app["category"] == "library" else app["category"] if app["category"] in CATEGORIES else "tools"
 
 
 def address(url):
@@ -90,10 +94,10 @@ def row(app, date, count, feedback):
     comments = "".join(f'<blockquote><p>{e(c["text"])}</p><cite>{e(" · ".join(v for v in (c["by"], c["model"] and "PB" + c["model"].upper(), c["date"]) if v))}</cite></blockquote>'
                        for c in feedback.get("comments", []))
     source = address(app["source"])
-    words = " ".join([name, summary, description, app["author"], CATEGORIES[section_of(app)]])
+    words = " ".join([name, summary, description, app["author"], CATEGORIES[section(app)]])
     downloads = count.get("downloads")
     stars = f'<span class="stars"><i aria-hidden="true">★</i> {average} ({rated:,})</span>' if rated else ""
-    return f'''<details class="app" id="{e(app["id"])}" data-category="{section_of(app)}" data-platforms="{e(" ".join(sorted({b["platform"] for b in app["builds"]})))}" data-downloads="{downloads or 0}" data-rating="{tenths}" data-ratings="{rated}" data-date="{date.get("updated", 0)}" data-name="{e(name.lower())}" data-words="{e(words.lower())}">
+    return f'''<details class="app" id="{e(app["id"])}" data-category="{section(app)}" data-platforms="{e(" ".join(sorted({b["platform"] for b in app["builds"]})))}" data-downloads="{downloads or 0}" data-rating="{tenths}" data-ratings="{rated}" data-date="{date.get("updated", 0)}" data-name="{e(name.lower())}" data-words="{e(words.lower())}">
 <summary><img src="icons/{e(app["id"])}.png" width="64" height="64" alt=""><span class="what"><b>{e(name)}</b><span>{e(summary)}</span></span><span class="number">{f"<b>{downloads:,}</b> downloads" if downloads else ""}{stars}</span></summary>
 <div class="more"><div class="text">{paragraphs(description if description != summary else "")}{f"<h4>New in version {e(app['version'])}</h4>" + paragraphs(news or notes) if news or notes else ""}{comments}
 {f'<p><a href="{source}">Page of the author</a></p>' if source else ""}</div>
@@ -111,7 +115,7 @@ def make(catalog, own, feedback, counts, target):
     dates = own.get("dates", {})
     apps.sort(key=lambda a: (-counts.get(a["id"], {}).get("downloads", 0), english(a["name"]).lower()))
     rows = [row(a, dates.get(a["id"], {}), counts.get(a["id"], {}), feedback.get(a["id"], {})) for a in apps]
-    used = [c for c in CATEGORIES if any(section_of(a) == c for a in apps)]
+    used = [c for c in CATEGORIES if any(section(a) == c for a in apps)]
     chips = "".join(f'<button type="button" data-category="{c}">{e(CATEGORIES[c])}</button>' for c in used)
     rated = any(rating(feedback.get(a["id"], {}).get("stars", []))[1] for a in apps)
     by_rating = '      <option value="rating">Best rated</option>\n' if rated else ""

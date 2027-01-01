@@ -71,16 +71,11 @@ const struct {
     {"e-ink CLUB", "https://e-ink.club/", "web_eink_club"},
 };
 
-Icon categoryIcon(const std::string& section) {
-    return section == "library"   ? Icon::Library
-           : section == "readers" ? Icon::Reading
-           : section == "news"    ? Icon::Newspaper
-           : section == "stats"   ? Icon::Popular
-           : section == "audio"   ? Icon::Audio
-           : section == "files"   ? Icon::Folder
-           : section == "notes"   ? Icon::Notes
-           : section == "games"   ? Icon::Games
-                                  : Icon::Tools;
+Icon categoryIcon(const std::string& category) {
+    return category == "reading" ? Icon::Reading
+           : category == "audio" ? Icon::Audio
+           : category == "games" ? Icon::Games
+                                 : Icon::Tools;
 }
 
 
@@ -1918,11 +1913,12 @@ bool Ui::changeMenu(const std::function<bool(const std::string&, std::string&)>&
 std::vector<OwnGroup> Ui::wantedGroups() const {
     std::vector<OwnGroup> out;
     if (!own_.on) return out;
-    for (const MenuSections& menu : MENU_SECTIONS) {
-        OwnGroup group = {T(menu.title), {}};
+    for (const std::string& category : SECTIONS) {
+        if (category == "games") continue;  // the firmware has a group for them
+        OwnGroup group = {categoryName(category), {}};
         for (const auto& r : installer_.installed()) {
             const App* app = catalog_.find(r.first);
-            if (app && app->id != MARKET_ID && std::count(menu.sections.begin(), menu.sections.end(), app->section))
+            if (app && app->id != MARKET_ID && app->section == category)
                 group.apps.insert(group.apps.end(), r.second.menu.begin(), r.second.menu.end());
         }
         if (!group.apps.empty()) out.push_back(group);

@@ -26,8 +26,6 @@ enum class Icon {
     Audio,
     Tools,
     Games,
-    Newspaper,
-    Notes,
     Web,
     Search,
     New,     // what is new
