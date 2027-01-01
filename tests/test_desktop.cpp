@@ -79,3 +79,82 @@ TEST(menu_groups) {
     CHECK(mk::addMenuEntries(VIEW, {m}, "en", out));
     CHECK(out.find("\"U_notes\"", out.find("@General")) != std::string::npos);
 }
+
+namespace {
+
+const std::string STOCK =
+    R"({"version":"7","applications":{"_comment":["x"],"U_notes":{"path":"n"},"U_chess":{"path":"c"},"U_foreign":{"path":"f"}},)"
+    R"("view":{"_comment":["y"],"groups":[{"title":"@General","sort":"title","apps":["PB_Calc","U_notes","U_foreign","PB_Notes"]},)"
+    R"({"title":"@Services","sort":"title","apps":["PB_Cloud"]},{"title":"@Games","sort":"title","apps":["PB_Chess","U_chess"]}]}})";
+const std::map<std::string, std::string> HOME = {{"U_notes", "@General"}, {"U_chess", "@Games"}};
+
+std::string joined(const std::string& view, const char* title) {
+    std::string out;
+    for (const std::string& id : mk::entriesOf(view, title)) out += id + " ";
+    return out;
+}
+
+}  // namespace
+
+TEST(own_groups_and_back) {
+    std::string out, again;
+    const std::vector<mk::OwnGroup> wanted = {{"Nástroje", {"U_notes", "U_foreign", "PB_Calc", "U_missing"}}, {"Empty", {}}};
+    CHECK(mk::arrangeOwnGroups(STOCK, wanted, {}, HOME, out));
+    CHECK_EQ(joined(out, "Nástroje"), "U_notes ");                      // only what the market has installed
+    CHECK_EQ(joined(out, "@General"), "PB_Calc U_foreign PB_Notes ");  // the rest in its order
+    CHECK_EQ(joined(out, "@Games"), "PB_Chess U_chess ");
+    CHECK(has(out, "_comment") && !has(out, "Empty"));
+    CHECK(out.find("Nástroje") > out.find("@Games"));
+    CHECK(!mk::arrangeOwnGroups(out, wanted, {}, HOME, again));
+    mk::MenuItem m = notes();
+    m.group = "@General";
+    CHECK(mk::addMenuEntries(out, {m}, "en", again));  // an update of the application keeps it there
+    CHECK_EQ(mk::groupOf(again, "U_notes"), "Nástroje");
+
+    CHECK(mk::arrangeOwnGroups(out, {{"Hry 2", {"U_notes", "U_chess"}}}, {"Nástroje"}, HOME, again));  // renamed
+    CHECK_EQ(joined(again, "Hry 2"), "U_notes U_chess ");
+    CHECK(!has(again, "Nástroje"));
+    CHECK(mk::arrangeOwnGroups(again, {}, {"Hry 2"}, HOME, out));  // switched off
+    CHECK_EQ(joined(out, "@General"), "PB_Calc U_foreign PB_Notes U_notes ");
+    CHECK_EQ(joined(out, "@Games"), "PB_Chess U_chess ");
+    CHECK(!has(out, "Hry 2"));
+}
+
+TEST(own_groups_leave_the_rest_alone) {
+    std::string out = "untouched";
+    const std::vector<mk::OwnGroup> wanted = {{"Mine", {"U_notes"}}};
+    auto with = [](const char* from, const char* to) {
+        std::string s = STOCK;
+        return s.replace(s.find(from), std::string(from).size(), to);
+    };
+    CHECK(!mk::arrangeOwnGroups(with("\"7\"", "\"8\""), wanted, {}, HOME, out));  // an unknown menu
+    CHECK(!mk::arrangeOwnGroups(with("\"7\"", "7"), wanted, {}, HOME, out));
+    CHECK(!mk::arrangeOwnGroups(with("[\"PB_Cloud\"]", "\"x\""), wanted, {}, HOME, out));
+    CHECK(!mk::arrangeOwnGroups("{", wanted, {}, HOME, out));
+    CHECK(!mk::arrangeOwnGroups(STOCK, {{"@Games", {"U_notes"}}}, {"@Services"}, HOME, out));
+    CHECK(!mk::arrangeOwnGroups(STOCK, {}, {"@Services", "@Games"}, HOME, out));
+    CHECK(!mk::arrangeOwnGroups(with("\"U_notes\",\"U_foreign\"", "\"U_foreign\""), wanted, {}, HOME, out));  // taken out by the user
+    CHECK_EQ(out, "untouched");
+
+    // a group the user made by hand keeps what does not belong to the market
+    const std::string hand = with("{\"title\":\"@Services\"", "{\"title\":\"Mine\",\"apps\":[\"U_foreign2\",\"U_chess\"]},{\"title\":\"@Services\"");
+    CHECK(mk::arrangeOwnGroups(hand, {}, {"Mine"}, HOME, out));
+    CHECK_EQ(joined(out, "Mine"), "U_foreign2 ");
+}
+
+TEST(own_groups_are_stored) {
+    mk::OwnGroups own;
+    own.on = true;
+    own.groups = {{"Nástroje \"x\"", {"notes", "chess"}}, {"B", {}}};
+    const mk::OwnGroups back = mk::parseOwnGroups(mk::printOwnGroups(own));
+    CHECK(back.on && back.groups.size() == 2 && back.groups[0].apps.size() == 2);
+    CHECK_EQ(back.groups[0].title, own.groups[0].title);
+    for (const char* bad : {"", "{", "[]", R"({"on":1,"groups":{"a":1}})", R"({"groups":[{"title":"@Games"}]})"}) {
+        CHECK(!mk::parseOwnGroups(bad).on);
+        CHECK(mk::parseOwnGroups(bad).groups.empty());
+    }
+    CHECK(mk::ownGroupTitleOk("Nástroje") && !mk::ownGroupTitleOk("") && !mk::ownGroupTitleOk("@General"));
+    CHECK(!mk::ownGroupTitleOk("a\nb") && !mk::ownGroupTitleOk(std::string(61, 'a')));
+    CHECK(mk::menuWasReset(STOCK, {"U_market"}) && !mk::menuWasReset(STOCK, {"U_market", "U_notes"}));
+    CHECK(!mk::menuWasReset("{", {"U_market"}) && !mk::menuWasReset(STOCK, {}));
+}
