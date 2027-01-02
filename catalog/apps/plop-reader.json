@@ -1,0 +1,58 @@
+{
+  "id": "plop-reader",
+  "version": "0.4.0",
+  "category": "reading",
+  "menu_group": "services",
+  "license": "GPL-3.0",
+  "author": "pmartin, svemoe, FrapiFrance",
+  "source": "https://github.com/FrapiFrance/plop-reader",
+  "name": {
+    "en": "Plop! reader"
+  },
+  "summary": {
+    "sk": "Uložené články z vášho servera wallabag",
+    "cs": "Uložené články z vašeho serveru wallabag",
+    "en": "Saved articles from your wallabag server",
+    "de": "Gespeicherte Artikel von Ihrem wallabag",
+    "pl": "Zapisane artykuły z serwera wallabag",
+    "fr": "Les articles de votre serveur wallabag",
+    "es": "Artículos guardados en su wallabag",
+    "it": "Articoli salvati sul suo server wallabag"
+  },
+  "description": {
+    "sk": "Stiahne najviac 200 článkov z wallabagu 2 na čítanie bez internetu, prečítané a označené prenesie späť. Prihlasovacie údaje napíšte cez počítač do system/share/plop-reader/config.json, vzor je na stránke projektu. Zabezpečené spojenie https môže zlyhať, overený je server s http. Staršia appka v úprave pre firmvér 6. Po anglicky a francúzsky.",
+    "cs": "Stáhne nejvýše 200 článků z wallabagu 2 ke čtení bez internetu, přečtené a označené přenese zpět. Přihlašovací údaje napište přes počítač do system/share/plop-reader/config.json, vzor je na stránce projektu. Zabezpečené spojení https může selhat, ověřený je server s http. Starší aplikace v úpravě pro firmware 6. Anglicky a francouzsky.",
+    "en": "Downloads up to 200 articles from wallabag 2 for reading offline and sends read and starred ones back. Write your login on a computer into system/share/plop-reader/config.json, a template is on the project page. Secure https connections may fail, a server with http is known to work. An older app patched for firmware 6. In English and French.",
+    "de": "Lädt bis zu 200 Artikel aus wallabag 2 zum Lesen ohne Internet und überträgt gelesene und markierte zurück. Zugangsdaten am Computer in system/share/plop-reader/config.json schreiben, Vorlage auf der Projektseite. Sichere https-Verbindungen können scheitern, mit http klappt es. Ältere App, für Firmware 6 angepasst. Auf Englisch und Französisch.",
+    "pl": "Pobiera do 200 artykułów z wallabag 2 do czytania offline i odsyła przeczytane i oznaczone. Dane logowania wpisz na komputerze do system/share/plop-reader/config.json, wzór jest na stronie projektu. Bezpieczne połączenie https może zawieść, serwer z http działa. Starsza aplikacja dostosowana do firmware 6. Po angielsku i francusku.",
+    "fr": "Télécharge jusqu'à 200 articles de wallabag 2 pour lire hors ligne et renvoie les lus et les favoris. Écrivez vos identifiants sur un ordinateur dans system/share/plop-reader/config.json, modèle sur la page du projet. Les connexions https peuvent échouer, un serveur en http fonctionne. Ancienne application adaptée au firmware 6. En anglais et français.",
+    "es": "Descarga hasta 200 artículos de wallabag 2 para leer sin conexión y devuelve los leídos y destacados. Escriba sus datos de acceso en un ordenador en system/share/plop-reader/config.json; hay un modelo en la página del proyecto. Las conexiones https pueden fallar, con http funciona. Aplicación antigua adaptada al firmware 6. En inglés y francés.",
+    "it": "Scarica fino a 200 articoli da wallabag 2 per leggerli offline e rimanda quelli letti e preferiti. Scriva le credenziali da un computer in system/share/plop-reader/config.json, il modello è sulla pagina del progetto. Le connessioni https possono fallire, con http funziona. App meno recente adattata al firmware 6. In inglese e francese."
+  },
+  "main": "applications/plop-reader.app",
+  "tested": [
+    "632",
+    "741"
+  ],
+  "languages": [
+    "en",
+    "fr"
+  ],
+  "menu": [
+    {
+      "id": "U_plop-reader",
+      "path": "applications/plop-reader.app",
+      "title": {
+        "en": "Plop! reader"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://raw.githubusercontent.com/FrapiFrance/plop-reader/901065cdeca636b34a0a98e3768570a545fb8be8/Plop%21%20reader.app",
+      "kind": "file",
+      "launcher": true
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "postoj",
+  "version": "0.1.0",
+  "category": "reading",
+  "license": "GPL-3.0",
+  "author": "misko903",
+  "source": "https://github.com/misko903/postoj-pocketbook",
+  "name": {
+    "sk": "Čítačka Postoja",
+    "cs": "Čtečka Postoje",
+    "en": "Postoj Reader",
+    "de": "Postoj-Reader",
+    "pl": "Czytnik Postoja",
+    "fr": "Lecteur Postoj",
+    "es": "Lector de Postoj",
+    "it": "Lettore Postoj"
+  },
+  "summary": {
+    "sk": "Denník Postoj, neoficiálna čítačka",
+    "cs": "Deník Postoj, neoficiální čtečka",
+    "en": "Slovak daily Postoj, unofficial reader",
+    "de": "Slowakische Zeitung Postoj, inoffiziell",
+    "pl": "Słowacki dziennik Postoj, nieoficjalnie",
+    "fr": "Quotidien slovaque Postoj, non officiel",
+    "es": "Diario eslovaco Postoj, no oficial",
+    "it": "Quotidiano slovacco Postoj, non ufficiale"
+  },
+  "description": {
+    "sk": "Články denníka Postoj a Sveta kresťanstva s čistým textom a obrázkami. Stiahne ich na čítanie bez internetu, označené hviezdičkou si nechá. Appka je neoficiálna, s redakciou nie je spojená a články číta priamo z webu Postoja.",
+    "cs": "Články slovenského deníku Postoj a Sveta kresťanstva s čistým textem a obrázky. Stáhne je ke čtení bez internetu, označené hvězdičkou si ponechá. Aplikace je neoficiální, s redakcí není spojená a články čte přímo z webu Postoje.",
+    "en": "Articles of the Slovak daily Postoj as clean text with pictures. Downloads them for reading offline and keeps those with a star. Unofficial, not connected with the newspaper; the articles come straight from its website. In Slovak only.",
+    "de": "Artikel der slowakischen Zeitung Postoj als klarer Text mit Bildern. Lädt sie zum Lesen ohne Internet herunter und behält die mit einem Stern. Inoffiziell, ohne Verbindung zur Redaktion; die Artikel kommen direkt von deren Website. Nur auf Slowakisch.",
+    "pl": "Artykuły słowackiego dziennika Postoj jako czysty tekst z obrazkami. Pobiera je do czytania bez internetu i zachowuje te z gwiazdką. Nieoficjalna, niezwiązana z redakcją; artykuły pochodzą prosto z jej strony. Tylko po słowacku.",
+    "fr": "Les articles du quotidien slovaque Postoj en texte clair avec images. Les télécharge pour les lire hors ligne et garde ceux marqués d'une étoile. Non officielle, sans lien avec la rédaction ; les articles viennent directement de son site. En slovaque uniquement.",
+    "es": "Artículos del diario eslovaco Postoj como texto limpio con imágenes. Los descarga para leerlos sin conexión y conserva los marcados con una estrella. No oficial, sin relación con la redacción; los artículos vienen directamente de su web. Solo en eslovaco.",
+    "it": "Gli articoli del quotidiano slovacco Postoj come testo pulito con immagini. Li scarica per leggerli senza internet e conserva quelli con la stella. Non ufficiale, senza legami con la redazione; gli articoli arrivano direttamente dal suo sito. Solo in slovacco."
+  },
+  "main": "applications/postoj/postoj",
+  "tested": [
+    "634"
+  ],
+  "languages": [
+    "sk"
+  ],
+  "menu": [
+    {
+      "id": "U_postoj",
+      "path": "applications/Postoj.app",
+      "title": {
+        "en": "Postoj"
+      },
+      "icon": "applications/postoj/icon.bmp",
+      "icon_focused": "applications/postoj/icon_f.bmp"
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/misko903/postoj-pocketbook/releases/download/v0.1.0/postoj-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ],
+  "data": [
+    "system/postoj"
+  ]
+}

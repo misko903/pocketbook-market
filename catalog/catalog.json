@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202701011354,
- "version": "2027.1.1",
+ "serial": 202701020554,
+ "version": "2027.1.2",
  "apps": [
   {
    "id": "abs-client",
@@ -160,7 +160,7 @@
   {
    "id": "betterstats",
    "version": "1.4.5",
-   "category": "tools",
+   "category": "reading",
    "license": "MIT",
    "author": "nikljuel",
    "source": "https://github.com/nikljuel/better-stats",
@@ -1988,7 +1988,8 @@
   {
    "id": "nextcloud",
    "version": "1.13",
-   "category": "library",
+   "category": "tools",
+   "menu_group": "services",
    "license": "GPL-3.0",
    "author": "JuanJakobo",
    "source": "https://github.com/JuanJakobo/Pocketbook-Nextcloud-Client",
@@ -2252,6 +2253,66 @@
    ]
   },
   {
+   "id": "pbanki",
+   "version": "0.1.0",
+   "category": "tools",
+   "license": "MIT",
+   "author": "ananyatimalsina",
+   "source": "https://github.com/ananyatimalsina/pbanki",
+   "name": {
+    "en": "pbAnki"
+   },
+   "summary": {
+    "sk": "Učenie s kartičkami z vašej zbierky Anki",
+    "cs": "Učení s kartičkami z vaší sbírky Anki",
+    "en": "Study flashcards from your Anki collection",
+    "de": "Karteikarten aus Ihrer Anki-Sammlung lernen",
+    "pl": "Nauka z fiszkami z własnej kolekcji Anki",
+    "fr": "Réviser les cartes de sa collection Anki",
+    "es": "Estudiar las tarjetas de su colección Anki",
+    "it": "Studiare le carte della propria raccolta Anki"
+   },
+   "description": {
+    "sk": "Pred prvým spustením vytvorte cez počítač priečinok applications/pbanki/collection a skopírujte doň collection.anki2 z Anki. Bez priečinka appka spadne. Balíčky .apkg nevie importovať a nesynchronizuje sa s AnkiWebom. Karty opakuje podľa intervalov, so štyrmi hodnoteniami. Obrázky ani vzorce neukáže, karty s čínštinou či japončinou môžu meškať aj pol minúty. Skúšobná verzia, po anglicky.",
+    "cs": "Před prvním spuštěním vytvořte přes počítač složku applications/pbanki/collection a zkopírujte do ní collection.anki2 z Anki. Bez složky aplikace spadne. Balíčky .apkg neumí importovat a nesynchronizuje se s AnkiWebem. Karty opakuje podle intervalů, se čtyřmi hodnoceními. Obrázky ani vzorce neukáže, karty s čínštinou či japonštinou se mohou zpozdit i o půl minuty. Zkušební verze, anglicky.",
+    "en": "Before the first start, create the folder applications/pbanki/collection on a computer and copy collection.anki2 from Anki into it. Without the folder the app crashes. It cannot import .apkg decks or sync with AnkiWeb. Repeats cards by intervals, with four ratings. No pictures or formulas; cards with Chinese or Japanese may take half a minute to show. Test version, in English.",
+    "de": "Vor dem ersten Start am Computer den Ordner applications/pbanki/collection anlegen und collection.anki2 aus Anki hineinkopieren. Ohne den Ordner stürzt die App ab. Kein Import von .apkg, kein Abgleich mit AnkiWeb. Wiederholt Karten nach Intervallen, mit vier Bewertungen. Ohne Bilder und Formeln; Karten mit Chinesisch oder Japanisch brauchen bis zu einer halben Minute. Testversion, auf Englisch.",
+    "pl": "Przed pierwszym uruchomieniem utwórz na komputerze folder applications/pbanki/collection i skopiuj do niego collection.anki2 z Anki. Bez folderu aplikacja się zamyka. Nie importuje talii .apkg ani nie synchronizuje z AnkiWeb. Powtarza karty według odstępów, z czterema ocenami. Bez obrazków i wzorów; karty po chińsku lub japońsku mogą pojawiać się nawet pół minuty. Wersja testowa, po angielsku.",
+    "fr": "Avant le premier lancement, créez sur un ordinateur le dossier applications/pbanki/collection et copiez-y collection.anki2 d'Anki. Sans ce dossier, l'application plante. Ni import .apkg ni synchronisation AnkiWeb. Révise les cartes par intervalles, avec quatre notes. Sans images ni formules ; les cartes en chinois ou japonais peuvent prendre une demi-minute. Version de test, en anglais.",
+    "es": "Antes del primer inicio, cree en un ordenador la carpeta applications/pbanki/collection y copie en ella collection.anki2 de Anki. Sin la carpeta la aplicación se cierra. No importa mazos .apkg ni sincroniza con AnkiWeb. Repasa las tarjetas por intervalos, con cuatro valoraciones. Sin imágenes ni fórmulas; las tarjetas en chino o japonés pueden tardar medio minuto. Versión de prueba, en inglés.",
+    "it": "Prima del primo avvio crei da un computer la cartella applications/pbanki/collection e vi copi collection.anki2 di Anki. Senza la cartella l'app si blocca. Non importa mazzi .apkg né si sincronizza con AnkiWeb. Ripete le carte a intervalli, con quattro valutazioni. Senza immagini né formule; le carte in cinese o giapponese possono richiedere mezzo minuto. Versione di prova, in inglese."
+   },
+   "main": "applications/pbanki.app",
+   "tested": [
+    "629"
+   ],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_pbanki",
+     "path": "applications/pbanki.app",
+     "title": {
+      "en": "pbAnki"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/ananyatimalsina/pbanki/releases/download/0.1.0-alpha/pbanki.zip",
+     "kind": "zip",
+     "to": "applications/pbanki/",
+     "program": "pbanki.app",
+     "launcher": true,
+     "size": 6024722,
+     "sha256": "9ef803be3875daa8ac2fa61dc9ae9cb999e9bea74101e4df78901e101f0faa6f"
+    }
+   ],
+   "icon": "eNrtmcFOwkAQhv+025cSvEBBwtsUTTxyJVEbPHKFS+FZBD2K9Y68QU+sRWMiRehMtxuszn/ezddsZ742O1pLJJJfnlUUDkgJo7dihIe2A3Kci3kBxEiBFXfARoTpNq/VuyYl8LcPNOQelAucx/T1cR1QCx6jnSISzoYkhXR4FeXAe+U91VLBYVVXBLS4b7ABTDnrb4ArLqMH3HHW94E+l8HdU3XGl6F8wOcaisYwMxSJYWgoCsPUUASGsaEIDGND5TPMDZXPMDdUPsPcUPkM884WhjCEIYwTMDaTw38Lk005jPGxz/i4OozN5PDfQllnJbUrDGGIr8RXwhDGX/TVt87T1lwyriJj31fln1Whdx4AoW1GA5hZZjwruGu7jOQM6Nq9CV3WAPVoh/F5exo0tzd/99oOgzVjMWQ43Sdti1H76NBwtubXepH++D+MW+CSy8g31G6itNa5jHxD7WblQMU8BMFQmXSAOu8unGCoTOapDuov9PUkQ2UzTNtVNQPapJloqL2MPOtTYK0XHc6siGKon7KehrQ5DtFQEonkpHkH9yDj5w=="
+  },
+  {
    "id": "pbdoom",
    "version": "0.0.5",
    "category": "games",
@@ -2437,6 +2498,67 @@
     }
    ],
    "icon": "eNrt2DEKwzAMheHeK2vupFFrz2Hf0+nc1tAXyYiE/m80hG9w4Fk6DkLIX2f0p5Q+4kZ7iGlxw1XDU8Zm79mmRznDQ0cYGBgYGFc29o9a3adHOaOiByv6XOhas8y7ZPkFY2BgYGBcwRCKdTr9ypXiUrG2VDVqX3uq4kc3+12svnrU5Q/HwMDAuJOhLoy/cmLUlRfGiVHXawxtYZxYK4cXFyfuHAMDAwOj3NAWxom1ckUPLu7zJg+x4WTWyoSQ++UFxJdg2Q=="
+  },
+  {
+   "id": "plop-reader",
+   "version": "0.4.0",
+   "category": "reading",
+   "menu_group": "services",
+   "license": "GPL-3.0",
+   "author": "pmartin, svemoe, FrapiFrance",
+   "source": "https://github.com/FrapiFrance/plop-reader",
+   "name": {
+    "en": "Plop! reader"
+   },
+   "summary": {
+    "sk": "Uložené články z vášho servera wallabag",
+    "cs": "Uložené články z vašeho serveru wallabag",
+    "en": "Saved articles from your wallabag server",
+    "de": "Gespeicherte Artikel von Ihrem wallabag",
+    "pl": "Zapisane artykuły z serwera wallabag",
+    "fr": "Les articles de votre serveur wallabag",
+    "es": "Artículos guardados en su wallabag",
+    "it": "Articoli salvati sul suo server wallabag"
+   },
+   "description": {
+    "sk": "Stiahne najviac 200 článkov z wallabagu 2 na čítanie bez internetu, prečítané a označené prenesie späť. Prihlasovacie údaje napíšte cez počítač do system/share/plop-reader/config.json, vzor je na stránke projektu. Zabezpečené spojenie https môže zlyhať, overený je server s http. Staršia appka v úprave pre firmvér 6. Po anglicky a francúzsky.",
+    "cs": "Stáhne nejvýše 200 článků z wallabagu 2 ke čtení bez internetu, přečtené a označené přenese zpět. Přihlašovací údaje napište přes počítač do system/share/plop-reader/config.json, vzor je na stránce projektu. Zabezpečené spojení https může selhat, ověřený je server s http. Starší aplikace v úpravě pro firmware 6. Anglicky a francouzsky.",
+    "en": "Downloads up to 200 articles from wallabag 2 for reading offline and sends read and starred ones back. Write your login on a computer into system/share/plop-reader/config.json, a template is on the project page. Secure https connections may fail, a server with http is known to work. An older app patched for firmware 6. In English and French.",
+    "de": "Lädt bis zu 200 Artikel aus wallabag 2 zum Lesen ohne Internet und überträgt gelesene und markierte zurück. Zugangsdaten am Computer in system/share/plop-reader/config.json schreiben, Vorlage auf der Projektseite. Sichere https-Verbindungen können scheitern, mit http klappt es. Ältere App, für Firmware 6 angepasst. Auf Englisch und Französisch.",
+    "pl": "Pobiera do 200 artykułów z wallabag 2 do czytania offline i odsyła przeczytane i oznaczone. Dane logowania wpisz na komputerze do system/share/plop-reader/config.json, wzór jest na stronie projektu. Bezpieczne połączenie https może zawieść, serwer z http działa. Starsza aplikacja dostosowana do firmware 6. Po angielsku i francusku.",
+    "fr": "Télécharge jusqu'à 200 articles de wallabag 2 pour lire hors ligne et renvoie les lus et les favoris. Écrivez vos identifiants sur un ordinateur dans system/share/plop-reader/config.json, modèle sur la page du projet. Les connexions https peuvent échouer, un serveur en http fonctionne. Ancienne application adaptée au firmware 6. En anglais et français.",
+    "es": "Descarga hasta 200 artículos de wallabag 2 para leer sin conexión y devuelve los leídos y destacados. Escriba sus datos de acceso en un ordenador en system/share/plop-reader/config.json; hay un modelo en la página del proyecto. Las conexiones https pueden fallar, con http funciona. Aplicación antigua adaptada al firmware 6. En inglés y francés.",
+    "it": "Scarica fino a 200 articoli da wallabag 2 per leggerli offline e rimanda quelli letti e preferiti. Scriva le credenziali da un computer in system/share/plop-reader/config.json, il modello è sulla pagina del progetto. Le connessioni https possono fallire, con http funziona. App meno recente adattata al firmware 6. In inglese e francese."
+   },
+   "main": "applications/plop-reader.app",
+   "tested": [
+    "632",
+    "741"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "menu": [
+    {
+     "id": "U_plop-reader",
+     "path": "applications/plop-reader.app",
+     "title": {
+      "en": "Plop! reader"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://raw.githubusercontent.com/FrapiFrance/plop-reader/901065cdeca636b34a0a98e3768570a545fb8be8/Plop%21%20reader.app",
+     "kind": "file",
+     "launcher": true,
+     "size": 252308,
+     "sha256": "c37482c94c7919822b791fb1ca0d96f8b9063ba8225fcc8ed310593cc73c566c"
+    }
+   ],
+   "icon": "eNrt2T8OgjAUBvCngzqYODt4Ai+gYXBx8QDGozh21NEztHHzAE5ewcUTsGriykIxBQ0aIhTp81++b6OU/JKWPmgaRQiCfFO0WhZkMZtkMluk95UuMiRVjiwyRHVDWBjePDdepsd9i2dniLI97lsEDBgwYMCAkd9Dq+unm88IpkTTgNU4j8y3e3hkNPx+8oPQ99mMQ4+oJlZ1ou6eydh1iBrrKNq0iNpbFmPQJOrszIXBmgMOg+IhimMGjXgMM9VJkslnMIan9Dp+iR0b8rb0bjGLUbo1tJLhY0so0/2AG6P68zBeM4r3htk9YFlDvrAH/EZDq7llsD5gwICBuou6CwMGjF+ou89OOZzWRPk7Rl7ddTVWeHdhwPhbY7yskLGdwX4m/I6zbft/3LIVGUGQT+UChMJkUw=="
   },
   {
    "id": "pocketbeam",
@@ -2828,6 +2950,77 @@
    ]
   },
   {
+   "id": "pocketdrop",
+   "version": "1.0.0",
+   "category": "tools",
+   "license": "MIT",
+   "author": "LikiPiki",
+   "source": "https://github.com/LikiPiki/PocketDrop",
+   "name": {
+    "en": "PocketDrop"
+   },
+   "summary": {
+    "sk": "Príjem kníh cez Wi-Fi, s QR kódom či PIN",
+    "cs": "Příjem knih přes Wi-Fi, s QR kódem či PIN",
+    "en": "Receive books over Wi-Fi via QR code or PIN",
+    "de": "Bücher per WLAN empfangen, mit QR-Code/PIN",
+    "pl": "Odbiór książek przez Wi-Fi, kod QR lub PIN",
+    "fr": "Recevoir des livres en Wi-Fi, code QR ou PIN",
+    "es": "Recibir libros por Wi-Fi con código QR o PIN",
+    "it": "Ricevere libri via Wi-Fi con codice QR o PIN"
+   },
+   "description": {
+    "sk": "Naskenujte QR kód alebo zadajte dočasný PIN a pošlite knihy z prehliadača do Books/Inbox. Odosielateľ nemôže súbory v čítačke prezerať, nahradiť ani zmazať. Spojenie sa ukončí po troch minútach nečinnosti. Používa nešifrované HTTP, len pre dôveryhodnú Wi-Fi. Netreba internet ani účet. Vyskúšané na Era Lite, iné modely s rovnakým ABI a vhodným firmvérom by mali fungovať. Verzia pre RK3566 je experimentálna.",
+    "cs": "Naskenujte QR kód nebo zadejte dočasný PIN a pošlete knihy z prohlížeče do Books/Inbox. Odesílatel nemůže soubory ve čtečce procházet, nahradit ani smazat. Spojení se ukončí po třech minutách nečinnosti. Používá nešifrované HTTP, jen pro důvěryhodnou Wi-Fi. Není třeba internet ani účet. Vyzkoušeno na Era Lite, jiné modely se stejným ABI a vhodným firmwarem by měly fungovat. Verze pro RK3566 je experimentální.",
+    "en": "Scan a QR code or enter a temporary PIN to send books from a browser to Books/Inbox. Senders cannot browse, replace or delete existing files. The session ends after three minutes of inactivity. Uses plain HTTP on trusted Wi-Fi. No internet or account needed. Tested on Era Lite. Other models with the same ABI and compatible firmware should work. The RK3566 build is experimental.",
+    "de": "QR-Code scannen oder temporäre PIN eingeben und Bücher aus dem Browser an Books/Inbox senden. Absender können vorhandene Dateien weder ansehen noch ersetzen oder löschen. Die Sitzung endet nach drei Minuten Inaktivität. Nutzt unverschlüsseltes HTTP, nur für vertrauenswürdiges WLAN. Ohne Internet und Konto. Auf Era Lite getestet; andere Modelle mit gleicher ABI und passender Firmware sollten funktionieren. Die Version für RK3566 ist experimentell.",
+    "pl": "Zeskanuj kod QR lub wpisz tymczasowy PIN, aby wysłać książki z przeglądarki do Books/Inbox. Nadawca nie może przeglądać, zastępować ani usuwać istniejących plików. Sesja kończy się po trzech minutach bezczynności. Używa nieszyfrowanego HTTP, tylko w zaufanej sieci Wi-Fi. Bez internetu i konta. Sprawdzono na Era Lite; inne modele z tym samym ABI i zgodnym firmware powinny działać. Wersja dla RK3566 jest eksperymentalna.",
+    "fr": "Scannez un code QR ou saisissez un PIN temporaire pour envoyer des livres du navigateur vers Books/Inbox. L'expéditeur ne peut ni parcourir, ni remplacer, ni supprimer les fichiers existants. La session se termine après trois minutes d'inactivité. Utilise HTTP non chiffré, sur un Wi-Fi de confiance. Sans internet ni compte. Testé sur Era Lite ; d'autres modèles avec la même ABI et un firmware compatible devraient fonctionner. La version RK3566 est expérimentale.",
+    "es": "Escanee un código QR o introduzca un PIN temporal para enviar libros desde el navegador a Books/Inbox. El remitente no puede ver, reemplazar ni borrar los archivos existentes. La sesión termina tras tres minutos de inactividad. Usa HTTP sin cifrar, solo en una Wi-Fi de confianza. Sin internet ni cuenta. Probado en Era Lite; otros modelos con la misma ABI y firmware compatible deberían funcionar. La versión para RK3566 es experimental.",
+    "it": "Scansioni un codice QR o inserisca un PIN temporaneo per inviare libri dal browser a Books/Inbox. Il mittente non può sfogliare, sostituire o eliminare i file esistenti. La sessione termina dopo tre minuti di inattività. Usa HTTP non cifrato, solo su Wi-Fi fidata. Senza internet né account. Provato su Era Lite; altri modelli con la stessa ABI e firmware compatibile dovrebbero funzionare. La versione per RK3566 è sperimentale."
+   },
+   "main": "applications/pocketdrop.app",
+   "tested": [
+    "710"
+   ],
+   "languages": [
+    "en",
+    "ru"
+   ],
+   "menu": [
+    {
+     "id": "U_pocketdrop",
+     "path": "applications/pocketdrop.app",
+     "title": {
+      "en": "PocketDrop"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/LikiPiki/PocketDrop/releases/download/v1.0.0/PocketDrop-v1.0.0-armhf.zip",
+     "kind": "zip",
+     "to": "applications/pocketdrop/",
+     "program": "PocketDrop.app",
+     "launcher": true,
+     "size": 56501,
+     "sha256": "bbd73f211ada19a3e48654fa24fd20bb1fad43788ef129ce3ab7b89949623dcf"
+    },
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/LikiPiki/PocketDrop/releases/download/v1.0.0/PocketDrop-v1.0.0.zip",
+     "kind": "zip",
+     "to": "applications/pocketdrop/",
+     "program": "PocketDrop.app",
+     "launcher": true,
+     "size": 63540,
+     "sha256": "39627049dc78615aaa3fe86f923f024f342d1a9fbce91fbdd780a1986f6aece6"
+    }
+   ],
+   "icon": "eNrtmc+LE2cYx993ZrLZNrYiiKinPRSiXf8AXdyDR6MDSm/N6qHUU7WLBxGlrLtVWg8uDYkLsog1ahBcQbR0t+CyIHiyh0KDJXvowcMurIdCKTaJ8848fTLvTGYyv5LszFtE8g1D8s774zPP+z7v877zBmCggd5TGZZavzX4jiiE4FXE32IkiNHY4PpbGIPBz5mPM5nM1sxXrUYFMR6Tlij5QiDjCVUopSl6ijO+l4YkCa9Sogwimw/+JWd8S7h+EMZgMDfyycgIXrfxd2KMn6SU2Tmn+IPrGpfO547OZcRjPLI656SwScdgJbs3m81+mv3G6hzXrDdgvbZaq+H1RliU0SBverJMniY2Onbv2yMggiHeDgNe/+boNaaTZ2hQII4KmBbBKGJI4UrRosk4IadlWR6Sl5NjmE9N2jFRg8+s9C/CGAymx8bHxvD6FXRBDBGe6mfYM0Yk4/+wY8AYMN5VhqE5qmsFF6OAaUdGYpbcdDFuJmUFrJfvlG39WJ4wt1rEXDEmMG3rTnkdNmsJg0XSmxY3HdsZLCtpxZHkalVy3U8ryzEYT9u9E6U4a61tRxRHjm2H+PHQYXXy7OSZyRyRQtqWSA7zz06uxl5rl9rzwiuFLCUyz+va/QjGfXO+G7Hj1IMIxoN+4pYr+ngZC8pwgHe1PGpYWfAyQtuJtuNehEfd68eOKUuXpope73o5c3nm0oza4V0SUfHe5ZmXXo8qYguWfAyn+s7gh7jbMSoKuRtcbKdTxpdnB58hZV+wd815GHPBHrUPW7AUaodE9gSPyg0P40bwSOxxujSCkeVewTyMedO7JCvmDivzHgbj1bI9MUa7v+HYbzkBGu2BQcm206ivT892rG06VEvXS4WSSlJExe/rpWqHRxkwi3VQ27CFboy2RgPjXIF8iBYExc9RXwsRDMrXtoMehm561xXyAbliepQnFw7yNZP2xLDWtgMBdmhwVflIuRowEjoc8K2Z3Rn7tabPvTSYwrypTobpUE1t/yYY44G7oWq5Uq4G7nTG+2ZQsj3/eT5/In+tyxKnwzUshWW3E9ono61DnUu17h1tBofCqnZnWO51rMt2gMExn0P1Z4dM1K4MNWwT1jPjKGuyKDXZ0diM411Xt+MxGZTsyB3OuXREVdUj7huHczsIjcWIpZ4ZVHZpSJ5YWVqZwG+XaGyGZz81jUWnQ/dbyTDOs3/YecGMC/AvXBgwBox3iVE19Xt1kcZk0EVsxVRoFF2TCI3BoERaC1+XTTG9UeP6o1bxv86GMiRSwRpcDWyl1xPZF1S2jtcjGFYJmb7o662c663+rK++eoY1+j1QZvA8lU5xyS6G8cZwMWSrRDr1fFNHDY1XXH++KtmNKuQiNOCikyxhLlcj5iv6w9YfH7zRc/W/6uc4o/U3yMO4pwxW/zb1iuPOW3bv2r3FcdQK5iZxrK/BQmZrJu0b5TTeXUjseLS+sbYxa3WQhB/ebbN4t57o8e4tj8Mq5Fay58fGW2Pex5jHuzDQQO+1/gOSE5eg"
+  },
+  {
    "id": "pocketflow",
    "version": "1.5.0",
    "category": "tools",
@@ -3049,6 +3242,90 @@
     {
      "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/pokopds-e1eefed966c6.mkp",
      "sha256": "e1eefed966c6711af11d714c30cfba1488cabb1f579afc6f0a65ed0107c8682f"
+    }
+   ]
+  },
+  {
+   "id": "postoj",
+   "version": "0.1.0",
+   "category": "reading",
+   "license": "GPL-3.0",
+   "author": "misko903",
+   "source": "https://github.com/misko903/postoj-pocketbook",
+   "name": {
+    "sk": "Čítačka Postoja",
+    "cs": "Čtečka Postoje",
+    "en": "Postoj Reader",
+    "de": "Postoj-Reader",
+    "pl": "Czytnik Postoja",
+    "fr": "Lecteur Postoj",
+    "es": "Lector de Postoj",
+    "it": "Lettore Postoj"
+   },
+   "summary": {
+    "sk": "Denník Postoj, neoficiálna čítačka",
+    "cs": "Deník Postoj, neoficiální čtečka",
+    "en": "Slovak daily Postoj, unofficial reader",
+    "de": "Slowakische Zeitung Postoj, inoffiziell",
+    "pl": "Słowacki dziennik Postoj, nieoficjalnie",
+    "fr": "Quotidien slovaque Postoj, non officiel",
+    "es": "Diario eslovaco Postoj, no oficial",
+    "it": "Quotidiano slovacco Postoj, non ufficiale"
+   },
+   "description": {
+    "sk": "Články denníka Postoj a Sveta kresťanstva s čistým textom a obrázkami. Stiahne ich na čítanie bez internetu, označené hviezdičkou si nechá. Appka je neoficiálna, s redakciou nie je spojená a články číta priamo z webu Postoja.",
+    "cs": "Články slovenského deníku Postoj a Sveta kresťanstva s čistým textem a obrázky. Stáhne je ke čtení bez internetu, označené hvězdičkou si ponechá. Aplikace je neoficiální, s redakcí není spojená a články čte přímo z webu Postoje.",
+    "en": "Articles of the Slovak daily Postoj as clean text with pictures. Downloads them for reading offline and keeps those with a star. Unofficial, not connected with the newspaper; the articles come straight from its website. In Slovak only.",
+    "de": "Artikel der slowakischen Zeitung Postoj als klarer Text mit Bildern. Lädt sie zum Lesen ohne Internet herunter und behält die mit einem Stern. Inoffiziell, ohne Verbindung zur Redaktion; die Artikel kommen direkt von deren Website. Nur auf Slowakisch.",
+    "pl": "Artykuły słowackiego dziennika Postoj jako czysty tekst z obrazkami. Pobiera je do czytania bez internetu i zachowuje te z gwiazdką. Nieoficjalna, niezwiązana z redakcją; artykuły pochodzą prosto z jej strony. Tylko po słowacku.",
+    "fr": "Les articles du quotidien slovaque Postoj en texte clair avec images. Les télécharge pour les lire hors ligne et garde ceux marqués d'une étoile. Non officielle, sans lien avec la rédaction ; les articles viennent directement de son site. En slovaque uniquement.",
+    "es": "Artículos del diario eslovaco Postoj como texto limpio con imágenes. Los descarga para leerlos sin conexión y conserva los marcados con una estrella. No oficial, sin relación con la redacción; los artículos vienen directamente de su web. Solo en eslovaco.",
+    "it": "Gli articoli del quotidiano slovacco Postoj come testo pulito con immagini. Li scarica per leggerli senza internet e conserva quelli con la stella. Non ufficiale, senza legami con la redazione; gli articoli arrivano direttamente dal suo sito. Solo in slovacco."
+   },
+   "main": "applications/postoj/postoj",
+   "tested": [
+    "634"
+   ],
+   "languages": [
+    "sk"
+   ],
+   "menu": [
+    {
+     "id": "U_postoj",
+     "path": "applications/Postoj.app",
+     "title": {
+      "en": "Postoj"
+     },
+     "icon": "applications/postoj/icon.bmp",
+     "icon_focused": "applications/postoj/icon_f.bmp"
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/postoj-pocketbook/releases/download/v0.1.0/postoj-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 276204,
+     "sha256": "f94787b863353af997d56d4aa5e6716bf5ae3e990ef8375882cadbd12f71f7c3"
+    }
+   ],
+   "data": [
+    "system/postoj"
+   ],
+   "icon": "eNrtWU1rE0EYfvejtWop3aytqCDFUBIFDyKI9iD4DyKlRyHtPxCvxdA/4ElBPHkSQREPXnoRBD3opQeJJrX2pBSx2aQpWuvOzjjttt3vyc5kUi3uQxt2yM4+eWfe531eZgnJkCFDBunAgkhPYGPhH2c7qW5D9L9lCaG5M70zxdfK5eNmTgDmyIVb9RQkiDwbhS5w9H5HEkSeb905mBPCEIAK9zqQOHjFUOHc4y+NhsB2NFZeXAFde4+ZG2+T26AWLPGkt68qcIMZCE3wiwo8Jb9E9bFJ3qnKqZ+EkfyYrB2DwW8Yi2vXHgN9kTgsjkYOzCYR5yDkLKg1NoeVg5y1wyFQR+hHkYuDPwZ+Dr7E5Y+Dbl7JMI3UMI2JNbpcfBykcYizinygT+bksExFVVJDVbaf7HJ8xCjZTQIcBijpg6C3ehxLLDeRxPHWWk12ExkcBVCHWW4iiYPpJl3teT0UR4KbBHL3CGfuVkP7keAmfg1uToCWnkCF/OqeBpdYbuKrJZj8qHGgXmu5s/z6iHUTyTUx1k0CHNjhQkxNjHWTruKI5Sj+JxyszhzZYSB5cWC5cSQ6Kv1+vjJX8WOu8sTTR0oO12sjjfmuo7aHo1JfjvhgJ44kr3UdtXU4+s0iPwetu5oRiqPPdVT697A8U/ZjunzH4V6rrStj2fK17/RyvEM/IMCRa4ce4VUGGbnrXjWw4ymDXhZ7EEdAKYEZ8uJI5uh9HJI0yOKQpkEmhywNMtZKogb/6p5Lzd190GAz9IgDqUFT0ceLQQy4nbM0DSb01FWJGtzuqdUQtN3OWYoG43vqnc5Zkgb3qffBiZ1zr3u4rKeO44guORP/6H5EywUTYrUkrlwwIeDnceWCCf5aEi0XTEitJQcnd01L1hlywhlA04Sh712chRMnD5rH4R95r7rOKzBPNkXP9H/jqg4jbeJ4o9H10LLY5CYol+wu3siVACa9H14C5Xr4kMwhnwd0uPZ6Q2S5qD8vTIKuvcRob9QPbyKnfYg82DoaGysUitwoFM4o0Kfred8IZmOORhG52w/yMBv7TgeRhemxfi3Sk3SGpuknph7NnHYn09HJqVcJHR8l3vhUE0J9nfgm19vJbyQdJJ5WCKHAiJEhjiBwYDImGTJkyCAdfwCpEv0a",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/postoj-a74393de6ee3.mkp",
+     "sha256": "a74393de6ee35d9110f17e42f3f747ab72289c1d42fe28dbcdf1a60e788c62de"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/postoj-3e84b58aebeb.mkp",
+     "sha256": "3e84b58aebeb1de29c3984d0234dc165527c8529e09bfc19aff5765356072d35"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/postoj-5d71e419f54b.mkp",
+     "sha256": "5d71e419f54bcd79d0f0f8981a508fcd284fc5d5f293f2cb14f05e638b42742d"
     }
    ]
   },
@@ -3328,7 +3605,8 @@
   {
    "id": "songbook",
    "version": "1.0",
-   "category": "tools",
+   "category": "audio",
+   "menu_group": "general",
    "license": "GPL-3.0",
    "author": "MichaelMraka",
    "source": "https://github.com/MichaelMraka/songbook",
@@ -3703,7 +3981,7 @@
   {
    "id": "tutti",
    "version": "2.8.9",
-   "category": "tools",
+   "category": "audio",
    "menu_group": "services",
    "license": "MIT",
    "author": "kastl0525",
