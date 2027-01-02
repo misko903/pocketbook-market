@@ -42,6 +42,7 @@ DRAWN = {
     "pb-terminal": '<rect x="10" y="17" width="80" height="66" rx="6"/><path d="M25 36L41 50L25 64M50 65H72"/>',
     "pbdoom": '<path d="M31 70a33 33 0 1 1 38 0V86H31Z"/><circle cx="37" cy="46" r="8"/><circle cx="63" cy="46" r="8"/>'
               '<path d="M50 58L45 67H55ZM43 86V77M57 86V77"/>',
+    "pbanki": '<rect x="31" y="11" width="52" height="66" rx="7"/><rect x="17" y="23" width="52" height="66" rx="7"/><path d="M30 44H56M30 56H56M30 68H46"/>',
     "plop-reader": '<path d="M18 11H82V89H18ZM30 47H70M30 61H70M30 75H56"/><path d="M52 11H70V39L61 31L52 39Z"/>',
     "pocketbeam": '<path d="M36 67H27a17 17 0 0 1-2-34a25 25 0 0 1 48-5a19.5 19.5 0 0 1 2 39H64M50 46V88M37 75L50 88L63 75"/>',
     "pocketchat": '<path d="M21 13H79a10 10 0 0 1 10 10V59a10 10 0 0 1-10 10H48L28 87V69H21a10 10 0 0 1-10-10V23a10 10 0 0 1 10-10Z"/>'

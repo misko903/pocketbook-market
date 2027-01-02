@@ -97,6 +97,7 @@ get it with the next signed catalogue). It is approved only this once: a robot f
 | <img src="catalog/icons/inkcommander.png" width="32" alt=""> | [Ink Commander](https://github.com/misko903/ink-commander) | File manager with two panels | Tools |
 | <img src="catalog/icons/inkstation.png" width="32" alt=""> | [InkStation](https://github.com/N-Combinator/inkstation) | Train departures in the UK | Tools |
 | <img src="catalog/icons/pbnotes.png" width="32" alt=""> | [PB Notes](https://github.com/voneinem/notes-pocketbook) | Notes from your Nextcloud, for InkPad One | Tools |
+| <img src="catalog/icons/pbanki.png" width="32" alt=""> | [pbAnki](https://github.com/ananyatimalsina/pbanki) | Study flashcards from your Anki collection | Tools |
 | <img src="catalog/icons/pocketchat.png" width="32" alt=""> | [PocketChat](https://github.com/T3XMK2/PocketChat) | Chat with AI characters on your own server | Tools |
 | <img src="catalog/icons/pocketflow.png" width="32" alt=""> | [PocketFlow](https://github.com/ealol2142/PocketFlow) | Transfer books over Wi-Fi in your browser | Tools |
 | <img src="catalog/icons/pocketdrop.png" width="32" alt=""> | [PocketDrop](https://github.com/LikiPiki/PocketDrop) | Receive books over Wi-Fi via QR code or PIN | Tools |
@@ -240,6 +241,7 @@ katalógom). Človek ju schvaľuje len raz: jej nové vydania robot sám nájde,
 | <img src="catalog/icons/inkcommander.png" width="32" alt=""> | [Ink Commander](https://github.com/misko903/ink-commander) | Správca súborov s dvoma panelmi | Nástroje |
 | <img src="catalog/icons/inkstation.png" width="32" alt=""> | [InkStation](https://github.com/N-Combinator/inkstation) | Odchody vlakov v Británii | Nástroje |
 | <img src="catalog/icons/pbnotes.png" width="32" alt=""> | [PB Notes](https://github.com/voneinem/notes-pocketbook) | Poznámky z vášho Nextcloudu, pre InkPad One | Nástroje |
+| <img src="catalog/icons/pbanki.png" width="32" alt=""> | [pbAnki](https://github.com/ananyatimalsina/pbanki) | Učenie s kartičkami z vašej zbierky Anki | Nástroje |
 | <img src="catalog/icons/pocketchat.png" width="32" alt=""> | [PocketChat](https://github.com/T3XMK2/PocketChat) | Rozhovory s AI postavami cez vlastný server | Nástroje |
 | <img src="catalog/icons/pocketflow.png" width="32" alt=""> | [PocketFlow](https://github.com/ealol2142/PocketFlow) | Prenos kníh cez Wi-Fi v prehliadači | Nástroje |
 | <img src="catalog/icons/pocketdrop.png" width="32" alt=""> | [PocketDrop](https://github.com/LikiPiki/PocketDrop) | Príjem kníh cez Wi-Fi, s QR kódom či PIN | Nástroje |

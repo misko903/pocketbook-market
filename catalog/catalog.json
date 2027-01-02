@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202701020012,
+ "serial": 202701020554,
  "version": "2027.1.2",
  "apps": [
   {
@@ -2251,6 +2251,66 @@
      "sha256": "d45d226d5a08322bd6a3274831e2d2a2a9c15c2701416c59616d6c9cc0219162"
     }
    ]
+  },
+  {
+   "id": "pbanki",
+   "version": "0.1.0",
+   "category": "tools",
+   "license": "MIT",
+   "author": "ananyatimalsina",
+   "source": "https://github.com/ananyatimalsina/pbanki",
+   "name": {
+    "en": "pbAnki"
+   },
+   "summary": {
+    "sk": "Učenie s kartičkami z vašej zbierky Anki",
+    "cs": "Učení s kartičkami z vaší sbírky Anki",
+    "en": "Study flashcards from your Anki collection",
+    "de": "Karteikarten aus Ihrer Anki-Sammlung lernen",
+    "pl": "Nauka z fiszkami z własnej kolekcji Anki",
+    "fr": "Réviser les cartes de sa collection Anki",
+    "es": "Estudiar las tarjetas de su colección Anki",
+    "it": "Studiare le carte della propria raccolta Anki"
+   },
+   "description": {
+    "sk": "Pred prvým spustením vytvorte cez počítač priečinok applications/pbanki/collection a skopírujte doň collection.anki2 z Anki. Bez priečinka appka spadne. Balíčky .apkg nevie importovať a nesynchronizuje sa s AnkiWebom. Karty opakuje podľa intervalov, so štyrmi hodnoteniami. Obrázky ani vzorce neukáže, karty s čínštinou či japončinou môžu meškať aj pol minúty. Skúšobná verzia, po anglicky.",
+    "cs": "Před prvním spuštěním vytvořte přes počítač složku applications/pbanki/collection a zkopírujte do ní collection.anki2 z Anki. Bez složky aplikace spadne. Balíčky .apkg neumí importovat a nesynchronizuje se s AnkiWebem. Karty opakuje podle intervalů, se čtyřmi hodnoceními. Obrázky ani vzorce neukáže, karty s čínštinou či japonštinou se mohou zpozdit i o půl minuty. Zkušební verze, anglicky.",
+    "en": "Before the first start, create the folder applications/pbanki/collection on a computer and copy collection.anki2 from Anki into it. Without the folder the app crashes. It cannot import .apkg decks or sync with AnkiWeb. Repeats cards by intervals, with four ratings. No pictures or formulas; cards with Chinese or Japanese may take half a minute to show. Test version, in English.",
+    "de": "Vor dem ersten Start am Computer den Ordner applications/pbanki/collection anlegen und collection.anki2 aus Anki hineinkopieren. Ohne den Ordner stürzt die App ab. Kein Import von .apkg, kein Abgleich mit AnkiWeb. Wiederholt Karten nach Intervallen, mit vier Bewertungen. Ohne Bilder und Formeln; Karten mit Chinesisch oder Japanisch brauchen bis zu einer halben Minute. Testversion, auf Englisch.",
+    "pl": "Przed pierwszym uruchomieniem utwórz na komputerze folder applications/pbanki/collection i skopiuj do niego collection.anki2 z Anki. Bez folderu aplikacja się zamyka. Nie importuje talii .apkg ani nie synchronizuje z AnkiWeb. Powtarza karty według odstępów, z czterema ocenami. Bez obrazków i wzorów; karty po chińsku lub japońsku mogą pojawiać się nawet pół minuty. Wersja testowa, po angielsku.",
+    "fr": "Avant le premier lancement, créez sur un ordinateur le dossier applications/pbanki/collection et copiez-y collection.anki2 d'Anki. Sans ce dossier, l'application plante. Ni import .apkg ni synchronisation AnkiWeb. Révise les cartes par intervalles, avec quatre notes. Sans images ni formules ; les cartes en chinois ou japonais peuvent prendre une demi-minute. Version de test, en anglais.",
+    "es": "Antes del primer inicio, cree en un ordenador la carpeta applications/pbanki/collection y copie en ella collection.anki2 de Anki. Sin la carpeta la aplicación se cierra. No importa mazos .apkg ni sincroniza con AnkiWeb. Repasa las tarjetas por intervalos, con cuatro valoraciones. Sin imágenes ni fórmulas; las tarjetas en chino o japonés pueden tardar medio minuto. Versión de prueba, en inglés.",
+    "it": "Prima del primo avvio crei da un computer la cartella applications/pbanki/collection e vi copi collection.anki2 di Anki. Senza la cartella l'app si blocca. Non importa mazzi .apkg né si sincronizza con AnkiWeb. Ripete le carte a intervalli, con quattro valutazioni. Senza immagini né formule; le carte in cinese o giapponese possono richiedere mezzo minuto. Versione di prova, in inglese."
+   },
+   "main": "applications/pbanki.app",
+   "tested": [
+    "629"
+   ],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_pbanki",
+     "path": "applications/pbanki.app",
+     "title": {
+      "en": "pbAnki"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/ananyatimalsina/pbanki/releases/download/0.1.0-alpha/pbanki.zip",
+     "kind": "zip",
+     "to": "applications/pbanki/",
+     "program": "pbanki.app",
+     "launcher": true,
+     "size": 6024722,
+     "sha256": "9ef803be3875daa8ac2fa61dc9ae9cb999e9bea74101e4df78901e101f0faa6f"
+    }
+   ],
+   "icon": "eNrtmcFOwkAQhv+025cSvEBBwtsUTTxyJVEbPHKFS+FZBD2K9Y68QU+sRWMiRehMtxuszn/ezddsZ742O1pLJJJfnlUUDkgJo7dihIe2A3Kci3kBxEiBFXfARoTpNq/VuyYl8LcPNOQelAucx/T1cR1QCx6jnSISzoYkhXR4FeXAe+U91VLBYVVXBLS4b7ABTDnrb4ArLqMH3HHW94E+l8HdU3XGl6F8wOcaisYwMxSJYWgoCsPUUASGsaEIDGND5TPMDZXPMDdUPsPcUPkM884WhjCEIYwTMDaTw38Lk005jPGxz/i4OozN5PDfQllnJbUrDGGIr8RXwhDGX/TVt87T1lwyriJj31fln1Whdx4AoW1GA5hZZjwruGu7jOQM6Nq9CV3WAPVoh/F5exo0tzd/99oOgzVjMWQ43Sdti1H76NBwtubXepH++D+MW+CSy8g31G6itNa5jHxD7WblQMU8BMFQmXSAOu8unGCoTOapDuov9PUkQ2UzTNtVNQPapJloqL2MPOtTYK0XHc6siGKon7KehrQ5DtFQEonkpHkH9yDj5w=="
   },
   {
    "id": "pbdoom",
