@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202701020554,
+ "serial": 202701020733,
  "version": "2027.1.2",
  "apps": [
   {
@@ -1137,6 +1137,103 @@
     {
      "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/hassframe-f2d2aea0d992.mkp",
      "sha256": "f2d2aea0d99298daebd5c04146a34ceb7a44dcd533119031d0c202ca6587d752"
+    }
+   ]
+  },
+  {
+   "id": "inkaroo",
+   "version": "0.3.0",
+   "category": "reading",
+   "menu_group": "services",
+   "license": "GPL-3.0",
+   "author": "misko903",
+   "source": "https://github.com/misko903/inkaroo",
+   "name": {
+    "en": "Inkaroo"
+   },
+   "summary": {
+    "sk": "Články z vášho wallabagu, s obrázkami",
+    "cs": "Články z vašeho wallabagu, s obrázky",
+    "en": "Your wallabag articles, with pictures",
+    "de": "Ihre Artikel aus wallabag, mit Bildern",
+    "pl": "Artykuły z wallabag, z obrazkami",
+    "fr": "Vos articles wallabag, avec images",
+    "es": "Sus artículos de wallabag, con imágenes",
+    "it": "I suoi articoli di wallabag, con immagini"
+   },
+   "description": {
+    "sk": "Číta články uložené vo wallabagu, stiahne ich aj s obrázkami na čítanie bez internetu. Archivovanie a hviezdičky prenesie späť, článok uloží aj ako knihu EPUB. Prihlásite sa telefónom: naskenujete kód a vyplníte formulár. Potrebuje účet na vlastnom serveri alebo wallabag.it a klienta API, ktorého vytvoríte vo wallabagu. Heslo zostáva uložené v čítačke. Appka je neoficiálna.",
+    "cs": "Čte články uložené ve wallabagu, stáhne je i s obrázky ke čtení bez internetu. Archivaci a hvězdičky přenese zpět, článek uloží i jako knihu EPUB. Přihlásíte se telefonem: naskenujete kód a vyplníte formulář. Potřebuje účet na vlastním serveru nebo wallabag.it a klienta API, kterého vytvoříte ve wallabagu. Heslo zůstává uložené ve čtečce. Aplikace je neoficiální.",
+    "en": "Reads the articles saved in wallabag and downloads them with pictures for reading offline. Archiving and stars go back to wallabag, an article can be saved as an EPUB book. Sign in with your phone: scan a code and fill in a form. Needs an account on your own server or wallabag.it and an API client made in wallabag. The password is kept in the reader. Unofficial.",
+    "de": "Liest die in wallabag gespeicherten Artikel und lädt sie mit Bildern zum Lesen ohne Internet. Archivieren und Favoriten gehen zurück an wallabag, ein Artikel lässt sich als EPUB-Buch speichern. Anmeldung mit dem Handy: Code scannen, Formular ausfüllen. Braucht ein Konto auf dem eigenen Server oder bei wallabag.it und einen dort erstellten API-Client. Das Passwort bleibt im Reader gespeichert. Inoffiziell.",
+    "pl": "Czyta artykuły zapisane w wallabag i pobiera je z obrazkami do czytania offline. Archiwizację i gwiazdki przesyła z powrotem, artykuł zapisze też jako książkę EPUB. Logowanie telefonem: wystarczy zeskanować kod i wypełnić formularz. Wymaga konta na własnym serwerze lub wallabag.it i klienta API utworzonego w wallabag. Hasło pozostaje zapisane w czytniku. Nieoficjalna.",
+    "fr": "Lit les articles enregistrés dans wallabag et les télécharge avec leurs images pour les lire hors ligne. L’archivage et les favoris retournent dans wallabag, un article peut devenir un livre EPUB. Connexion avec le téléphone : scannez un code et remplissez un formulaire. Il faut un compte sur votre serveur ou wallabag.it et un client API créé dans wallabag. Le mot de passe reste enregistré dans la liseuse. Non officielle.",
+    "es": "Lee los artículos guardados en wallabag y los descarga con imágenes para leerlos sin conexión. Lo archivado y los favoritos vuelven a wallabag, y un artículo se puede guardar como libro EPUB. Se inicia sesión con el móvil: escanee un código y rellene un formulario. Necesita una cuenta en su servidor o en wallabag.it y un cliente API creado en wallabag. La contraseña queda guardada en el lector. No oficial.",
+    "it": "Legge gli articoli salvati in wallabag e li scarica con le immagini per leggerli offline. Archiviazione e preferiti tornano in wallabag, un articolo si può salvare come libro EPUB. Si accede con il telefono: inquadri un codice e compili un modulo. Serve un account sul proprio server o su wallabag.it e un client API creato in wallabag. La password resta salvata nel lettore. Non ufficiale."
+   },
+   "main": "applications/inkaroo/inkaroo",
+   "tested": [
+    "634"
+   ],
+   "languages": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "pl",
+    "sk"
+   ],
+   "menu": [
+    {
+     "id": "U_inkaroo",
+     "path": "applications/Inkaroo.app",
+     "title": {
+      "en": "Inkaroo"
+     },
+     "icon": "applications/inkaroo/icon.bmp",
+     "icon_focused": "applications/inkaroo/icon_f.bmp"
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/inkaroo/releases/download/v0.3.0/inkaroo-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 756269,
+     "sha256": "5b91157df57415431f0a99155f56b443ebd4e4f988181a9b7deae572cd67b32e"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/inkaroo/releases/download/v0.3.0/inkaroo-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 756269,
+     "sha256": "5b91157df57415431f0a99155f56b443ebd4e4f988181a9b7deae572cd67b32e"
+    }
+   ],
+   "data": [
+    "system/inkaroo"
+   ],
+   "icon": "eNrtWH1sVUUWPzNz7+sr8lUtpa1AhIBQ6GNdpN2uqFDBBRdBEazZILsGUfAz4EpiSGXXGFyTxeAX3SqgSzZuS7AK2v1jtQkVt+6CmJBVdissqEkFEVso0NK+e2fOnrnvo6/l3ffefdz4Fydpet/MOfOb8zlnBvEyXaYfiyQ2Fw2vel8i2ml5iUO+f/fwomaS8kBKdU8EorI3wmir1Kw2ht8s08wTu5XygGHhdjBYQABM3ZVaFZrbPRVABJgB20kuc7LxNkYAYJgA955MIWrhyWUApkG8gt2WgWH79MdzhQDjt/yMxAVc86GrrI1N14CgjZRvGQ9QeA6VB4+3Cg5VKHeEAALANyd3CrliM6d5CNXbWAVctHrwuo37wYTVVhg7njXBZLAuGQhBrANG8892YNhaTRL7PRjLxn0ksQZV49hVH0/Q5n4CrYEgysIntMMm7F01tlGhVwyJh7iAZUgGgK9P3ahB1l/keAt/pyFmfP81kFlxGQh+yIOtFLbnAfxc4WOcN2L3Ag3y+gAQC7doiAXd2Mj5Y6gqAPLaPficcnAawNDjWAOwQdrWfAovs6XfJiV+QmMw37LlBoAaPD4UYJrHHFzFcmCn+pRDJXmiq4KMPfaM7FtCyTNjaayii7xSCfyA2gk57CGPObibYnIx9kyCQd9gGNuKKH7uS/CojfdRvBW10dw3g2BSDy4m/t1ecpDMeraQ8dzDFC3wMloWNjHDgKb4GpR7YBisSU+9DLAaD+dyKDrrxR3aWGsgCCuxhUEFWdnCJ2mfU3qj1lKyt5R+/5bGFTmbteBK4l7jyVTapUdyBM/5rwwx/hkloOwaR9baFlXExq1kqXFdktLwM85C8j85XOQc8Vbb9TIP0E5n4UaAx2l/NjboVSPVmyq/RmygUQsfB/gjziLeBzx5w1FEtQ3jJtReEFDcQ3aWZJMA/MUxh4V19F2hJI33FIO4UAsmH9ampNeT0CZnUgZ8sR7u6Om1rAvWuxSrN8iwZVlhOYO+G2jM6u25A9Z/oTPlFc9q6Iqn5tBKo9uOxUbKqFp86Xy1UqWZHhs+9u1o4pujbOUZQ1trJAlP2Vdfq6mmdh79WkL/a2qX0Ne812qc8fp9pfRrZBaWilhrT5BzSE+cB/dkYSmHwvgqmcfICUbINAwj4HwF6MuMjuYYZLhXiTcrUvL7cpaBIpyz8lNSZYUh6figZmDmC3X17lS3cSa1FnAPZumOf4AheE1axs1cGNCSlUMsvJ/qezWVvTSE1VTXV3gsVtHSK0uBXXlapjOClB1XMiiVqLLA6BwBMCMDSYU3AIzozAqjg870W2KpZRP1d1d8QKpb6CzvyBqjMhovyoUnEn+VfmBIfLtq0TaM9wT0sW1R1c7YpB8YEp/RybYingQSV+iB30dnfcCQeJRzqiTxJHBSxzA5PxqZ9gHDxl36pmCKTdEksPAl3awL9o5zifIH4wAYnAXg3bgeuyDAuAEHfMOg6FyozX997DJGB/r1emCh8s0ftObZR0YVLj2e4PPjSwtHPXzWwfQpdonOdyZmCX11no8D+oOhtN2lVDGSuozZvuZgJO0G9vY+6xEpkneVlU/XVF62uLMP00cMqb4LxM9X87u+PsRHDPraO8igDoEbRu5H/cb9w3CaXsGAcn5n4snqKwY1OK9TwhvwWr9Wx18MKlQbqAnZ0P/s9hmDbn9r4ckBd3VvGMrqk06KoZPi3wNT5SKMxGWSt1XR7E2OocfVRb1eIoayUzda57fW/aCFLFu5YiQbiGEoaenZH+q2nnfFmA1QsLT+hCMYttuTY2ByjHY77Chwon5pAcBsV27qPSmH8+Zt/ETv4xxhzJJpry7KlrNI6Bx9du3b+Ms8/VxmgCs7A2AODIxe8IemVmKf45jOsmw7WnSjnndKr23TjNZzDmG0Nj9/5xhwAPQy7no4xBwugCGCw3UHT6mkTVWCqU4d/ClwMcQRNQSLLJIGw7lTCCN68cibPHt5dU1D88GvTp7ujsaksrpPn/zqYHNDTfXy2ZPzoiLU5PctkAGGs6noX6zUDikYM74kNPW6qaGS8WMKhpiunB4wovKkktFvi4nK6hmWTCwtBku2ImN0cYsT/Up5gctAj2h4eaH+G0sXVzCiNCbGMgTgBvekhwFPWx8/P/cKxxrcYKk3L2Iaj5zmAYPDB/rHOOCDrw32uVc4/4Tjfaa9zRPiauZzH7R35iUEVzp/sKIltYf305F6V29r46Yp4H5FZ3kTKlfeAwHYrsVngPAUu8EiMOE5PTgf2NA9f//zpsW0wrU3lU8P0UL5C3+1Yt00YOZ+OnSPMRPuPvTGqp8EPcWuEI4FiuetffOjUQAlerIBgrBDl8p8gF/ogWra/+d44du/5SYJw0z0SAh/BiOf/tOOvY/Skm/bYewqBCg7c+Lo5w9SdNx868ShES5h8KzynFwr+oVV8aSSUIiKSKB4eJBfVHiyriWRjByAFSfhUkq8YySkA488BGVfSzj4RdwVI+gbRtAV4ypgviAwyHfFmAjcJ4xJrhi3+oTBI0malNaC8AVDwFpXjN2++eM9V4z2Al9AqPh0uPd8v2aGDxgG/CZFX/lPXxwi4F+pnltvB8MHNW5P8RAr1ZHB/FLDl/PB/0v1wG/jX0FcGggXUJf6PdnCTXBJ5iLZF9M9J9v41jA6m7ILYS037K30L9Y2frnIYefcCxCdLM7G7mzN5OGdWFruvzorPa5e3oKZve3rp6n2xqfmluQHM3U/z82fPPepxvaI8GW6TD8K/R8dTypw",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkaroo-612d129c4e03.mkp",
+     "sha256": "612d129c4e035f661a93a2280bac737ac86e3fa21a071bfb0fbfef60ac510a3f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkaroo-bf88166a37a6.mkp",
+     "sha256": "bf88166a37a6b813200dfccdab2ab6c630356db3026f78f97e63c88300e2f543"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkaroo-26d5e62086df.mkp",
+     "sha256": "26d5e62086df46054df7ff80fa577278d202aba2c6ae8c47a154d137d7563aa8"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/inkaroo-33122021475f.mkp",
+     "sha256": "33122021475fb5a958bb300981b88dde548b14dd046c54ae2675f5eaaf2b8dde"
     }
    ]
   },

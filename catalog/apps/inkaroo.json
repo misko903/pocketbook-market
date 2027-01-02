@@ -1,0 +1,74 @@
+{
+  "id": "inkaroo",
+  "version": "0.3.0",
+  "category": "reading",
+  "menu_group": "services",
+  "license": "GPL-3.0",
+  "author": "misko903",
+  "source": "https://github.com/misko903/inkaroo",
+  "name": {
+    "en": "Inkaroo"
+  },
+  "summary": {
+    "sk": "Články z vášho wallabagu, s obrázkami",
+    "cs": "Články z vašeho wallabagu, s obrázky",
+    "en": "Your wallabag articles, with pictures",
+    "de": "Ihre Artikel aus wallabag, mit Bildern",
+    "pl": "Artykuły z wallabag, z obrazkami",
+    "fr": "Vos articles wallabag, avec images",
+    "es": "Sus artículos de wallabag, con imágenes",
+    "it": "I suoi articoli di wallabag, con immagini"
+  },
+  "description": {
+    "sk": "Číta články uložené vo wallabagu, stiahne ich aj s obrázkami na čítanie bez internetu. Archivovanie a hviezdičky prenesie späť, článok uloží aj ako knihu EPUB. Prihlásite sa telefónom: naskenujete kód a vyplníte formulár. Potrebuje účet na vlastnom serveri alebo wallabag.it a klienta API, ktorého vytvoríte vo wallabagu. Heslo zostáva uložené v čítačke. Appka je neoficiálna.",
+    "cs": "Čte články uložené ve wallabagu, stáhne je i s obrázky ke čtení bez internetu. Archivaci a hvězdičky přenese zpět, článek uloží i jako knihu EPUB. Přihlásíte se telefonem: naskenujete kód a vyplníte formulář. Potřebuje účet na vlastním serveru nebo wallabag.it a klienta API, kterého vytvoříte ve wallabagu. Heslo zůstává uložené ve čtečce. Aplikace je neoficiální.",
+    "en": "Reads the articles saved in wallabag and downloads them with pictures for reading offline. Archiving and stars go back to wallabag, an article can be saved as an EPUB book. Sign in with your phone: scan a code and fill in a form. Needs an account on your own server or wallabag.it and an API client made in wallabag. The password is kept in the reader. Unofficial.",
+    "de": "Liest die in wallabag gespeicherten Artikel und lädt sie mit Bildern zum Lesen ohne Internet. Archivieren und Favoriten gehen zurück an wallabag, ein Artikel lässt sich als EPUB-Buch speichern. Anmeldung mit dem Handy: Code scannen, Formular ausfüllen. Braucht ein Konto auf dem eigenen Server oder bei wallabag.it und einen dort erstellten API-Client. Das Passwort bleibt im Reader gespeichert. Inoffiziell.",
+    "pl": "Czyta artykuły zapisane w wallabag i pobiera je z obrazkami do czytania offline. Archiwizację i gwiazdki przesyła z powrotem, artykuł zapisze też jako książkę EPUB. Logowanie telefonem: wystarczy zeskanować kod i wypełnić formularz. Wymaga konta na własnym serwerze lub wallabag.it i klienta API utworzonego w wallabag. Hasło pozostaje zapisane w czytniku. Nieoficjalna.",
+    "fr": "Lit les articles enregistrés dans wallabag et les télécharge avec leurs images pour les lire hors ligne. L’archivage et les favoris retournent dans wallabag, un article peut devenir un livre EPUB. Connexion avec le téléphone : scannez un code et remplissez un formulaire. Il faut un compte sur votre serveur ou wallabag.it et un client API créé dans wallabag. Le mot de passe reste enregistré dans la liseuse. Non officielle.",
+    "es": "Lee los artículos guardados en wallabag y los descarga con imágenes para leerlos sin conexión. Lo archivado y los favoritos vuelven a wallabag, y un artículo se puede guardar como libro EPUB. Se inicia sesión con el móvil: escanee un código y rellene un formulario. Necesita una cuenta en su servidor o en wallabag.it y un cliente API creado en wallabag. La contraseña queda guardada en el lector. No oficial.",
+    "it": "Legge gli articoli salvati in wallabag e li scarica con le immagini per leggerli offline. Archiviazione e preferiti tornano in wallabag, un articolo si può salvare come libro EPUB. Si accede con il telefono: inquadri un codice e compili un modulo. Serve un account sul proprio server o su wallabag.it e un client API creato in wallabag. La password resta salvata nel lettore. Non ufficiale."
+  },
+  "main": "applications/inkaroo/inkaroo",
+  "tested": [
+    "634"
+  ],
+  "languages": [
+    "cs",
+    "de",
+    "en",
+    "es",
+    "fr",
+    "it",
+    "pl",
+    "sk"
+  ],
+  "menu": [
+    {
+      "id": "U_inkaroo",
+      "path": "applications/Inkaroo.app",
+      "title": {
+        "en": "Inkaroo"
+      },
+      "icon": "applications/inkaroo/icon.bmp",
+      "icon_focused": "applications/inkaroo/icon_f.bmp"
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/misko903/inkaroo/releases/download/v0.3.0/inkaroo-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    },
+    {
+      "platform": "rk3566",
+      "url": "https://github.com/misko903/inkaroo/releases/download/v0.3.0/inkaroo-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ],
+  "data": [
+    "system/inkaroo"
+  ]
+}

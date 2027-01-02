@@ -87,6 +87,7 @@ get it with the next signed catalogue). It is approved only this once: a robot f
 | <img src="catalog/icons/simple-news-feed.png" width="32" alt=""> | [Simple News Feed](https://github.com/GuillaumeTz/PBSimpleNewsFeed) | An RSS and Atom reader without an account | Reading |
 | <img src="catalog/icons/plop-reader.png" width="32" alt=""> | [Plop! reader](https://github.com/FrapiFrance/plop-reader) | Saved articles from your wallabag server | Reading |
 | <img src="catalog/icons/postoj.png" width="32" alt=""> | [Postoj Reader](https://github.com/misko903/postoj-pocketbook) | Slovak daily Postoj, unofficial reader | Reading |
+| <img src="catalog/icons/inkaroo.png" width="32" alt=""> | [Inkaroo](https://github.com/misko903/inkaroo) | Your wallabag articles, with pictures | Reading |
 | <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audiobooks from your own server | Audio |
 | <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audiobooks from your own server, also offline and with the keys | Audio |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 everyday apps](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Notes, tasks, calendar, recipes, games and more | Tools |
@@ -231,6 +232,7 @@ katalógom). Človek ju schvaľuje len raz: jej nové vydania robot sám nájde,
 | <img src="catalog/icons/simple-news-feed.png" width="32" alt=""> | [Simple News Feed](https://github.com/GuillaumeTz/PBSimpleNewsFeed) | Čítačka RSS a Atom bez účtu | Čítanie |
 | <img src="catalog/icons/plop-reader.png" width="32" alt=""> | [Plop! reader](https://github.com/FrapiFrance/plop-reader) | Uložené články z vášho servera wallabag | Čítanie |
 | <img src="catalog/icons/postoj.png" width="32" alt=""> | [Čítačka Postoja](https://github.com/misko903/postoj-pocketbook) | Denník Postoj, neoficiálna čítačka | Čítanie |
+| <img src="catalog/icons/inkaroo.png" width="32" alt=""> | [Inkaroo](https://github.com/misko903/inkaroo) | Články z vášho wallabagu, s obrázkami | Čítanie |
 | <img src="catalog/icons/abs-client.png" width="32" alt=""> | [Audiobookshelf](https://github.com/leelynne/abs-pocketbook) | Audioknihy z vlastného servera | Audio |
 | <img src="catalog/icons/audiopocketshelf.png" width="32" alt=""> | [AudioPocketShelf](https://github.com/misko903/abs-pocketbook) | Audioknihy z vlastného servera, aj bez Wi-Fi a s tlačidlami | Audio |
 | <img src="catalog/icons/everyday-apps.png" width="32" alt=""> | [24 appiek na každý deň](https://github.com/eVersor-HN/POCKETBOOK-APPS) | Poznámky, úlohy, kalendár, recepty, hry a ďalšie | Nástroje |
