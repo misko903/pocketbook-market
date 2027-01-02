@@ -1,0 +1,85 @@
+{
+  "id": "flash-cards",
+  "version": "0.1.0",
+  "category": "tools",
+  "license": "GPL-3.0",
+  "author": "misko903",
+  "source": "https://github.com/misko903/pb-flash-cards",
+  "name": {
+    "sk": "Kartičky",
+    "cs": "Kartičky",
+    "en": "Flashcards",
+    "de": "Karteikarten",
+    "pl": "Fiszki",
+    "fr": "Cartes mémoire",
+    "es": "Tarjetas",
+    "it": "Flashcard"
+  },
+  "summary": {
+    "sk": "Učenie s kartičkami, aj z balíčkov Anki",
+    "cs": "Učení s kartičkami, i z balíčků Anki",
+    "en": "Learn with flashcards, also Anki decks",
+    "de": "Lernen mit Karteikarten, auch aus Anki",
+    "pl": "Nauka z fiszkami, także z talii Anki",
+    "fr": "Apprendre avec des cartes, aussi d'Anki",
+    "es": "Aprender con tarjetas, también de Anki",
+    "it": "Studiare con flashcard, anche di Anki"
+  },
+  "description": {
+    "sk": "Importuje balíčky .apkg z Anki s obrázkami aj postupom, balíčky CrowdAnki a tabuľky. Skopírujte ich do priečinka flash-cards alebo ich stiahnite z webovej adresy, ktorú pošlete telefónom cez QR kód. Karty opakuje v rastúcich intervaloch a ukazuje štatistiku. Bez zvuku, postup sa do Anki nevracia. Nová appka, na čítačke ešte nevyskúšaná.",
+    "cs": "Importuje balíčky .apkg z Anki s obrázky i postupem, balíčky CrowdAnki a tabulky. Zkopírujte je do složky flash-cards nebo je stáhněte z webové adresy, kterou pošlete telefonem přes QR kód. Karty opakuje v rostoucích intervalech a ukazuje statistiku. Bez zvuku, postup se do Anki nevrací. Nová aplikace, na čtečce zatím nevyzkoušená.",
+    "en": "Imports .apkg decks from Anki with pictures and progress, CrowdAnki decks and tables. Copy them into the folder flash-cards or download them from a web address sent by phone over a QR code. Repeats cards in growing intervals and shows statistics. No sound, progress does not go back to Anki. A new app, not tried on a reader yet.",
+    "de": "Importiert .apkg-Stapel aus Anki mit Bildern und Lernstand, CrowdAnki-Stapel und Tabellen. In den Ordner flash-cards kopieren oder von einer Webadresse laden, die das Telefon per QR-Code schickt. Wiederholt Karten in wachsenden Abständen, mit Statistik. Kein Ton, der Lernstand geht nicht an Anki zurück. Neue App, noch auf keinem Reader erprobt.",
+    "pl": "Importuje talie .apkg z Anki z obrazkami i postępami, talie CrowdAnki i tabele. Skopiuj je do folderu flash-cards lub pobierz z adresu wysłanego telefonem przez kod QR. Powtarza karty w rosnących odstępach i pokazuje statystyki. Bez dźwięku, postępy nie wracają do Anki. Nowa aplikacja, jeszcze niesprawdzona na czytniku.",
+    "fr": "Importe les paquets .apkg d'Anki avec images et progression, ceux de CrowdAnki et des tableaux. Copiez-les dans le dossier flash-cards ou téléchargez-les d'une adresse envoyée par téléphone via un code QR. Révise à intervalles croissants, avec statistiques. Sans son, rien ne retourne vers Anki. Nouvelle application, pas encore essayée sur une liseuse.",
+    "es": "Importa mazos .apkg de Anki con imágenes y progreso, mazos de CrowdAnki y tablas. Cópielos en la carpeta flash-cards o descárguelos de una dirección enviada con el teléfono mediante un código QR. Repasa a intervalos crecientes y muestra estadísticas. Sin sonido; el progreso no vuelve a Anki. Aplicación nueva, aún no probada en un lector.",
+    "it": "Importa mazzi .apkg di Anki con immagini e progressi, mazzi CrowdAnki e tabelle. Li copi nella cartella flash-cards o li scarichi da un indirizzo inviato dal telefono con un codice QR. Ripete le schede a intervalli crescenti e mostra statistiche. Senza audio, i progressi non tornano in Anki. App nuova, non ancora provata su un lettore."
+  },
+  "main": "applications/flash-cards/flash-cards",
+  "tested": [],
+  "languages": [
+    "en",
+    "cs",
+    "fr",
+    "de",
+    "it",
+    "pl",
+    "sk",
+    "es"
+  ],
+  "menu": [
+    {
+      "id": "U_flash-cards",
+      "path": "applications/flash-cards.app",
+      "title": {
+        "sk": "Kartičky",
+        "cs": "Kartičky",
+        "en": "Flashcards",
+        "de": "Karteikarten",
+        "pl": "Fiszki",
+        "fr": "Cartes mémoire",
+        "es": "Tarjetas",
+        "it": "Flashcard"
+      },
+      "icon": "applications/flash-cards/icon.bmp",
+      "icon_focused": "applications/flash-cards/icon_f.bmp"
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/misko903/pb-flash-cards/releases/download/v0.1.0/flash-cards-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    },
+    {
+      "platform": "rk3566",
+      "url": "https://github.com/misko903/pb-flash-cards/releases/download/v0.1.0/flash-cards-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ],
+  "data": [
+    "system/flash-cards"
+  ]
+}
