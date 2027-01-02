@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202701021116,
+ "serial": 202701021121,
  "version": "2027.1.4",
  "apps": [
   {
@@ -1999,12 +1999,26 @@
     "en": "Lemmy"
    },
    "summary": {
-    "en": "Read Lemmy communities, also offline"
+    "sk": "Komunity Lemmy, aj bez internetu",
+    "cs": "Komunity Lemmy, i bez internetu",
+    "en": "Read Lemmy communities, also offline",
+    "de": "Lemmy-Communitys lesen, auch offline",
+    "pl": "Społeczności Lemmy, także offline",
+    "fr": "Lire les communautés Lemmy, même hors ligne",
+    "es": "Comunidades de Lemmy, también sin conexión",
+    "it": "Le comunità di Lemmy, anche offline"
    },
    "description": {
-    "en": "Unofficial reader of Lemmy, an open alternative to Reddit. Popular posts, your communities and saved posts, with pictures and comments, also downloaded for reading without Wi-Fi. Read only, no account. The app is in Slovak. Posts come from lemmy.world, pictures also from other servers; nothing else is sent. On a real reader only the list, posts and pictures were tried, the rest in a simulator."
+    "sk": "Neoficiálna čítačka Lemmy, otvorenej obdoby Redditu. Populárne príspevky, vaše komunity a uložené príspevky s obrázkami a komentármi, aj stiahnuté na čítanie bez Wi-Fi. Len číta, bez účtu. Appka je po slovensky. Berie ich z lemmy.world, obrázky aj z iných serverov; nič iné neodosiela. Na čítačke boli vyskúšané len zoznam, príspevky a obrázky, ostatné v simulátore.",
+    "cs": "Neoficiální čtečka Lemmy, otevřené obdoby Redditu. Populární příspěvky, vaše komunity a uložené příspěvky s obrázky a komentáři, i stažené ke čtení bez Wi-Fi. Jen čte, bez účtu. Aplikace je ve slovenštině. Příspěvky bere z lemmy.world, obrázky i z jiných serverů; nic jiného neodesílá. Na čtečce byly vyzkoušeny jen seznam, příspěvky a obrázky, ostatní v simulátoru.",
+    "en": "Unofficial reader of Lemmy, an open alternative to Reddit. Popular posts, your communities and saved posts, with pictures and comments, also downloaded for reading without Wi-Fi. Read only, no account. The app is in Slovak. Posts come from lemmy.world, pictures also from other servers; nothing else is sent. On a real reader only the list, posts and pictures were tried, the rest in a simulator.",
+    "de": "Inoffizieller Reader für Lemmy, eine offene Alternative zu Reddit. Beliebte Beiträge, eigene Communitys und gespeicherte Beiträge mit Bildern und Kommentaren, auch zum Lesen ohne WLAN heruntergeladen. Nur lesen, ohne Konto. Die App ist auf Slowakisch. Die Beiträge kommen von lemmy.world, Bilder auch von anderen Servern; sonst wird nichts gesendet. Auf einem Reader wurden nur Liste, Beiträge und Bilder getestet, der Rest im Simulator.",
+    "pl": "Nieoficjalny czytnik Lemmy, otwartej alternatywy dla Reddita. Popularne wpisy, własne społeczności i zapisane wpisy z obrazkami i komentarzami, także pobrane do czytania bez Wi-Fi. Tylko do czytania, bez konta. Aplikacja jest po słowacku. Wpisy pochodzą z lemmy.world, obrazki także z innych serwerów; nic więcej nie jest wysyłane. Na czytniku sprawdzono tylko listę, wpisy i obrazki, resztę w symulatorze.",
+    "fr": "Lecteur non officiel de Lemmy, une alternative ouverte à Reddit. Publications populaires, vos communautés et publications enregistrées, avec images et commentaires, aussi téléchargées pour lire sans Wi-Fi. Lecture seule, sans compte. L'application est en slovaque. Les publications viennent de lemmy.world, les images aussi d'autres serveurs ; rien d'autre n'est envoyé. Sur une liseuse, seuls la liste, les publications et les images ont été essayés, le reste dans un simulateur.",
+    "es": "Lector no oficial de Lemmy, una alternativa abierta a Reddit. Publicaciones populares, tus comunidades y publicaciones guardadas, con imágenes y comentarios, también descargadas para leer sin Wi-Fi. Solo lectura, sin cuenta. La aplicación está en eslovaco. Las publicaciones vienen de lemmy.world, las imágenes también de otros servidores; no se envía nada más. En un lector solo se han probado la lista, las publicaciones y las imágenes; el resto, en un simulador.",
+    "it": "Lettore non ufficiale di Lemmy, un'alternativa aperta a Reddit. Post popolari, le tue comunità e i post salvati, con immagini e commenti, anche scaricati per leggere senza Wi-Fi. Solo lettura, senza account. L'app è in slovacco. I post arrivano da lemmy.world, le immagini anche da altri server; non viene inviato altro. Su un lettore sono stati provati solo l'elenco, i post e le immagini, il resto in un simulatore."
    },
-   "main": "applications/Lemmy.app",
+   "main": "applications/lemmy/lemmy",
    "tested": [
     "634"
    ],
@@ -2017,7 +2031,9 @@
      "path": "applications/Lemmy.app",
      "title": {
       "en": "Lemmy"
-     }
+     },
+     "icon": "applications/lemmy/icon.bmp",
+     "icon_focused": "applications/lemmy/icon_f.bmp"
     }
    ],
    "builds": [
@@ -2030,7 +2046,28 @@
      "sha256": "fe49b5cf7eeef4c0285a32b828f8ba3366021cac6b46cf7c525cda243b1c9cb6"
     }
    ],
-   "icon": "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"
+   "data": [
+    "system/lemmy"
+   ],
+   "icon": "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",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/lemmy-a353523b46ae.mkp",
+     "sha256": "a353523b46ae6abf0b371aad343fa4c974a3fdaaa762a491f00faecc79886aaa"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/lemmy-1e8ae3b48040.mkp",
+     "sha256": "1e8ae3b480407565e57abeefbe5fcbc3c86fc695e7432e247a0a5ac34ffe708f"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/lemmy-94f49a8c9251.mkp",
+     "sha256": "94f49a8c9251e741fec55301d63ec6f8e60b6f12d486fe68ece1f75c3bd35734"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/lemmy-bdc794bf7580.mkp",
+     "sha256": "bdc794bf7580f431ccc3228f139029c4683052116b0dfca1e90816ad668d8392"
+    }
+   ]
   },
   {
    "id": "market",

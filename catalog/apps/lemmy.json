@@ -9,12 +9,26 @@
     "en": "Lemmy"
   },
   "summary": {
-    "en": "Read Lemmy communities, also offline"
+    "sk": "Komunity Lemmy, aj bez internetu",
+    "cs": "Komunity Lemmy, i bez internetu",
+    "en": "Read Lemmy communities, also offline",
+    "de": "Lemmy-Communitys lesen, auch offline",
+    "pl": "Społeczności Lemmy, także offline",
+    "fr": "Lire les communautés Lemmy, même hors ligne",
+    "es": "Comunidades de Lemmy, también sin conexión",
+    "it": "Le comunità di Lemmy, anche offline"
   },
   "description": {
-    "en": "Unofficial reader of Lemmy, an open alternative to Reddit. Popular posts, your communities and saved posts, with pictures and comments, also downloaded for reading without Wi-Fi. Read only, no account. The app is in Slovak. Posts come from lemmy.world, pictures also from other servers; nothing else is sent. On a real reader only the list, posts and pictures were tried, the rest in a simulator."
+    "sk": "Neoficiálna čítačka Lemmy, otvorenej obdoby Redditu. Populárne príspevky, vaše komunity a uložené príspevky s obrázkami a komentármi, aj stiahnuté na čítanie bez Wi-Fi. Len číta, bez účtu. Appka je po slovensky. Berie ich z lemmy.world, obrázky aj z iných serverov; nič iné neodosiela. Na čítačke boli vyskúšané len zoznam, príspevky a obrázky, ostatné v simulátore.",
+    "cs": "Neoficiální čtečka Lemmy, otevřené obdoby Redditu. Populární příspěvky, vaše komunity a uložené příspěvky s obrázky a komentáři, i stažené ke čtení bez Wi-Fi. Jen čte, bez účtu. Aplikace je ve slovenštině. Příspěvky bere z lemmy.world, obrázky i z jiných serverů; nic jiného neodesílá. Na čtečce byly vyzkoušeny jen seznam, příspěvky a obrázky, ostatní v simulátoru.",
+    "en": "Unofficial reader of Lemmy, an open alternative to Reddit. Popular posts, your communities and saved posts, with pictures and comments, also downloaded for reading without Wi-Fi. Read only, no account. The app is in Slovak. Posts come from lemmy.world, pictures also from other servers; nothing else is sent. On a real reader only the list, posts and pictures were tried, the rest in a simulator.",
+    "de": "Inoffizieller Reader für Lemmy, eine offene Alternative zu Reddit. Beliebte Beiträge, eigene Communitys und gespeicherte Beiträge mit Bildern und Kommentaren, auch zum Lesen ohne WLAN heruntergeladen. Nur lesen, ohne Konto. Die App ist auf Slowakisch. Die Beiträge kommen von lemmy.world, Bilder auch von anderen Servern; sonst wird nichts gesendet. Auf einem Reader wurden nur Liste, Beiträge und Bilder getestet, der Rest im Simulator.",
+    "pl": "Nieoficjalny czytnik Lemmy, otwartej alternatywy dla Reddita. Popularne wpisy, własne społeczności i zapisane wpisy z obrazkami i komentarzami, także pobrane do czytania bez Wi-Fi. Tylko do czytania, bez konta. Aplikacja jest po słowacku. Wpisy pochodzą z lemmy.world, obrazki także z innych serwerów; nic więcej nie jest wysyłane. Na czytniku sprawdzono tylko listę, wpisy i obrazki, resztę w symulatorze.",
+    "fr": "Lecteur non officiel de Lemmy, une alternative ouverte à Reddit. Publications populaires, vos communautés et publications enregistrées, avec images et commentaires, aussi téléchargées pour lire sans Wi-Fi. Lecture seule, sans compte. L'application est en slovaque. Les publications viennent de lemmy.world, les images aussi d'autres serveurs ; rien d'autre n'est envoyé. Sur une liseuse, seuls la liste, les publications et les images ont été essayés, le reste dans un simulateur.",
+    "es": "Lector no oficial de Lemmy, una alternativa abierta a Reddit. Publicaciones populares, tus comunidades y publicaciones guardadas, con imágenes y comentarios, también descargadas para leer sin Wi-Fi. Solo lectura, sin cuenta. La aplicación está en eslovaco. Las publicaciones vienen de lemmy.world, las imágenes también de otros servidores; no se envía nada más. En un lector solo se han probado la lista, las publicaciones y las imágenes; el resto, en un simulador.",
+    "it": "Lettore non ufficiale di Lemmy, un'alternativa aperta a Reddit. Post popolari, le tue comunità e i post salvati, con immagini e commenti, anche scaricati per leggere senza Wi-Fi. Solo lettura, senza account. L'app è in slovacco. I post arrivano da lemmy.world, le immagini anche da altri server; non viene inviato altro. Su un lettore sono stati provati solo l'elenco, i post e le immagini, il resto in un simulatore."
   },
-  "main": "applications/Lemmy.app",
+  "main": "applications/lemmy/lemmy",
   "tested": [
     "634"
   ],
@@ -27,7 +41,9 @@
       "path": "applications/Lemmy.app",
       "title": {
         "en": "Lemmy"
-      }
+      },
+      "icon": "applications/lemmy/icon.bmp",
+      "icon_focused": "applications/lemmy/icon_f.bmp"
     }
   ],
   "builds": [
@@ -37,5 +53,8 @@
       "kind": "zip",
       "to": ""
     }
+  ],
+  "data": [
+    "system/lemmy"
   ]
 }
