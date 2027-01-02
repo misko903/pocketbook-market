@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202701020733,
- "version": "2027.1.2",
+ "serial": 202701021031,
+ "version": "2027.1.3",
  "apps": [
   {
    "id": "abs-client",
@@ -1019,6 +1019,114 @@
     }
    ],
    "icon": "eNrtWE9PE0EcfT21nlAgEU6AASk2AuongBAS4r3pZ7D1IoZeSJBwaaDblgQjJQp0w6eAeiKylYNR41VpFAJnt7a0e6izBGJ32Zl2Z6eGw7xTt/tmXmbnz+/Nq9clJCQkRMPYVRLOUPYMbqoFn8dAx+A+J9Uq4QcL/i9cVAtq48DtWNwZsS7gkcFBtWKXtPtBHeRRB5DnoFqRBJ4zJisGKBxUKxaABUbDxtcuqFJDakgNqSE1pIbUkBo3U6OJaYq27q+iVH+1B3QfUdt9J+bvPQfV5neHgI4oxfA/I+0eGxxUG/bZZjzwlYtqw7cnjHajnzip9ntUPkUx/Km8wU2VkJBoQ5bxD3+07eXEck4rtyTBEVD83pi4Orr8k2/15hKuA4patsdC6U6csyXcBxQfBs2OfaHIXHwuEvKZD0MaU8N1QJEzxz2wenb5eJoZMI91laXhNqB4RXrsylQb/qmmyWixyFXpHV+rZqEo2kjHZll5J0rjgHyop6VrLH2GfK6CGI0ame7xkgNNHwXu14RorJGF+tORV+wE3ojQ0O8CqxSiAvToAjSyZNHStlv1Hn3a3WhM0IdRr6eAKe8aZT98Z1TmiQ+BsmeNAyDEoAaBgmeNLSDCoIaBnGeNFeAlg/pCRC66BMwzqPPAkmeN5H8Yx3bT+VA9a2jAg3avK3N/nFKZx+TorXjf55NAhrXPpwWcJRtAP+28qvQBW4LO3TSFSDZPb0lE/XhNannR2VzcAdaF1ChjBBjTKXVw2BBTz7UAMKM71/NDkb7koT0I+GX6kh1uf3UtoFgk3XUqjavrPEnmgnZU8QUUKvlc6E+fXG29VJ/pE3eYftd1QFEYvnDSI+HZ+Gw4ePE7eMg21e4DCiPba/XtmabXf46AorQ5Fbgk3JreLLVyj+IJKMoFdSWRVD9W5D1UQkKinfgLmWexDg=="
+  },
+  {
+   "id": "flash-cards",
+   "version": "0.1.0",
+   "category": "tools",
+   "license": "GPL-3.0",
+   "author": "misko903",
+   "source": "https://github.com/misko903/pb-flash-cards",
+   "name": {
+    "sk": "Kartičky",
+    "cs": "Kartičky",
+    "en": "Flashcards",
+    "de": "Karteikarten",
+    "pl": "Fiszki",
+    "fr": "Cartes mémoire",
+    "es": "Tarjetas",
+    "it": "Flashcard"
+   },
+   "summary": {
+    "sk": "Učenie s kartičkami, aj z balíčkov Anki",
+    "cs": "Učení s kartičkami, i z balíčků Anki",
+    "en": "Learn with flashcards, also Anki decks",
+    "de": "Lernen mit Karteikarten, auch aus Anki",
+    "pl": "Nauka z fiszkami, także z talii Anki",
+    "fr": "Apprendre avec des cartes, aussi d'Anki",
+    "es": "Aprender con tarjetas, también de Anki",
+    "it": "Studiare con flashcard, anche di Anki"
+   },
+   "description": {
+    "sk": "Importuje balíčky .apkg z Anki s obrázkami aj postupom, balíčky CrowdAnki a tabuľky. Skopírujte ich do priečinka flash-cards alebo ich stiahnite z webovej adresy, ktorú pošlete telefónom cez QR kód. Karty opakuje v rastúcich intervaloch a ukazuje štatistiku. Bez zvuku, postup sa do Anki nevracia. Nová appka, na čítačke ešte nevyskúšaná.",
+    "cs": "Importuje balíčky .apkg z Anki s obrázky i postupem, balíčky CrowdAnki a tabulky. Zkopírujte je do složky flash-cards nebo je stáhněte z webové adresy, kterou pošlete telefonem přes QR kód. Karty opakuje v rostoucích intervalech a ukazuje statistiku. Bez zvuku, postup se do Anki nevrací. Nová aplikace, na čtečce zatím nevyzkoušená.",
+    "en": "Imports .apkg decks from Anki with pictures and progress, CrowdAnki decks and tables. Copy them into the folder flash-cards or download them from a web address sent by phone over a QR code. Repeats cards in growing intervals and shows statistics. No sound, progress does not go back to Anki. A new app, not tried on a reader yet.",
+    "de": "Importiert .apkg-Stapel aus Anki mit Bildern und Lernstand, CrowdAnki-Stapel und Tabellen. In den Ordner flash-cards kopieren oder von einer Webadresse laden, die das Telefon per QR-Code schickt. Wiederholt Karten in wachsenden Abständen, mit Statistik. Kein Ton, der Lernstand geht nicht an Anki zurück. Neue App, noch auf keinem Reader erprobt.",
+    "pl": "Importuje talie .apkg z Anki z obrazkami i postępami, talie CrowdAnki i tabele. Skopiuj je do folderu flash-cards lub pobierz z adresu wysłanego telefonem przez kod QR. Powtarza karty w rosnących odstępach i pokazuje statystyki. Bez dźwięku, postępy nie wracają do Anki. Nowa aplikacja, jeszcze niesprawdzona na czytniku.",
+    "fr": "Importe les paquets .apkg d'Anki avec images et progression, ceux de CrowdAnki et des tableaux. Copiez-les dans le dossier flash-cards ou téléchargez-les d'une adresse envoyée par téléphone via un code QR. Révise à intervalles croissants, avec statistiques. Sans son, rien ne retourne vers Anki. Nouvelle application, pas encore essayée sur une liseuse.",
+    "es": "Importa mazos .apkg de Anki con imágenes y progreso, mazos de CrowdAnki y tablas. Cópielos en la carpeta flash-cards o descárguelos de una dirección enviada con el teléfono mediante un código QR. Repasa a intervalos crecientes y muestra estadísticas. Sin sonido; el progreso no vuelve a Anki. Aplicación nueva, aún no probada en un lector.",
+    "it": "Importa mazzi .apkg di Anki con immagini e progressi, mazzi CrowdAnki e tabelle. Li copi nella cartella flash-cards o li scarichi da un indirizzo inviato dal telefono con un codice QR. Ripete le schede a intervalli crescenti e mostra statistiche. Senza audio, i progressi non tornano in Anki. App nuova, non ancora provata su un lettore."
+   },
+   "main": "applications/flash-cards/flash-cards",
+   "tested": [],
+   "languages": [
+    "en",
+    "cs",
+    "fr",
+    "de",
+    "it",
+    "pl",
+    "sk",
+    "es"
+   ],
+   "menu": [
+    {
+     "id": "U_flash-cards",
+     "path": "applications/flash-cards.app",
+     "title": {
+      "sk": "Kartičky",
+      "cs": "Kartičky",
+      "en": "Flashcards",
+      "de": "Karteikarten",
+      "pl": "Fiszki",
+      "fr": "Cartes mémoire",
+      "es": "Tarjetas",
+      "it": "Flashcard"
+     },
+     "icon": "applications/flash-cards/icon.bmp",
+     "icon_focused": "applications/flash-cards/icon_f.bmp"
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/pb-flash-cards/releases/download/v0.1.0/flash-cards-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 2289734,
+     "sha256": "3cecadd8ab470a801dc9ad546d68454f89cf8a40a226f84ea07b2e04ef7dc53c"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/pb-flash-cards/releases/download/v0.1.0/flash-cards-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 2289734,
+     "sha256": "3cecadd8ab470a801dc9ad546d68454f89cf8a40a226f84ea07b2e04ef7dc53c"
+    }
+   ],
+   "data": [
+    "system/flash-cards"
+   ],
+   "icon": "eNrtmW9M1VUYx39XETYBFeZKoWTJX9lqzQZO3mSEFms60nohirpyMwUVlnjHLJuVk5IXDmr0glX+W7FLROONjZhzU0GGkc75t9QgyhWZF7HuH+/99TycG9w/5/x+57m/e940nlf3POd8z+ee/8/vHF2fstjbj631H7R0DyskfFmoMZtduKm+45o39oTfn9dCLT5/zZ5j/fdjiLidpfFtwYqdzSfvxALhegbrm15Sa68oSOaQUpa+/mHnjYeWGHuxouU/scRgV9PW4vkcUsJTr779xfd/R4e4OxtqeCV0lP/q/dS+KjsukjTtibLGQTrjc5DO4w6v+5Lj/fLFieGc+M1/UBkVINtnkO+//e2hLcseCaY83ktk5IPotHmxP8+07Hopc3pgFV0gIbzxoLknPQcHGhchJGOMwrgKijSK4GEdQt6iSDpAUEzr3Z24aFwEwQEQVNIYD+aBpoMg2Ajlm4jTpBo0ewnlccPtimJJrSeUx1X+C5FxFDQbxdnu1rW5iZqUJeaWt7q5lRyE3O1ChGOhRrLMr3i1vAY5h0RT+02NbLW+yHqWgv+EgFGjRWG7I+tJBffPgo4aPwd29EruA2M923Gf0drDM+7gYPn5w41j8RhpNxtIB0lW+MCfBOdiQeyBrfiBNksHsCWOMGcz+Nbxy6+FrB3U06WKUx/uV+/xi+dA1jkqowdEeWG+FZy2BSwJssgh0yiIksN8C8B3iV8c5wj9uI9Ujdk0Lc6lltEPnhxdLeMYeFZJle5MEy/ttE4jxh7w2KUY6Ub7R7oRYw14PlPMwGCpR21feRPAc1ftmF8Dx3xdLQODpecUM+rBsU0xYxM4GhUzlhgFS7IMd01KSo1bqJoDjiGrDPwg0apFql8hneS3yGgeXyKpIlU3pAt0a4y+BGPGx5CusMYYyWBLXdhXePjut8TwlTLEkw9EqhJeNERivMMQyVeEKtxLL1thfMe+KW1tQtUoHLQz3BYYg3Mjw88wVR8nTqEwPEUMUeQRqw5DsswC4w2GeHTYQIUftXXRM44zRNwpI9XLkDwsyQjdlNAuzmSMBsN/lgfJPkkGfppqpUGRmDOHIVb7jRieGZB0SjJStVCIfzVD5DgNe/hKaEAhw5iENLD0zIvGo9gOqRKd0leTkFOB+7CjJjNlP6SqZBmu0mDIb4Hbva1msxHPlo+kT033ygDkhX9077PsZ6HLTFUAqW75kzkIsov9SL1ppvLPgtQw4fSf6K6nbew+8oSpaggSs/yUCGOiJcz2mau6sENpXxITLUF70WeuajK+jOHuV0GQjBEJVSUkDhAZk5CEPhlVsdkFHHff/W9MPpFS4ffEVTIj0BK5aOYe3lJ76QzOLi9UnYbf+XoUDEJMjS8MG9QynHjpfkQpw1OGd8dOlYzr449W7+qKGAUV9upl0/DXErcqxoTlDumqGctHdLUMW1FbNDc4sozuloMNbbeiuyWKver/wsA7y1EqwoknuHxxDGipD3v6WVwV8sXLDV8tBFZJe7JpxSN1gIY4Hy++L+beg2Ri0E2C9OPhmu0hKNrHX3SrzkoO/P0z27AVtm9ILa+N5o2ljta7vt10hN1HnSZfZ9EI2R30Vat7HOvykuTqT1q03uHRp2zKpsyK/QtlRLy4",
+   "shots": [
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/flash-cards-79f57fca23ef.mkp",
+     "sha256": "79f57fca23ef691d272103c277ae00b10518f7c749e8b1a2fc6b3c0675401eb0"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/flash-cards-0b8b1b8cb46b.mkp",
+     "sha256": "0b8b1b8cb46bd1049367083448fb5856c2874c1e0c0f2707ac0903593eadb916"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/flash-cards-91b4617078e2.mkp",
+     "sha256": "91b4617078e2b94bc823bade36df3294b6d71a8c7af9f026d6f3bae104e08ef1"
+    },
+    {
+     "url": "https://raw.githubusercontent.com/misko903/pocketbook-market/main/catalog/shots/flash-cards-04865fa91d30.mkp",
+     "sha256": "04865fa91d3030f955af160b3921c65b2d54b2cf2a80d4e767870fa284ce4e78"
+    }
+   ]
   },
   {
    "id": "game2048",
