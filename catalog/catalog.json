@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202701021130,
- "version": "2027.1.5",
+ "serial": 202701021136,
+ "version": "2027.1.6",
  "apps": [
   {
    "id": "abs-client",
@@ -2600,7 +2600,7 @@
   },
   {
    "id": "pbdb",
-   "version": "0.3.0",
+   "version": "0.3.1",
    "category": "tools",
    "license": "MIT",
    "author": "misko903",
@@ -2619,17 +2619,19 @@
     "it": "Controlla il lettore dal PC, per sviluppatori"
    },
    "description": {
-    "sk": "Ako adb: inštalácia a spúšťanie appiek, záznamy, súbory, snímky obrazovky, dotyky a príkazový riadok cez Wi-Fi, aj pre AI (MCP). Potrebuje program pbdb na počítači s Windowsom alebo Linuxom, pozri GitHub. Spárovaný počítač môže všetko, čo môže appka, preto ju používajte len v dôveryhodnej sieti. Bez účtu, na internet sa nič neposiela. Vyskúšané len v emulátore, na skutočnej čítačke zatiaľ nie. Všetky spárovania zrušíte zmazaním system/pbdb.",
-    "cs": "Jako adb: instalace a spouštění aplikací, záznamy, soubory, snímky obrazovky, dotyky a příkazový řádek přes Wi-Fi, i pro AI (MCP). Potřebuje program pbdb na počítači s Windows nebo Linuxem, viz GitHub. Spárovaný počítač může vše, co může aplikace, proto ji používejte jen v důvěryhodné síti. Bez účtu, na internet se nic neposílá. Vyzkoušeno jen v emulátoru, na skutečné čtečce zatím ne. Všechna spárování zrušíte smazáním system/pbdb.",
-    "en": "Like adb: install and start apps, logs, files, screenshots, touches and a shell over Wi-Fi, also for AI (MCP). Needs the program pbdb on a Windows or Linux computer, see GitHub. A paired computer can do everything an app can, so use it only on a trusted network. No account, nothing goes to the internet. Tried only in an emulator, not yet on a real reader. To unpair everything delete system/pbdb.",
-    "de": "Wie adb: Apps installieren und starten, Protokolle, Dateien, Bildschirmfotos, Berührungen und eine Shell über WLAN, auch für KI (MCP). Braucht das Programm pbdb auf einem Computer mit Windows oder Linux, siehe GitHub. Ein gekoppelter Computer darf alles, was eine App darf, daher nur in einem vertrauenswürdigen Netz verwenden. Ohne Konto, nichts geht ins Internet. Nur in einem Emulator getestet, noch nicht auf einem echten Reader. Um alle Kopplungen aufzuheben, system/pbdb löschen.",
-    "pl": "Jak adb: instalowanie i uruchamianie aplikacji, dzienniki, pliki, zrzuty ekranu, dotknięcia i powłoka przez Wi-Fi, także dla AI (MCP). Wymaga programu pbdb na komputerze z Windows lub Linuksem, zob. GitHub. Sparowany komputer może wszystko to, co aplikacja, dlatego używaj jej tylko w zaufanej sieci. Bez konta, nic nie trafia do internetu. Sprawdzona tylko w emulatorze, jeszcze nie na prawdziwym czytniku. Aby usunąć wszystkie parowania, usuń system/pbdb.",
-    "fr": "Comme adb : installer et lancer des applications, journaux, fichiers, captures d'écran, touchers et un shell par Wi-Fi, aussi pour l'IA (MCP). Nécessite le programme pbdb sur un ordinateur Windows ou Linux, voir GitHub. Un ordinateur associé peut faire tout ce que peut une application : à n'utiliser que sur un réseau de confiance. Sans compte, rien n'est envoyé sur Internet. Essayé seulement dans un émulateur, pas encore sur une vraie liseuse. Pour tout dissocier, supprimez system/pbdb.",
-    "es": "Como adb: instalar e iniciar aplicaciones, registros, archivos, capturas de pantalla, toques y una shell por Wi-Fi, también para IA (MCP). Necesita el programa pbdb en un ordenador con Windows o Linux, véase GitHub. Un ordenador emparejado puede hacer todo lo que puede una aplicación, así que úsala solo en una red de confianza. Sin cuenta, nada se envía a internet. Probada solo en un emulador, aún no en un lector real. Para anular todos los emparejamientos, borra system/pbdb.",
-    "it": "Come adb: installare e avviare app, log, file, schermate, tocchi e una shell via Wi-Fi, anche per l'IA (MCP). Richiede il programma pbdb su un computer Windows o Linux, vedi GitHub. Un computer associato può fare tutto ciò che può fare un'app, quindi usala solo in una rete fidata. Senza account, nulla va su internet. Provata solo in un emulatore, non ancora su un vero lettore. Per annullare tutte le associazioni, elimina system/pbdb."
+    "sk": "Ako adb: inštalácia a spúšťanie appiek, záznamy, súbory, snímky obrazovky, dotyky a príkazový riadok cez Wi-Fi, aj pre AI (MCP). Potrebuje program pbdb na počítači s Windowsom alebo Linuxom, pozri GitHub. Spárovaný počítač môže všetko, čo môže appka, preto ju používajte len v dôveryhodnej sieti. Bez účtu, na internet sa nič neposiela. Vyskúšané na PB634; dotyky sa nedostanú do systémových dialógov. Všetky spárovania zrušíte zmazaním system/pbdb.",
+    "cs": "Jako adb: instalace a spouštění aplikací, záznamy, soubory, snímky obrazovky, dotyky a příkazový řádek přes Wi-Fi, i pro AI (MCP). Potřebuje program pbdb na počítači s Windows nebo Linuxem, viz GitHub. Spárovaný počítač může vše, co může aplikace, proto ji používejte jen v důvěryhodné síti. Bez účtu, na internet se nic neposílá. Vyzkoušeno na PB634; dotyky se nedostanou do systémových dialogů. Všechna spárování zrušíte smazáním system/pbdb.",
+    "en": "Like adb: install and start apps, logs, files, screenshots, touches and a shell over Wi-Fi, also for AI (MCP). Needs the program pbdb on a Windows or Linux computer, see GitHub. A paired computer can do everything an app can, so use it only on a trusted network. No account, nothing goes to the internet. Tried on a PB634; touches do not reach system dialogs. To unpair everything delete system/pbdb.",
+    "de": "Wie adb: Apps installieren und starten, Protokolle, Dateien, Bildschirmfotos, Berührungen und eine Shell über WLAN, auch für KI (MCP). Braucht das Programm pbdb auf einem Computer mit Windows oder Linux, siehe GitHub. Ein gekoppelter Computer darf alles, was eine App darf, daher nur in einem vertrauenswürdigen Netz verwenden. Ohne Konto, nichts geht ins Internet. Auf einem PB634 getestet; Berührungen erreichen keine Systemdialoge. Um alle Kopplungen aufzuheben, system/pbdb löschen.",
+    "pl": "Jak adb: instalowanie i uruchamianie aplikacji, dzienniki, pliki, zrzuty ekranu, dotknięcia i powłoka przez Wi-Fi, także dla AI (MCP). Wymaga programu pbdb na komputerze z Windows lub Linuksem, zob. GitHub. Sparowany komputer może wszystko to, co aplikacja, dlatego używaj jej tylko w zaufanej sieci. Bez konta, nic nie trafia do internetu. Sprawdzona na PB634; dotknięcia nie docierają do okien systemowych. Aby usunąć wszystkie parowania, usuń system/pbdb.",
+    "fr": "Comme adb : installer et lancer des applications, journaux, fichiers, captures d'écran, touchers et un shell par Wi-Fi, aussi pour l'IA (MCP). Nécessite le programme pbdb sur un ordinateur Windows ou Linux, voir GitHub. Un ordinateur associé peut faire tout ce que peut une application : à n'utiliser que sur un réseau de confiance. Sans compte, rien n'est envoyé sur Internet. Essayé sur une PB634 ; les touchers n'atteignent pas les dialogues système. Pour tout dissocier, supprimez system/pbdb.",
+    "es": "Como adb: instalar e iniciar aplicaciones, registros, archivos, capturas de pantalla, toques y una shell por Wi-Fi, también para IA (MCP). Necesita el programa pbdb en un ordenador con Windows o Linux, véase GitHub. Un ordenador emparejado puede hacer todo lo que puede una aplicación, así que úsala solo en una red de confianza. Sin cuenta, nada se envía a internet. Probada en un PB634; los toques no llegan a los diálogos del sistema. Para anular todos los emparejamientos, borra system/pbdb.",
+    "it": "Come adb: installare e avviare app, log, file, schermate, tocchi e una shell via Wi-Fi, anche per l'IA (MCP). Richiede il programma pbdb su un computer Windows o Linux, vedi GitHub. Un computer associato può fare tutto ciò che può fare un'app, quindi usala solo in una rete fidata. Senza account, nulla va su internet. Provata su un PB634; i tocchi non raggiungono le finestre di sistema. Per annullare tutte le associazioni, elimina system/pbdb."
    },
    "main": "applications/pbdb.app",
-   "tested": [],
+   "tested": [
+    "634"
+   ],
    "languages": [
     "en"
    ],
@@ -2645,12 +2647,12 @@
    "builds": [
     {
      "platform": "allwinner",
-     "url": "https://github.com/misko903/pbdb/releases/download/v0.3.0/pbdb-0.3.0.zip",
+     "url": "https://github.com/misko903/pbdb/releases/download/v0.3.1/pbdb-0.3.1.zip",
      "kind": "zip",
      "to": "applications/",
      "from": "reader/applications/",
-     "size": 7660123,
-     "sha256": "43739b4863c5ec8665d949eac7eced10c44ecad35e4cda01016651947f9bfd32"
+     "size": 7672895,
+     "sha256": "7999959418a4a99141c942cd78f80fb3a3d8e3587b950813f4e549364278a4c9"
     }
    ],
    "icon": "eNrtml1oFUcUx8/sV0PU6EMFNYjYJlEsfiSiD61KtVBabR5M86GCaESrIS0FSx8KIYovimJFnwQpfWkrVaHaip/4BbUkmgZbtBUMaNUIYtNKbZJ7d3bm9OxNQpJ7r3FmPx5S9v9072XP/u6ZM3POzJ5FTJTofyQP8XTjkvL5FcqaX7Fo8/fSN1RGtL0JAfT6j8oQgccLgFmOpiwDzMPKkBsvARloyzCZeVV1qBaDxWDyxuYmDTV/MBWYCeUpNcY5MAxY/lh3ovxd49sdVbu4gdms+Cm6XEsu9r4KNlutxlgMDjSgS4PmCUV5FGoXPyPDOWqMcrp0h+QodUZKIpf7wYYStcsriLENucAfKt9drqYVR1Bw/JwYpeqM7ZjGDktj4v5CBvt0GSk8D87K+nUKqq8phGNkEIBxiVmdahZPi9iJYIyLYN3irvdCufzuODgemHGbkpdCfrufMBJGwhjdDMG5jJkh+ypQnAwPf9rc9GTEbVNohrxmA8wbERKagR+zAgfmPRwBEp6xj75ZMGsESPh4PHuLEAS5/1xIBDHveYcQJpTcQR7X3BWYriRbE6Z3PAcSxRrE9HuZ4Zr+e35IFLlEyHR1Zrim3MwLiSRfCSlqM5DiW/kg0eREIb26DGRye54kGVHelRI3AJ3FYGK7FHHldilko2nQPZZibAzaMV92yBGzTOYk4agYHC+OZYzusSt3uUfE4HhmDDAK+yexxZzjKQcMZkFzf82KnkGIAppVFp2uPBnP+nDxqE1emPRj3soeAcPFIybzB2pXfkQEDA+/MRkjL3b25RHhicEjtf85PIPjl5BB7O1DxBEPvEyhIMSBfi+wY+3SyhUDqly2/h4tmLCMD03HMGF/vxey+7WsQ3NFb3g/DtLagy/6c7rANnCsobLhVwxdz1P1hZMGEOTH4wlZfrzcJcPvGfDBX4MJROCJkvFF4wZUVDTjFPFD73cFDk2DElOdjwbVmaa0H0k9Hz5Ts2duDOcPOVzJOSphJIwYGb95Cs/6uHcvDOMPNYs/AzMuGNaxttbrL1Rr28kxxnfBGFf96qTY+oDTQRiuSFWpP6Z++5l09Rn+Xqq9pVVJLT8LlDwAQ6/DIjEYQwrFBojnl7H4/RhNjKGLe5T4sS2HQROnsXpVbUZ1NZu6c3bXWr2igZ5XNiPlDFl0XbkMnZ7XG8T4yO/dZfuxpar6/T5Vbfg3h+FiExnOVmNsYjZM687TgxwW/9weJJ8JNqtVY5z0e6I1/+jGvGedb/e12sXuQjANeGXrHg3t3vPpDKBzyqwexX/UYjIzUG/bgAuKCA8PG2BYtqb8lvsh5R69h1cWBHnXYO5ZrRca+Ldr5pSWlSqrrHR23Ve9GohEiUaD/gPSIpPv"
