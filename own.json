@@ -1,0 +1,502 @@
+{
+ "format": 1,
+ "serial": 202701021135,
+ "apps": [
+  {
+   "id": "brogue",
+   "version": "0.3.13",
+   "news": {
+    "sk": "Súbory hry sa už neukazujú medzi knihami.",
+    "cs": "Soubory hry se už neukazují mezi knihami.",
+    "en": "The files of the game no longer appear among your books.",
+    "de": "Die Dateien des Spiels erscheinen nicht mehr unter Ihren Büchern.",
+    "pl": "Pliki gry nie pojawiają się już wśród książek.",
+    "fr": "Les fichiers du jeu n’apparaissent plus parmi vos livres.",
+    "es": "Los archivos del juego ya no aparecen entre sus libros.",
+    "it": "I file del gioco non compaiono più tra i libri."
+   },
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.13/brogue-pocketbook.zip",
+     "size": 2046423,
+     "sha256": "ef4a96306c337f1f53e243dae6261a16c84f3300963a547671ef4d1e5d8e2b57"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/brogue-pocketbook/releases/download/v0.3.13/brogue-pocketbook.zip",
+     "size": 2046423,
+     "sha256": "ef4a96306c337f1f53e243dae6261a16c84f3300963a547671ef4d1e5d8e2b57"
+    }
+   ]
+  },
+  {
+   "id": "dama",
+   "version": "0.1.7",
+   "news": {
+    "sk": "Tmavý režim podľa čítačky (firmvér 6.8 alebo novší); doska a kamene si nechávajú farby.",
+    "cs": "Tmavý režim podle čtečky (firmware 6.8 nebo novější); deska a kameny si nechávají barvy.",
+    "en": "Dark mode follows the reader (firmware 6.8 or newer); the board and the pieces keep their colours.",
+    "de": "Dunkler Modus wie im Reader (Firmware 6.8 oder neuer); Brett und Steine behalten ihre Farben.",
+    "pl": "Tryb ciemny zgodnie z czytnikiem (oprogramowanie 6.8 lub nowsze); plansza i pionki zachowują kolory.",
+    "fr": "Mode sombre selon la liseuse (micrologiciel 6.8 ou plus récent) ; le damier et les pions gardent leurs couleurs.",
+    "es": "Modo oscuro según el lector (firmware 6.8 o posterior); el tablero y las piezas conservan sus colores.",
+    "it": "Modalità scura come nel lettore (firmware 6.8 o successivo); la scacchiera e i pezzi mantengono i loro colori."
+   },
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.7/checkers-pocketbook.zip",
+     "size": 890708,
+     "sha256": "326b1e58eb8cf9e5f615b48477448b030aaac9d48c8c466aa40b9c8ec2e0b0d1"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/checkers-pocketbook/releases/download/v0.1.7/checkers-pocketbook.zip",
+     "size": 890708,
+     "sha256": "326b1e58eb8cf9e5f615b48477448b030aaac9d48c8c466aa40b9c8ec2e0b0d1"
+    }
+   ]
+  },
+  {
+   "id": "knihovnicek",
+   "version": "0.9.0",
+   "news": {
+    "sk": "Tmavý režim: aplikácia sa stmaví spolu s čítačkou (firmvér 6.8 a novší). Obálky kníh ostávajú v normálnych farbách.",
+    "cs": "Tmavý režim: aplikace ztmavne spolu se čtečkou (firmware 6.8 a novější). Obálky knih zůstávají v normálních barvách.",
+    "en": "Dark mode: the app turns dark together with the e-reader (firmware 6.8 and newer). Book covers keep their normal colours.",
+    "de": "Dunkler Modus: Die App wird zusammen mit dem Reader dunkel (Firmware 6.8 und neuer). Buchcover behalten ihre normalen Farben.",
+    "pl": "Tryb ciemny: aplikacja ciemnieje razem z czytnikiem (oprogramowanie 6.8 i nowsze). Okładki książek zachowują normalne kolory.",
+    "fr": "Mode sombre : l’application s’assombrit avec la liseuse (micrologiciel 6.8 et plus récent). Les couvertures gardent leurs couleurs normales.",
+    "es": "Modo oscuro: la aplicación se oscurece junto con el lector (firmware 6.8 y posterior). Las portadas conservan sus colores normales.",
+    "it": "Modalità scura: l’app si scurisce insieme al lettore (firmware 6.8 e successivi). Le copertine mantengono i loro colori normali."
+   },
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/knihovnicek/releases/download/v0.9.0/knihovnicek-pocketbook.zip",
+     "size": 1646274,
+     "sha256": "d3d704d4e675c8070cee5b4057a67edca0f712ba01c4e5df1b817321dc833560"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/knihovnicek/releases/download/v0.9.0/knihovnicek-pocketbook.zip",
+     "size": 1646274,
+     "sha256": "d3d704d4e675c8070cee5b4057a67edca0f712ba01c4e5df1b817321dc833560"
+    }
+   ]
+  },
+  {
+   "id": "market",
+   "version": "0.8.0",
+   "news": {
+    "sk": "Market vie roztriediť svoje appky v ponuke čítačky do kategórií, napríklad Nástroje alebo Čítanie. Zapnete to v Nastaveniach, vypnutím sa appky vrátia späť. Po aktualizácii firmvéru market doplní ikony appiek, ak z ponuky zmizli.",
+    "cs": "Market umí roztřídit své aplikace v nabídce čtečky do kategorií, například Nástroje nebo Čtení. Zapnete to v Nastavení, vypnutím se aplikace vrátí zpět. Po aktualizaci firmwaru market doplní ikony aplikací, pokud z nabídky zmizely.",
+    "en": "The market can sort its apps in the menu of the reader into categories such as Tools or Reading. Turn it on in the settings; turning it off puts the apps back. After a firmware update the market adds the icons of your apps again if they are gone from the menu.",
+    "de": "Der Market kann seine Apps im Menü des Readers in Kategorien ordnen, etwa Werkzeuge oder Lesen. Einschalten in den Einstellungen; beim Ausschalten kehren die Apps zurück. Fehlen die Symbole der Apps nach einem Firmware-Update, ergänzt der Market sie wieder.",
+    "pl": "Market może uporządkować swoje aplikacje w menu czytnika w kategoriach, na przykład Narzędzia lub Czytanie. Włącza się to w ustawieniach, a po wyłączeniu aplikacje wracają na miejsce. Jeśli po aktualizacji oprogramowania ikony aplikacji znikną z menu, market doda je ponownie.",
+    "fr": "Le Market peut ranger ses applis dans le menu de la liseuse par catégories, comme Outils ou Lecture. Activez-le dans les réglages ; en le désactivant, les applis reviennent à leur place. Si leurs icônes disparaissent du menu après une mise à jour du firmware, le Market les ajoute de nouveau.",
+    "es": "El market puede ordenar sus aplicaciones en el menú del lector por categorías, como Herramientas o Lectura. Actívelo en los ajustes; al desactivarlo, las aplicaciones vuelven a su sitio. Si tras actualizar el firmware los iconos desaparecen del menú, el market los añade de nuevo.",
+    "it": "Il market può ordinare le sue app nel menu del lettore in categorie, come Strumenti o Lettura. Si attiva nelle impostazioni; disattivandolo le app tornano al loro posto. Se dopo un aggiornamento del firmware le icone delle app spariscono dal menu, il market le aggiunge di nuovo."
+   },
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.8.0/market-pocketbook.zip",
+     "size": 1677189,
+     "sha256": "932923f57f34eee93d6edca1096410a81060c37f7b0a1e6423cfe05fa07f3e1f"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/pocketbook-market/releases/download/v0.8.0/market-pocketbook.zip",
+     "size": 1677189,
+     "sha256": "932923f57f34eee93d6edca1096410a81060c37f7b0a1e6423cfe05fa07f3e1f"
+    }
+   ]
+  }
+ ],
+ "others": [
+  {
+   "id": "audiopocketshelf",
+   "version": "1.4.3",
+   "news": {},
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.4.3/audiopocketshelf.zip",
+     "size": 1482149,
+     "sha256": "f0b4939479df8f07e77f16018daa65d9234b0a44508cce2ce084cca53a768ff9"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/abs-pocketbook/releases/download/v1.4.3/audiopocketshelf.zip",
+     "size": 1482149,
+     "sha256": "f0b4939479df8f07e77f16018daa65d9234b0a44508cce2ce084cca53a768ff9"
+    }
+   ]
+  },
+  {
+   "id": "biblia",
+   "version": "0.4.0",
+   "news": {},
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/bible-pocketbook/releases/download/v0.4.0/bible-pocketbook.zip",
+     "size": 11307811,
+     "sha256": "1320381766fc2b819f82c2060ae7cafbaf200e85d3e288d9bc74a1347a79b92f"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/bible-pocketbook/releases/download/v0.4.0/bible-pocketbook.zip",
+     "size": 11307811,
+     "sha256": "1320381766fc2b819f82c2060ae7cafbaf200e85d3e288d9bc74a1347a79b92f"
+    }
+   ]
+  },
+  {
+   "id": "flash-cards",
+   "version": "0.2.0",
+   "news": {},
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/pb-flash-cards/releases/download/v0.2.0/flash-cards-pocketbook.zip",
+     "size": 2336101,
+     "sha256": "a8ad4bcd1b7f830492bee1ad9d07868b929673e1936084a595431ee1b67ee14f"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/pb-flash-cards/releases/download/v0.2.0/flash-cards-pocketbook.zip",
+     "size": 2336101,
+     "sha256": "a8ad4bcd1b7f830492bee1ad9d07868b929673e1936084a595431ee1b67ee14f"
+    }
+   ]
+  },
+  {
+   "id": "inkcommander",
+   "version": "0.7.0",
+   "news": {
+    "sk": "Appka sa otvára na výšku s jedným panelom, na druhý sa prepne ťuknutím na jeho hlavičku. Panely vedľa seba alebo nad sebou: Viac, Zobrazenie. Nové ikony podľa typu súboru: PDF, texty, webové stránky, obrázky, hudba, archívy, programy, nastavenia a písma.",
+    "cs": "Aplikace se otevírá na výšku s jedním panelem, na druhý se přepne klepnutím na jeho hlavičku. Panely vedle sebe nebo nad sebou: Více, Zobrazení. Nové ikony podle typu souboru: PDF, texty, webové stránky, obrázky, hudba, archivy, programy, nastavení a písma.",
+    "en": "The app opens upright with one panel, a tap on the header of the other one switches to it. Panels side by side or one above the other: More, View. New icons by the type of the file: PDF, texts, web pages, pictures, music, archives, programs, settings and fonts.",
+    "de": "Die App öffnet im Hochformat mit einem Fenster, ein Tippen auf den Kopf des anderen wechselt dorthin. Fenster nebeneinander oder übereinander: Mehr, Ansicht. Neue Symbole je nach Dateityp: PDF, Texte, Webseiten, Bilder, Musik, Archive, Programme, Einstellungen und Schriften.",
+    "pl": "Aplikacja otwiera się w pionie z jednym panelem, dotknięcie nagłówka drugiego przełącza na niego. Panele obok siebie lub jeden nad drugim: Więcej, Widok. Nowe ikony według typu pliku: PDF, teksty, strony internetowe, obrazy, muzyka, archiwa, programy, ustawienia i czcionki.",
+    "fr": "L’application s’ouvre à la verticale avec un seul volet ; touchez l’en-tête de l’autre pour y passer. Volets côte à côte ou l’un au-dessus de l’autre : Plus, Affichage. Nouvelles icônes selon le type de fichier : PDF, textes, pages web, images, musique, archives, programmes, réglages et polices.",
+    "es": "La aplicación se abre en vertical con un solo panel; toca la cabecera del otro para pasar a él. Paneles uno al lado del otro o uno encima del otro: Más, Vista. Iconos nuevos según el tipo de archivo: PDF, textos, páginas web, imágenes, música, archivos comprimidos, programas, ajustes y fuentes.",
+    "it": "L’app si apre in verticale con un solo pannello; tocca l’intestazione dell’altro per passarci. Pannelli affiancati o uno sopra l’altro: Altro, Vista. Nuove icone secondo il tipo di file: PDF, testi, pagine web, immagini, musica, archivi, programmi, impostazioni e caratteri."
+   },
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/ink-commander/releases/download/v0.7.0/ink-commander-pocketbook.zip",
+     "size": 603958,
+     "sha256": "f1fb7ad6e71002822168b766e1c817a39b4eecf612c7ee0f3a6b93b57b27f049"
+    },
+    {
+     "platform": "rk3566",
+     "url": "https://github.com/misko903/ink-commander/releases/download/v0.7.0/ink-commander-pocketbook.zip",
+     "size": 603958,
+     "sha256": "f1fb7ad6e71002822168b766e1c817a39b4eecf612c7ee0f3a6b93b57b27f049"
+    }
+   ]
+  },
+  {
+   "id": "pbdb",
+   "version": "0.3.1",
+   "news": {},
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/pbdb/releases/download/v0.3.1/pbdb-0.3.1.zip",
+     "size": 7672895,
+     "sha256": "7999959418a4a99141c942cd78f80fb3a3d8e3587b950813f4e549364278a4c9"
+    }
+   ]
+  }
+ ],
+ "added": [],
+ "refused": {},
+ "dates": {
+  "abs-client": {
+   "version": "1.0.0",
+   "added": 202612241404,
+   "updated": 202612241404
+  },
+  "audiopocketshelf": {
+   "version": "1.4.3",
+   "added": 202612272152,
+   "updated": 202701011405
+  },
+  "betterstats": {
+   "version": "1.4.5",
+   "added": 202612311450,
+   "updated": 202612311450
+  },
+  "biblia": {
+   "version": "0.4.0",
+   "added": 202701011355,
+   "updated": 202701011957
+  },
+  "brogue": {
+   "version": "0.3.13",
+   "added": 202612241642,
+   "updated": 202701010029
+  },
+  "cr3": {
+   "version": "1.0.14",
+   "added": 202612281528,
+   "updated": 202612311450
+  },
+  "dama": {
+   "version": "0.1.7",
+   "added": 202612262315,
+   "updated": 202612312331
+  },
+  "easy-connect": {
+   "version": "0.4.1",
+   "added": 202612251359,
+   "updated": 202612251359
+  },
+  "everyday-apps": {
+   "version": "1.0.0",
+   "added": 202612241404,
+   "updated": 202612241404
+  },
+  "flash-cards": {
+   "version": "0.2.0",
+   "added": 202701021033,
+   "updated": 202701021135
+  },
+  "game2048": {
+   "version": "2026.3.11",
+   "added": 202612242226,
+   "updated": 202612242226
+  },
+  "hassframe": {
+   "version": "1.4.0",
+   "added": 202612242130,
+   "updated": 202612242130
+  },
+  "inkaroo": {
+   "version": "0.3.0",
+   "added": 202701020737,
+   "updated": 202701020737
+  },
+  "inkcanvas": {
+   "version": "1.1.0",
+   "added": 202612251359,
+   "updated": 202612251359
+  },
+  "inkcommander": {
+   "version": "0.7.0",
+   "added": 202612282220,
+   "updated": 202701011414
+  },
+  "inkrss": {
+   "version": "0.1.1",
+   "added": 202612241404,
+   "updated": 202612241404
+  },
+  "inkshelf": {
+   "version": "1.6.0",
+   "added": 202612241404,
+   "updated": 202612311137
+  },
+  "inkstation": {
+   "version": "1.1.0",
+   "added": 202612242226,
+   "updated": 202612242226
+  },
+  "inktoday": {
+   "version": "0.1.1",
+   "added": 202612251206,
+   "updated": 202612251206
+  },
+  "knihovnicek": {
+   "version": "0.9.0",
+   "added": 202612241404,
+   "updated": 202612312331
+  },
+  "koreader": {
+   "version": "2026.07.1",
+   "added": 202612242226,
+   "updated": 202612242226
+  },
+  "lemmy": {
+   "version": "0.1.0",
+   "added": 202701021117,
+   "updated": 202701021117
+  },
+  "market": {
+   "version": "0.8.0",
+   "added": 202612242215,
+   "updated": 202701021051
+  },
+  "miniflux-reader": {
+   "version": "1.00",
+   "added": 202612281528,
+   "updated": 202612281528
+  },
+  "mmiv": {
+   "version": "1.0.0",
+   "added": 202612251359,
+   "updated": 202612251359
+  },
+  "nextcloud": {
+   "version": "1.13",
+   "added": 202612311547,
+   "updated": 202612311547
+  },
+  "opds-client": {
+   "version": "2026.4.12",
+   "added": 202612251206,
+   "updated": 202612251206
+  },
+  "pb-mahjong": {
+   "version": "0.4.1",
+   "added": 202612281528,
+   "updated": 202612281528
+  },
+  "pb-terminal": {
+   "version": "0.7.0",
+   "added": 202612281528,
+   "updated": 202612281528
+  },
+  "pbanki": {
+   "version": "0.1.0",
+   "added": 202701020557,
+   "updated": 202701020557
+  },
+  "pbdb": {
+   "version": "0.3.1",
+   "added": 202701021105,
+   "updated": 202701021135
+  },
+  "pbdoom": {
+   "version": "0.0.5",
+   "added": 202612281528,
+   "updated": 202612281528
+  },
+  "pbnotes": {
+   "version": "1.10.1",
+   "added": 202612251359,
+   "updated": 202612251359
+  },
+  "pbtetris": {
+   "version": "2023.10.4",
+   "added": 202612311547,
+   "updated": 202612311547
+  },
+  "plop-reader": {
+   "version": "0.4.0",
+   "added": 202701021033,
+   "updated": 202701021033
+  },
+  "pocketbeam": {
+   "version": "0.6.1",
+   "added": 202612242226,
+   "updated": 202612242226
+  },
+  "pocketbook-statistics": {
+   "version": "2.2.0",
+   "added": 202612242226,
+   "updated": 202612292126
+  },
+  "pocketbook-storygraph": {
+   "version": "0.1.0",
+   "added": 202612312336,
+   "updated": 202612312336
+  },
+  "pocketchat": {
+   "version": "1.0.0",
+   "added": 202612251359,
+   "updated": 202612251359
+  },
+  "pocketdeck": {
+   "version": "0.1.5",
+   "added": 202612241404,
+   "updated": 202612241404
+  },
+  "pocketdrop": {
+   "version": "1.0.0",
+   "added": 202701020009,
+   "updated": 202701020009
+  },
+  "pocketflow": {
+   "version": "1.5.0",
+   "added": 202612270146,
+   "updated": 202612270146
+  },
+  "pocketpuzzles": {
+   "version": "0.8.2",
+   "added": 202612241404,
+   "updated": 202612241404
+  },
+  "pokopds": {
+   "version": "0.2.1",
+   "added": 202612251359,
+   "updated": 202612300233
+  },
+  "postoj": {
+   "version": "0.1.0",
+   "added": 202701011456,
+   "updated": 202701011456
+  },
+  "reading-stats": {
+   "version": "0.2.1",
+   "added": 202612242130,
+   "updated": 202612242130
+  },
+  "remoteink": {
+   "version": "0.2",
+   "added": 202612311547,
+   "updated": 202612311547
+  },
+  "ruslibrary": {
+   "version": "2026.12.28",
+   "added": 202612282004,
+   "updated": 202612282004
+  },
+  "simple-news-feed": {
+   "version": "0.2-beta2",
+   "added": 202612281528,
+   "updated": 202612281528
+  },
+  "songbook": {
+   "version": "1.0",
+   "added": 202612251206,
+   "updated": 202612251206
+  },
+  "storyback": {
+   "version": "1.2.0",
+   "added": 202612242130,
+   "updated": 202612242130
+  },
+  "taranis": {
+   "version": "1.21.1",
+   "added": 202612242226,
+   "updated": 202612242226
+  },
+  "teleink": {
+   "version": "1.0.8",
+   "added": 202612242226,
+   "updated": 202612242226
+  },
+  "tic-tac-toe": {
+   "version": "0.2",
+   "added": 202612311547,
+   "updated": 202612311547
+  },
+  "tutti": {
+   "version": "2.8.9",
+   "added": 202612251206,
+   "updated": 202612251206
+  },
+  "zim-reader": {
+   "version": "0.1",
+   "added": 202612311547,
+   "updated": 202612311547
+  }
+ }
+}
