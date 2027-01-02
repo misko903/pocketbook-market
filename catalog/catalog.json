@@ -1,6 +1,6 @@
 {
  "format": 1,
- "serial": 202701021103,
+ "serial": 202701021116,
  "version": "2027.1.4",
  "apps": [
   {
@@ -1987,6 +1987,50 @@
     "applications/koreader"
    ],
    "icon": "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"
+  },
+  {
+   "id": "lemmy",
+   "version": "0.1.0",
+   "category": "reading",
+   "license": "GPL-3.0",
+   "author": "misko903",
+   "source": "https://github.com/misko903/lemmy-pocketbook",
+   "name": {
+    "en": "Lemmy"
+   },
+   "summary": {
+    "en": "Read Lemmy communities, also offline"
+   },
+   "description": {
+    "en": "Unofficial reader of Lemmy, an open alternative to Reddit. Popular posts, your communities and saved posts, with pictures and comments, also downloaded for reading without Wi-Fi. Read only, no account. The app is in Slovak. Posts come from lemmy.world, pictures also from other servers; nothing else is sent. On a real reader only the list, posts and pictures were tried, the rest in a simulator."
+   },
+   "main": "applications/Lemmy.app",
+   "tested": [
+    "634"
+   ],
+   "languages": [
+    "sk"
+   ],
+   "menu": [
+    {
+     "id": "U_lemmy",
+     "path": "applications/Lemmy.app",
+     "title": {
+      "en": "Lemmy"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/lemmy-pocketbook/releases/download/v0.1.0/lemmy-pocketbook.zip",
+     "kind": "zip",
+     "to": "",
+     "size": 500062,
+     "sha256": "fe49b5cf7eeef4c0285a32b828f8ba3366021cac6b46cf7c525cda243b1c9cb6"
+    }
+   ],
+   "icon": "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"
   },
   {
    "id": "market",

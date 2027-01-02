@@ -1,0 +1,41 @@
+{
+  "id": "lemmy",
+  "version": "0.1.0",
+  "category": "reading",
+  "license": "GPL-3.0",
+  "author": "misko903",
+  "source": "https://github.com/misko903/lemmy-pocketbook",
+  "name": {
+    "en": "Lemmy"
+  },
+  "summary": {
+    "en": "Read Lemmy communities, also offline"
+  },
+  "description": {
+    "en": "Unofficial reader of Lemmy, an open alternative to Reddit. Popular posts, your communities and saved posts, with pictures and comments, also downloaded for reading without Wi-Fi. Read only, no account. The app is in Slovak. Posts come from lemmy.world, pictures also from other servers; nothing else is sent. On a real reader only the list, posts and pictures were tried, the rest in a simulator."
+  },
+  "main": "applications/Lemmy.app",
+  "tested": [
+    "634"
+  ],
+  "languages": [
+    "sk"
+  ],
+  "menu": [
+    {
+      "id": "U_lemmy",
+      "path": "applications/Lemmy.app",
+      "title": {
+        "en": "Lemmy"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/misko903/lemmy-pocketbook/releases/download/v0.1.0/lemmy-pocketbook.zip",
+      "kind": "zip",
+      "to": ""
+    }
+  ]
+}
