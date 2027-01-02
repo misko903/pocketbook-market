@@ -291,6 +291,15 @@ bool openCatalog(const std::string& json, const std::string& minisig, const std:
     return true;
 }
 
+bool takeCatalog(const std::string& json, const std::string& minisig, const std::vector<std::string>& keys,
+                 const Catalog& known, Catalog& out, bool& fresh, std::string& err) {
+    Catalog published;
+    if (!openCatalog(json, minisig, keys, 0, published, err)) return false;
+    fresh = published.serial >= known.serial;
+    out = fresh ? published : known;
+    return true;
+}
+
 Device deviceFrom(const std::string& platform, const std::string& softwareVersion) {
     Device d;
     d.platform = platform;

@@ -281,14 +281,21 @@ int Ui::onEvent(int type, int par1, int par2) {
 
 // --- catalogue ------------------------------------------------------------------------------
 
-void Ui::loadCatalog() {
+Catalog Ui::knownCatalog() {
+    Catalog known;
     std::string err, json, sig;
-    if (!parseCatalog(builtInCatalog(), catalog_, err)) appLog("built-in catalogue: %s", err.c_str());
+    if (!parseCatalog(builtInCatalog(), known, err)) appLog("built-in catalogue: %s", err.c_str());
     if (readFile(CATALOG_PATH, json) && readFile(CATALOG_PATH + ".minisig", sig)) {
         Catalog stored;
-        if (openCatalog(json, sig, KEYS, catalog_.serial, stored, err)) catalog_ = stored;
+        if (openCatalog(json, sig, KEYS, known.serial, stored, err)) known = stored;
         else appLog("stored catalogue: %s", err.c_str());
     }
+    return known;
+}
+
+void Ui::loadCatalog() {
+    std::string json;
+    catalog_ = knownCatalog();
     addOwn(catalog_);
     if (readFile(FEEDBACK_PATH, json)) addFeedback(json, catalog_);
     addOwnConfirmations(catalog_);
@@ -302,7 +309,7 @@ void Ui::addOwn(Catalog& catalog) {
     if (!addOwnUpdates(json, sig, ROBOT_KEYS, 0, catalog, err)) appLog("%s", err.c_str());
 }
 
-bool Ui::fetchCatalog(const std::atomic<bool>* cancel, long long current, Catalog& out, std::string& err) {
+bool Ui::fetchCatalog(const std::atomic<bool>* cancel, Catalog& out, std::string& err) {
     Http http;
     http.setCancel(cancel);
     std::string json, sig;
@@ -318,8 +325,11 @@ bool Ui::fetchCatalog(const std::atomic<bool>* cancel, long long current, Catalo
         return writeFileAtomic(path, json) && writeFileAtomic(path + ".minisig", sig);
     };
     if (!get(std::string(CATALOG_URL) + ".minisig", sig) || !get(CATALOG_URL, json)) return false;
-    if (!openCatalog(json, sig, KEYS, current, out, err)) return false;
-    if (!store(CATALOG_PATH)) {
+    const Catalog known = knownCatalog();
+    bool newest = false;
+    if (!takeCatalog(json, sig, KEYS, known, out, newest, err)) return false;
+    if (!newest) appLog("the published catalogue is older than %lld, which stays", known.serial);
+    if (newest && !store(CATALOG_PATH)) {
         err = "write: catalog.json";
         return false;
     }
@@ -350,9 +360,8 @@ void Ui::refreshCatalog() {
     }
     if (!online()) return;
     auto fresh = std::make_shared<Catalog>();
-    const long long current = catalog_.serial;
-    run(T("refreshing"), [fresh, current](Task& t, std::string& err) {
-        return fetchCatalog(&t.cancel, current, *fresh, err);
+    run(T("refreshing"), [fresh](Task& t, std::string& err) {
+        return fetchCatalog(&t.cancel, *fresh, err);
     }, [this, fresh](bool ok, const std::string& err) {
         if (ok) {
             catalog_ = *fresh;
@@ -405,9 +414,8 @@ void Ui::checkQuietly() {
     }
     quiet_.reset(new Quiet());
     Quiet* q = quiet_.get();
-    const long long current = catalog_.serial;
-    quietThread_ = std::thread([q, current] {
-        q->ok = fetchCatalog(&q->cancel, current, q->catalog, q->err);
+    quietThread_ = std::thread([q] {
+        q->ok = fetchCatalog(&q->cancel, q->catalog, q->err);
         q->done = true;
     });
     SetHardTimer("mk_quiet", quietTrampoline, 1000);
