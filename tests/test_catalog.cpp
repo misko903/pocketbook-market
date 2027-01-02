@@ -221,6 +221,25 @@ TEST(catalog_signature_and_serial) {
     CHECK(!mk::openCatalog(json, s.sign(json, "something else"), {s.key}, 0, c, err));
 }
 
+TEST(older_published_catalogue_keeps_the_known_one) {
+    Signer s;
+    mk::Catalog known, c;
+    std::string err;
+    bool fresh = true;
+    CHECK(mk::parseCatalog(catalog(app("notes"), 6), known, err));
+    const std::string json = catalog(app("brogue"), 5), good = s.sign(json, "market catalog 5");
+    CHECK(mk::takeCatalog(json, good, {s.key}, known, c, fresh, err));
+    CHECK(!fresh);  // so it is not stored over the newer one
+    CHECK_EQ(c.serial, 6);
+    CHECK(c.find("notes") && !c.find("brogue"));
+    CHECK(!mk::takeCatalog(json + " ", good, {s.key}, known, c, fresh, err));  // a forged one is still refused
+    CHECK_EQ(err, "catalog: bad signature");
+    known.serial = 5;
+    CHECK(mk::takeCatalog(json, good, {s.key}, known, c, fresh, err));
+    CHECK(fresh);
+    CHECK(c.find("brogue") && !c.find("notes"));
+}
+
 TEST(own_updates) {
     Signer s;
     const std::string base = "https://github.com/misko903/brogue-pocketbook/releases/download/", hash(64, 'a');

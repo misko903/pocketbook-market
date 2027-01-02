@@ -68,11 +68,12 @@ private:
         bool button;
     };
 
-    void loadCatalog();  // the newer of the built-in and the downloaded one
+    static Catalog knownCatalog();  // the newer of the built-in and the downloaded one
+    void loadCatalog();  // that one with all that belongs to it
     void refreshCatalog();  // then opens the list of updates, when there are some
     // Downloads the catalogue, checks and stores it. Runs in a background thread.
     static void addOwn(Catalog& catalog);  // the stored new versions signed by the robot
-    static bool fetchCatalog(const std::atomic<bool>* cancel, long long current, Catalog& out, std::string& err);
+    static bool fetchCatalog(const std::atomic<bool>* cancel, Catalog& out, std::string& err);
     State stateOf(const App& a) const;
     std::vector<const App*> filtered(Filter f, const std::string& category) const;
 

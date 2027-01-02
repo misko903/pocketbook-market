@@ -91,6 +91,10 @@ bool parseCatalog(const std::string& json, Catalog& out, std::string& err);
 // is not lower than minSerial (an old catalogue passed off as a new one), then parses it.
 bool openCatalog(const std::string& json, const std::string& minisig, const std::vector<std::string>& keys,
                  long long minSerial, Catalog& out, std::string& err);
+// Opens the published catalogue. When it is older than known, which may be built in a market made before the catalogue was
+// signed, out is known and fresh is false: that is no error, and the published one must not be stored.
+bool takeCatalog(const std::string& json, const std::string& minisig, const std::vector<std::string>& keys,
+                 const Catalog& known, Catalog& out, bool& fresh, std::string& err);
 
 // The market, Brogue and Knihovníček: the robot may update them, and their programs tell their version (installer.cpp).
 bool ownApp(const std::string& id);
