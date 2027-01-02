@@ -1,0 +1,40 @@
+{
+  "id": "pbdb",
+  "version": "0.3.0",
+  "category": "tools",
+  "license": "MIT",
+  "author": "misko903",
+  "source": "https://github.com/misko903/pbdb",
+  "name": {
+    "en": "pbdb"
+  },
+  "summary": {
+    "en": "Control the reader from a PC, for developers"
+  },
+  "description": {
+    "en": "Like adb: install and start apps, logs, files, screenshots, touches and a shell over Wi-Fi, also for AI (MCP). Needs the program pbdb on a Windows or Linux computer, see GitHub. A paired computer can do everything an app can, so use it only on a trusted network. No account, nothing goes to the internet. Tried only in an emulator, not yet on a real reader. To unpair everything delete system/pbdb."
+  },
+  "main": "applications/pbdb.app",
+  "tested": [],
+  "languages": [
+    "en"
+  ],
+  "menu": [
+    {
+      "id": "U_pbdb",
+      "path": "applications/pbdb.app",
+      "title": {
+        "en": "pbdb"
+      }
+    }
+  ],
+  "builds": [
+    {
+      "platform": "allwinner",
+      "url": "https://github.com/misko903/pbdb/releases/download/v0.3.0/pbdb-0.3.0.zip",
+      "kind": "zip",
+      "to": "applications/",
+      "from": "reader/applications/"
+    }
+  ]
+}

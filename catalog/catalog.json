@@ -1,7 +1,7 @@
 {
  "format": 1,
- "serial": 202701021031,
- "version": "2027.1.3",
+ "serial": 202701021103,
+ "version": "2027.1.4",
  "apps": [
   {
    "id": "abs-client",
@@ -2516,6 +2516,49 @@
     }
    ],
    "icon": "eNrtmcFOwkAQhv+025cSvEBBwtsUTTxyJVEbPHKFS+FZBD2K9Y68QU+sRWMiRehMtxuszn/ezddsZ742O1pLJJJfnlUUDkgJo7dihIe2A3Kci3kBxEiBFXfARoTpNq/VuyYl8LcPNOQelAucx/T1cR1QCx6jnSISzoYkhXR4FeXAe+U91VLBYVVXBLS4b7ABTDnrb4ArLqMH3HHW94E+l8HdU3XGl6F8wOcaisYwMxSJYWgoCsPUUASGsaEIDGND5TPMDZXPMDdUPsPcUPkM884WhjCEIYwTMDaTw38Lk005jPGxz/i4OozN5PDfQllnJbUrDGGIr8RXwhDGX/TVt87T1lwyriJj31fln1Whdx4AoW1GA5hZZjwruGu7jOQM6Nq9CV3WAPVoh/F5exo0tzd/99oOgzVjMWQ43Sdti1H76NBwtubXepH++D+MW+CSy8g31G6itNa5jHxD7WblQMU8BMFQmXSAOu8unGCoTOapDuov9PUkQ2UzTNtVNQPapJloqL2MPOtTYK0XHc6siGKon7KehrQ5DtFQEonkpHkH9yDj5w=="
+  },
+  {
+   "id": "pbdb",
+   "version": "0.3.0",
+   "category": "tools",
+   "license": "MIT",
+   "author": "misko903",
+   "source": "https://github.com/misko903/pbdb",
+   "name": {
+    "en": "pbdb"
+   },
+   "summary": {
+    "en": "Control the reader from a PC, for developers"
+   },
+   "description": {
+    "en": "Like adb: install and start apps, logs, files, screenshots, touches and a shell over Wi-Fi, also for AI (MCP). Needs the program pbdb on a Windows or Linux computer, see GitHub. A paired computer can do everything an app can, so use it only on a trusted network. No account, nothing goes to the internet. Tried only in an emulator, not yet on a real reader. To unpair everything delete system/pbdb."
+   },
+   "main": "applications/pbdb.app",
+   "tested": [],
+   "languages": [
+    "en"
+   ],
+   "menu": [
+    {
+     "id": "U_pbdb",
+     "path": "applications/pbdb.app",
+     "title": {
+      "en": "pbdb"
+     }
+    }
+   ],
+   "builds": [
+    {
+     "platform": "allwinner",
+     "url": "https://github.com/misko903/pbdb/releases/download/v0.3.0/pbdb-0.3.0.zip",
+     "kind": "zip",
+     "to": "applications/",
+     "from": "reader/applications/",
+     "size": 7660123,
+     "sha256": "43739b4863c5ec8665d949eac7eced10c44ecad35e4cda01016651947f9bfd32"
+    }
+   ],
+   "icon": "eNrtml1oFUcUx8/sV0PU6EMFNYjYJlEsfiSiD61KtVBabR5M86GCaESrIS0FSx8KIYovimJFnwQpfWkrVaHaip/4BbUkmgZbtBUMaNUIYtNKbZJ7d3bm9OxNQpJ7r3FmPx5S9v9072XP/u6ZM3POzJ5FTJTofyQP8XTjkvL5FcqaX7Fo8/fSN1RGtL0JAfT6j8oQgccLgFmOpiwDzMPKkBsvARloyzCZeVV1qBaDxWDyxuYmDTV/MBWYCeUpNcY5MAxY/lh3ovxd49sdVbu4gdms+Cm6XEsu9r4KNlutxlgMDjSgS4PmCUV5FGoXPyPDOWqMcrp0h+QodUZKIpf7wYYStcsriLENucAfKt9drqYVR1Bw/JwYpeqM7ZjGDktj4v5CBvt0GSk8D87K+nUKqq8phGNkEIBxiVmdahZPi9iJYIyLYN3irvdCufzuODgemHGbkpdCfrufMBJGwhjdDMG5jJkh+ypQnAwPf9rc9GTEbVNohrxmA8wbERKagR+zAgfmPRwBEp6xj75ZMGsESPh4PHuLEAS5/1xIBDHveYcQJpTcQR7X3BWYriRbE6Z3PAcSxRrE9HuZ4Zr+e35IFLlEyHR1Zrim3MwLiSRfCSlqM5DiW/kg0eREIb26DGRye54kGVHelRI3AJ3FYGK7FHHldilko2nQPZZibAzaMV92yBGzTOYk4agYHC+OZYzusSt3uUfE4HhmDDAK+yexxZzjKQcMZkFzf82KnkGIAppVFp2uPBnP+nDxqE1emPRj3soeAcPFIybzB2pXfkQEDA+/MRkjL3b25RHhicEjtf85PIPjl5BB7O1DxBEPvEyhIMSBfi+wY+3SyhUDqly2/h4tmLCMD03HMGF/vxey+7WsQ3NFb3g/DtLagy/6c7rANnCsobLhVwxdz1P1hZMGEOTH4wlZfrzcJcPvGfDBX4MJROCJkvFF4wZUVDTjFPFD73cFDk2DElOdjwbVmaa0H0k9Hz5Ts2duDOcPOVzJOSphJIwYGb95Cs/6uHcvDOMPNYs/AzMuGNaxttbrL1Rr28kxxnfBGFf96qTY+oDTQRiuSFWpP6Z++5l09Rn+Xqq9pVVJLT8LlDwAQ6/DIjEYQwrFBojnl7H4/RhNjKGLe5T4sS2HQROnsXpVbUZ1NZu6c3bXWr2igZ5XNiPlDFl0XbkMnZ7XG8T4yO/dZfuxpar6/T5Vbfg3h+FiExnOVmNsYjZM687TgxwW/9weJJ8JNqtVY5z0e6I1/+jGvGedb/e12sXuQjANeGXrHg3t3vPpDKBzyqwexX/UYjIzUG/bgAuKCA8PG2BYtqb8lvsh5R69h1cWBHnXYO5ZrRca+Ldr5pSWlSqrrHR23Ve9GohEiUaD/gPSIpPv"
   },
   {
    "id": "pbdoom",
