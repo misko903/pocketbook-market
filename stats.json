@@ -1,0 +1,289 @@
+{
+ "format": 1,
+ "apps": {
+  "abs-client": {
+   "downloads": 367,
+   "version": "1.0.0",
+   "released": "2026-08-30",
+   "notes": "Native Audiobookshelf client for PocketBook e-readers."
+  },
+  "audiopocketshelf": {
+   "downloads": 209,
+   "version": "1.4.3",
+   "released": "2027-01-01",
+   "notes": "• Updates keep working after this project moves to a new address on GitHub. Install this version before the move; older versions will not find new ones from the app any more.\n• The app no longer writes any file that the library of the reader could show as a book. To turn on logging, the file is now called LOGTRIGGER; the old LOGTRIGGER.TXT is renamed by itself."
+  },
+  "betterstats": {
+   "downloads": 1120,
+   "version": "1.4.5",
+   "released": "2026-10-08",
+   "notes": "Bug fix release. For the full list of new features see v1.4.3.\nStatistics\n• Reading past midnight splits the pages across both days in the same share as the reading time. Before, the whole page jump counted for the new day, while the time was already split\n• New on-device notes for this release, shown once after updating"
+  },
+  "biblia": {
+   "downloads": 82,
+   "version": "0.4.0",
+   "released": "2027-01-01",
+   "notes": "Notes to verses.\n• Write your own note to a verse: hold your finger on the verse and choose the note. While reading, an icon at the margin shows it, and a tap on the icon opens the note.\n• All notes are together in Bookmarks, on their own tab.\n• The tab at the top edge that opens the panel of the reader is grey instead of black.\nThe notes were tried on the PocketBook 634 (Verse Pro); the grey tab only in the simulator."
+  },
+  "brogue": {
+   "downloads": 502,
+   "version": "0.3.13",
+   "released": "2026-12-31",
+   "notes": "Slovensky\n• Súbory hry sa už neukazujú medzi knihami. Staré súbory hra zmaže pri prvom spustení.\nEnglish\n• The files of the game no longer appear among your books. The game removes the old ones when it is first started."
+  },
+  "cr3": {
+   "downloads": 211,
+   "version": "1.0.14",
+   "released": "2026-12-31",
+   "notes": "• Reading progress follows renamed and moved books. Review and recover positions and bookmarks from revised editions, import progress from PocketBook backups, or back up and restore CoolReader reading data.\n• Navigation adds search in Contents and retained Recent Books, progressive in-book search, EPUB landmarks and printed page numbers, and page previews while scrubbing in the Quick Menu.\n• Reading controls add configurable Quick Menu shortcuts, named frontlight and reading presets, active reading time, a zoomable illustration viewer, and cancellation for slow book switches.\n• Dictionaries add source selection and ordering, progressive lookup results, and an expandable definition panel…"
+  },
+  "dama": {
+   "downloads": 275,
+   "version": "0.1.7",
+   "released": "2026-12-31"
+  },
+  "easy-connect": {
+   "downloads": 307,
+   "version": "0.4.1",
+   "released": "2026-12-18",
+   "notes": "Easy Connect 0.4.1 fixes two ways an upgrade could leave the app unavailable.\n• The updated launcher installs a confirmed Wi-Fi update even if InkView exits before returning the restart status.\n• After a USB upgrade, Easy Connect opens even if an older background controller is still running. It shows a restart message and leaves active transfers alone."
+  },
+  "everyday-apps": {
+   "downloads": 372,
+   "version": "1.0.0",
+   "released": "2026-09-06",
+   "notes": "Added\n• 24 InkView programs for PocketBook e-readers, each as a German and an English edition.\n• Everyday programs: Search, Contacts, Shopping, Notes, Calendar, Tasks, Timer, Converter, Budget, Faith, Help.\n• Preparedness programs: Pantry, Recipes, Medicines, Emergency card, Check plan, Logbook, CPR beat, Sun and moon, Garden calendar.\n• Learning and games: Flashcards, Morse, Word games, Game night.\n• Starting data: recipes, word lists, card sets, 592 Bible words and 81 prayers.\n• Python scripts for menu registration with names and icons, copying to the device with checksum verification, and a device optimizer that leaves books, reading positions and the library database untouched."
+  },
+  "flash-cards": {
+   "downloads": 30,
+   "version": "0.2.0",
+   "released": "2027-01-02",
+   "notes": "What is new\n• Ready in the application, without Wi-Fi: capitals of the world (193 cards) and chemical elements (118 cards) in all eight languages, in Import.\n• Downloaded with one tap, in Import, From the web: Ultimate Geography with flags and maps, Ultimate History and Core Japanese Vocabulary. In the language of the reader when there is one, otherwise in English. Slovak gets the Czech geography.\nNot tried on a real reader yet: importing and downloading these decks by a tap. If something fails, the log is in system/flash-cards/flash-cards.log.\nPo slovensky\n• Priamo v aplikácii, bez Wi-Fi: hlavné mestá sveta a chemické prvky, v časti Importovať.\n• Na stiahnutie ťuknutím, v časti Importovať…"
+  },
+  "hassframe": {
+   "downloads": 347,
+   "version": "1.4.0",
+   "released": "2026-12-18",
+   "notes": "Battery: wait for the firmware's own transfers (firmware 5.x)\nBefore disconnecting, the app now waits until the reader's own background downloads (cloud sync, update check, …) have finished, usually a second or two. Cutting them off used to keep the firmware busy for minutes afterwards.\nMeasured on a PocketBook Touch HD (PB631, firmware 5.20), light off, no clock widget:\nNew widget: Wi-Fi QR code\nShows a QR code for your (guest) Wi-Fi: guests scan it with the phone camera and are connected. Set network name, password, security, hidden network, a caption and whether name and password appear as text below. Renders the same on the reader and in the designer. QR encoder: Project Nayuki's…"
+  },
+  "inkaroo": {
+   "downloads": 36,
+   "version": "0.3.0",
+   "released": "2027-01-02",
+   "notes": "• Turn pages by a swipe. Until now a swipe could turn the page the wrong way.\n• Contents of an article: tap the page number and jump to a chapter.\n• The list shows how much of an article was read.\nTried in a simulator, not on a reader yet."
+  },
+  "inkcanvas": {
+   "downloads": 294,
+   "version": "1.1.0",
+   "released": "2026-12-17",
+   "notes": "Drag inside a lasso selection to move it, or drag a corner to resize it proportionally. The outline follows the stylus, and the ink updates on lift. Undo reverses the whole gesture.\nThis release also speeds up panning and stroke redraws, prioritizes first pen contact, and improves autosave handling.\nPan now stops at ±262,144 world units to preserve pen precision. Older notes still load, but strokes beyond those bounds may be out of reach.\nDownload the archive and checksum below. Verify with sha256sum -c InkCanvas-v1.1.0-pb1030.sha256 before extracting to the reader."
+  },
+  "inkcommander": {
+   "downloads": 177,
+   "version": "0.7.0",
+   "released": "2027-01-01",
+   "notes": "One panel, upright, from the start. A tap on the header of the other panel switches to it. Both panels side by side or one above the other are still under More, View. If you had them side by side, choose that once more after the update; it stays then.\n• Icons by the type of the file: PDF, texts, web pages, pictures, music, archives, programs, settings and fonts."
+  },
+  "inkrss": {
+   "downloads": 351,
+   "version": "0.1.1",
+   "released": "2026-11-01",
+   "notes": "InkRSS 0.1.1 — исправления и улучшения чтения RSS-ленты на электронных книгах PocketBook. Проверено на PocketBook 970, прошивка 6.8.\nГлавное\n• В меню статьи появилась кнопка «Скачать полный текст»: Miniflux получает статью и картинки без полного обновления лент.\n• Разные аккаунты Miniflux теперь используют отдельные локальные данные; существующие статьи переносятся автоматически.\n• Исправлены синхронизация прочитанного и избранного, повторные попытки получения полного текста и загрузка изображений.\n• Улучшена разметка статей: компактный заголовок, изображения и подписи к ним располагаются отдельными блоками, ведущее изображение сохраняется при загрузке полного текста.\n• Исправлена очистка…"
+  },
+  "inkshelf": {
+   "downloads": 1020,
+   "version": "1.6.0",
+   "released": "2026-12-31",
+   "notes": "• docs: turn the README screenshots upright\n• opds: download every book of a list in one go\n• library: scan after downloads on RK3566 readers with firmware 7"
+  },
+  "inkstation": {
+   "downloads": 656,
+   "version": "1.1.0",
+   "released": "2026-09-10",
+   "notes": "• docs+ci: ship a prebuilt inkstation.app, split the build guide out of the README\n• build: add a hard-float RK3566 build for the InkPad One\n• ui: let InkStation be closed — Exit button and Back on the root screen"
+  },
+  "inktoday": {
+   "downloads": 306,
+   "version": "0.1.1",
+   "released": "2026-11-05",
+   "notes": "InkToday 0.1.1 — исправления\nЧто нового\n• Карточки книг открываются быстрее, каталог листается без задержек: приложение больше не придерживает запросы к сайту и спрашивает о книгах реже (скачанные книги проверяются, только если на сайте что-то изменилось).\n• «Похожие книги» снова работают; если похожих нет, так и написано.\n• Длинная аннотация делится на страницы по предложениям, а не уходит за край экрана.\n• Сообщения внизу экрана показываются по очереди и не накладываются друг на друга.\n• Поправили перевод некоторых ошибок.\n• Подключение к сети при запуске надёжнее: приложение дожидается Wi-Fi и само замечает, что сеть появилась.\n• Место чтения: после «Открыть» место с сайта не будет…"
+  },
+  "knihovnicek": {
+   "downloads": 513,
+   "version": "0.9.0",
+   "released": "2026-12-31",
+   "notes": "• Tmavý režim: aplikácia sa stmaví spolu s čítačkou, keď v nej zapnete tmavý režim (firmvér 6.8 a novší). Obálky kníh ostávajú v normálnych farbách a QR kód tmavý na bielom, aby ho telefón prečítal.\nAktualizujete v aplikácii cez O aplikácii, alebo stiahnite knihovnicek-pocketbook.zip a rozbaľte ho do koreňa čítačky. Potom čítačku úplne reštartujte.\nNa inštaláciu stiahnite len knihovnicek-pocketbook.zip, ostatné súbory používa aplikácia sama."
+  },
+  "koreader": {
+   "downloads": 83929,
+   "version": "2026.07.1",
+   "released": "2026-08-01",
+   "notes": "Minor bug fixes, mainly for some virtual artifacts in rounded corners.\n• Fix OPDS 2.0 http header\n• bump base\n• Maintain scroll offset for a kept open, multi-page QuickMenu\n• luxl: keep attribute values that are not ASCII\n• Support tolino fw >=5.18\n• OPDS2.0: fix author\n• Wallabag: skip archive dir in recursive scan"
+  },
+  "lemmy": {
+   "downloads": 16,
+   "version": "0.1.0",
+   "released": "2027-01-02",
+   "notes": "The first release of an unofficial reader of Lemmy, an open alternative to Reddit, for the PocketBook 634 (Verse Pro). It only reads, without an account. The app speaks Slovak only.\n• Popular posts, your communities and saved posts, with pictures and comments.\n• Downloads 20 posts with their comments for reading without Wi-Fi.\n• A QR code of the link for your phone, five text sizes, dark mode of the reader.\nTried on the PocketBook 634 with firmware 6.10: the list, posts and pictures over Wi-Fi. Downloading for offline reading, stars and adding communities were tried only in the simulator on a computer. Not tried on other models."
+  },
+  "market": {
+   "downloads": 616,
+   "version": "0.8.0",
+   "released": "2027-01-02",
+   "notes": "New in 0.8.0\n• The market can sort its apps in the menu of the reader into categories such as Tools or Reading. Turn it on in the settings; turning it off puts the apps back.\n• After a firmware update the market adds the icons of your apps again if they are gone from the menu.\n• Four categories in the market: Games, Reading, Audio and Tools.\n• A market that has a newer catalogue than the published one no longer says that the catalogue is not valid.\nUpdate in the market itself: Updates, PB Community Market."
+  },
+  "miniflux-reader": {
+   "downloads": 359,
+   "version": "1.00",
+   "released": "2023-06-16",
+   "notes": "Fix: Use jsoncpp lib over nlohmann json Fix: Follow redirects on image downloads UI: Add margins on both screen sides"
+  },
+  "mmiv": {
+   "downloads": 292,
+   "version": "1.0.0",
+   "released": "2026-11-01",
+   "notes": "First release: Might and Magic: World of Xeen fully playable on a PocketBook Touch Lux 5 (PB628) through a ScummVM e-ink backend.\n• Full-screen landscape at 3x, centred; play by tapping the game itself\n• Colour to 16 grays that keeps coloured text readable, Bayer dither\n• E-ink refresh policy: fast partial updates, full refresh only when settled\n• MENU = Escape, hold MENU = ScummVM menu (save/load); PREV/NEXT move\n• Text prompts open the reader's keyboard\n• Saves when you leave the app and resumes where you were; safety save every 2 minutes\n• Optional home-screen icon; portrait mode with a touch keypad"
+  },
+  "nextcloud": {
+   "downloads": 0,
+   "version": "1.13",
+   "released": "2024-03-27",
+   "notes": "Feature #41: Rescan pb database if file were changed in the nextcloud app Fix #37: Add temporary warning if ca.pem is not found UI #39: Update Readme to explain in a better way how to install and use the app (Thanks @IUCCA)"
+  },
+  "pb-terminal": {
+   "downloads": 512,
+   "version": "0.7.0",
+   "released": "2025-05-02",
+   "notes": "• Add network support"
+  },
+  "pbanki": {
+   "downloads": 99,
+   "version": "0.1.0",
+   "released": "2025-11-08",
+   "notes": "The first fully-functional Anki flashcard app for PocketBook e-readers!\nThis is the initial release of pbAnki, bringing Anki's powerful spaced repetition system to PocketBook e-ink devices. Study your flashcards directly on your e-reader with full collection compatibility.\nFeatures\n• Full Anki Collection Support - Uses Anki's official rslib backend for 100% compatibility\n• Deck Management - Browse deck hierarchies, collapse/expand nested decks\n• Card Studying - Study cards with proper SM-2 scheduling algorithm\n• Four-Button Rating - Rate cards with Again/Hard/Good/Easy (shows interval durations)\n• Real-time Updates - Deck counts update immediately after answering\n• Type-in Card Support -…"
+  },
+  "pbdb": {
+   "downloads": 22,
+   "version": "0.3.1",
+   "released": "2027-01-02",
+   "notes": "The first version tried on a real reader: PB634 (Verse Pro), firmware 6.10.\n• Touches and keys work without root. The firmware of the PB634 does not let applications write into /dev/input, so tap, swipe and key ended with \"permission denied\". pbdb now passes them through InkView to the application in front and says which one got them. Long touches and applications turned to any side work too.\n• Limits of that way: dialogs, menus and the keyboard of InkView do not react, and the keys home and power do not work.\n• Screenshots of the PB634 are upright by themselves. What you have set by pbdb set screen stays; pbdb set screen auto returns to the automatic choice.\n• A very quick command in pbdb…"
+  },
+  "pbdoom": {
+   "downloads": 1188,
+   "version": "0.0.5",
+   "released": "2023-06-01",
+   "notes": "Added\n• New joystick/trackpad controls scheme\n• Added PBDoom version to the top title bar"
+  },
+  "pbnotes": {
+   "downloads": 305,
+   "version": "1.10.1",
+   "released": "2026-10-25",
+   "notes": "• The install package now follows the PB Store package contract, so the PB Store can list PB Notes: it has a manifest.json at its top level (made at build time from a template and the version), is written by the store's own packing tool, is built twice and compared to prove it is reproducible, and passes the store's package check. INSTALL.md is no longer inside the package; it stays in the repository and is linked from each release. The files under applications/ and the package name are unchanged, so installing by hand works as before.\n• New scripts/check-release.sh checks that the release tag, VERSION, the package name and the package's own version agree before a release is published.\n• No…"
+  },
+  "pocketbeam": {
+   "downloads": 357,
+   "version": "0.6.1",
+   "released": "2026-09-14",
+   "notes": "A packaging fix. The app itself is unchanged from v0.6.0, so there is no reason to update if you are already running it.\nA test now compares the checksum file against the asset list in the release workflow, so the two cannot drift apart again."
+  },
+  "pocketbook-statistics": {
+   "downloads": 491,
+   "version": "2.2.0",
+   "released": "2026-12-29",
+   "notes": "Every profile on a shared reader now has its own statistics, and eleven bugs are fixed.\nProfiles\n• Each session is recorded for the profile that was reading, and the screens show the profile that is signed in. shows whose figures these are.\n• Existing statistics are moved to the right profiles on the first start. A copy of the old file is kept as statistics.db.pre-profiles.\n• The open-book script is switched on and off separately in each profile.\nThanks to @manupatin for this feature.\nReading time\n• The end of a book is no longer lost when another book is opened right after it.\n• A book left open for days keeps each evening on its own day.\n• Reading past midnight, or while the background…"
+  },
+  "pocketchat": {
+   "downloads": 287,
+   "version": "1.0.0",
+   "released": "2026-07-31",
+   "notes": "PocketChat is a local-first character chat client for PocketBook e-readers. Characters, conversations, settings, and relationship memory remain on the device; generation is performed by an Ollama or OpenAI-compatible server.\n• Persistent local conversations and editable character profiles.\n• Importable .pocketchar packages with included examples.\n• Ollama model discovery and configurable OpenAI-compatible endpoints.\n• Multiple message bubbles, message editing, regeneration, and chat reset.\n• Relationship memory, user biography, and restrained date/time awareness.\n• Recoverable network errors, generation status, and timeout handling.\n• PocketFrame 1.0 native interface optimized for…"
+  },
+  "pocketdeck": {
+   "downloads": 360,
+   "version": "0.1.5",
+   "released": "2026-11-27",
+   "notes": "• Follows the reader's dark mode: white on black, thumbnails unchanged."
+  },
+  "pocketdrop": {
+   "downloads": 117,
+   "version": "1.0.0",
+   "released": "2027-01-01",
+   "notes": "Выберите модель / Choose your PocketBook\nСкачайте один ZIP по коду модели в Настройки → Об устройстве.\nDownload one ZIP for the model code shown under Settings → About Device.\n[standard]: [armhf]:\nИнструкция · English guide · Прошивки / Firmware\nPocketDrop проверен на Era Lite (PB710). Для остальных моделей сборка подобрана по платформе. Android, включая InkPad X Pro (PB1040D), не поддерживается.\nPocketDrop has been tested on the Era Lite (PB710). Other models are matched by platform. Android readers, including the InkPad X Pro (PB1040D), are not supported.\nОдна задача — быстро перекинуть книги на PocketBook по Wi-Fi. Вся программа вместе со страницей отправки помещается в один файл до 120…"
+  },
+  "pocketflow": {
+   "downloads": 216,
+   "version": "1.5.0",
+   "released": "2026-12-12",
+   "notes": "PocketFlow for PocketBook v1.5.0 targets PocketBook InkPad 3 Pro (PB740-2, B288) with firmware 6.8.4521.\nPDF imports for technical books\n• Open a section from the PocketBook contents menu or tap its entry in the book. For PDFs without bookmarks, PocketFlow can build the menu from a printed table of contents when it finds matching headings.\n• Follow numbered and starred footnotes to a separate notes section and tap to return. Notes that cannot be matched reliably can still appear beside the text.\n• Code listings retain indentation across more page layouts, including pages with alternating margins. Complex examples and diagrams can stay as images alongside searchable paragraphs.\n• PocketFlow…"
+  },
+  "pocketpuzzles": {
+   "downloads": 2043,
+   "version": "0.8.2",
+   "released": "2025-08-08",
+   "notes": "• Switch to SDK-B288-6.8\n• Rewrite findloop algorithm (refactor from upstream)\n• Move compare_int function to utils (refactor from upstream)\n• Use semantic enum names for preferences (refactor from upstream)\n• Creek / Slant: Decrease border size to get more game board on the screen\n• Bridges: Change grey-out color of finished islands\n• Dominosa: Remove limit of highlighted numbers\n• Remove unused infrastructure to print a game\n• Remove unused cursor controls infrastructure\n• Remove unused debug statements\n• Provide compiled binaries now as GitHub releases assets\nAdded\n• Supports dark mode on firmware >= 6.8 devices\n• Lightup: New preference \"Draw non-light marks even when lit\"\nFixed…"
+  },
+  "pokopds": {
+   "downloads": 308,
+   "version": "0.2.1",
+   "released": "2026-12-30",
+   "notes": "The ZIP now includes the po launcher icon and a high-contrast version for when the icon is selected.\nInstall over USB. Download PokOPDS-0.2.1.zip and follow the installation guide or USB upgrade steps. The in-app updater cannot replace launcher icons.\nPocketBook controls the app grid. If you still see the generic icon, the optional icon setup shows how to add PokOPDS to General. This was tested on the Era PB700 with firmware 6.10.3209 and layout version 7. Back up the layout first. If the icon already works, leave your layout as it is.\nFull changelog"
+  },
+  "postoj": {
+   "downloads": 46,
+   "version": "0.1.0",
+   "released": "2027-01-01"
+  },
+  "reading-stats": {
+   "downloads": 683,
+   "version": "0.2.1",
+   "released": "2026-10-22"
+  },
+  "ruslibrary": {
+   "downloads": 143,
+   "version": "2026.12.28",
+   "released": "2026-12-28",
+   "notes": "Универсальный пакет: payload softfp + hardfloat в одном ZIP, лаунчер при запуске сам выбирает ABI. Установка: распаковать ZIP в КОРЕНЬ накопителя (/mnt/ext1).\n• источник: main @ bc9fe7c2edee2eb4565bd4aade6150ea5d83eb3e (релиз разрешён только из main)\n• smoke-тесты (гейт этого же прогона): Итого: 541 ok, 0 fail — в релиз попадает проверенная сборка, не тестовая\n• ZIP релиза и артефакт прогона 86 — один и тот же файл; контрольная сумма в checksums.sha256\nwebdav и opds Общее окно скачанных книг(в разработке)"
+  },
+  "songbook": {
+   "downloads": 306,
+   "version": "1.0",
+   "released": "2026-11-08",
+   "notes": "First release"
+  },
+  "storyback": {
+   "downloads": 354,
+   "version": "1.2.0",
+   "released": "2026-12-20",
+   "notes": "Recaps can now be cancelled and updated faster, and StoryBack speaks six languages.\n• Cancel a recap while it is being created: Cancel on the book's page (or Cancel update over an earlier recap). The request stops within about a second and nothing is saved.\n• Faster, smarter Update recap: it now sends your saved recap plus only the text you have read since, instead of everything read so far. It is quicker, uses less of your AI quota, and in long books the recap keeps the story from the beginning. If that cannot be verified, or you have read more than max_chars since, it makes a full recap as before.\n• New languages: German, French, Italian and Polish, besides English and Spanish. StoryBack…"
+  },
+  "taranis": {
+   "downloads": 750,
+   "version": "1.21.1",
+   "released": "2026-11-24",
+   "notes": "See News file for release content."
+  },
+  "teleink": {
+   "downloads": 336,
+   "version": "1.0.8",
+   "released": "2026-11-17"
+  },
+  "tic-tac-toe": {
+   "downloads": 250,
+   "version": "0.2",
+   "released": "2020-04-26",
+   "notes": "Updated for Pocketbook version 6"
+  },
+  "tutti": {
+   "downloads": 343,
+   "version": "2.8.9",
+   "released": "2026-12-23",
+   "notes": "Behoben\n• tablet Werkzeugleiste verdeckt keine Noten, „Fertig“ immer erreichbar; Sicherung bei geöffnetem alten Backup\nCode signing policy:"
+  },
+  "zim-reader": {
+   "downloads": 250,
+   "version": "0.1",
+   "released": "2022-12-15",
+   "notes": "Feature: Search in multiple ZIM Files Feature: Open Search results in ebook reader app (koreader is recommended)"
+  }
+ }
+}
